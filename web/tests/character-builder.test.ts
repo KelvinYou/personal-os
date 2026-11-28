@@ -24,9 +24,14 @@ test("shared builder draws the kelvin.ai figure standing and seated", () => {
 
   seated.dispose();
 });
-test("office and home both draw people through the shared builder", () => {
-  const office = fs.readFileSync(path.resolve(web, "components/office/office-character-model.tsx"), "utf8"), home = fs.readFileSync(path.resolve(web, "components/home-design/apartment.html"), "utf8");
+test("office draws people through the shared builder", () => {
+  const office = fs.readFileSync(path.resolve(web, "components/office/office-character-model.tsx"), "utf8");
   assert.match(office, /buildCharacter/); assert.doesNotMatch(office, /capsuleGeometry|shirtFront/, "no second copy of the body in the office");
+});
+// apartment.html is the owner's gitignored model; fresh clones and CI do not have it.
+const apartment = path.resolve(web, "components/home-design/apartment.html");
+test.skipIf(!fs.existsSync(apartment))("home draws people through the shared builder", () => {
+  const home = fs.readFileSync(apartment, "utf8");
   assert.match(home, /character-builder\.mjs/); assert.match(home, /kelvin-look\.json/);
 });
 
