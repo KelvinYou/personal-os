@@ -100,17 +100,60 @@ flowchart TD
   was wrong" goes all the way back to Design. Don't reflexively send every
   review rejection back to Design.
 
+## Agent session discipline
+
+How one agent session runs inside the loop above. Source: the
+[AI coding workflow 2026](../reports/AI%20coding%20workflow%202026.md) research
+report; each rule names its evidence level there.
+
+- **Every task starts with a "Done when" line.** If you cannot write it, run a
+  spec interview first ("interview me until you could write the spec") and save
+  the result through the `design-doc` skill. The plan lives in a file, not in chat.
+- **One task per session.** `/clear` between unrelated tasks. After two failed
+  corrections on the same point, `/clear` and rewrite the prompt instead of
+  correcting a third time.
+- **Slice small.** Aim for diffs of tens of lines per commit: agent PRs of 1–10
+  lines succeed far more often than 100+ line ones, and merge conflicts climb
+  past ~25 changed lines. Keep refactors and behavior changes in separate commits.
+- **"Done" is evidence, not a claim.** Report the command that ran and its
+  output; for UI, the `verify-web` evidence folder. The Stop hook
+  `scripts/verify_hook.py` enforces this for code: it runs the Python suite
+  and/or web typecheck + Vitest for files changed this session, and blocks newly
+  added `skip` / `only` / `xfail` markers. `PERSONAL_OS_VERIFY_HOOK=0` disables it
+  for a session that must stop on a known-red tree; say so in the report.
+- **Review against the spec, not for style.** Ask the reviewer (`code-review`
+  skill or a fresh-context subagent) for gaps that affect correctness against
+  the design doc; then read the full diff yourself before committing.
+- **Parallel lane, not a fleet.** One writer per module. At most two or three
+  background agents, each in its own git worktree with its own dev-server port
+  (`TEST_PORT` for Playwright), only on work that is cheap to review: tests for
+  existing code, dependency bumps, lint cleanup, research spikes. No autonomous
+  loops on existing product code. Start worktrees with `claude -w` (or run
+  `git worktree add` yourself): the Bash sandbox keeps `.git/worktrees` read-only.
+- **Sandbox, not prompts.** Bash runs in the Claude Code sandbox (owner-local
+  `.claude/settings.local.json`): network limited to an allowlist, writes limited
+  to the workspace, secrets paths unreadable. When a command hits a sandbox
+  restriction, report which one; widening the allowlist is the owner's decision.
+  Run `make test` as a standalone command (no pipe, no `cd`): only then does its
+  sandbox exclusion apply, which two Vitest office tests need for `/bin/ps`.
+- **Learning mode for unfamiliar SDKs.** Ask the agent to explain before
+  delegating code; delegation without understanding measurably lowers
+  comprehension and debugging skill.
+- **Harness, not reminders.** A mistake corrected twice becomes a check, hook or
+  skill per [Learn from Corrected Outputs](agent-protocol.md#learn-from-corrected-outputs),
+  not a louder instruction.
+
 ## UI reuse and acceptance
 
-For UI work, read [the interface guide](design-system.md) and choose an existing
-composition from [the reuse catalog](design/interface-patterns.md) before implementation.
-Use the local `/design-system` page to inspect actual controls and difficult content.
-An explicit brief and the host product's language still take precedence.
+For UI work, compose from [Astryx](https://github.com/meta/astryx) components (`@astryxdesign/core/<Name>`) and its
+theme tokens (`var(--color-*)`, `var(--radius-*)`); the docs live at https://astryx.atmeta.com
+and `npx @astryxdesign/cli docs <component>`. An explicit brief and the host product's
+language still take precedence.
 
-Standalone HTML (a page outside the Next app, including files written outside the
-repository) is built with `make ui-build` and must pass `make ui-check` before delivery;
-the check fails when the shared assets are missing, edited, stale or preceded by page CSS.
-It proves reuse, not visual quality — the acceptance below still applies.
+Standalone HTML (a page outside the Next app) links the pinned Astryx stylesheets from
+jsDelivr (`@astryxdesign/core@<ver>/dist/astryx.css` and
+`@astryxdesign/theme-neutral@<ver>/dist/theme.css`) and sets
+`<html data-astryx-theme="neutral">`; pages that must work offline inline those files.
 
 Record three short lines in the task or PR: **page pattern**, **reused components/assets**,
 and **new design decisions**. Reuse the existing implementation when it meets the
@@ -122,12 +165,52 @@ and disabled where applicable. For independently reviewable scenarios follow
 [UI-first development](knowledge/ui-first-development.md). Missing data must not
 silently become zero or a successful state.
 
-At acceptance, replay affected [recurring-failure scenarios](design/interface-patterns.md#recurring-failures-and-replay-checks)
-on the real output. Record viewport/zoom, theme/material, keyboard results where
+At acceptance, check the real output. Record viewport/zoom, theme, keyboard results where
 relevant, screenshot locations, and unverified gaps. For layout changes inspect
 320px, 390px and desktop; use the production build for material-effect claims.
 Keep visual acceptance separate from component reuse and data/behavior acceptance.
 The reference page is a reproducible review surface, not automatic visual approval.
+
+## UI routing: Figma-first or code-first
+
+Route UI work by size, once, at Design:
+
+| Change | Route |
+| --- | --- |
+| New page, new flow, or a redesign of a whole block | **Figma-first**: build the screen in Figma from the existing component library and tokens, get owner review, then implement |
+| Small tweak (copy, spacing, one control, one state) | **Code-first**: implement directly under "UI reuse and acceptance" |
+
+Figma-first rules:
+
+- Compose screens only from components, icons and variables already in the Figma file.
+  Do not hand-draw a control that the library or the code already has. A missing
+  component is a new design decision to record, not a one-off drawing.
+- Review happens on the Figma screen. Implementation starts only after the owner
+  approves it; later changes go back to Figma first when they alter layout or components.
+- Implement against the approved frame and, where mapped, its Code Connect component,
+  not against a description of it. Treat a pixel diff against the frame as acceptance
+  evidence, separate from the reuse and behavior checks above.
+- Record the Figma frame link in the task or PR next to the three reuse lines.
+
+Measure it: every commit that changes `web/app` or `web/components`, Figma-first or
+code-first, ends with two trailers:
+
+```text
+UI-Rework: 2
+UI-Route: figma
+```
+
+`UI-Rework` is how many times the owner's review sent the UI back for changes before
+approval (`0` only if approved first time; never a default). `UI-Route` is `figma` or
+`code`. Write them in the final commit, after review. A commit without a valid pair is
+reported as missing, never counted as zero.
+
+`make ui-rework [SINCE="30 days ago"]` prints mean rework per route and lists UI commits
+without a record. It only warns; it does not gate commits or `make doctor`.
+
+This route is a hypothesis that it reduces rework, not a measured result. After a month,
+compare mean rework between the two routes; the `make eval-rollup` baseline is only a
+secondary signal. If Figma-first does not show fewer rounds, narrow or drop it.
 
 ## Bug acceptance contract
 

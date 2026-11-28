@@ -20,6 +20,8 @@ Evidence for the choice of Go: a keyword count over the 2026-10-28 raw JDs in `m
 
 Status: planned. Suggested effort: 1–2 focused hours.
 
+Warm-up: `.venv/bin/python scripts/ledger_demo.py` replays private `data/finance/transactions.jsonl` as a read-only double-entry ledger (balanced postings, idempotent replay, zero trial balance, reconciliation against `history.csv`). Use its output as the first invariant list.
+
 - [ ] Write a lite design doc (`/design-doc`) covering tables, idempotency semantics, the payment state machine and invariants.
 
 Exit: every invariant is listed and maps to a planned test.

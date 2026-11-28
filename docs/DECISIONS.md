@@ -65,7 +65,25 @@ Exploratory backtests do not clear the evidence bar; see
 **Uninstall**: `launchctl bootout gui/$(id -u)/com.personal-os.momentum-shadow`, then remove
 `~/Library/LaunchAgents/com.personal-os.momentum-shadow.plist`.
 
-### Design system: borrow structure, not look (2026-11-04)
+### Interface design: adopt Astryx, drop the local design system (2026-11-25)
+
+`web/` uses Meta's open-source [Astryx](https://github.com/meta/astryx) (`@astryxdesign/core`
++ `@astryxdesign/theme-neutral`, pinned 0.7.17) for tokens, reset and components. Removed: the
+local token blocks, `design-controls.css`, the `/design-system` gallery, the `ui-design-rules`
+skill, `make design-check` (contrast + primitives ratchet), `make ui-build` / `ui-check`, the
+design PreToolUse/PostToolUse hook and `docs/design-system.md` plus its reuse catalog.
+
+**Why**: maintaining a home-grown token set, lint and gallery cost more than it returned; Astryx
+ships 150+ accessible components, light/dark and theming.
+
+**Trade-offs accepted**: Astryx is beta (pre-1.0) and needs React 19; WCAG contrast is now
+Astryx's responsibility, not a local check. Tailwind 3 stays for layout with preflight off.
+Native `Input`/`Textarea`/`Range` stay (Astryx `TextInput` is controlled-only), styled with
+Astryx tokens.
+
+**Superseded below**: the 2026-11-04 entry.
+
+### Design system: borrow structure, not look (2026-11-04) — superseded 2026-11-25
 
 Compared `repos/portfolio-website` and `repos/ai-stock-analysis` with `web/`.
 Personal-OS had principles but no enforceable layer under them.

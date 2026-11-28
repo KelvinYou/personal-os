@@ -1,6 +1,6 @@
 # Plan: 个人理财仪表盘 (Tracked Assets Dashboard)
 
-> Status: **v3 — Phase A / B / C ✅ 已完成 (2026-08-11) · Phase D–E 待实施**
+> Status: **Closed 2026-11-22 — Phase A / B / C ✅ 已完成 (2026-08-11)；Phase D–E 不再推进（三个月无进展，已从 ROADMAP §4 移除）。重开时先更新本状态行。**
 > Owner: Kelvin
 > 修订: v3 — 2026-08-11，基于对仓库实际状态的核实重写
 > 相关 repo: `data` (submodule, private) · `repos/ai-stock-analysis` (submodule, **public**)

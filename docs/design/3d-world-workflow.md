@@ -49,7 +49,7 @@ Natural bounds and triangle counts are computed from the GLB, including node tra
 
 Preview is feedback, not completion. It runs local asset integrity checks and the existing real-browser capture driver, records errors/writes and produces evidence. It does not rerun all unit tests or movement journeys after each visual edit.
 
-Final acceptance still includes `make test`, `make design-check`, the affected browser suites from the machine-owned scope map, and the visual checks in the shared standard. A shared character change reaches office, classic town, task rooms and home; camera/navigation changes retain their full relevant journeys. Adding a static office prop reaches the radar suite. Ambiguous code changes escalate rather than silently narrowing coverage. `make test-browser` remains the full release/integration sweep.
+Final acceptance still includes `make test`, the affected browser suites from the machine-owned scope map, and the visual checks in the shared standard. A shared character change reaches office, classic town, task rooms and home; camera/navigation changes retain their full relevant journeys. Adding a static office prop reaches the radar suite. Ambiguous code changes escalate rather than silently narrowing coverage. `make test-browser` remains the full release/integration sweep.
 
 A known failing suite remains a failure. Report the exact assertion; do not omit it or change its expected value to obtain green. The earlier classic-town 18-versus-20 employee failure came from a hardcoded headcount; its check now compares the exact rendered membership against the canonical public skill registry, so legitimate new skills remain covered.
 

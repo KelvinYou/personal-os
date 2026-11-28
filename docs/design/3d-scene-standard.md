@@ -8,7 +8,7 @@ This is the one standard for real-time 3D in Personal-OS. The office and the hom
 |---|---|
 | Scene conventions, navigation feel, acceptance | This document |
 | Generating an asset (image-to-3D, providers, retopology, PBR checks) | [AI assisted 3D asset workflow](../knowledge/ai-3d-asset-workflow.md) |
-| 2D interface around the canvas | [Interface design guide](../design-system.md) |
+| 2D interface around the canvas | [Astryx](https://github.com/meta/astryx) components and tokens ([wiring](../../web/README.md#interface-design)) |
 | Office layout, seats, walls, walkable ground | `web/lib/office-layout.ts` |
 | Character identity and wardrobe | `web/lib/office-character.ts` |
 
@@ -196,7 +196,7 @@ Interaction targets are people (Lab) and desks (Finance). Classic town remains f
 
 ## 5. Acceptance for each 3D change
 
-1. During visual iteration use the warm preview and targeted checks described in [the world construction guide](3d-world-workflow.md). At final acceptance run `make test`, `make design-check` and every browser suite selected by `config/scene_checks.json` via `make scene-plan` / `make scene-check`. Static office asset/prop changes require `office-radar`; shared character or navigation changes retain all seven scene suites. Mixed camera/room files and unknown scene code conservatively select all suites. Review the changed-file list; broaden it for any extra affected consumer. `make test-browser` remains the full release/integration sweep. Preview alone is never final acceptance. The town specs open `/office?scene=town`. Pure navigation logic has unit tests for acceleration, diagonal normalisation, the `dt` clamp, collision sliding and boom collision.
+1. During visual iteration use the warm preview and targeted checks described in [the world construction guide](3d-world-workflow.md). At final acceptance run `make test` and every browser suite selected by `config/scene_checks.json` via `make scene-plan` / `make scene-check`. Static office asset/prop changes require `office-radar`; shared character or navigation changes retain all seven scene suites. Mixed camera/room files and unknown scene code conservatively select all suites. Review the changed-file list; broaden it for any extra affected consumer. `make test-browser` remains the full release/integration sweep. Preview alone is never final acceptance. The town specs open `/office?scene=town`. Pure navigation logic has unit tests for acceleration, diagonal normalisation, the `dt` clamp, collision sliding and boom collision.
 2. Take fixed-camera screenshots before and after. Check new assets with a gray override and with neutral, warm and side lighting.
 3. Feel check for navigation changes: walk a full loop, bump into a wall, run, toggle V mid-stride, and press Esc mid-stride, in both scenes. Record anything that stutters, pops or clips.
 4. Check that the layout holds at 1440, 390 and 320 px, with touch emulation. Expect no console errors and no external requests. Check reduced motion.

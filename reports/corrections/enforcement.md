@@ -16,20 +16,22 @@ evidence that the escalation worked; a flat one means it didn't.
 
 | Rule | Enforced by | Level | Proven on a real past mistake? |
 | --- | --- | --- | --- |
-| `web/` UI uses design primitives; no native controls, page hex colours | `scripts/design_rules_check.py` ratchet in `make design-check` / `make test`; `scripts/design_hook.sh` Pre/PostToolUse hook | lint + hook | Yes — baseline holds the 2026-11-04 office/home violations; new ones fail |
+| `web/` UI uses design primitives; no native controls, page hex colours | Retired 2026-11-25: local ratchet and hook removed; `web/` now composes Astryx components (`docs/DECISIONS.md`) | none | — |
 | Daily-log frontmatter matches the template | `scripts/lib/schema.py` | schema | Not recorded |
 | AGENTS.md directory block points at real paths | `make doctor` (`test -e` per line) | CI-style check | Not recorded |
 | Travel plan internal consistency | `make travel-lint`; each rule maps to `tests/fixtures/travel_known_defects.yaml` | lint + fixture | Yes — rules are derived from known defects |
 | Knowledge notes follow the contract | `make kb-check` | lint | Not recorded |
 | `web/public/flows.json` matches the Makefile/scripts | `make doctor` drift warning | check (warning) | Not recorded |
+| Code is not "done" while its checks fail; tests are not skipped to get green | `scripts/verify_hook.py` Claude Code Stop hook: runs the Python suite and/or web typecheck + Vitest for files changed this session (including files committed during it) and blocks newly added `skip` / `only` / `xfail` markers; blocks the stop once | hook | Yes — selftest 2026-11-17: a seeded `@unittest.skip` plus a failing assertion was blocked with both findings; a clean tree passed in ~10 s. Gap: Codex has no equivalent hook; Playwright is not in the gate (too slow) |
+| Agent shell commands cannot reach unlisted hosts, write outside the workspace or read secrets | Claude Code Bash sandbox in owner-local `.claude/settings.local.json` (`allowUnsandboxedCommands: false`, domain allowlist; browser commands and `make test` / `npm run test` excluded because `web/lib/office-execution-runtime.ts` needs `/bin/ps`, which the sandbox blocks); `permissions.deny` for `.env`, `.credentials/`, `~/.ssh`, `~/.aws`, `~/.config/gcloud` in `.claude/settings.json` | sandbox (OS) | Yes — probe 2026-11-17: example.com refused, registry.npmjs.org 200, write to `~/` denied; `make test` green inside it. Gap: owner-local file, not versioned; Codex has its own sandbox config |
 | A `web/` change is proven in the real app before "done" | `verify-web` skill + feature map | docs (skill) | n/a — new; no automated gate |
 | Shared 3D style: decks include real 3D artwork | `make deck-lint` DECK-ART rule (`scripts/lib/deck.py`); 3D finish and topic fit remain docs (`docs/artifact-design-guide.md`, `docs/presentation-guide.md`) | lint + docs | Yes — fails the 2026-11-06 deck (12 slides, 0 pictures) |
 | Each content slide has one dominant element (≥ 3× body text or ≥ 25% visual) | `make deck-lint` FOCAL rule; thresholds under `presentation:` | lint | Yes — fails v4 slides 4 / 11 / 12 and v3 slides 4 / 11 |
 | Slide body text ≥ 18 pt (footer band excluded) | `make deck-lint` BODY rule; `body_min_pt` under `presentation:` | lint | Yes — fails the 11-06 deck (8 slides at 15–17.25 pt), v3 (7 slides) and a 12–16 pt nutrition handbook (9 slides); v4 (22–24 pt) passes |
 | Deck composition rhythm (no 3 consecutive same layout; ≤ 1/3 per layout) | `make deck-lint` RHYTHM rule; layout derived from PPTX geometry (not self-reported) | lint | Yes — fails v4 (`art-C/text-C` 7/11, slides 5–8 in a row), v3 (`art-R/text-L` 6/11) and the 11-06 deck (`text/text-C` 10/11) |
 | A failing deck is not delivered | `scripts/deck_hook.py` Claude Code Stop hook: lints every `.pptx` changed this session and blocks the stop once; exemptions only via `deck_lint.exempt` + `reason` in `production.json` | hook | Yes — blocks a fresh copy of the v4 deck (selftest 2026-11-08). Also wired globally in `~/.claude/settings.json` (`--global`: scans the session's project, skips personal-os) so decks built in other repos are gated too. Gap: Codex has no equivalent hook yet |
-| Standalone HTML reuses the design system | `make ui-build` (embeds current `design-controls.css` + `templates/ui/standalone.css` with digests) and `make ui-check` (fails missing / edited / stale / out-of-order assets, network code, missing local files); routed by `ui-design-rules`, `docs/dev-sop.md`, AGENTS.md | lint (CLI) | Yes — fails all four real 10-27 pages (comment-only reuse claim, untagged stale copy) and a labelled reconstruction of the original olive page. Gap: no hook yet, so an agent that skips the CLI is not caught |
-| Post pinned comment asks for the next topic | memory + pending queue entry | docs | No — see class D |
+| Standalone HTML reuses the design system | Retired 2026-11-25: `make ui-build` / `ui-check` removed; standalone pages link pinned Astryx CSS (`docs/dev-sop.md`) | docs | — |
+| Post pinned comment asks for the next topic | AGENTS.md § AI Agent Collaboration Notes (merged 2026-11-16) + memory | docs | No — see class D |
 | Tool state and evidence never live in a test runner's output folder (Playwright deletes `web/test-results/` on every run) | Architecture: defaults are `web/.verify-web/` and `web/.scene-preview/`; `web/tests/tool-state-paths.test.ts` in `make test` fails if a verify-web script, `drive.mjs` or `scene_workflow.py` default moves under Playwright's `outputDir` | architecture + test | Yes — fails on the pre-2026-11-09 `cleanup.sh` and `drive.mjs` defaults (`web/test-results/verify-web`). Gap: only checks the listed tools; a new tool must be added to the test |
 
 ## Mistake classes (audit 2026-11-08, pending.md + archive.md)
@@ -54,7 +56,6 @@ straight to architecture + test above because the check is cheap).
 
 1. ~~Class A — PPTX artwork check.~~ Done: `make deck-lint` DECK-ART. Re-checked 2026-11-08:
    errors on the 11-06 v1 and v2 decks ("no artwork pictures in the deck"), silent on v3-3d.
-   ~~Standalone HTML~~ done 2026-11-08: `make ui-build` / `make ui-check`. Remaining class A gap:
-   delivery hook for standalone HTML (design §5 requires a runtime trial first).
+   ~~Standalone HTML~~ `make ui-build` / `ui-check` retired 2026-11-25 with the move to Astryx.
 2. Class D — `publish.txt` pinned-comment lint. Prove it fails on the double-11 draft before its fix.
 3. Class C — `data/` destructive-edit warning hook. Prove it fires on the 10-08 nutrient-table edit.

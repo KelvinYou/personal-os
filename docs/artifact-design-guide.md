@@ -17,7 +17,7 @@ Apply three layers: shared design → medium-specific format → optional identi
 
 Explicit instructions for the current task take precedence. The medium owns dimensions, page structure and file format; identity owns attribution; shared preferences own reusable appearance. A client or event template can override the appearance for that task without changing the shared default.
 
-These conventions cover authored artifacts. Runtime web interfaces and interactive 3D scenes retain their own design-system and scene-standard owners.
+These conventions cover authored artifacts. Runtime web interfaces use Astryx; interactive 3D scenes keep their scene-standard owner.
 
 ## Shared design
 

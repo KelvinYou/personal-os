@@ -1,7 +1,7 @@
 # Plan: Telemetry-first logging and definition consolidation
 
-> Status: phases 1–4 implemented; phase 5 decision reader deferred · 2026-09-29  
-> Tracking: [ROADMAP §2](../ROADMAP.md#2-telemetry-first-logging-and-on-demand-calendar) and the Duplicate definitions item in [ROADMAP §4](../ROADMAP.md) track unfinished work; this file owns the sequence and gates.  
+> Status: Closed 2026-11-22 — phases 1–4 implemented; phase 5 decision reader dropped (deferred since 2026-09-29 with no capture need) and removed from ROADMAP §4. Reopen by updating this line.  
+> Tracking: [ROADMAP §2](../ROADMAP.md#2-telemetry-first-logging-and-on-demand-calendar) keeps the live logging contract; this file remains the historical record of the sequence and gates.  
 > Product decision: [DECISIONS §2](../DECISIONS.md#telemetry-first-logging-and-on-demand-calendar-2026-09-29) owns the logging and Calendar trade-off.
 
 Implementation note: the active logging, scoring, Calendar, wealth contract, nutrition parity,

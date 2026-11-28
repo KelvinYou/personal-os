@@ -22,9 +22,9 @@
 |---|---|
 | daily / weekly / coach 三层 | ✅ 运行中 |
 | Library layer (`scripts/lib/`) | ✅ 已落地（schema / daily_log / metrics / breakers / score / logger / migrate） |
-| Meta-cognition L1–L3（decision-log / meta-coach / identity-audit） | ✅ skill 已就绪，等数据积累 |
+| Meta-cognition（decision-log） | ✅ 捕获已就绪；decision-review / meta-coach / identity-audit 于 2026-11-22 移除（从未产出报告），review 字段改为手填 |
 | Wealth: Tracked Assets Phase A–C | ✅ 已落地 |
-| Agent self-audit（`make eval` / `eval-rollup`） | ✅ 已落地 —— 唯一审计 **agent** 而非审计我的回路；`judgement` 留空等 `/meta-coach` 或人填，见 [DECISIONS §2](DECISIONS.md) |
+| Agent self-audit（`make eval` / `eval-rollup`） | ✅ 已落地 —— 唯一审计 **agent** 而非审计我的回路；`judgement` 留空由人填，见 [DECISIONS §2](DECISIONS.md) |
 | daily / weekly evidence | ✅ Official COROS MCP supplies live evidence on demand; manual fields remain unknown when unrecorded |
 
 ---
@@ -90,9 +90,8 @@ that the owner does not want. Do not implement E1–E4 or `scripts/apply_schedul
 | Office Content Lab | Planned: capability check → third building → research/production tasks → output review and recorded results; v1 uses the existing department panel, moves into the immersive shell when it lands | [plans/office-content-lab.md](plans/office-content-lab.md) |
 | AI-native full-stack foundations | Planned: execution → backend/data correctness → reliable LLM features → evaluation and operations; supports the existing P0 cloud milestone | [plans/ai-native-full-stack-foundations.md](plans/ai-native-full-stack-foundations.md) |
 | Go ledger & payment API | Planned: design → double-entry + idempotent API → concurrency → outbox/recovery → optional AI consumer; does not replace §1 P0 | [plans/go-ledger-payment-api.md](plans/go-ledger-payment-api.md) |
-| Wealth dashboard | Phase D（知识库浏览页）· Phase E（历史趋势展示） | [plans/wealth-dashboard.md](plans/wealth-dashboard.md) §4 |
-| Duplicate definitions | Decision-reader extraction remains deferred until capture value is reassessed; wealth types, nutrition parity, finance dates, and command discovery are implemented | [consolidated plan](plans/telemetry-and-definition-consolidation.md) |
 | Public mirror | 3 项发布前检查；阈值泄漏核对与 [合并计划 Phase 1](plans/telemetry-and-definition-consolidation.md#phase-1--fix-live-instructions-and-make-telemetry-records-possible) 联动，完成公开路径扫描后再勾选 | [drafts/personal-os-public-readme.md](drafts/personal-os-public-readme.md) |
+| Malaysian folklore party game | Planned: XHS hook + tester recruitment → solo prologue → paper test + multiplayer slice → full night → launch → licence pilot; weekend-only P2 | private `data/plans/malaysian-folklore-web-game.md` |
 | LinkedIn / JobStreet | headline · About · DTCPay bullets · skills 排序，外加 4 项数字核实 | [drafts/profile-updates-2026-08-14.md](drafts/profile-updates-2026-08-14.md) |
 
 > These tracks maintain their detailed checklists only in the linked documents. Duplicating a checklist here creates competing owners —

@@ -304,7 +304,7 @@ do not claim idle savings when existing motion is enabled.
 
 Before/after camera-change regressions:
 `make test-browser SUITES="office-radar office-departments office-player office-camera"`.
-Final gates: `make design-check`, `make test`, `make scene-check` with the scope
+Final gates: `make test`, `make scene-check` with the scope
 selected by the scene workflow, plus immersive and affected workbench suites.
 Do not run state-changing execution or financial acceptance against real records
 as a visual test; use fixtures/mocks for write journeys.
