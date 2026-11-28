@@ -43,7 +43,7 @@ change; the public material has no ROI evidence.
 | Verification skill + feature map | [`verify-web`](../../.agents/skills/verify-web/SKILL.md) and its [feature map](../../.agents/skills/verify-web/features/README.md) |
 | Correction ladder + rule table | AGENTS.md § "Learn from Corrected Outputs"; [`enforcement.md`](../../reports/corrections/enforcement.md) |
 | Prove checks on real past mistakes | Existing precedent: travel lint rules map to `tests/fixtures/travel_known_defects.yaml` |
-| One supported way | Existing: design primitives ratchet (`scripts/design_rules_check.py`) |
+| One supported way | Existing: Astryx adapters in `web/components/ui/` as the one button/select path |
 
 ## Open questions
 

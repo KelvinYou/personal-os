@@ -25,8 +25,7 @@ accepted example as one successful application, not a universal style formula.
    technical checks. Preserve the accepted timeline, source positions, music
    attribution and export identity.
 
-Use the existing [interface design system](../design-system.md) and
-[reuse catalog](../design/interface-patterns.md) for any preview HTML. A film's
+Use [Astryx](https://github.com/meta/astryx) (pinned CDN stylesheets) for any preview HTML. A film's
 creative brief does not automatically exempt its surrounding interface.
 
 ## Give the viewer a reason to continue
@@ -138,6 +137,4 @@ actually needed. Installing more tools does not repair a weak sequence.
 
 Describe progress using completed actions: inspected, cut, rendering, exported,
 checked, or accepted. Do not say an edit is running after ending a turn without
-starting it. A proposed workflow or configured hook is not executed work. The
-[UI enforcement proposal](../design/ui-artifact-enforcement.md) remains a proposal;
-this knowledge note does not implement hooks or change agent instructions.
+starting it. A proposed workflow or configured hook is not executed work. This knowledge note does not implement hooks or change agent instructions.
