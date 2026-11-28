@@ -1,7 +1,10 @@
 "use client";
 
-import { buttonClass } from "@/components/ui/button";
-import { Textarea } from "@/components/ui/input";
+import { ButtonLink } from "@/components/ui/button";
+import { Button } from "@astryxdesign/core/Button";
+import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { TextInput } from "@astryxdesign/core/TextInput";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Send, Square, RotateCcw, MessageSquare, Crosshair } from "lucide-react";
 import { Select } from "@/components/shared/select";
@@ -26,7 +29,7 @@ const errors: Record<string, string> = {
   reset_required: "Start a new conversation to reconnect before sending another task.",
 };
 const labels = { ready: "Ready", starting: "Connecting", working: "Working", waiting: "Needs your answer", stopping: "Stopping", idle: "Turn finished", interrupted: "Stopped", error: "Connection error" };
-export function DirectTask({ onSnapshot, onConnection, onFocus, onAgent, canFocus, roster, skillId, onSkill, portalContainer, prepared }: { prepared?: { id: string; text: string } | null; portalContainer?: HTMLElement | null; roster: OfficeSkill[]; skillId: string; onSkill: (id: string) => void; onSnapshot: (value: ExecutionSnapshot | null) => void; onConnection: (value: boolean) => void; onFocus: () => void; onAgent: (id: string) => void; canFocus: boolean }) {
+export function DirectTask({ onSnapshot, onConnection, onFocus, onAgent, canFocus, roster, skillId, onSkill, prepared }: { prepared?: { id: string; text: string } | null; roster: OfficeSkill[]; skillId: string; onSkill: (id: string) => void; onSnapshot: (value: ExecutionSnapshot | null) => void; onConnection: (value: boolean) => void; onFocus: () => void; onAgent: (id: string) => void; canFocus: boolean }) {
   const [snapshot, setSnapshot] = useState<ExecutionSnapshot | null>(null);
   const [collaboration, setCollaboration] = useState<CollaborationMode>("solo");
   const [draft, setDraft] = useState("");
@@ -88,35 +91,38 @@ export function DirectTask({ onSnapshot, onConnection, onFocus, onAgent, canFocu
   const runtimeError = connectionError || snapshot?.error;
   return <section id="office-current-task" className="office-direct" aria-label="Direct task">
     <div className="office-direct-heading">
-      <button type="button" aria-expanded={expanded} aria-controls="office-conversation" onClick={() => setExpanded(v => !v)}><MessageSquare size={16} /><strong>Office task</strong>{expanded ? <ChevronDown size={15} /> : <ChevronUp size={15} />}</button>
+      <Button label="Office task" variant="ghost" className="office-direct-toggle" aria-expanded={expanded} aria-controls="office-conversation" onClick={() => setExpanded(v => !v)} icon={<MessageSquare size={16} />} endContent={expanded ? <ChevronDown size={15} /> : <ChevronUp size={15} />} />
       <span className="office-direct-status" role="status">{connectionError ? "Disconnected" : snapshot ? labels[snapshot.status] : "Connecting…"}</span>
-      {snapshot?.thread_id && <button type="button" disabled={!canFocus} onClick={onFocus} title={canFocus ? "Select this task's worker" : "Waiting for the owned runtime"}><Crosshair size={14} />{roster.find(skill => skill.id === snapshot.task?.skill_id)?.name ?? "Task coordinator"}</button>}
-      <button type="button" disabled={pending || busy || !snapshot} onClick={() => void act({ action: "reset", request_id: crypto.randomUUID() })}><RotateCcw size={14} />New conversation</button>
+      {snapshot?.thread_id && <Button variant="secondary" size="sm" label={roster.find(skill => skill.id === snapshot.task?.skill_id)?.name ?? "Task coordinator"} isDisabled={!canFocus} onClick={onFocus} tooltip={canFocus ? "Select this task's worker" : "Waiting for the owned runtime"} icon={<Crosshair size={14} />} />}
+      <Button variant="secondary" size="sm" label="New conversation" isDisabled={pending || busy || !snapshot} onClick={() => void act({ action: "reset", request_id: crypto.randomUUID() })} icon={<RotateCcw size={14} />} />
     </div>
     <p className="office-direct-scope">Coordinator can edit this repository · Team workers investigate and review · Network disabled</p>
-    <div className="office-state-control"><label htmlFor="office-task-skill">Assigned employee</label><Select portalContainer={portalContainer} id="office-task-skill" value={skillId} onValueChange={onSkill} disabled={busy || pending || !roster.length} options={roster.map(skill => ({ value: skill.id, label: skill.name }))} /></div>
-    <fieldset className="office-team-mode" disabled={busy || pending}><legend>Execution mode</legend>{(["solo", "team"] as const).map(mode => <label key={mode}><input type="radio" name="office-collaboration" value={mode} checked={collaboration === mode} onChange={() => setCollaboration(mode)} />{mode === "team" ? "Team · two subagents" : "Solo"}</label>)}</fieldset>
+    <div className="office-state-control"><Select label="Assigned employee" value={skillId} onValueChange={onSkill} disabled={busy || pending || !roster.length} options={roster.map(skill => ({ value: skill.id, label: skill.name }))} /></div>
+    <div className="office-team-mode"><RadioList label="Execution mode" orientation="horizontal" htmlName="office-collaboration" value={collaboration} onChange={value => setCollaboration(value as CollaborationMode)} isDisabled={busy || pending}>
+      <RadioListItem value="solo" label="Solo" />
+      <RadioListItem value="team" label="Team · two subagents" />
+    </RadioList></div>
     {snapshot?.task && <div className="office-task-team" aria-label="Task team">
-      <a className={buttonClass({ variant: "outline", size: "sm" })} href="/office/team">View task team in 3D</a>
+      <ButtonLink href="/office/team" variant="outline" size="sm">View task team in 3D</ButtonLink>
       <p><strong>Current task</strong> · {connectionError && snapshot.task.status === "running" ? "Connection unavailable" : snapshot.task.status === "completed" ? "Turn completed" : snapshot.task.status}</p>
       <p className="office-task-instruction">{snapshot.task.instruction}</p>
       {snapshot.task.status === "incomplete" && <p role="alert">This run is missing a final result or completed team evidence. Review the available results before continuing.</p>}
-      <div className="office-team-members">{snapshot.agents.map(agent => <button type="button" key={agent.id} onClick={() => onAgent(agent.thread_id)}><strong>{agent.role === "coordinator" ? "Coordinator" : agent.assignment}</strong><span>{agent.role === "coordinator" ? roster.find(skill => skill.id === snapshot.task?.skill_id)?.name ?? "Coordinator" : "Task subagent"} · {connectionError && ["working", "waiting"].includes(agent.status) ? "unknown" : agent.status}</span></button>)}</div>
+      <div className="office-team-members">{snapshot.agents.map(agent => { const role = agent.role === "coordinator" ? "Coordinator" : agent.assignment, who = agent.role === "coordinator" ? roster.find(skill => skill.id === snapshot.task?.skill_id)?.name ?? "Coordinator" : "Task subagent", status = connectionError && ["working", "waiting"].includes(agent.status) ? "unknown" : agent.status; return <Button key={agent.id} variant="secondary" className="office-rich-button" label={`${role}: ${who} · ${status}`} onClick={() => onAgent(agent.thread_id)}><span className="office-row-body"><strong>{role}</strong><span>{who} · {status}</span></span></Button>; })}</div>
       {!snapshot.agents.length && <p>Waiting for runtime participants. No workers have been invented.</p>}
     </div>}
     {expanded && <div id="office-conversation" className="office-conversation" ref={transcript} role="log" aria-label="Task conversation" aria-live="off">
       {!snapshot?.messages.length && <p className="office-direct-empty">Give your office a task. Select the skill employee responsible; its fixed avatar reflects the task. This conversation is separate from your desktop chat.</p>}
       {snapshot?.messages.map(message => <article key={message.id} className={`office-direct-message office-direct-${message.role}`}><strong>{message.role === "user" ? "You" : "Codex"}</strong><p>{message.text}</p></article>)}
     </div>}
-    {(error || runtimeError) && <div className="office-direct-error" role="alert">{errors[error || runtimeError!] ?? "Cannot reach the task service. Check that the office server is running; reconnecting automatically."}{retry && <button type="button" disabled={pending} onClick={() => void act(retry)}>Retry operation</button>}</div>}
+    {(error || runtimeError) && <div className="office-direct-error" role="alert">{errors[error || runtimeError!] ?? "Cannot reach the task service. Check that the office server is running; reconnecting automatically."}{retry && <Button variant="secondary" size="sm" label="Retry operation" isDisabled={pending} onClick={() => void act(retry)} />}</div>}
     {snapshot?.input_request ? <form className="office-direct-questions" onSubmit={event => { event.preventDefault(); void act({ action: "answer", request_id: crypto.randomUUID(), input_request_id: snapshot.input_request!.id, answers: Object.fromEntries(snapshot.input_request!.questions.map(q => [q.id, { answers: [answers[q.id] ?? ""] }])) }); }}>
-      {snapshot.input_request.questions.map(q => <label key={q.id}>{q.question}{q.options && <small>{q.options.map(o => `${o.label}: ${o.description}`).join(" · ")}</small>}<input id={snapshot.input_request!.questions[0]?.id === q.id ? "office-answer" : undefined} required type={q.isSecret ? "password" : "text"} value={answers[q.id] ?? ""} maxLength={snapshot.max_prompt_chars} onChange={event => setAnswers(v => ({ ...v, [q.id]: event.target.value }))} /></label>)}
-      <button type="submit" disabled={pending}>Send answer</button>
+      {/* TextInput has no maxLength prop; the cap is enforced in onChange instead. */}
+      {snapshot.input_request.questions.map(q => <TextInput key={q.id} id={snapshot.input_request!.questions[0]?.id === q.id ? "office-answer" : undefined} label={q.question} description={q.options?.map(o => `${o.label}: ${o.description}`).join(" · ")} isRequired type={q.isSecret ? "password" : "text"} value={answers[q.id] ?? ""} onChange={value => setAnswers(v => ({ ...v, [q.id]: value.slice(0, snapshot.max_prompt_chars) }))} />)}
+      <Button type="submit" variant="primary" label="Send answer" isDisabled={pending} />
     </form> : <form className="office-direct-composer" onSubmit={event => { event.preventDefault(); if (draft.trim()) void act({ action: "send", request_id: crypto.randomUUID(), text: draft, collaboration, skill_id: skillId }); }}>
-      <label className="sr-only" htmlFor="office-task-prompt">Task instruction</label>
-      <Textarea ref={prompt} id="office-task-prompt" rows={8} placeholder="Ask Codex to work on something…" value={draft} maxLength={snapshot?.max_prompt_chars ?? 8000} onChange={event => setDraft(event.target.value)} disabled={pending || !snapshot} />
-      <div className="office-direct-actions"><button type="submit" disabled={pending || busy || !snapshot || snapshot.status === "error" || !draft.trim() || !skillId}><Send size={15} />{pending ? "Sending…" : "Send task"}</button></div>
+      <TextArea ref={prompt} id="office-task-prompt" label="Task instruction" isLabelHidden rows={8} placeholder="Ask Codex to work on something…" value={draft} htmlMaxLength={snapshot?.max_prompt_chars ?? 8000} onChange={value => setDraft(value)} isDisabled={pending || !snapshot} />
+      <div className="office-direct-actions"><Button type="submit" variant="primary" label={pending ? "Sending…" : "Send task"} icon={<Send size={15} />} isDisabled={pending || busy || !snapshot || snapshot.status === "error" || !draft.trim() || !skillId} /></div>
     </form>}
-    <div className="office-direct-bottom"><span>{snapshot?.activity ?? "Reading task service…"}{snapshot?.status === "interrupted" ? "" : busy ? " · Closing this tab keeps work running." : " · Live conversation; task results saved in private history."}</span><button type="button" className="office-direct-stop" disabled={pending || !busy || snapshot?.status === "stopping"} onClick={() => void act({ action: "stop", request_id: crypto.randomUUID() })}><Square size={12} />Stop task</button></div>
+    <div className="office-direct-bottom"><span>{snapshot?.activity ?? "Reading task service…"}{snapshot?.status === "interrupted" ? "" : busy ? " · Closing this tab keeps work running." : " · Live conversation; task results saved in private history."}</span><Button variant="secondary" size="sm" className="office-direct-stop" label="Stop task" icon={<Square size={12} />} isDisabled={pending || !busy || snapshot?.status === "stopping"} onClick={() => void act({ action: "stop", request_id: crypto.randomUUID() })} /></div>
   </section>;
 }

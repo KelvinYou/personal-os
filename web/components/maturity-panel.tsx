@@ -1,3 +1,4 @@
+import { Collapsible } from "@astryxdesign/core/Collapsible";
 import type { MaturityEvent } from "@/lib/report";
 import { StatusBadge } from "@/components/status-badge";
 import { pct } from "@/lib/utils";
@@ -87,17 +88,19 @@ export function MaturityPanel({ event }: { event: MaturityEvent }) {
       )}
 
       {blocked.length > 0 && (
-        <details className="mt-4">
-          <summary className="cursor-pointer text-xs text-muted-foreground">
+        <Collapsible
+          className="mt-4"
+          trigger={<span className="text-xs text-muted-foreground">
             已排除的 {blocked.length} 个候选（列出而非隐藏：漏掉的候选读起来像
             &ldquo;评估过后被拒&rdquo;，实际是根本没参与评估）
-          </summary>
+          </span>}
+        >
           <ul className="mt-1">
             {blocked.map((c) => (
               <CandidateRow key={c.key} c={c} currentRate={event.rate} />
             ))}
           </ul>
-        </details>
+        </Collapsible>
       )}
     </div>
   );

@@ -1,3 +1,6 @@
+import { Badge } from "@astryxdesign/core/Badge";
+import { Card } from "@astryxdesign/core/Card";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
 import { CreditCard, House, Car, CircleHelp } from "lucide-react";
 import type { Report } from "@/lib/report";
 import { Money } from "@/components/shared/privacy";
@@ -10,12 +13,11 @@ export function LiabilitiesPanel({ report: r }: { report: Report }) {
       {r.liabilities.accounts.map(debt => {
         const Icon = debtIcons[debt.type as keyof typeof debtIcons] ?? CircleHelp;
         return (
-        <article key={debt.key} className="debt-card">
+        <Card key={debt.key} role="article" padding={5} className="debt-card">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="flex items-center gap-2 font-medium"><Icon size={17} aria-hidden="true" className="text-muted-foreground" />{labels[debt.type] ?? debt.type}</h3>
-            <span className={`debt-label ${debt.outstanding_myr === null || debt.stale ? "text-warning" : "text-muted-foreground"}`}>
-              {debt.outstanding_myr === null ? "Principal missing" : debt.stale ? "Balance stale" : "Recorded balance"}
-            </span>
+            <Badge variant={debt.outstanding_myr === null || debt.stale ? "warning" : "neutral"}
+              label={debt.outstanding_myr === null ? "Principal missing" : debt.stale ? "Balance stale" : "Recorded balance"} />
           </div>
           {debt.outstanding_myr === null
             ? <p className="mt-5 text-sm text-muted-foreground">Outstanding principal not recorded</p>
@@ -30,8 +32,8 @@ export function LiabilitiesPanel({ report: r }: { report: Report }) {
               <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Payment deadline</dt><dd>{debt.payment_due_date ?? "Not recorded"}</dd></div>
             </>}
           </dl>
-          {debt.notes && <details className="mt-5 border-t pt-3 text-xs leading-relaxed text-muted-foreground"><summary className="cursor-pointer">Payment notes</summary><p className="mt-2">{debt.notes}</p></details>}
-        </article>
+          {debt.notes && <Collapsible className="mt-5 border-t pt-3 text-xs leading-relaxed text-muted-foreground" trigger={<span>Payment notes</span>}><p className="mt-2">{debt.notes}</p></Collapsible>}
+        </Card>
       ); })}
       {!r.liabilities.accounts.length && <p className="text-sm text-muted-foreground">No liabilities recorded. This does not establish that you have no debt.</p>}
     </div>

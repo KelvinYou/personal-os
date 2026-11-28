@@ -5,7 +5,9 @@ import type { HistoryPoint } from "@/lib/history";
 import type { MonthlyAssets } from "@/lib/activity";
 import { LineChart } from "@/components/shared/line-chart";
 import { Money } from "@/components/shared/privacy";
-import { Button } from "@/components/ui/button";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
 import { DataState } from "@/components/shared/data-state";
 
 type Granularity = "day" | "month";
@@ -15,7 +17,7 @@ function Change({ amount }: { amount: number | null }) {
 }
 
 /** `collapseBreakdown` folds the monthly bars and table into a disclosure so the
- * overview keeps the trend first; the design-system preview leaves it open. */
+ * overview keeps the trend first; other callers may leave it open. */
 export function TrackedAssetsChart({ points, months, asOf, collapseBreakdown = false }: { points: HistoryPoint[]; months: MonthlyAssets[]; asOf: string; collapseBreakdown?: boolean }) {
   const noteId = useId();
   const [granularity, setGranularity] = useState<Granularity>("month");
@@ -45,14 +47,12 @@ export function TrackedAssetsChart({ points, months, asOf, collapseBreakdown = f
         </div>
         <div className="flex flex-wrap gap-2">
         <div className="flex gap-1" role="group" aria-label="History range">
-          {(["6M", "YTD", "ALL"] as const).map(value => <Button key={value} size="sm" variant={range === value ? "default" : "outline"} aria-pressed={range === value} onClick={() => { setRange(value); setHoverIdx(null); }}>{value === "ALL" ? "All" : value === "YTD" ? "This year" : "6 months"}</Button>)}
+          {(["6M", "YTD", "ALL"] as const).map(value => <ToggleButton key={value} size="sm" label={value === "ALL" ? "All" : value === "YTD" ? "This year" : "6 months"} isPressed={range === value} onPressedChange={() => { setRange(value); setHoverIdx(null); }} />)}
         </div>
         <div className="flex gap-1" role="group" aria-label="History interval">
           {(["month", "day"] as const).map(g => (
-            <Button key={g} size="sm" variant={granularity === g ? "default" : "outline"}
-              aria-pressed={granularity === g} onClick={() => { setGranularity(g); setHoverIdx(null); }}>
-              {g === "month" ? "Monthly" : "Daily"}
-            </Button>
+            <ToggleButton key={g} size="sm" label={g === "month" ? "Monthly" : "Daily"}
+              isPressed={granularity === g} onPressedChange={() => { setGranularity(g); setHoverIdx(null); }} />
           ))}
         </div>
         </div>
@@ -85,20 +85,20 @@ export function TrackedAssetsChart({ points, months, asOf, collapseBreakdown = f
         </div>
         <p className="text-sm text-muted-foreground" id={noteId}>Compared with the previous month's last recorded snapshot. Includes cash flows and market movements, not investment return. Dates show actual coverage; missing baselines show —.</p>
         <div role="region" aria-label="Monthly asset changes" aria-describedby={noteId} tabIndex={0} className="overflow-x-auto">
-          <table className="w-full text-xs sm:text-sm">
+          <Table density="compact" className="finance-table w-full text-xs sm:text-sm">
             <caption className="sr-only">Monthly gross asset totals and changes in MYR</caption>
-            <thead><tr className="border-b text-left text-xs text-muted-foreground">
-              <th className="py-3 pr-4 font-medium">Month / snapshot</th><th className="px-3 py-3 text-right font-medium">Gross assets</th><th className="py-3 pl-3 text-right font-medium">Change<br /><span className="font-normal">MYR / %</span></th>
-            </tr></thead>
-            <tbody>{[...visibleMonths].reverse().map((m, index) => <tr key={m.month} className="border-b last:border-0">
-              <th scope="row" className="whitespace-nowrap py-3 pr-4 text-left font-medium">
+            <TableHeader><TableRow isHeaderRow>
+              <TableHeaderCell scope="col">Month / snapshot</TableHeaderCell><TableHeaderCell scope="col" className="text-right">Gross assets</TableHeaderCell><TableHeaderCell scope="col" className="text-right">Change<br /><span className="font-normal">MYR / %</span></TableHeaderCell>
+            </TableRow></TableHeader>
+            <TableBody>{[...visibleMonths].reverse().map((m, index) => <TableRow key={m.month}>
+              <TableHeaderCell scope="row" className="whitespace-nowrap text-left font-medium">
                 {m.month}{index === 0 && <span className="block text-xs font-normal text-muted-foreground">Latest snapshot</span>}
                 <span className="block text-xs font-normal text-muted-foreground">As of {m.snapshot.date}</span>
-              </th>
-              <td className="num whitespace-nowrap px-3 py-3 text-right"><Money value={m.snapshot.tracked_total_myr} /></td>
-              <td className="num whitespace-nowrap py-3 pl-3 text-right"><Change amount={m.change} /><span className="mt-1 block text-xs text-muted-foreground">{m.changePct === null ? "—" : `${m.changePct >= 0 ? "+" : "−"}${Math.abs(m.changePct).toFixed(2)}%`}</span></td>
-            </tr>)}</tbody>
-          </table>
+              </TableHeaderCell>
+              <TableCell className="num whitespace-nowrap text-right"><Money value={m.snapshot.tracked_total_myr} /></TableCell>
+              <TableCell className="num whitespace-nowrap text-right"><Change amount={m.change} /><span className="mt-1 block text-xs text-muted-foreground">{m.changePct === null ? "—" : `${m.changePct >= 0 ? "+" : "−"}${Math.abs(m.changePct).toFixed(2)}%`}</span></TableCell>
+            </TableRow>)}</TableBody>
+          </Table>
         </div>
       </Breakdown>}
     </div>
@@ -107,8 +107,7 @@ export function TrackedAssetsChart({ points, months, asOf, collapseBreakdown = f
 
 function Breakdown({ collapsed, count, children }: { collapsed: boolean; count: number; children: React.ReactNode }) {
   if (!collapsed) return <>{children}</>;
-  return <details className="history-breakdown border-t pt-2">
-    <summary className="cursor-pointer py-2 text-sm font-medium">Monthly change breakdown <span className="font-normal text-muted-foreground">· {count} months</span></summary>
+  return <Collapsible className="history-breakdown border-t pt-2" trigger={<span className="text-sm font-medium">Monthly change breakdown <span className="font-normal text-muted-foreground">· {count} months</span></span>}>
     <div className="space-y-4 pt-2">{children}</div>
-  </details>;
+  </Collapsible>;
 }

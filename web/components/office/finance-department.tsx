@@ -4,7 +4,8 @@
 // UI beside the 3D floor; values come from the Python wealth report and stay masked.
 import Link from "next/link";
 import { ArrowUpRight, Landmark } from "lucide-react";
-import { Button, buttonClass } from "@/components/ui/button";
+import { Button } from "@astryxdesign/core/Button";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 import { FinanceWorkbench } from "@/components/finance/finance-workbench";
 import { ResearchBoard } from "@/components/finance/research-board";
 import { DataState } from "@/components/shared/data-state";
@@ -26,7 +27,7 @@ export function FinanceAside({ notice, station, demo, onStation }: { notice: Ent
       <p className="mt-2 text-sm text-muted-foreground">{notice.detail}</p>
       <p className="mt-3 text-xs text-muted-foreground">{notice.asOf ? `Recorded as of ${notice.asOf}` : "Source unavailable · no financial conclusion"}</p>
     </SectionCard>
-    <nav className="finance-stations" aria-label="Finance workstations">{financeStations.map(s => <Button key={s.id} variant={station === s.id ? "default" : "outline"} aria-pressed={station === s.id} onClick={() => onStation(s.id)}>{s.title}</Button>)}</nav>
+    <nav className="finance-stations" aria-label="Finance workstations">{financeStations.map(s => <ToggleButton key={s.id} label={s.title} isPressed={station === s.id} onPressedChange={() => onStation(s.id)}>{s.title}</ToggleButton>)}</nav>
     <p className="text-sm text-muted-foreground">Click a desk in the town or choose a workstation here. {demo ? "Demo uses synthetic records." : "Real local records; amounts stay hidden by default."}</p>
   </div>;
 }
@@ -43,14 +44,14 @@ export function FinanceDetail({ station, demo, notice, finance, onProposals }: {
           <p className="text-sm text-muted-foreground">Recorded cash, savings and priced investments. This is not a complete net-worth statement.</p>
           <DataHealth report={finance.report} />
           <AllocationBar slices={finance.report.allocation.slices} total={finance.report.tracked_total_myr} />
-          <Link href="/finance#allocation" className={buttonClass()}>Open full asset details <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Button href="/finance#allocation" label="Open full asset details" variant="secondary" endContent={<ArrowUpRight size={16} aria-hidden="true" />}>Open full asset details</Button>
         </>}
         {station === "notices" && <>
           <FinanceAttention report={finance.report} hrefBase="/finance" />
           {finance.report.maturity.length ? finance.report.maturity.map(event => <MaturityPanel key={event.key} event={event} />) : <DataState state="empty" title="No maturity notices in the recorded window" description="This says nothing about unrecorded obligations. Check coverage and the dashboard before making a decision." />}
-          <Link href={notice.href} className={buttonClass()}>Open source details <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Button href={notice.href} label="Open source details" variant="secondary" endContent={<ArrowUpRight size={16} aria-hidden="true" />}>Open source details</Button>
         </>}
       </>}
-    <Link href="/finance" className={buttonClass({ variant: "ghost" })}>Financial dashboard <ArrowUpRight size={16} aria-hidden="true" /></Link>
+    <Button href="/finance" label="Financial dashboard" variant="ghost" endContent={<ArrowUpRight size={16} aria-hidden="true" />}>Financial dashboard</Button>
   </section>;
 }

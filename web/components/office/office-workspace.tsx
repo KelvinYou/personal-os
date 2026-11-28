@@ -10,7 +10,11 @@ import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, Bell, BellOff, Box, FlaskConical, Focus, GitBranch, Info, Landmark, Maximize2, Minimize2, Minus, MousePointer2, PanelRightClose, PanelRightOpen, Pause, Plus, Radio, RefreshCw, RotateCcw, Sparkles, Trees } from "lucide-react";
-import { Button, buttonClass } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { Button as AstryxButton } from "@astryxdesign/core/Button";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { IconButton } from "@astryxdesign/core/IconButton";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 import { DataState } from "@/components/shared/data-state";
 import { PortalRootContext, Select } from "@/components/shared/select";
 import type { OfficeState } from "@/lib/office-contract";
@@ -236,6 +240,7 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
   const contentNote = waitNote(townWaits, "content"), researchNote = waitNote(townWaits, "finance");
   const badgeLab = counts.needs_you, badgeContent = waitTotal(townWaits.filter(w => w.department === "content")), badgeFinance = waitTotal(townWaits.filter(w => w.department === "finance"));
   const badges = useMemo(() => ({ lab: badgeLab, content: badgeContent, finance: badgeFinance }), [badgeLab, badgeContent, badgeFinance]);
+  const labNote = counts.needs_you ? `${counts.needs_you} need you` : `${counts.working} working`;
   const financeNote = researchNote ? `${researchNote} · ${notice.title}` : notice.title;
   const contentSummary: Record<ContentStation, string> = contentData.loading ? { research: "Reading records", production: "Reading records", review: "Reading records", results: "Reading records" } : contentData.error ? { research: "Records unavailable", production: "Records unavailable", review: "Records unavailable", results: "Records unavailable" } : {
     research: `${contentData.collection.items.filter(i => i.record?.stage === "idea").length} ideas waiting for approval`,
@@ -254,28 +259,28 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
     </header>
 
     <section className="office-source-bar" aria-label="Observation source">
-      <div className="office-source-choice"><label htmlFor="office-source">Source</label><Select id="office-source" value={mode ?? "live"} onValueChange={changeMode} options={[{ value: "live", label: "Live office" }, { value: "demo", label: "Demo office" }]} /></div>
+      <div className="office-source-choice"><Select label="Source" value={mode ?? "live"} onValueChange={changeMode} options={[{ value: "live", label: "Live office" }, { value: "demo", label: "Demo office" }]} /></div>
       <div className="radar-counts" aria-label="Attention summary">
         <span className="attention-needs_you"><strong>{counts.needs_you}</strong> need you</span>
         <span className="attention-review"><strong>{counts.review}</strong> ready for review</span>
         <span className="attention-working"><strong>{counts.working}</strong> working</span>
         <span className="attention-done"><strong>{counts.done}</strong> done</span>
       </div>
-      {mode === "live" && <Button variant="outline" size="sm" onClick={alerts.toggle} aria-pressed={alerts.enabled} title={alerts.blocked ? "Notifications are blocked in this browser" : undefined}>{alerts.enabled ? <Bell size={14} /> : <BellOff size={14} />}{alerts.enabled ? "Alerts on" : alerts.blocked ? "Alerts blocked" : "Alert me"}</Button>}
-      <a className={buttonClass({ variant: "outline", size: "sm" })} href={`/office?scene=town${mode === "demo" ? `&mode=demo&scenario=team` : ""}`}><Trees size={14} aria-hidden="true" />Classic town</a>
-      {mode === "live" && <a className={buttonClass({ variant: "outline", size: "sm" })} href="/office/collaboration"><GitBranch size={14} aria-hidden="true" />Collaboration</a>}
+      {mode === "live" && <ToggleButton size="sm" label={alerts.enabled ? "Alerts on" : alerts.blocked ? "Alerts blocked" : "Alert me"} isPressed={alerts.enabled} onPressedChange={() => alerts.toggle()} tooltip={alerts.blocked ? "Notifications are blocked in this browser" : undefined} icon={alerts.enabled ? <Bell size={14} /> : <BellOff size={14} />} />}
+      <ButtonLink href={`/office?scene=town${mode === "demo" ? `&mode=demo&scenario=team` : ""}`} variant="outline" size="sm"><Trees size={14} aria-hidden="true" />Classic town</ButtonLink>
+      {mode === "live" && <ButtonLink href="/office/collaboration" variant="outline" size="sm"><GitBranch size={14} aria-hidden="true" />Collaboration</ButtonLink>}
       {mode === "live" && <Button variant="outline" size="sm" disabled={live.loading} onClick={live.retry}><RefreshCw size={14} />{live.loading ? "Refreshing…" : "Refresh"}</Button>}
     </section>
 
     <nav className="town-departments" aria-label="Departments">
-      <Button variant={lab ? "default" : "outline"} aria-pressed={lab} onClick={() => showDepartment("lab")}><FlaskConical size={16} aria-hidden="true" />Lab<span className="town-department-note">{counts.needs_you ? `${counts.needs_you} need you` : `${counts.working} working`}</span></Button>
-      <Button variant={financeDepartment ? "default" : "outline"} aria-pressed={financeDepartment} onClick={() => showDepartment("finance")}><Landmark size={16} aria-hidden="true" />Finance<span className={`town-department-note ${researchNote ? "town-department-wait" : ""}`}>{financeNote}</span></Button>
-      <Button variant={content ? "default" : "outline"} aria-pressed={content} onClick={() => showDepartment("content")}><Sparkles size={16} aria-hidden="true" />Content Lab{contentNote && <span className="town-department-note town-department-wait">{contentNote}</span>}</Button>
+      <ToggleButton label={`Lab, ${labNote}`} isPressed={lab} onPressedChange={() => showDepartment("lab")} icon={<FlaskConical size={16} aria-hidden="true" />}>Lab<span className="town-department-note">{labNote}</span></ToggleButton>
+      <ToggleButton label={financeNote ? `Finance, ${financeNote}` : "Finance"} isPressed={financeDepartment} onPressedChange={() => showDepartment("finance")} icon={<Landmark size={16} aria-hidden="true" />}>Finance<span className={`town-department-note ${researchNote ? "town-department-wait" : ""}`}>{financeNote}</span></ToggleButton>
+      <ToggleButton label={contentNote ? `Content Lab, ${contentNote}` : "Content Lab"} isPressed={content} onPressedChange={() => showDepartment("content")} icon={<Sparkles size={16} aria-hidden="true" />}>Content Lab{contentNote && <span className="town-department-note town-department-wait">{contentNote}</span>}</ToggleButton>
     </nav>
 
     {rosterError && <p className="office-source-notice" role="alert">{rosterError}</p>}
     {error && <div className="office-source-notice" role="alert"><Info size={17} /><div><strong>{snapshot && mode === "live" ? "Showing the last observation" : "Source unavailable"}</strong><p>{error} {snapshot && mode === "live" ? "Active people moved to Done until evidence returns." : "Run make office-check for local setup diagnostics, or explore Demo office."}</p></div></div>}
-    {!!snapshot?.warnings.length && <details className="office-coverage"><summary><Info size={14} />Partial observation coverage</summary><ul>{snapshot.warnings.map(warning => <li key={warning}>{warnings[warning] ?? "The adapter reported incomplete coverage."}</li>)}</ul></details>}
+    {!!snapshot?.warnings.length && <Collapsible className="office-coverage" trigger={<span className="office-coverage-trigger"><Info size={14} />Partial observation coverage</span>}><ul>{snapshot.warnings.map(warning => <li key={warning}>{warnings[warning] ?? "The adapter reported incomplete coverage."}</li>)}</ul></Collapsible>}
 
     <div ref={worldRef} className={`office-world ${content ? `content-world ${contentWide ? "content-wide" : ""} ${contentScene ? "content-scene-open" : ""}` : ""} ${screen.immersive ? "world-fullscreen" : ""} ${screen.screen === "expanded" ? "world-expanded" : ""}`} data-world-screen={screen.screen}>
     <PortalRootContext.Provider value={screen.immersive ? worldRef.current : null}>
@@ -283,21 +288,21 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
       <section className="office-room-panel" aria-label="Town">
         <div className="office-room-toolbar"><div className="office-room-name"><span className="office-room-dot" /><strong>{replayAt ? "Replay" : "Now"}</strong><span>{replayAt ? new Date(replayAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : mode === "demo" ? "Sample day" : "Live town"}</span></div>
           {screen.immersive && <nav className="world-hud-departments" aria-label="World departments">
-            <Button variant={lab ? "default" : "outline"} size="sm" aria-pressed={lab} onClick={() => showDepartment("lab")}><FlaskConical size={14} aria-hidden="true" />Lab<span className="world-hud-note">{counts.needs_you ? `${counts.needs_you} need you` : `${counts.working} working`}</span></Button>
-            <Button variant={financeDepartment ? "default" : "outline"} size="sm" aria-pressed={financeDepartment} onClick={() => showDepartment("finance")}><Landmark size={14} aria-hidden="true" />Finance{researchNote && <span className="world-hud-note">{researchNote}</span>}</Button>
-            <Button variant={content ? "default" : "outline"} size="sm" aria-pressed={content} onClick={() => showDepartment("content")}>Content Lab{contentNote && <span className="world-hud-note">{contentNote}</span>}</Button>
+            <ToggleButton size="sm" label={`Lab, ${labNote}`} isPressed={lab} onPressedChange={() => showDepartment("lab")} icon={<FlaskConical size={14} aria-hidden="true" />}>Lab<span className="world-hud-note">{labNote}</span></ToggleButton>
+            <ToggleButton size="sm" label={researchNote ? `Finance, ${researchNote}` : "Finance"} isPressed={financeDepartment} onPressedChange={() => showDepartment("finance")} icon={<Landmark size={14} aria-hidden="true" />}>Finance{researchNote && <span className="world-hud-note">{researchNote}</span>}</ToggleButton>
+            <ToggleButton size="sm" label={contentNote ? `Content Lab, ${contentNote}` : "Content Lab"} isPressed={content} onPressedChange={() => showDepartment("content")}>Content Lab{contentNote && <span className="world-hud-note">{contentNote}</span>}</ToggleButton>
           </nav>}
           <div className="world-hud-actions">
             <OfficeMusic />
             {replayAt && <Button size="sm" onClick={() => setReplayAt(null)}><Radio size={14} />Back to live</Button>}
-            {screen.immersive && <Button variant="outline" size="sm" aria-pressed={panelOpen} aria-controls="office-world-panel" onClick={() => setPanelOpen(value => !value)}>{panelOpen ? <PanelRightClose size={14} aria-hidden="true" /> : <PanelRightOpen size={14} aria-hidden="true" />}{panelOpen ? "Hide panel" : "Show panel"}</Button>}
+            {screen.immersive && <ToggleButton size="sm" label={panelOpen ? "Hide panel" : "Show panel"} isPressed={panelOpen} aria-controls="office-world-panel" onPressedChange={setPanelOpen} icon={panelOpen ? <PanelRightClose size={14} aria-hidden="true" /> : <PanelRightOpen size={14} aria-hidden="true" />} />}
             {screen.immersive ? <Button size="sm" onClick={screen.exit}><Minimize2 size={14} aria-hidden="true" />Exit fullscreen</Button>
               : <Button variant="outline" size="sm" disabled={screen.screen === "pending"} onClick={() => void screen.enter()}><Maximize2 size={14} aria-hidden="true" />Fullscreen</Button>}
           </div></div>
         {screen.note && <p className="world-fullscreen-note" role="status">{screen.note}{screen.screen === "expanded" ? " Press Escape or Exit fullscreen to leave." : ""}</p>}
         <div className="office-viewport">
           <SceneBoundary key={sceneVersion} onRetry={() => setSceneVersion(n => n + 1)}><RadarScene workers={workers} selectedId={selectedId} animate={motion && !reduceMotion} now={now} replay={!!replayAt} cameraCommand={camera} onSelect={select} onDeselect={() => setSelectedId(null)} department={department} station={station} financeNotice={notice.title} onDepartment={showDepartment} onStation={chooseStation} contentStation={contentStation} contentSummary={contentSummary} onContentStation={chooseContentStation} badges={badges} /></SceneBoundary>
-          <div className="office-camera-controls" aria-label="Camera controls"><Button variant="ghost" size="sm" aria-label="Reset camera view" title="Reset view" onClick={() => control("reset")}><RotateCcw size={16} aria-hidden="true" /></Button><span /><Button variant="ghost" size="sm" aria-label="Zoom out" onClick={() => control("out")}><Minus size={17} aria-hidden="true" /></Button><Button variant="ghost" size="sm" aria-label="Zoom in" onClick={() => control("in")}><Plus size={17} aria-hidden="true" /></Button><span /><Button variant="ghost" size="sm" aria-label="Focus selected person" disabled={!selected} onClick={() => control("focus")}><Focus size={17} aria-hidden="true" /></Button></div>
+          <div className="office-camera-controls" aria-label="Camera controls"><IconButton variant="ghost" label="Reset camera view" tooltip="Reset view" icon={<RotateCcw size={16} aria-hidden="true" />} onClick={() => control("reset")} /><span /><IconButton variant="ghost" label="Zoom out" icon={<Minus size={17} aria-hidden="true" />} onClick={() => control("out")} /><IconButton variant="ghost" label="Zoom in" icon={<Plus size={17} aria-hidden="true" />} onClick={() => control("in")} /><span /><IconButton variant="ghost" label="Focus selected person" icon={<Focus size={17} aria-hidden="true" />} isDisabled={!selected} onClick={() => control("focus")} /></div>
           <p className="office-camera-hint"><MousePointer2 size={13} />Drag to orbit · Scroll to zoom · W A S D walk kelvin.ai{screen.screen === "native" ? screen.escapeLocked ? " · Hold Esc to leave fullscreen" : " · Esc leaves fullscreen" : ""}</p>
           {loading && !workers.length && <div className="office-room-message"><DataState state="loading" title="Finding local sessions" description="Reading only this workspace's Codex and Claude Code records." /></div>}
           {!loading && !workers.length && <div className="office-room-message"><DataState state={error ? "error" : "empty"} title={error ? "No current observation" : replayAt ? "Nobody was working yet" : "A quiet office"} description={error ? "Check the source, then refresh." : replayAt ? "Move the scrubber later in the day." : "Start a Codex or Claude Code session in this workspace and it appears here."} /></div>}
@@ -320,22 +325,22 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
 
       {lab && snapshot && <OfficeTimeline sessions={sessions} workers={liveWorkers} observedAt={snapshot.observed_at} replayAt={replayAt} onReplay={setReplayAt} selectedId={selectedId} onSelect={select} />}
 
-      {mode === "live" && <details hidden={financeDepartment} id="office-tasks" className={`radar-tasks ${content ? "content-tasks" : ""}`} open={tasksOpen} onToggle={event => setTasksOpen((event.target as HTMLDetailsElement).open)}>
-        <summary>Office tasks <span>Runs the office started, review and follow-ups</span></summary>
+      {mode === "live" && <Collapsible hidden={financeDepartment} id="office-tasks" className={`radar-tasks ${content ? "content-tasks" : ""}`} isOpen={tasksOpen} onOpenChange={setTasksOpen}
+        trigger={<span className="radar-tasks-trigger">Office tasks <span>Runs the office started, review and follow-ups</span></span>}>
         <div className="office-task-layout">
-        <details className="office-task-history-slot" open={!content || historyOpen} onToggle={event => setHistoryOpen((event.target as HTMLDetailsElement).open)}>
-          <summary>Past tasks and saved results</summary>
+        {/* Outside Content Lab the history is always shown; only Content Lab folds it. */}
+        {content ? <Collapsible className="office-task-history-slot" trigger="Past tasks and saved results" isOpen={historyOpen} onOpenChange={setHistoryOpen}>
           <OfficeWorkbench execution={execution} connected={executionConnected} onPrepare={prepareFollowUp} />
-        </details>
-        <div className="office-task-composer-slot"><DirectTask prepared={prepared} portalContainer={screen.immersive ? worldRef.current : undefined} roster={roster} skillId={assignedSkill} onSkill={setAssignedSkill} onSnapshot={setExecution} onConnection={setExecutionConnected} onAgent={select} canFocus={!!execution?.thread_id && workers.some(worker => worker.session_id === execution.thread_id)} onFocus={() => { if (execution?.thread_id) select(execution.thread_id); }} /></div>
+        </Collapsible> : <div className="office-task-history-slot"><OfficeWorkbench execution={execution} connected={executionConnected} onPrepare={prepareFollowUp} /></div>}
+        <div className="office-task-composer-slot"><DirectTask prepared={prepared} roster={roster} skillId={assignedSkill} onSkill={setAssignedSkill} onSnapshot={setExecution} onConnection={setExecutionConnected} onAgent={select} canFocus={!!execution?.thread_id && workers.some(worker => worker.session_id === execution.thread_id)} onFocus={() => { if (execution?.thread_id) select(execution.thread_id); }} /></div>
         </div>
-      </details>}
+      </Collapsible>}
     </PortalRootContext.Provider>, extras)}
 
     <section className="office-preview-controls" aria-label="Office controls">
-      {mode === "demo" && <><div className="office-state-control"><label htmlFor="office-scenario">Scenario</label><Select id="office-scenario" value={scenario} onValueChange={value => { setScenario(value as DemoScenario); setReplayAt(null); }} options={[{ value: "team", label: "Busy day (all zones)" }, { value: "single", label: "One session" }, { value: "empty", label: "Nobody working" }, { value: "partial", label: "Partial coverage" }, { value: "error", label: "Source failure" }]} /></div>
-        {scenario === "single" && <div className="office-state-control"><label htmlFor="office-demo-state">Demo session</label><Select id="office-demo-state" value={demoState} onValueChange={value => setDemoState(value as OfficeState)} options={Object.entries(demoStates).map(([value, item]) => ({ value, label: item.label }))} /></div>}</>}
-      <Button variant="outline" size="sm" className="office-motion-toggle" disabled={reduceMotion} aria-pressed={motion && !reduceMotion} onClick={() => setMotion(value => !value)}><Pause size={15} />{reduceMotion ? "Reduced motion" : motion ? "Pause animation" : "Resume animation"}</Button>
+      {mode === "demo" && <><div className="office-state-control"><Select label="Scenario" value={scenario} onValueChange={value => { setScenario(value as DemoScenario); setReplayAt(null); }} options={[{ value: "team", label: "Busy day (all zones)" }, { value: "single", label: "One session" }, { value: "empty", label: "Nobody working" }, { value: "partial", label: "Partial coverage" }, { value: "error", label: "Source failure" }]} /></div>
+        {scenario === "single" && <div className="office-state-control"><Select label="Demo session" value={demoState} onValueChange={value => setDemoState(value as OfficeState)} options={Object.entries(demoStates).map(([value, item]) => ({ value, label: item.label }))} /></div>}</>}
+      <ToggleButton size="sm" className="office-motion-toggle" label={reduceMotion ? "Reduced motion" : motion ? "Pause animation" : "Resume animation"} isDisabled={reduceMotion} isPressed={motion && !reduceMotion} onPressedChange={() => setMotion(value => !value)} icon={<Pause size={15} />} />
     </section>
     <footer className="office-page-footer"><span>{mode === "demo" ? "Demo mode never reads local sessions." : "Read-only observation · no hooks installed · no prompts or tool output displayed."}</span><span>Movement only follows recorded state changes.</span></footer>
     <span className="office-announcement" role="status" aria-live="polite">{error ? "Observation unavailable." : loading ? "Reading sessions." : `${counts.needs_you} need you, ${counts.review} ready for review, ${counts.working} working.${townWaits.length ? ` Elsewhere: ${townWaits.map(wait => wait.label).join(", ")}.` : ""}`}</span>
@@ -348,19 +353,19 @@ function AttentionQueue({ queue, now, onSelect, replay, elsewhere, onWait }: { q
   const others = replay ? [] : elsewhere;
   return <div className="radar-queue">
     <div className="office-detail-top"><span>{replay ? "QUEUE AT THIS MOMENT" : "LOOK AT NEXT"}</span><span className="office-demo-pill">{queue.length} IN QUEUE</span></div>
-    {queue.length ? <ol>{queue.map(worker => <li key={worker.session_id}><button type="button" className={`radar-queue-row attention-${worker.attention}`} onClick={() => onSelect(worker.session_id)}>
+    {queue.length ? <ol>{queue.map(worker => <li key={worker.session_id}><AstryxButton variant="secondary" className={`radar-queue-row office-rich-button attention-${worker.attention}`} label={`${workerName(worker)}: ${worker.activity_label}, ${worker.attention === "needs_you" ? "waiting" : "ready"} ${waitedFor(worker.attention_since, now)}`} onClick={() => onSelect(worker.session_id)}><span className="office-row-body">
       <i aria-hidden="true" />
       <span><strong>{workerName(worker)}</strong><small>{worker.activity_label}</small>{worker.badge && <em className="radar-badge">{worker.badge}</em>}</span>
       <span className="radar-queue-time"><b>{waitedFor(worker.attention_since, now)}</b><small>{worker.attention === "needs_you" ? "waiting" : "ready"}</small></span>
-    </button></li>)}</ol> : others.length ? <p className="radar-queue-note">No agent session is waiting on you.</p> : <div className="radar-queue-empty"><MousePointer2 size={26} /><h2>Nothing waiting on you</h2><p>When an agent asks a question, ends a turn, or sits on a tool call, it appears here, oldest first.</p></div>}
+    </span></AstryxButton></li>)}</ol> : others.length ? <p className="radar-queue-note">No agent session is waiting on you.</p> : <div className="radar-queue-empty"><MousePointer2 size={26} /><h2>Nothing waiting on you</h2><p>When an agent asks a question, ends a turn, or sits on a tool call, it appears here, oldest first.</p></div>}
     {/* Agent sessions block a running turn, so they stay first; department waits follow. */}
     {!!others.length && <section className="radar-elsewhere" aria-label="Waiting in other departments">
       <h2>ELSEWHERE IN TOWN</h2>
-      <ul>{others.map(wait => <li key={`${wait.department}-${wait.station}`}><button type="button" className={`radar-queue-row ${wait.station === "production" ? "attention-needs_you" : "attention-review"}`} aria-label={`${waitPlace[wait.department]}: ${wait.label}`} onClick={() => onWait(wait)}>
+      <ul>{others.map(wait => <li key={`${wait.department}-${wait.station}`}><AstryxButton variant="secondary" className={`radar-queue-row office-rich-button ${wait.station === "production" ? "attention-needs_you" : "attention-review"}`} label={`${waitPlace[wait.department]}: ${wait.label}`} onClick={() => onWait(wait)}><span className="office-row-body">
         <i aria-hidden="true" />
         <span><strong>{waitPlace[wait.department]}</strong><small>{wait.label}</small></span>
         <span className="radar-queue-time"><b>{wait.count}</b><small>open</small></span>
-      </button></li>)}</ul>
+      </span></AstryxButton></li>)}</ul>
     </section>}
   </div>;
 }

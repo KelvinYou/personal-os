@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@astryxdesign/core/Button";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
 import type { LabCollection, LabItem } from "@/lib/content-lab.gen";
 import type { LabWriteCommand } from "@/lib/content-lab-write.gen";
 import type { PostSummary } from "@/lib/office-posts-contract";
@@ -35,8 +36,8 @@ export function ContentIdeasBoard({ items, posts, demo, onSave }: { items: LabIt
       <p>{item.record?.experiment.hypothesis || "Hypothesis not recorded"}</p>
       {item.record?.experiment.changed_variable && <p>Tests: {item.record.experiment.changed_variable}</p>}
       <div className="content-lab-actions">
-        <Button disabled={demo || pending === item.post_id} onClick={() => void run(item, "approve_idea", "queued. The pipeline starts automatically when enabled; watch it under Pipeline.")}>Approve idea</Button>
-        <Button variant="outline" disabled={demo || pending === item.post_id} onClick={() => void run(item, "archive", "archived.")}>Archive</Button>
+        <Button label="Approve idea" variant="primary" isDisabled={demo || pending === item.post_id} onClick={() => void run(item, "approve_idea", "queued. The pipeline starts automatically when enabled; watch it under Pipeline.")}>Approve idea</Button>
+        <Button label="Archive" variant="secondary" isDisabled={demo || pending === item.post_id} onClick={() => void run(item, "archive", "archived.")}>Archive</Button>
       </div>
     </article>)}
     <p role="status">{message}</p>
@@ -57,11 +58,11 @@ export function ContentPipelineBoard({ items, posts, demo, onSave }: { items: La
         <h3>{posts.find(x => x.id === item.post_id)?.title ?? item.post_id}</h3>
         <p><strong>{statusText[p.status]}</strong> · requested {when(p.requested_at)} · {p.runs.length} run{p.runs.length === 1 ? "" : "s"}</p>
         {run0 && <p>Last run: {run0.outcome} · started {when(run0.started_at)}{run0.finished_at ? ` · finished ${when(run0.finished_at)}` : ""}</p>}
-        {run0?.reason && <details open={p.status === "failed"}><summary>{p.status === "failed" ? "Why it failed" : "Agent summary"}</summary><p className="content-lab-reason">{run0.reason}</p>{run0.log && <p>Log: data/runtime/content-pipeline/{run0.log}</p>}</details>}
-        {!!p.feedback.length && <details><summary>Your change notes ({p.feedback.length})</summary>{p.feedback.map(f => <p key={f.at}>{when(f.at)} · {f.note}</p>)}</details>}
+        {run0?.reason && <Collapsible className="content-lab-disclosure" defaultIsOpen={p.status === "failed"} trigger={p.status === "failed" ? "Why it failed" : "Agent summary"}><p className="content-lab-reason">{run0.reason}</p>{run0.log && <p>Log: data/runtime/content-pipeline/{run0.log}</p>}</Collapsible>}
+        {!!p.feedback.length && <Collapsible className="content-lab-disclosure" defaultIsOpen={false} trigger={`Your change notes (${p.feedback.length})`}>{p.feedback.map(f => <p key={f.at}>{when(f.at)} · {f.note}</p>)}</Collapsible>}
         {p.status === "failed" && <div className="content-lab-actions">
-          <Button disabled={demo || pending === item.post_id} onClick={() => void run(item, "requeue", "queued again.")}>Retry run</Button>
-          <Button variant="outline" disabled={demo || pending === item.post_id} onClick={() => void run(item, "archive", "archived.")}>Archive</Button>
+          <Button label="Retry run" variant="primary" isDisabled={demo || pending === item.post_id} onClick={() => void run(item, "requeue", "queued again.")}>Retry run</Button>
+          <Button label="Archive" variant="secondary" isDisabled={demo || pending === item.post_id} onClick={() => void run(item, "archive", "archived.")}>Archive</Button>
         </div>}
       </article>;
     })}

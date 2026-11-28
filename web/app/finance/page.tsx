@@ -6,7 +6,8 @@ import { MaturityPanel } from "@/components/maturity-panel";
 import { PositionsTable } from "@/components/positions-table";
 import { SectionCard } from "@/components/shared/section-card";
 import { Stat } from "@/components/shared/stat";
-import { StatusBadge } from "@/components/status-badge";
+import { Banner } from "@astryxdesign/core/Banner";
+import { Card } from "@astryxdesign/core/Card";
 import { TrackedAssetsChart } from "@/components/tracked-assets-chart";
 import { FinanceAttention } from "@/components/finance/finance-attention";
 import { FinanceTabs } from "@/components/finance/finance-tabs";
@@ -23,17 +24,15 @@ export const dynamic = "force-dynamic";
 const signed = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}%`;
 
 /** Summary → needs attention → trend and mix → holdings detail in tabs
- * (docs/design/interface-patterns.md "Overview"). Every figure comes from
+ * Every figure comes from
  * scripts/wealth_check.py or lib/activity; this page only arranges them. */
 export default async function Page() {
   const [result, activity] = await Promise.all([loadReport(), loadActivity()]);
   if (!result.ok) return (
     <main id="main-content" className="container max-w-2xl py-16">
-      <div className="rounded-2xl border border-critical/40 bg-card p-6">
-        <StatusBadge severity="Critical">{result.message}</StatusBadge>
-        <p className="mt-3 text-sm text-muted-foreground">Finance data could not be loaded. Run <code>make wealth</code> in the repository to inspect the error.</p>
+      <Banner status="error" title={result.message} description={<>Finance data could not be loaded. Run <code>make wealth</code> in the repository to inspect the error.</>}>
         {result.detail && <pre className="mt-4 overflow-x-auto rounded-lg bg-muted p-3 text-xs">{result.detail}</pre>}
-      </div>
+      </Banner>
     </main>
   );
   const r = result.report;
@@ -57,7 +56,7 @@ export default async function Page() {
     </div>
     {r.excluded_cash.length > 0 && <div>
       <h3 className="flex items-center gap-2 text-sm font-semibold"><Wallet size={16} aria-hidden="true" className="text-muted-foreground" />Travel wallets <span className="font-normal text-muted-foreground">· original currency, not in MYR totals</span></h3>
-      <div className="mt-3 grid gap-4 sm:grid-cols-2">{r.excluded_cash.map(wallet => <article key={wallet.key} className="wallet-card"><p className="text-sm text-muted-foreground">{wallet.key === "wechat_pay" ? "WeChat Pay" : wallet.key === "alipay" ? "Alipay" : wallet.key}</p><p className="num mt-2 text-xl font-semibold"><Private>{wallet.currency} {wallet.balance.toLocaleString("en", {minimumFractionDigits:2, maximumFractionDigits:2})}</Private></p><p className="mt-1 text-xs text-muted-foreground">Observed {wallet.as_of}</p></article>)}</div>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2">{r.excluded_cash.map(wallet => <Card key={wallet.key} role="article" padding={4} className="wallet-card"><p className="text-sm text-muted-foreground">{wallet.key === "wechat_pay" ? "WeChat Pay" : wallet.key === "alipay" ? "Alipay" : wallet.key}</p><p className="num mt-2 text-xl font-semibold"><Private>{wallet.currency} {wallet.balance.toLocaleString("en", {minimumFractionDigits:2, maximumFractionDigits:2})}</Private></p><p className="mt-1 text-xs text-muted-foreground">Observed {wallet.as_of}</p></Card>)}</div>
     </div>}
   </div>;
 

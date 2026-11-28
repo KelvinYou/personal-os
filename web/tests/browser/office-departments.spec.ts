@@ -6,6 +6,8 @@ import { GROUND } from "../../lib/office-departments";
 test.use({ reducedMotion: "reduce" });
 const shell = (page: Page) => page.locator(".radar-canvas-shell");
 const ready = (page: Page) => page.locator('.radar-canvas-shell[data-assets-ready="true"]');
+// ToggleButton keeps a hidden width copy of its text, so match the accessible name, not the text.
+const labAnchor = (page: Page) => page.locator(".town-anchor-department").and(page.getByRole("button", { name: "Lab", exact: true }));
 const departmentsNav = (page: Page) => page.getByRole("navigation", { name: "Departments" });
 
 test("town: switch Lab ↔ Finance and open desks without leaving the page", async ({ page }, info) => {
@@ -18,7 +20,7 @@ test("town: switch Lab ↔ Finance and open desks without leaving the page", asy
   await page.goto("/office?mode=demo&scenario=team");
   await expect(ready(page)).toBeVisible();
   // Both buildings are on screen at once: their projected name buttons are visible.
-  await expect(page.locator(".town-anchor-department", { hasText: /^Lab$/ })).toBeVisible();
+  await expect(labAnchor(page)).toBeVisible();
   await expect(page.locator(".town-anchor-department", { hasText: "Finance" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Who needs you right now?");
   await page.locator(".office-viewport").screenshot({ path: info.outputPath("01-whole-town.png") });
@@ -31,7 +33,7 @@ test("town: switch Lab ↔ Finance and open desks without leaving the page", asy
   await expect(page).toHaveURL(/dept=finance.*station=analysis|station=analysis.*dept=finance/);
   await expect(page.getByRole("button", { name: "Funding tasks", exact: true })).toBeVisible();
   // The camera never locks onto one building: both buildings stay on screen after switching.
-  await expect(page.locator(".town-anchor-department", { hasText: /^Lab$/ })).toBeVisible();
+  await expect(labAnchor(page)).toBeVisible();
   await expect(page.locator(".town-anchor-department", { hasText: "Finance" })).toBeVisible();
   await expect(page.locator(".town-anchor-department", { hasText: "Finance" })).toHaveAttribute("aria-pressed", "true");
   await page.locator(".office-viewport").screenshot({ path: info.outputPath("02-finance-selected.png") });
@@ -64,7 +66,7 @@ test("town: old street links, deep links, reload, narrow reflow and dark", async
   await page.goto("/office?mode=demo&dept=finance&station=assets");
   await expect(page.getByRole("heading", { name: "Asset overview", exact: true })).toBeVisible();
   // A deep link chooses the panel, not the camera: the Lab is still in view.
-  await expect(page.locator(".town-anchor-department", { hasText: /^Lab$/ })).toBeVisible();
+  await expect(labAnchor(page)).toBeVisible();
   await page.reload(); await expect(ready(page)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Asset overview", exact: true })).toBeVisible();
   for (const width of [390, 320]) {

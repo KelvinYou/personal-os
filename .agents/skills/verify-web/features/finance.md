@@ -44,4 +44,3 @@ Tabs: `--route "/finance#stocks"` opens Investments; `--click "Edit accounts"` i
   unless the route hash selects that tab.
 - "History unavailable" / "Journal unavailable" cards are per-section error states from
   `loadActivity()`; the rest of the page can still be correct.
-- Synthetic finance states (empty, error, partial) are proven on `/design-system`, not here.

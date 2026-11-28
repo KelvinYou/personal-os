@@ -6,7 +6,7 @@ import { LineChart } from "@/components/shared/line-chart";
 
 const COLORS = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)"];
 
-/** Only 4 categorical color slots exist (globals.css) — cap the chart at the
+/** Only 4 categorical color slots exist (--series-* in globals.css) — cap the chart at the
  * 4 highest-volume signals; the rest still show in the month × signal table. */
 const MAX_CHART_SIGNALS = 4;
 

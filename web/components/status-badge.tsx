@@ -1,5 +1,5 @@
 import { CircleCheck, TriangleAlert, CircleAlert, type LucideIcon } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Badge, type BadgeVariant } from "@astryxdesign/core/Badge";
 import type { Severity } from "@/lib/report";
 
 const ICONS: Record<Severity, LucideIcon> = {
@@ -7,10 +7,12 @@ const ICONS: Record<Severity, LucideIcon> = {
   Warning: TriangleAlert,
   Critical: CircleAlert,
 };
+const VARIANTS: Record<Severity, BadgeVariant> = { OK: "success", Warning: "warning", Critical: "error" };
 
 /**
- * Status colour never travels alone — every badge ships an icon and the word,
- * so the state survives colour-blindness, greyscale print and forced-colors.
+ * Astryx Badge for a [Status: OK/Warning/Critical] pill. Status colour never
+ * travels alone — every badge ships an icon and the word, so the state survives
+ * colour-blindness, greyscale print and forced-colors.
  */
 export function StatusBadge({
   severity,
@@ -23,17 +25,11 @@ export function StatusBadge({
 }) {
   const Icon = ICONS[severity];
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium",
-        severity === "OK" && "border-ok/30 text-ok",
-        severity === "Warning" && "border-warning/40 text-warning",
-        severity === "Critical" && "border-critical/40 text-critical",
-        className,
-      )}
-    >
-      <Icon aria-hidden="true" size={13} strokeWidth={1.8} />
-      <span>{children ?? severity}</span>
-    </span>
+    <Badge
+      variant={VARIANTS[severity]}
+      className={className}
+      icon={<Icon aria-hidden="true" size={13} strokeWidth={1.8} />}
+      label={children ?? severity}
+    />
   );
 }

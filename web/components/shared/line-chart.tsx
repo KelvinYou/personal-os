@@ -101,7 +101,7 @@ export function LineChart({
         y1={baseline}
         x2={WIDTH - PAD_R}
         y2={baseline}
-        stroke="hsl(var(--border))"
+        stroke="var(--color-border)"
         strokeWidth="1"
       />
 
@@ -126,7 +126,7 @@ export function LineChart({
       ))}
 
       {markers && series.map((s) => s.values.map((v, i) => (
-        <circle key={`${s.label}-${i}`} cx={x(i)} cy={y(v)} r="3.5" fill="hsl(var(--card))" stroke={s.color} strokeWidth="2" />
+        <circle key={`${s.label}-${i}`} cx={x(i)} cy={y(v)} r="3.5" fill="var(--color-background-card)" stroke={s.color} strokeWidth="2" />
       )))}
 
       {hoverIndex !== null && hoverIndex !== undefined && n > 0 && (
@@ -136,7 +136,7 @@ export function LineChart({
             y1={PAD_T}
             x2={x(hoverIndex)}
             y2={baseline}
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--color-text-secondary)"
             strokeWidth="1"
             strokeDasharray="3,3"
           />
@@ -147,7 +147,7 @@ export function LineChart({
               cy={y(s.values[hoverIndex])}
               r="4"
               fill={s.color}
-              stroke="hsl(var(--card))"
+              stroke="var(--color-background-card)"
               strokeWidth="2"
             />
           ))}

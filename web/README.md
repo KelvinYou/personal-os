@@ -13,6 +13,11 @@ make web          # 仓库根目录，等价于 cd web && npm run dev
 
 首次需要 `cd web && npm install`。
 
+`npm run dev` and `npm start` bind to `127.0.0.1` only, including when invoked
+through `make web` or `make office`. Open `http://127.0.0.1:3000` on this computer;
+other devices on the LAN cannot connect directly. Restart an already-running
+server after changing these commands. Do not override `--hostname` with `0.0.0.0`.
+
 ## 它不算数
 
 页面**不重新实现任何估值逻辑**。所有数字来自
@@ -34,13 +39,25 @@ dual-owner 漂移原样搬到代码层。所以 `lib/report.ts` 只做一件事�
 
 Finance renders report v4: gross tracked assets, known outstanding MYR debt, recorded monthly commitments and assets after known debt. Missing loan balances stay unknown; the adjusted figure is not full net worth. Credit-card `outstanding` requires `as_of`; optional `statement_due` and `payment_due_date` describe a separate payment obligation. Monthly installments are not deducted from assets.
 
-Optional private `data/finance/travel-cash.yaml` wallets are shown in CNY without conversion and excluded from MYR totals. History and allocation retain their gross-asset basis. Appearance controls provide light/dark mode and reduced glass; these settings are local to the browser.
+Optional private `data/finance/travel-cash.yaml` wallets are shown in CNY without conversion and excluded from MYR totals. History and allocation retain their gross-asset basis. The nav toggle switches light/dark mode; the setting is local to the browser.
 
 ## Interface design
 
-Use [the shared interface design guide](../docs/design-system.md). The dashboard
-provides the visual baseline for Personal-OS standalone HTML: palette, typography,
-spacing, cards, navigation and appearance controls. Travel exports implement it
-through the travel skill's canonical assets, with CSS and selected Lucide SVGs
-embedded for offline sharing. Keep the two implementations visually aligned when
-changing the shared treatment; content layouts can differ by purpose.
+The UI uses [Astryx](https://github.com/meta/astryx) (Meta's open-source design system,
+MIT, beta). There is no local design system: no token file, no design lint, no
+component gallery.
+
+- Packages: `@astryxdesign/core` and `@astryxdesign/theme-neutral`, pinned exactly in
+  `package.json`; peer `@stylexjs/stylex`.
+- `app/globals.css` imports the Astryx fonts, reset, component CSS and theme after the
+  `@layer reset, astryx-base, astryx-theme;` line, which must stay first. Tailwind 3 stays
+  for layout utilities with preflight off; its colour names map to Astryx tokens in
+  `tailwind.config.ts`.
+- `app/providers.tsx` wraps the app in `<Theme theme={neutralTheme} mode>` and
+  `<LinkProvider component={Link}>`; `useColorMode()` drives the nav light/dark toggle.
+- `components/ui/button.tsx` (`Button`, `ButtonLink`), `components/shared/select.tsx`,
+  `section-card.tsx` and `stat.tsx` are thin adapters over Astryx `Button`, `Selector`
+  and `Card`, kept so existing call sites did not change. New UI imports Astryx
+  components directly (`@astryxdesign/core/<Name>`).
+- Page CSS reads Astryx variables (`var(--color-text-secondary)`, `var(--radius-element)`, …).
+- Component docs: https://astryx.atmeta.com or `npx @astryxdesign/cli docs <name>`.

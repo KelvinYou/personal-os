@@ -26,7 +26,7 @@ All commands run from the repo root unless stated. Default port 3041 (`VERIFY_PO
 
 Starts `next dev` on 127.0.0.1 with its own `NEXT_DIST_DIR=.next-verify-<port>` and its own process
 group, so it never shares the owner's `make web` / `make office` instance (3000) or the Playwright
-server (3027). Ready = `/design-system` returned the rendered app shell (first compile ≈ 5–30 s).
+server (3027). Ready = `/flows` returned the rendered app shell (first compile ≈ 5–30 s).
 It refuses to start if another process owns the port. Needs `web/node_modules`.
 
 ## Doctor

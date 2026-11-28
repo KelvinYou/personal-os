@@ -25,7 +25,7 @@ echo $! >"$STATE/pid"
 
 # Ready means the shell route renders, not merely that the port answers: the first request compiles.
 for _ in $(seq 1 90); do
-  if curl -sf -m 60 "http://127.0.0.1:$PORT/design-system" -o /dev/null; then
+  if curl -sf -m 60 "http://127.0.0.1:$PORT/flows" -o /dev/null; then
     echo "http://127.0.0.1:$PORT"; exit 0
   fi
   kill -0 "$(cat "$STATE/pid")" 2>/dev/null || { echo "[Status: Critical] server exited; see $STATE/server.log" >&2; exit 1; }

@@ -5,6 +5,9 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Quaternion, Vector3, type Group, type PerspectiveCamera as Camera } from "three";
 import { advancePlayer, boomClearance, createPlayer, officeParams, thirdPersonPosition, walkWorld, type OfficeView, type PlayerPose, type WalkWorld } from "@/lib/office-navigation";
 import { clamp, joystick, STANDARD, stepBoom } from "@/lib/scene-standard.mjs";
+import { Button } from "@astryxdesign/core/Button";
+import { Slider } from "@astryxdesign/core/Slider";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 
 const movement = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight"]);
 const overviewKeys = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ShiftLeft", "ShiftRight"]);
@@ -185,7 +188,8 @@ export function InteractWatch({ controls, ids, onSelect, targets = [] }: { contr
 export function PlayerHud({ controls, interactionHint = "select a nearby colleague", resetLabel = "Back to aisle", run = true }: { controls: OfficePlayerControls; interactionHint?: string; resetLabel?: string; run?: boolean }) {
   const active = controls.view !== "overview";
   function touch(code: string, label: string, content: string) {
-    return <button type="button" aria-label={label} onPointerDown={event => { event.preventDefault(); controls.keys.current.add(code); if (event.currentTarget.hasPointerCapture(event.pointerId) === false) { try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Synthetic or cancelled touch. */ } } }} onPointerUp={() => controls.keys.current.delete(code)} onPointerCancel={() => controls.keys.current.delete(code)} onLostPointerCapture={() => controls.keys.current.delete(code)} onKeyDown={event => { if (event.code === "Space" || event.code === "Enter") { event.preventDefault(); controls.keys.current.add(code); } }} onKeyUp={() => controls.keys.current.delete(code)} onBlur={() => controls.keys.current.delete(code)}>{content}</button>;
+    // Held movement key: Astryx Button spreads pointer/key handlers, so pointer capture still works.
+    return <Button label={label} variant="secondary" onPointerDown={event => { event.preventDefault(); controls.keys.current.add(code); if (event.currentTarget.hasPointerCapture(event.pointerId) === false) { try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Synthetic or cancelled touch. */ } } }} onPointerUp={() => controls.keys.current.delete(code)} onPointerCancel={() => controls.keys.current.delete(code)} onLostPointerCapture={() => controls.keys.current.delete(code)} onKeyDown={event => { if (event.code === "Space" || event.code === "Enter") { event.preventDefault(); controls.keys.current.add(code); } }} onKeyUp={() => controls.keys.current.delete(code)} onBlur={() => controls.keys.current.delete(code)}>{content}</Button>;
   }
   const [knob, setKnob] = useState({ x: 0, y: 0 });
   const radius = 44;
@@ -200,10 +204,11 @@ export function PlayerHud({ controls, interactionHint = "select a nearby colleag
   return <>
     {!active && <p className="office-overview-hint">W A S D walk kelvin.ai{run ? " · Shift to run" : ""}</p>}
     <div className="office-player-views" aria-label="Camera perspective">
-      {([ ["overview", "Overview"], ["first", "First person"], ["third", "Third person"] ] as const).map(([value, label]) => <button type="button" key={value} aria-label={label} aria-pressed={controls.view === value} onClick={() => controls.changeView(value)}>{label}</button>)}
+      {/* Labelled toggle buttons (≥44px) per docs/design/3d-scene-standard.md §2, not a segmented radio group. */}
+      {([ ["overview", "Overview"], ["first", "First person"], ["third", "Third person"] ] as const).map(([value, label]) => <ToggleButton key={value} size="lg" label={label} aria-label={label} isPressed={controls.view === value} onPressedChange={() => controls.changeView(value)} />)}
     </div>
     {active && <>
-      <div className="office-player-help"><strong>Controlling kelvin.ai</strong><span className="office-player-desktop-hint">W A S D to move · A / D swing the camera behind you · ← → to turn{run ? " · Shift to run" : ""} · Drag to look · Scroll for distance · F to {interactionHint} · V to switch · R to reset · Esc for overview</span><span className="office-player-touch-hint">Drag to look · Use the joystick to move</span><label className="office-player-fov">Field of view <input type="range" min={STANDARD.fovRange[0]} max={STANDARD.fovRange[1]} step={1} value={controls.fov} onChange={event => controls.setFov(Number(event.target.value))} aria-label="Field of view" /> <span>{controls.fov}°</span></label><button type="button" onClick={controls.reset} aria-label="Reset player position">{resetLabel}</button></div>
+      <div className="office-player-help"><strong>Controlling kelvin.ai</strong><span className="office-player-desktop-hint">W A S D to move · A / D swing the camera behind you · ← → to turn{run ? " · Shift to run" : ""} · Drag to look · Scroll for distance · F to {interactionHint} · V to switch · R to reset · Esc for overview</span><span className="office-player-touch-hint">Drag to look · Use the joystick to move</span><div className="office-player-fov"><Slider label="Field of view" min={STANDARD.fovRange[0]} max={STANDARD.fovRange[1]} step={1} value={controls.fov} valueDisplay="text" formatValue={value => `${value}°`} width={180} onChange={(value: number) => controls.setFov(value)} /></div><Button variant="ghost" size="sm" label="Reset player position" onClick={controls.reset}>{resetLabel}</Button></div>
       <div className="office-player-pad" aria-label="Movement joystick" role="group">
         <div className="office-joystick" data-office-joystick onPointerDown={event => { event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId); moveStick(event); }} onPointerMove={event => { if (event.currentTarget.hasPointerCapture(event.pointerId)) moveStick(event); }} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}><span className="office-joystick-knob" style={{ transform: `translate(${knob.x}px, ${knob.y}px)` }} /></div>
         {run && touch("ShiftLeft", "Run", "Run")}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "@astryxdesign/core/Button";
 import { useEffect, useRef, useState } from "react";
 import { Expand, ExternalLink } from "lucide-react";
 import { DataState } from "@/components/shared/data-state";
@@ -41,16 +41,16 @@ export function HomePreview() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">Drag to orbit · Scroll or pinch to zoom</p>
         <div className="flex flex-wrap gap-3">
-          <Button onClick={fullscreen} disabled={state !== "ready"}>
-            <Expand size={16} aria-hidden="true" /> Full screen
+          <Button label="Full screen" variant="secondary" icon={<Expand size={16} aria-hidden="true" />} onClick={() => void fullscreen()} isDisabled={state !== "ready"}>
+            Full screen
           </Button>
-          <a href="/home-design/viewer" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg border bg-card px-4 text-sm font-medium">
-            <ExternalLink size={16} aria-hidden="true" /> Open viewer
-          </a>
+          <Button href="/home-design/viewer" target="_blank" rel="noopener noreferrer" label="Open viewer" variant="secondary" icon={<ExternalLink size={16} aria-hidden="true" />}>
+            Open viewer
+          </Button>
         </div>
       </div>
       {state === "loading" && <DataState state="loading" title="Loading your apartment" description="Preparing the local 3D model and room controls." />}
-      {state === "error" && <DataState state="error" title="Preview unavailable" description="The apartment model could not load, or this browser could not start WebGL. Try again or open the viewer directly." action={<button type="button" className="min-h-11 rounded-lg border px-4 text-sm font-medium" onClick={() => { setState("loading"); setAttempt(value => value + 1); }}>Try again</button>} />}
+      {state === "error" && <DataState state="error" title="Preview unavailable" description="The apartment model could not load, or this browser could not start WebGL. Try again or open the viewer directly." action={<Button label="Try again" variant="primary" onClick={() => { setState("loading"); setAttempt(value => value + 1); }}>Try again</Button>} />}
       {fullscreenError && <p role="status" className="text-sm text-muted-foreground">Full screen is unavailable in this browser. Use Open viewer for a larger view.</p>}
       <iframe ref={frame} key={attempt} title="Full apartment 3D preview" src="/home-design/viewer" allow="fullscreen" allowFullScreen onError={() => setState("error")} className={`w-full rounded-2xl border bg-card ${state === "error" ? "hidden" : ""}`} style={{ height: "min(900px, 85svh)", minHeight: 570 }} />
     </section>

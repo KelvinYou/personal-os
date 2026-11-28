@@ -1,6 +1,6 @@
 import { FlowGraphView } from "@/components/flow-graph";
 import { SectionCard } from "@/components/shared/section-card";
-import { StatusBadge } from "@/components/status-badge";
+import { Banner } from "@astryxdesign/core/Banner";
 import { loadFlowGraph } from "@/lib/flows";
 
 // Always re-read: flows.json is a `make flows` artifact, regenerated outside
@@ -13,13 +13,15 @@ export default async function Page() {
   if (!graph) {
     return (
       <main id="main-content" className="container max-w-2xl py-16">
-        <div className="rounded-xl border border-critical/40 p-6">
-          <StatusBadge severity="Critical">flows.json 缺失</StatusBadge>
-          <p className="mt-3 text-sm text-muted-foreground">
+        <Banner
+          status="error"
+          title="flows.json 缺失"
+          collapsible={false}
+          description={<>
             这个页面渲染 <code>scripts/flow_graph.py</code> 的输出，不自己抽取。
             在仓库根目录跑 <code>make flows</code> 生成 web/public/flows.json。
-          </p>
-        </div>
+          </>}
+        />
       </main>
     );
   }

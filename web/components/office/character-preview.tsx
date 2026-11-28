@@ -1,11 +1,12 @@
 "use client";
 
-import { buttonClass } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { useMemo, useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { Canvas, useThree } from "@react-three/fiber";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { type OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
 import { Select } from "@/components/shared/select";
 import { characterWardrobe } from "@/lib/office-character";
 import type { OfficeSkill } from "@/lib/office-room";
@@ -20,15 +21,17 @@ function PreviewCamera({ yaw, count }: { yaw: number; count: number }) {
   useEffect(() => { camera.position.set(Math.sin(yaw) * 12, 2.9, Math.cos(yaw) * 12); camera.zoom = zoom; camera.updateProjectionMatrix(); controls.current?.target.set(0, 1.15, 0); controls.current?.update(); invalidate(); }, [camera, zoom, yaw, invalidate]);
   return <OrbitControls ref={controls} target={[0, 1.15, 0]} minZoom={zoom * .7} maxZoom={zoom * 3} minPolarAngle={.4} maxPolarAngle={Math.PI / 2.1} enableDamping={false} />;
 }
+const angles = { front: 0, side: Math.PI / 2, back: Math.PI } as const;
 export default function CharacterPreview({ roster }: { roster: OfficeSkill[] }) {
-  const [selected, setSelected] = useState(() => typeof window !== 'undefined' && window.innerWidth < 760 ? 'coach-planner' : 'all'), [pose, setPose] = useState<'standing' | 'seated'>('standing'), [yaw, setYaw] = useState(0);
+  const [selected, setSelected] = useState(() => typeof window !== 'undefined' && window.innerWidth < 760 ? 'coach-planner' : 'all'), [pose, setPose] = useState<'standing' | 'seated'>('standing'), [angle, setAngle] = useState<'front' | 'side' | 'back'>('front');
+  const yaw = angles[angle];
   const figures = useMemo(() => selected === 'all' ? samples.filter(item => item.host || roster.some(skill=>skill.id===item.id)) : [{ id: selected, label: roster.find(skill=>skill.id===selected)?.name ?? 'Host', host: selected === 'kelvin.ai' }], [selected, roster]);
   return <main className="office-character-page" id="main-content">
-    <header className="office-character-heading"><div><p className="office-eyebrow">MINI OFFICE / THE CAST</p><h1>Small team. Big character.</h1><p>Original Kenney Mini characters, with bold silhouettes, cheerful faces and simple colours.</p></div><Link href="/office" className={buttonClass({ variant: "outline" })}>Back to office ↗</Link></header>
+    <header className="office-character-heading"><div><p className="office-eyebrow">MINI OFFICE / THE CAST</p><h1>Small team. Big character.</h1><p>Original Kenney Mini characters, with bold silhouettes, cheerful faces and simple colours.</p></div><ButtonLink href="/office" variant="outline">Back to office ↗</ButtonLink></header>
     <section className="office-character-controls" aria-label="Character preview controls">
-      <div><label htmlFor="character-choice">Character</label><Select id="character-choice" value={selected} onValueChange={setSelected} options={[{ value:'all', label:'Compare role styles' },...roster.map(skill=>({value:skill.id,label:skill.name})),{value:'kelvin.ai',label:'kelvin.ai · Host'}]} /></div>
-      <div className="office-character-switch" aria-label="Preview pose">{(['standing','seated'] as const).map(value=><button key={value} aria-pressed={pose===value} onClick={()=>setPose(value)}>{value==='standing'?'Standing':'Seated'}</button>)}</div>
-      <div className="office-character-switch" aria-label="Preview angle">{[{v:0,label:'Front'},{v:Math.PI/2,label:'Side'},{v:Math.PI,label:'Back'}].map(item=><button key={item.label} aria-pressed={yaw===item.v} onClick={()=>setYaw(item.v)}>{item.label}</button>)}</div>
+      <div><Select label="Character" value={selected} onValueChange={setSelected} options={[{ value:'all', label:'Compare role styles' },...roster.map(skill=>({value:skill.id,label:skill.name})),{value:'kelvin.ai',label:'kelvin.ai · Host'}]} /></div>
+      <SegmentedControl label="Preview pose" value={pose} onChange={value=>setPose(value as 'standing' | 'seated')}><SegmentedControlItem value="standing" label="Standing" /><SegmentedControlItem value="seated" label="Seated" /></SegmentedControl>
+      <SegmentedControl label="Preview angle" value={angle} onChange={value=>setAngle(value as keyof typeof angles)}><SegmentedControlItem value="front" label="Front" /><SegmentedControlItem value="side" label="Side" /><SegmentedControlItem value="back" label="Back" /></SegmentedControl>
     </section>
     <section className="office-character-stage" aria-label="3D character wardrobe preview">
       <Canvas orthographic camera={{position:[0,2.9,12],zoom:70,near:.1,far:100}} dpr={[1,1.5]} frameloop="demand" shadows>

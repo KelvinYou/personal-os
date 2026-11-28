@@ -1,5 +1,6 @@
 "use client";
 
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
 import type { AllocationSlice } from "@/lib/report";
 import { pct } from "@/lib/utils";
 import { Money } from "@/components/shared/privacy";
@@ -34,14 +35,14 @@ export function AllocationBar({ slices, total, ranked = false, stacked = false }
       </div>)}
     </div>}
     <div role="region" aria-label="Asset allocation details" className="min-w-0 overflow-x-auto" tabIndex={0}>
-      <table className="w-full text-xs sm:text-sm">
+      <Table density="compact" className="finance-table w-full text-xs sm:text-sm">
         <caption className="sr-only">Category shares of gross tracked assets before debt</caption>
-        <thead><tr className="border-b text-left text-xs text-muted-foreground"><th scope="col" className="py-3 font-medium">Category</th><th scope="col" className="py-3 text-right font-medium">MYR</th><th scope="col" className="py-3 pl-3 text-right font-medium">Share</th></tr></thead>
-        <tbody>{segments.map(s => <tr key={s.bucket} className="border-b last:border-0">
-          <th scope="row" className="py-3 pr-2 text-left font-normal"><span className="mr-2 inline-block h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} aria-hidden="true" />{s.label}</th>
-          <td className="num whitespace-nowrap py-3 text-right"><Money value={s.amount_myr} /></td><td className="num whitespace-nowrap py-3 pl-3 text-right">{pct(s.pct)}</td>
-        </tr>)}</tbody>
-      </table>
+        <TableHeader><TableRow isHeaderRow><TableHeaderCell scope="col">Category</TableHeaderCell><TableHeaderCell scope="col" className="text-right">MYR</TableHeaderCell><TableHeaderCell scope="col" className="text-right">Share</TableHeaderCell></TableRow></TableHeader>
+        <TableBody>{segments.map(s => <TableRow key={s.bucket}>
+          <TableHeaderCell scope="row" className="text-left font-normal"><span className="mr-2 inline-block h-2.5 w-2.5 rounded-sm" style={{ background: s.color }} aria-hidden="true" />{s.label}</TableHeaderCell>
+          <TableCell className="num whitespace-nowrap text-right"><Money value={s.amount_myr} /></TableCell><TableCell className="num whitespace-nowrap text-right">{pct(s.pct)}</TableCell>
+        </TableRow>)}</TableBody>
+      </Table>
     </div>
   </div>;
 }

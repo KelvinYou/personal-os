@@ -1,169 +1,86 @@
+/* Astryx (github.com/meta/astryx) owns tokens, reset and components. The @layer
+   line must stay first: it pins reset < astryx-base < astryx-theme, and unlayered
+   Tailwind utilities and page CSS below override all three. */
+@layer reset, astryx-base, astryx-theme;
+@import "@astryxdesign/theme-neutral/fonts.css";
+@import "@astryxdesign/core/reset.css";
+@import "@astryxdesign/core/astryx.css";
+@import "@astryxdesign/theme-neutral/theme.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 60 9% 98%;
-    --foreground: 240 10% 4%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 4%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 46%;
-    --border: 240 6% 90%;
-    --radius: 0.5rem;
-    --radius-control: 8px;
-    --radius-panel: 12px;
-    --radius-surface: 16px;
-    --control-height: 40px;
-    --control-height-small: 32px;
-
-    /* Status palette — fixed, never themed into a series slot. */
-    --ok: 152 60% 32%;
-    --warning: 38 92% 30%;
-    --critical: 358 70% 48%;
-
-    /* Office attention zones (docs/design/office-attention-radar.md): status of a
-       session, always paired with a text label. Done uses muted-foreground. */
-    --attention-needs: 28 80% 33%;
-    --attention-working: 215 50% 38%;
-    --attention-review: 145 35% 29%;
-
-    /* Interactive — cyan identity, kept separate from status and series.
-       Text-safe (≥4.5:1) on background and card;
-       also the focus ring. Checked by `make design-check`. */
-    --action: 187.500 91.803% 23.922%;
-    --action-foreground: 0 0% 100%;
-    --ring: 187.500 91.803% 23.922%;
-
-    /* Categorical series slots 1–4, validated against surface #fcfcfb:
-       lightness band PASS, chroma PASS, adjacent CVD ΔE 9.1 PASS,
-       normal-vision ΔE 22.9 PASS, contrast WARN → relief rule applies,
-       which is why every segment carries a visible direct label and a
-       full table sits beneath the chart. */
-    --series-1: #2a78d6; /* blue   */
-    --series-2: #eb6834; /* orange */
-    --series-3: #1baf7a; /* aqua   */
-    --series-4: #eda100; /* yellow */
-    --series-5: #8461c5; /* violet */
-    --chart-surface: 60 9% 98%;
-  }
-
-  .dark {
-    --background: 60 2% 10%;
-    --foreground: 0 0% 98%;
-    --card: 60 2% 13%;
-    --card-foreground: 0 0% 98%;
-    --muted: 240 5% 18%;
-    --muted-foreground: 240 4% 64%;
-    --border: 240 5% 22%;
-
-    --ok: 152 60% 48%;
-    --warning: 38 92% 55%;
-    --critical: 358 70% 65%;
-
-    --attention-needs: 30 85% 62%;
-    --attention-working: 215 70% 72%;
-    --attention-review: 145 40% 60%;
-
-    --action: 184 100% 50%;
-    --action-foreground: 60 2% 10%;
-    --ring: 184 100% 50%;
-
-    /* Dark steps are selected for the dark band, not flipped from light:
-       all four ≥3:1 on surface #1a1a19, adjacent CVD ΔE 8.4 PASS. */
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
-    --series-4: #c98500;
-    --series-5: #ac8be6;
-    --chart-surface: 60 2% 10%;
-  }
-
-  * {
-    @apply border-border;
-  }
-
-  html,
-  body {
-    @apply bg-background text-foreground antialiased;
-  }
-
-  /* Tabular figures so columns of money line up. */
-  .num {
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: "tnum";
-  }
+@layer reset {
+  :where(*), :where(*)::before, :where(*)::after { border-color: var(--color-border); }
 }
 
-/* Material and hierarchy adapted from travel-plan/assets/share.css. */
-:root { color-scheme: light; --glass: rgba(255,255,255,.72); --glass-edge: rgba(255,255,255,.88); --glass-shadow: 0 12px 40px #314d7318, inset 0 1px 0 #ffffffd9; }
-.dark { color-scheme: dark; --glass: rgba(32,36,44,.78); --glass-edge: rgba(255,255,255,.16); --glass-shadow: 0 18px 48px #00000030, inset 0 1px 0 #ffffff20; }
+/* Chart series slots, mapped onto Astryx's categorical hues. */
+:root {
+  --series-1: var(--color-icon-blue);
+  --series-2: var(--color-icon-orange);
+  --series-3: var(--color-icon-teal);
+  --series-4: var(--color-icon-yellow);
+  --series-5: var(--color-icon-purple);
+}
+
+body { background: var(--color-background-body); color: var(--color-text-primary); -webkit-font-smoothing: antialiased; }
+
+/* Tabular figures so columns of money line up. */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+
 body { background-image: none; }
-.dashboard-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 28px; width: calc(100% - 40px); max-width: 1120px; margin: 12px auto 0; padding: 10px 20px; border: 1px solid hsl(var(--border)); border-radius: 24px; background: hsl(var(--card)); }
+.dashboard-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 28px; width: calc(100% - 40px); max-width: 1120px; margin: 12px auto 0; padding: 10px 20px; border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-background-card); }
 /* Expand the backplate while keeping the navigation content aligned and its height stable. */
 .dashboard-nav[data-scrolled=true] { width: 100%; max-width: none; padding-inline: max(40px, calc((100% - 1080px) / 2)); border-radius: 0; border-inline-color: transparent; }
 .nav-brand { display: flex; flex-direction: column; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 650; letter-spacing: -.02em; white-space: nowrap; }
-.nav-brand span { font-size: 10px; letter-spacing: .02em; font-weight: 400; color: hsl(var(--muted-foreground)); }
+.nav-brand span { font-size: 10px; letter-spacing: .02em; font-weight: 400; color: var(--color-text-secondary); }
 .nav-links { display: flex; gap: 6px; flex: 1; }
-.nav-links a { display: flex; min-height: 44px; align-items: center; padding: 8px 16px; border-radius: 14px; font-size: 13px; color: hsl(var(--muted-foreground)); white-space: nowrap; }
-.nav-links a[aria-current=page] { color: hsl(var(--foreground)); background: hsl(var(--card)/.75); box-shadow: 0 1px 5px #00000006; }
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
- .glass-surface { background: linear-gradient(135deg,#ffffff20,transparent 65%),var(--glass); border-color: var(--glass-edge); backdrop-filter: blur(24px) saturate(145%); -webkit-backdrop-filter: blur(24px) saturate(145%); box-shadow: var(--glass-shadow); }
-}
+.nav-links a { display: flex; min-height: 44px; align-items: center; padding: 8px 16px; border-radius: 14px; font-size: 13px; color: var(--color-text-secondary); white-space: nowrap; }
+.nav-links a[aria-current=page] { color: var(--color-text-primary); background: color-mix(in srgb, var(--color-background-card) 75%, transparent); box-shadow: 0 1px 5px #00000006; }
 .finance-page { padding-left: 24px; padding-right: 24px; }
 .finance-header { padding: 8px 0 0; }
-.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: hsl(var(--muted-foreground)); }
-.as-of { font-size: 13px; color: hsl(var(--muted-foreground)); line-height: 1.7; }
-.as-of time { color: hsl(var(--foreground)); }
+.eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--color-text-secondary); }
+.as-of { font-size: 13px; color: var(--color-text-secondary); line-height: 1.7; }
+.as-of time { color: var(--color-text-primary); }
 .as-of span { display: block; font-size: 11px; }
-.coverage-notice { border-left: 3px solid hsl(var(--warning)); background: hsl(var(--warning)/.06); border-radius: 0 16px 16px 0; padding: 20px 24px; }
-.coverage-notice strong { font-size: 14px; color: hsl(var(--warning)); }
+.coverage-notice { border-left: 3px solid var(--color-text-warning); background: color-mix(in srgb, var(--color-text-warning) 6%, transparent); border-radius: 0 16px 16px 0; padding: 20px 24px; }
+.coverage-notice strong { font-size: 14px; color: var(--color-text-warning); }
 .coverage-notice p { margin-top: 8px; max-width: 850px; font-size: 14px; line-height: 1.65; }
 .coverage-notice a { display: inline-flex; min-height: 44px; align-items: center; margin-top: 6px; font-size: 13px; font-weight: 500; }
-.quality-notice { border: 1px solid hsl(var(--warning)/.25); border-radius: 18px; padding: 16px 20px; background: hsl(var(--card)/.7); }
-.quality-notice summary { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-height: 32px; cursor: pointer; font-size: 14px; font-weight: 500; }
-.quality-dot { width: 7px; height: 7px; flex-shrink: 0; border-radius: 50%; background: hsl(var(--warning)); }
 /* /finance overview: KPI strip → attention list → analysis pair → holdings tabs. */
 .kpi-strip { display: grid; gap: 12px; grid-template-columns: repeat(4,minmax(0,1fr)); }
 .kpi-primary .num { font-size: clamp(1.75rem,2.6vw,2.25rem); letter-spacing: -.035em; }
 .finance-analysis { display: grid; gap: 24px; grid-template-columns: minmax(0,1.6fr) minmax(0,1fr); align-items: start; }
 .attention-list { display: flex; flex-direction: column; }
-.attention-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid hsl(var(--border)); }
+.attention-item { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid var(--color-border); }
 .attention-item:first-child { padding-top: 0; }
 .attention-item:last-child { padding-bottom: 0; border-bottom: 0; }
-.attention-link { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; margin-top: -12px; font-size: 13px; font-weight: 500; white-space: nowrap; color: hsl(var(--action)); }
-.finance-tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid hsl(var(--border)); }
+.attention-link { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; margin-top: -12px; font-size: 13px; font-weight: 500; white-space: nowrap; color: var(--color-accent); }
+.finance-tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--color-border); }
 .finance-tab.ui-button { border-radius: 10px 10px 0 0; border-width: 0 0 2px; border-bottom-color: transparent; padding-inline: 14px; white-space: nowrap; }
-.finance-tab.ui-button[aria-selected=true] { color: hsl(var(--foreground)); border-bottom-color: hsl(var(--action)); }
-.finance-tab-badge { font-size: 11px; font-weight: 500; padding: 1px 7px; border-radius: 999px; background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
-.finance-tabpanel { margin-top: 16px; padding: 24px; border: 1px solid hsl(var(--border)); border-radius: var(--radius-panel); background: hsl(var(--card)); min-width: 0; }
+.finance-tab.ui-button[aria-selected=true] { color: var(--color-text-primary); border-bottom-color: var(--color-accent); }
+.finance-tabpanel { margin-top: 16px; padding: 24px; border: 1px solid var(--color-border); border-radius: var(--radius-container); background: var(--color-background-card); min-width: 0; }
 .finance-mini-stat { padding: 14px 16px; }
 .finance-mini-stat .num { font-size: 1.25rem; }
 .pnl-row, .rate-row { display: grid; grid-template-columns: minmax(5rem,12rem) minmax(0,1fr) 4.5rem; gap: 12px; align-items: center; }
 .pnl-track { position: relative; height: 10px; }
-.pnl-axis { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: hsl(var(--border)); }
+.pnl-axis { position: absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--color-border); }
 .pnl-bar { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
-.rate-track { display: block; height: 8px; border-radius: 4px; background: hsl(var(--muted)); }
+.rate-track { display: block; height: 8px; border-radius: 4px; background: var(--color-background-muted); }
 .rate-bar { display: block; height: 100%; border-radius: 4px; background: var(--series-1); }
-.table-note summary { max-width: 34rem; }
+.table-note { max-width: 34rem; }
+/* Research heatmap cells are Astryx ToggleButtons; let them grow to two lines and keep the series tint. */
+.research-cell.research-cell { height: auto; justify-content: stretch; white-space: normal; }
 @media (max-width:1023px) { .kpi-strip { grid-template-columns: repeat(2,minmax(0,1fr)); } .finance-analysis { grid-template-columns: minmax(0,1fr); } }
 @media (max-width:520px) { .kpi-strip { grid-template-columns: minmax(0,1fr); } .attention-item { flex-wrap: wrap; gap: 4px 14px; } .attention-item > div { order: 3; flex-basis: 100%; } .attention-link { order: 2; margin-top: -12px; margin-left: auto; } .finance-tabpanel { padding: 16px; } .pnl-row, .rate-row { grid-template-columns: minmax(4.5rem,7.5rem) minmax(0,1fr) 4rem; gap: 8px; } }
-.debt-card { padding: 22px; border: 1px solid hsl(var(--border)); border-radius: 20px; background: hsl(var(--background)/.55); min-width: 0; }
-.debt-label { font-size: 10px; }
-.wallet-card { border-left: 2px solid hsl(var(--border)); padding: 6px 20px; }
+.debt-card, .wallet-card { min-width: 0; }
 .content-surface { min-width: 0; box-shadow: none; }
 .finance-page section { scroll-margin-top: 112px; }
 .finance-page table th { white-space: nowrap; }
 .finance-page table td { line-height: 1.65; }
-.finance-page button:not(.ui-button), .finance-page input:not(.ui-field), .finance-page select { min-height: 40px; }
-.finance-page button:not(.ui-button) { min-height: 44px; }
-.finance-page :is(button,input,select):not(.ui-button):not(.ui-field):not(.design-select-trigger) { border-radius: 10px; }
-:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
-.skip-link { position: fixed; top: -100px; left: 20px; z-index: 50; padding: 14px; border-radius: 12px; background: hsl(var(--card)); }
+.skip-link { position: fixed; top: -100px; left: 20px; z-index: 50; padding: 14px; border-radius: 12px; background: var(--color-background-card); }
 .skip-link:focus { top: 12px; }
-:root[data-material=solid] .glass-surface { background: hsl(var(--card)); border-color: hsl(var(--border)); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
-@media (prefers-reduced-transparency:reduce), (prefers-contrast:more) { .glass-surface { background: hsl(var(--card)); border-color: hsl(var(--border)); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; } }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
 @media (max-width:760px) {
  .dashboard-nav { width: calc(100% - 24px); gap: 8px; padding: 8px 12px; flex-wrap: wrap; border-radius: 20px; }
@@ -175,7 +92,6 @@ body { background-image: none; }
  .finance-header h1 { font-size: 32px; }
  .coverage-notice { padding: 18px; }
  .content-surface { padding: 18px; }
- .debt-card { padding: 18px; }
  .finance-page section { scroll-margin-top: 144px; }
 }
 @media print {

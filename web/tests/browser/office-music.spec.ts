@@ -8,7 +8,7 @@ test("office music: opt-in playback, volume, loop, fullscreen and reload", async
   const volume = page.getByRole("slider", { name: "Music volume", exact: true });
   await expect(page.getByRole("button", { name: "Play music", exact: true })).toBeVisible();
   expect(await audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
-  await expect(volume).toHaveValue("25");
+  await expect(volume).toHaveAttribute("aria-valuenow", "25");
   await page.getByRole("button", { name: "Play music", exact: true }).click();
   await expect(page.getByRole("button", { name: "Pause music", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect.poll(() => audio.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(.1);
@@ -30,7 +30,7 @@ test("office music: opt-in playback, volume, loop, fullscreen and reload", async
   expect(await audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   await page.reload();
   await expect(page.getByRole("button", { name: "Play music", exact: true })).toBeVisible();
-  await expect(volume).toHaveValue("1");
+  await expect(volume).toHaveAttribute("aria-valuenow", "1");
   expect(await audio.evaluate((el: HTMLAudioElement) => el.paused)).toBe(true);
   expect(errors).toEqual([]);
 });

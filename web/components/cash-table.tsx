@@ -4,6 +4,13 @@ import { Pencil, Trash2, Save, X, Plus, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Select } from "@/components/shared/select";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { NumberInput } from "@astryxdesign/core/NumberInput";
+import { DateInput, type DateInputProps } from "@astryxdesign/core/DateInput";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
 import type { Account, Report } from "@/lib/report";
 import { StatusBadge } from "@/components/status-badge";
 import { accountLabel, myr, pct } from "@/lib/utils";
@@ -51,8 +58,22 @@ const BLANK_NEW_DRAFT: NewDraft = {
   rate_reason: "",
 };
 
-const inputClass =
-  "w-full rounded border border-border bg-background px-1.5 py-0.5 text-sm";
+type IsoDate = NonNullable<DateInputProps["value"]>;
+const LIQUIDITY = [{ value: "instant", label: "Instant" }, { value: "t+1", label: "T+1" }, { value: "locked", label: "Locked" }];
+
+/** Drafts stay strings (the API diff and payload are string-based); the Astryx fields read and write through these. */
+function DraftNumber({ label, value, onChange, placeholder, align = "right" }: { label: string; value: string; onChange: (text: string) => void; placeholder?: string; align?: "left" | "right" }) {
+  return <NumberInput label={label} isLabelHidden hasClear size="sm" placeholder={placeholder} step={0.01} value={value === "" ? null : Number(value)} onChange={n => onChange(n == null ? "" : String(n))} controlClassName={align === "right" ? "text-right" : undefined} />;
+}
+
+/** Lock flag, unlock date and deposit cap: shared by the edit and add rows. */
+function LockFields({ name, draft, onChange }: { name: string; draft: Draft; onChange: (patch: Partial<Draft>) => void }) {
+  return <>
+    <CheckboxInput label="locked" size="sm" value={draft.locked} onChange={checked => onChange({ locked: checked })} />
+    {draft.locked && <DateInput label={`${name} locked until`} isLabelHidden size="sm" value={(draft.lock_until || undefined) as IsoDate | undefined} onChange={value => onChange({ lock_until: value ?? "" })} />}
+    <DraftNumber label={`${name} deposit cap`} align="left" placeholder="Cap (blank = none)" value={draft.cap} onChange={cap => onChange({ cap })} />
+  </>;
+}
 
 export function CashTable({ report }: { report: Report }) {
   const { hidden } = usePrivacy();
@@ -172,111 +193,62 @@ export function CashTable({ report }: { report: Report }) {
     <div className="space-y-3">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="text-xs text-muted-foreground">{cash.accounts.length} accounts · read-only until you choose Edit</p>
-      <Button variant={editMode ? "default" : "outline"} size="sm" aria-pressed={editMode} onClick={toggleEditMode}>
-        {editMode ? <><Check size={14} aria-hidden="true" />Done editing</> : <><Pencil size={14} aria-hidden="true" />Edit accounts</>}
-      </Button>
+      <ToggleButton size="sm" isPressed={editMode} onPressedChange={toggleEditMode}
+        icon={editMode ? <Check size={14} aria-hidden="true" /> : <Pencil size={14} aria-hidden="true" />}
+        label={editMode ? "Done editing" : "Edit accounts"} />
     </div>
     <div className="overflow-x-auto" role="region" aria-label="Cash accounts, scroll horizontally for all columns" tabIndex={0}>
-      <table className={`w-full text-sm ${editMode ? "min-w-[46rem]" : "min-w-[38rem]"}`}>
-        <thead>
-          <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-            <th className="pb-2 pr-3 font-medium">Account</th>
-            <th className="pb-2 pr-3 text-right font-medium">Balance</th>
-            <th className="pb-2 pr-3 text-right font-medium">Rate</th>
-            <th className="pb-2 pr-3 font-medium">Type / liquidity</th>
-            <th className="pb-2 pr-3 font-medium">Notes</th>
-            {editMode && <th className="pb-2 font-medium">Actions</th>}
-          </tr>
-        </thead>
-        <tbody>
+      <Table density="compact" className={`finance-table w-full text-sm ${editMode ? "min-w-[46rem]" : "min-w-[38rem]"}`}>
+        <TableHeader>
+          <TableRow isHeaderRow>
+            <TableHeaderCell scope="col">Account</TableHeaderCell>
+            <TableHeaderCell scope="col" className="text-right">Balance</TableHeaderCell>
+            <TableHeaderCell scope="col" className="text-right">Rate</TableHeaderCell>
+            <TableHeaderCell scope="col">Type / liquidity</TableHeaderCell>
+            <TableHeaderCell scope="col">Notes</TableHeaderCell>
+            {editMode && <TableHeaderCell scope="col">Actions</TableHeaderCell>}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {cash.accounts.map((a) => {
             const cap = capByKey.get(a.key);
             const isEditing = editingKey === a.key && draft !== null;
+            const name = accountLabel(a.key);
 
             if (isEditing) {
               return (
-                <tr key={a.key} className="border-b last:border-0 align-top">
-                  <td className="py-2.5 pr-3 font-medium text-foreground">{accountLabel(a.key)}</td>
-                  <td className="py-2.5 pr-3">
-                    <input
-                      type="number"
-                      step="0.01"
-                      className={`${inputClass} text-right`}
-                      value={draft.balance}
-                      onChange={(e) => setDraft({ ...draft, balance: e.target.value })}
-                    />
-                  </td>
-                  <td className="py-2.5 pr-3">
-                    <input
-                      type="number"
-                      step="0.01"
-                      className={`${inputClass} text-right`}
-                      value={draft.rate}
-                      onChange={(e) => setDraft({ ...draft, rate: e.target.value })}
-                    />
-                  </td>
-                  <td className="py-2.5 pr-3 space-y-1.5">
-                    <Select className={inputClass} aria-label="Cash account liquidity" value={draft.liquidity} onValueChange={value => setDraft({ ...draft, liquidity: value })} options={[{ value: "instant", label: "Instant" }, { value: "t+1", label: "T+1" }, { value: "locked", label: "Locked" }]} />
-                    <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                      <input
-                        type="checkbox"
-                        checked={draft.locked}
-                        onChange={(e) => setDraft({ ...draft, locked: e.target.checked })}
-                      />
-                      locked
-                    </label>
-                    {draft.locked && (
-                      <input
-                        type="date"
-                        className={inputClass}
-                        value={draft.lock_until}
-                        onChange={(e) => setDraft({ ...draft, lock_until: e.target.value })}
-                      />
-                    )}
-                    <input
-                      type="number"
-                      step="0.01"
-                      placeholder="Cap (blank = none)"
-                      className={inputClass}
-                      value={draft.cap}
-                      onChange={(e) => setDraft({ ...draft, cap: e.target.value })}
-                    />
-                  </td>
-                  <td className="py-2.5 pr-3">
-                    <input
-                      type="text"
-                      className={inputClass}
-                      value={draft.rate_reason}
-                      onChange={(e) => setDraft({ ...draft, rate_reason: e.target.value })}
-                    />
-                  </td>
-                  <td className="py-2.5">
+                <TableRow key={a.key} className="align-top">
+                  <TableCell className="font-medium text-foreground">{name}</TableCell>
+                  <TableCell><DraftNumber label={`${name} balance`} value={draft.balance} onChange={balance => setDraft({ ...draft, balance })} /></TableCell>
+                  <TableCell><DraftNumber label={`${name} rate`} value={draft.rate} onChange={rate => setDraft({ ...draft, rate })} /></TableCell>
+                  <TableCell>
+                    <div className="space-y-1.5">
+                      <Select aria-label="Cash account liquidity" value={draft.liquidity} onValueChange={value => setDraft({ ...draft, liquidity: value })} options={LIQUIDITY} />
+                      <LockFields name={name} draft={draft} onChange={patch => setDraft({ ...draft, ...patch })} />
+                    </div>
+                  </TableCell>
+                  <TableCell>
+                    <TextInput label={`${name} notes`} isLabelHidden size="sm" value={draft.rate_reason} onChange={rate_reason => setDraft({ ...draft, rate_reason })} />
+                  </TableCell>
+                  <TableCell>
                     <div className="flex flex-col gap-1.5">
-                      <Button variant="default" size="sm"
-                        disabled={saving}
-                        onClick={() => saveEdit(a)}
-                      >
+                      <Button variant="default" size="sm" disabled={saving} onClick={() => saveEdit(a)}>
                         <Save size={14} aria-hidden="true" />{saving ? "Saving…" : "Save"}
                       </Button>
-                      <Button variant="outline" size="sm"
-                        disabled={saving}
-                        onClick={cancelEdit}
-                      >
+                      <Button variant="outline" size="sm" disabled={saving} onClick={cancelEdit}>
                         <X size={14} aria-hidden="true" />Cancel
                       </Button>
-                      {error && (
-                        <p className="max-w-[10rem] text-[11px] text-critical">{error}</p>
-                      )}
+                      {error && <p className="max-w-[10rem] text-[11px] text-critical">{error}</p>}
                     </div>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               );
             }
 
             return (
-              <tr key={a.key} className="border-b last:border-0">
-                <td className="py-2.5 pr-3 font-medium text-foreground">{accountLabel(a.key)}</td>
-                <td className="num whitespace-nowrap py-2.5 pr-3 text-right">
+              <TableRow key={a.key}>
+                <TableCell className="font-medium text-foreground">{name}</TableCell>
+                <TableCell className="num whitespace-nowrap text-right">
                   {a.currency === "USD" ? (
                     <span className="flex flex-col items-end">
                       <span><Private>{`USD ${a.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}</Private></span>
@@ -287,20 +259,20 @@ export function CashTable({ report }: { report: Report }) {
                   ) : (
                     <Money value={a.balance} />
                   )}
-                </td>
-                <td className="num whitespace-nowrap py-2.5 pr-3 text-right">
+                </TableCell>
+                <TableCell className="num whitespace-nowrap text-right">
                   <span className="inline-flex items-center gap-2">
                     {pct(a.rate, 2)}
                     {a.rate_unverified && (
                       <StatusBadge severity="Warning">Unverified</StatusBadge>
                     )}
                   </span>
-                </td>
-                <td className="py-2.5 pr-3 text-xs text-muted-foreground">
+                </TableCell>
+                <TableCell className="text-xs text-muted-foreground">
                   {a.type} · {a.liquidity}
                   {a.lock_until && ` · unlocks ${a.lock_until}`}
-                </td>
-                <td className="py-2.5 pr-3 text-xs text-muted-foreground">
+                </TableCell>
+                <TableCell className="text-xs text-muted-foreground">
                   {cap ? (
                     <span className="flex flex-wrap items-center gap-2">
                       <StatusBadge severity="Warning">
@@ -315,8 +287,8 @@ export function CashTable({ report }: { report: Report }) {
                   ) : (
                     <Note text={a.rate_reason} />
                   )}
-                </td>
-                {editMode && <td className="py-2.5">
+                </TableCell>
+                {editMode && <TableCell>
                   <div className="flex gap-1.5">
                     <Button variant="outline" size="sm"
                       disabled={hidden}
@@ -332,103 +304,44 @@ export function CashTable({ report }: { report: Report }) {
                       <Trash2 size={14} aria-hidden="true" />{deleting && deletingKey === a.key ? "Deleting…" : "Delete"}
                     </Button>
                   </div>
-                </td>}
-              </tr>
+                </TableCell>}
+              </TableRow>
             );
           })}
 
           {adding ? (
-            <tr className="border-b last:border-0 align-top bg-muted/30">
-              <td className="py-2.5 pr-3">
-                <input
-                  type="text"
-                  placeholder="Account key (e.g. gxbank)"
-                  className={inputClass}
-                  value={newDraft.key}
-                  onChange={(e) => setNewDraft({ ...newDraft, key: e.target.value })}
-                />
-              </td>
-              <td className="py-2.5 pr-3">
-                <input
-                  type="number"
-                  step="0.01"
-                  placeholder="Balance"
-                  className={`${inputClass} text-right`}
-                  value={newDraft.balance}
-                  onChange={(e) => setNewDraft({ ...newDraft, balance: e.target.value })}
-                />
-              </td>
-              <td className="py-2.5 pr-3">
-                <input
-                  type="number"
-                  step="0.01"
-                  placeholder="Rate %"
-                  className={`${inputClass} text-right`}
-                  value={newDraft.rate}
-                  onChange={(e) => setNewDraft({ ...newDraft, rate: e.target.value })}
-                />
-              </td>
-              <td className="py-2.5 pr-3 space-y-1.5">
-                <Select className={inputClass} aria-label="New cash account type" value={newDraft.type} onValueChange={value => setNewDraft({ ...newDraft, type: value })} options={[{value:"wallet",label:"Wallet"},{value:"savings",label:"Savings"},{value:"mmf",label:"Money market fund"},{value:"fd",label:"Fixed deposit"}]} />
-                <Select className={inputClass} aria-label="New cash account currency" value={newDraft.currency} onValueChange={value => setNewDraft({ ...newDraft, currency: value })} options={[{value:"MYR",label:"MYR"},{value:"USD",label:"USD"}]} />
-                <Select className={inputClass} aria-label="New cash account liquidity" value={newDraft.liquidity} onValueChange={value => setNewDraft({ ...newDraft, liquidity: value })} options={[{value:"instant",label:"Instant"},{value:"t+1",label:"T+1"},{value:"locked",label:"Locked"}]} />
-                <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
-                  <input
-                    type="checkbox"
-                    checked={newDraft.locked}
-                    onChange={(e) => setNewDraft({ ...newDraft, locked: e.target.checked })}
-                  />
-                  locked
-                </label>
-                {newDraft.locked && (
-                  <input
-                    type="date"
-                    className={inputClass}
-                    value={newDraft.lock_until}
-                    onChange={(e) => setNewDraft({ ...newDraft, lock_until: e.target.value })}
-                  />
-                )}
-                <input
-                  type="number"
-                  step="0.01"
-                  placeholder="Cap (blank = none)"
-                  className={inputClass}
-                  value={newDraft.cap}
-                  onChange={(e) => setNewDraft({ ...newDraft, cap: e.target.value })}
-                />
-              </td>
-              <td className="py-2.5 pr-3">
-                <input
-                  type="text"
-                  placeholder="Notes"
-                  className={inputClass}
-                  value={newDraft.rate_reason}
-                  onChange={(e) => setNewDraft({ ...newDraft, rate_reason: e.target.value })}
-                />
-              </td>
-              <td className="py-2.5">
+            <TableRow className="align-top bg-muted/30">
+              <TableCell>
+                <TextInput label="New account key" isLabelHidden size="sm" placeholder="Account key (e.g. gxbank)" value={newDraft.key} onChange={key => setNewDraft({ ...newDraft, key })} />
+              </TableCell>
+              <TableCell><DraftNumber label="New account balance" placeholder="Balance" value={newDraft.balance} onChange={balance => setNewDraft({ ...newDraft, balance })} /></TableCell>
+              <TableCell><DraftNumber label="New account rate" placeholder="Rate %" value={newDraft.rate} onChange={rate => setNewDraft({ ...newDraft, rate })} /></TableCell>
+              <TableCell>
+                <div className="space-y-1.5">
+                  <Select aria-label="New cash account type" value={newDraft.type} onValueChange={value => setNewDraft({ ...newDraft, type: value })} options={[{value:"wallet",label:"Wallet"},{value:"savings",label:"Savings"},{value:"mmf",label:"Money market fund"},{value:"fd",label:"Fixed deposit"}]} />
+                  <Select aria-label="New cash account currency" value={newDraft.currency} onValueChange={value => setNewDraft({ ...newDraft, currency: value })} options={[{value:"MYR",label:"MYR"},{value:"USD",label:"USD"}]} />
+                  <Select aria-label="New cash account liquidity" value={newDraft.liquidity} onValueChange={value => setNewDraft({ ...newDraft, liquidity: value })} options={LIQUIDITY} />
+                  <LockFields name="New account" draft={newDraft} onChange={patch => setNewDraft({ ...newDraft, ...patch })} />
+                </div>
+              </TableCell>
+              <TableCell>
+                <TextInput label="New account notes" isLabelHidden size="sm" placeholder="Notes" value={newDraft.rate_reason} onChange={rate_reason => setNewDraft({ ...newDraft, rate_reason })} />
+              </TableCell>
+              <TableCell>
                 <div className="flex flex-col gap-1.5">
-                  <Button variant="default" size="sm"
-                    disabled={addingSaving}
-                    onClick={saveAdd}
-                  >
+                  <Button variant="default" size="sm" disabled={addingSaving} onClick={saveAdd}>
                     <Save size={14} aria-hidden="true" />{addingSaving ? "Saving…" : "Add"}
                   </Button>
-                  <Button variant="outline" size="sm"
-                    disabled={addingSaving}
-                    onClick={cancelAdd}
-                  >
+                  <Button variant="outline" size="sm" disabled={addingSaving} onClick={cancelAdd}>
                     <X size={14} aria-hidden="true" />Cancel
                   </Button>
-                  {addError && (
-                    <p className="max-w-[10rem] text-[11px] text-critical">{addError}</p>
-                  )}
+                  {addError && <p className="max-w-[10rem] text-[11px] text-critical">{addError}</p>}
                 </div>
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ) : null}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
 
     </div>
       {editMode && !adding && (
@@ -455,8 +368,7 @@ export function CashTable({ report }: { report: Report }) {
 export function Note({ text }: { text: string }) {
   if (text.length <= 72) return <>{text}</>;
   const cut = text.lastIndexOf(" ", 64);
-  return <details className="table-note">
-    <summary className="cursor-pointer">{text.slice(0, cut > 32 ? cut : 64)}…</summary>
+  return <Collapsible className="table-note" trigger={<span>{text.slice(0, cut > 32 ? cut : 64)}…</span>}>
     <p className="mt-1">{text}</p>
-  </details>;
+  </Collapsible>;
 }

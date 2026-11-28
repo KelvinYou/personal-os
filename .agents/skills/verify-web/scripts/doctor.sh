@@ -16,8 +16,8 @@ else
   echo "[FAIL] port $PORT not owned by our process group (listener: ${listener:-none})"; fail=1
 fi
 
-html="$(curl -sf -m 60 "http://127.0.0.1:$PORT/design-system" || true)"
-if printf '%s' "$html" | grep -q "Personal OS"; then echo "[OK] app shell renders (nav brand present)"; else echo "[FAIL] /design-system did not render the app shell"; fail=1; fi
+html="$(curl -sf -m 60 "http://127.0.0.1:$PORT/flows" || true)"
+if printf '%s' "$html" | grep -q "Personal OS"; then echo "[OK] app shell renders (nav brand present)"; else echo "[FAIL] /flows did not render the app shell"; fail=1; fi
 
 if [ -d "$ROOT/data" ]; then echo "[OK] private data/ present (finance, eval pages use real data)"; else echo "[INFO] data/ absent: finance and agent-signals will show their error states"; fi
 exit $fail

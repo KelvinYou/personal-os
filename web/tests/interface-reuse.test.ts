@@ -34,8 +34,9 @@ test("load failure preserves skip destination, recovery and diagnostic evidence"
   assert.match(html, /<main id="main-content"/);
   assert.match(html, /<h1[^>]*>Skill regressions<\/h1>/);
   assert.match(html, /<h2[^>]*>Skill evidence unavailable<\/h2>/);
-  assert.match(html, /href="\/skill-regressions"[^>]*>Try again/);
-  assert.match(html, /<summary[^>]*>Local diagnostic<\/summary>/);
+  assert.match(html, /href="\/skill-regressions"[^>]*>(?:<span[^>]*>)*Try again/);
+  // Astryx Collapsible: the disclosure trigger is a collapsed <button aria-expanded="false">.
+  assert.match(html, /<button[^>]*aria-expanded="false"[^>]*>(?:<span[^>]*>)*Local diagnostic</);
   assert.match(html, /Synthetic report source unavailable/);
   assert.doesNotMatch(html, /Passed runs|Configuration comparison/);
 });

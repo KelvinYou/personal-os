@@ -10,12 +10,12 @@ const skillsDir = path.resolve(import.meta.dirname, "../../.agents/skills");
 test('every current employee has one neighborhood and retains its seat when filtered or reordered',()=>{
  const actual=fs.readdirSync(skillsDir).filter(id=>fs.existsSync(path.join(skillsDir,id,'SKILL.md')));
  assert.ok(studioSkills.every(id=>actual.includes(id)), 'all named neighborhoods refer to installed skills');
- assert.equal(new Set(studioSkills).size,18);
+ assert.equal(new Set(studioSkills).size,15);
  assert.deepEqual(neighborhoods.find(zone=>zone.id==='coach')?.skills,['coach-planner'],'the approved gym belongs to Coach Planner');
- assert.deepEqual(neighborhoods.map(n=>n.skills.length),[6,8,2,1,1]);
+ assert.deepEqual(neighborhoods.map(n=>n.skills.length),[6,5,2,1,1]);
  for(const skill of studioSkills)assert.equal(skillSeat(skill,0),skillSeat(skill,99));
  assert.equal(skillSeat(undefined,2),2,'temporary participants keep positional seating');
- assert.ok(skillSeat('future-specialist',0)>=18,'new skills use the extension bay');
+ assert.ok(skillSeat('future-specialist',0)>=studioSkills.length,'new skills use the extension bay');
  const expanded=[...studioSkills,'future-specialist','another-specialist'];
  assert.equal(skillSeat('future-specialist',0,expanded),skillSeat('future-specialist',99,[...expanded].reverse()),'future employee seats use the full catalog rather than visible order');
 });

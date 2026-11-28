@@ -22,10 +22,9 @@ booking confirmation to fill a visual component.
 
 ## Shared design guidance and travel composition
 
-Read [the shared interface design guide](../../../../docs/design-system.md)
-for hierarchy, trustworthy information, material, accessibility and reuse.
-It is the owner of those cross-page principles; this reference owns their travel
-application, content semantics and offline HTML build.
+The palette comes from the [Astryx](https://github.com/meta/astryx) neutral theme (generated into `share.css` by
+`scripts/sync_tokens.py`). This reference owns the travel application, content
+semantics and offline HTML build.
 
 The travel default uses the same neutral palette, typography scale, floating
 navigation, appearance menu and card treatment as the local web dashboard,
@@ -181,8 +180,7 @@ These are engineering acceptance targets, not a blanket accessibility certificat
 
 ## Visual acceptance
 
-Use the [shared acceptance check](../../../../docs/design-system.md#short-acceptance-check)
-for the overall interface. For travel HTML, also inspect:
+For travel HTML, inspect:
 
 - The first phone viewport, a long day, lodging, and a warning: trip identity,
   dates and next action remain clear, and sticky navigation does not cover anchors.

@@ -9,6 +9,8 @@ import ReactFlow, {
   type Node,
 } from "reactflow";
 import "reactflow/dist/style.css";
+import { X } from "lucide-react";
+import { IconButton } from "@astryxdesign/core/IconButton";
 import type { FlowEdge, FlowGraph, FlowNode } from "@/lib/flows";
 
 const KIND_LABEL: Record<FlowNode["kind"], string> = {
@@ -26,11 +28,11 @@ const KIND_SHAPE: Record<FlowNode["kind"], string> = {
 };
 
 // Categorical series slots reused from the dashboard's chart palette
-// (globals.css) — stable across light/dark since they're CSS vars.
+// (--series-* in globals.css) — stable across light/dark since they're CSS vars.
 const GROUP_COLORS = ["var(--series-1)", "var(--series-2)", "var(--series-3)", "var(--series-4)"];
 
 function colorForGroup(group: string | null | undefined, groupIndex: Map<string, number>): string {
-  if (!group) return "hsl(var(--muted-foreground))";
+  if (!group) return "var(--color-text-secondary)";
   const idx = groupIndex.get(group) ?? 0;
   return GROUP_COLORS[idx % GROUP_COLORS.length];
 }
@@ -76,9 +78,9 @@ function toEdges(edges: FlowEdge[]): Edge[] {
     target: e.to,
     label: e.kind,
     animated: e.kind === "invokes",
-    style: { stroke: "hsl(var(--border))" },
-    labelStyle: { fill: "hsl(var(--muted-foreground))", fontSize: 10 },
-    labelBgStyle: { fill: "hsl(var(--card))" },
+    style: { stroke: "var(--color-border)" },
+    labelStyle: { fill: "var(--color-text-secondary)", fontSize: 10 },
+    labelBgStyle: { fill: "var(--color-background-card)" },
   }));
 }
 
@@ -109,7 +111,7 @@ export function FlowGraphView({ graph }: { graph: FlowGraph }) {
         <Background />
         <Controls />
         <MiniMap
-          nodeColor={() => "hsl(var(--muted-foreground))"}
+          nodeColor={() => "var(--color-text-secondary)"}
           maskColor="rgba(0,0,0,0.08)"
           pannable
           zoomable
@@ -122,13 +124,13 @@ export function FlowGraphView({ graph }: { graph: FlowGraph }) {
             <span className="font-mono text-[11px] text-muted-foreground">
               {KIND_LABEL[selected.kind]}
             </span>
-            <button
-              type="button"
+            <IconButton
+              label="Close node details"
+              variant="ghost"
+              size="sm"
+              icon={<X size={14} aria-hidden="true" />}
               onClick={() => setSelected(null)}
-              className="text-muted-foreground hover:text-foreground"
-            >
-              ✕
-            </button>
+            />
           </div>
           <div className="mt-1 break-all font-medium text-foreground">{selected.label}</div>
           {selected.group && (

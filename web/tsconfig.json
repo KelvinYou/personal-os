@@ -48,6 +48,7 @@
     ".next-home-interactions/types/**/*.ts",
     ".next-home-realism/types/**/*.ts",
     ".next-home-walk/types/**/*.ts",
+    ".next-local-check/types/**/*.ts",
     ".next-office-character-final/types/**/*.ts",
     ".next-office-character-production/types/**/*.ts",
     ".next-office-character-review/types/**/*.ts",

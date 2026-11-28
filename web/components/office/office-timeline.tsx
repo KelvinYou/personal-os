@@ -6,7 +6,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { History, Pause, Play, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Range } from "@/components/ui/input";
+import { Slider } from "@astryxdesign/core/Slider";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 import type { OfficeSession } from "@/lib/office-contract";
 import { characterProfile } from "@/lib/office-character";
 import { zoneLabels, zoneOrder, type RadarWorker } from "@/lib/office-radar";
@@ -53,15 +54,15 @@ export function OfficeTimeline({ sessions, workers, observedAt, replayAt, onRepl
       <div><p className="office-eyebrow">TODAY</p><h2>{replayAt ? `Replaying ${clock(cursor)}` : "Live"}</h2></div>
       <div className="radar-legend" aria-label="Legend">{zoneOrder.map(zone => <span key={zone} className={`attention-${zone}`}><i />{zoneLabels[zone]}</span>)}</div>
       <div className="radar-timeline-actions">
-        <Button variant="outline" size="sm" disabled={!lanes.length} onClick={() => { if (!playing && !replayAt) onReplay(new Date(start).toISOString()); setPlaying(value => !value); }} aria-pressed={playing}>{playing ? <Pause size={14} /> : <Play size={14} />}{playing ? "Pause" : "Replay day"}</Button>
+        <ToggleButton size="sm" label={playing ? "Pause" : "Replay day"} isDisabled={!lanes.length} isPressed={playing} icon={playing ? <Pause size={14} /> : <Play size={14} />} onPressedChange={() => { if (!playing && !replayAt) onReplay(new Date(start).toISOString()); setPlaying(value => !value); }} />
         <Button variant={replayAt ? "default" : "outline"} size="sm" disabled={!replayAt} onClick={() => { setPlaying(false); onReplay(null); }}><Radio size={14} />Back to live</Button>
       </div>
     </div>
     {lanes.length ? <>
       <div className="radar-lanes">
-        {lanes.map(session => <button type="button" key={session.session_id} className="radar-lane" aria-pressed={selectedId === session.session_id} onClick={() => onSelect(session.session_id)}>
+        {lanes.map(session => <ToggleButton key={session.session_id} className="radar-lane office-rich-button" label={`${session.parent_session_id ? "Subagent" : workerName(session)} timeline`} isPressed={selectedId === session.session_id} onPressedChange={() => onSelect(session.session_id)}><span className="office-row-body">
           <span className="radar-lane-name">{session.parent_session_id ? "↳ Subagent" : workerName(session)}<small>{session.runtime === "claude" ? "Claude" : session.runtime === "codex" ? "Codex" : "Demo"}</small></span>
-          <span className="radar-lane-track" aria-label={`${workerName(session)} timeline`}>
+          <span className="radar-lane-track" aria-hidden="true">
             {session.segments.map((segment, i) => {
               const from = Math.max(start, Date.parse(segment.at)), to = Math.min(end, Date.parse(session.segments[i + 1]?.at ?? observedAt));
               if (to <= start || from >= end || to <= from) return null;
@@ -69,11 +70,11 @@ export function OfficeTimeline({ sessions, workers, observedAt, replayAt, onRepl
             })}
             {replayAt && <b style={{ left: percent(cursor) }} />}
           </span>
-        </button>)}
+        </span></ToggleButton>)}
       </div>
       <div className="radar-scrub">
         <History size={14} aria-hidden="true" />
-        <Range aria-label="Replay time" min={start} max={end} step={60000} value={cursor} onChange={event => { setPlaying(false); const value = Number(event.target.value); onReplay(value >= end - 60000 ? null : new Date(value).toISOString()); }} />
+        <Slider label="Replay time" isLabelHidden min={start} max={end} step={60000} value={cursor} valueDisplay="tooltip" formatValue={clock} onChange={(value: number) => { setPlaying(false); onReplay(value >= end - 60000 ? null : new Date(value).toISOString()); }} />
         <div className="radar-ticks" aria-hidden="true">{ticks.map(tick => <span key={tick}>{clock(tick)}</span>)}</div>
       </div>
     </> : <p className="radar-timeline-empty">No recorded agent activity in this window yet.</p>}

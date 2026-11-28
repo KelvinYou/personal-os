@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-09T09:38:58.839437+00:00",
-  "input_hash": "47e64054dbc5d4edc090f8a3f57c72051961ea89cdae020de833d1b6fce81f28",
+  "generated_at": "2026-11-28T01:02:29.101474+00:00",
+  "input_hash": "0608b94235fec3f900e5aff592c12d660b44bca6b303b11b7cb0226dd1d0ed4f",
   "nodes": [
     {
       "id": "make:setup",
@@ -41,6 +41,14 @@
       "meta": {},
       "group": null,
       "rank": 2
+    },
+    {
+      "id": "make:clean-web",
+      "label": "clean-web",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
     },
     {
       "id": "make:test",
@@ -205,30 +213,6 @@
     {
       "id": "make:check-mermaid",
       "label": "check-mermaid",
-      "kind": "make-target",
-      "meta": {},
-      "group": "docs-check",
-      "rank": 1
-    },
-    {
-      "id": "make:ui-build",
-      "label": "ui-build",
-      "kind": "make-target",
-      "meta": {},
-      "group": "ui",
-      "rank": 0
-    },
-    {
-      "id": "make:ui-check",
-      "label": "ui-check",
-      "kind": "make-target",
-      "meta": {},
-      "group": "ui",
-      "rank": 0
-    },
-    {
-      "id": "make:design-check",
-      "label": "design-check",
       "kind": "make-target",
       "meta": {},
       "group": "docs-check",
@@ -459,6 +443,22 @@
       "rank": 0
     },
     {
+      "id": "make:delivery",
+      "label": "delivery",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 1
+    },
+    {
+      "id": "make:ui-rework",
+      "label": "ui-rework",
+      "kind": "make-target",
+      "meta": {},
+      "group": "ui",
+      "rank": 1
+    },
+    {
       "id": "make:calibration",
       "label": "calibration",
       "kind": "make-target",
@@ -504,14 +504,6 @@
       "kind": "make-target",
       "meta": {},
       "group": "eval",
-      "rank": 1
-    },
-    {
-      "id": "make:quarterly",
-      "label": "quarterly",
-      "kind": "make-target",
-      "meta": {},
-      "group": null,
       "rank": 1
     },
     {
@@ -621,22 +613,6 @@
     {
       "id": "script:deck_lint.py",
       "label": "deck_lint.py",
-      "kind": "script",
-      "group": "docs-check",
-      "meta": {},
-      "rank": 2
-    },
-    {
-      "id": "script:design_rules_check.py",
-      "label": "design_rules_check.py",
-      "kind": "script",
-      "group": "docs-check",
-      "meta": {},
-      "rank": 2
-    },
-    {
-      "id": "script:design_tokens_check.py",
-      "label": "design_tokens_check.py",
       "kind": "script",
       "group": "docs-check",
       "meta": {},
@@ -787,6 +763,14 @@
       "rank": 2
     },
     {
+      "id": "script:ledger_demo.py",
+      "label": "ledger_demo.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 1
+    },
+    {
       "id": "script:lib/__init__.py",
       "label": "lib/__init__.py",
       "kind": "script",
@@ -896,7 +880,7 @@
       "kind": "script",
       "group": null,
       "meta": {},
-      "rank": 0
+      "rank": 1
     },
     {
       "id": "script:lib/flows/graph.py",
@@ -1291,12 +1275,12 @@
       "rank": 1
     },
     {
-      "id": "script:lib/ui_artifact.py",
-      "label": "lib/ui_artifact.py",
+      "id": "script:lib/ui_rework.py",
+      "label": "lib/ui_rework.py",
       "kind": "script",
       "group": null,
       "meta": {},
-      "rank": 1
+      "rank": 0
     },
     {
       "id": "script:lib/wealth/__init__.py",
@@ -1579,20 +1563,12 @@
       "rank": 2
     },
     {
-      "id": "script:ui_build.py",
-      "label": "ui_build.py",
+      "id": "script:ui_rework_report.py",
+      "label": "ui_rework_report.py",
       "kind": "script",
       "group": "ui",
       "meta": {},
-      "rank": 1
-    },
-    {
-      "id": "script:ui_check.py",
-      "label": "ui_check.py",
-      "kind": "script",
-      "group": "ui",
-      "meta": {},
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "script:wealth_check.py",
@@ -1677,6 +1653,13 @@
     {
       "id": "path:/data/user_profile.md",
       "label": "/data/user_profile.md",
+      "kind": "data-path",
+      "meta": {},
+      "rank": 0
+    },
+    {
+      "id": "path:/docs/repo-layout.md",
+      "label": "/docs/repo-layout.md",
       "kind": "data-path",
       "meta": {},
       "rank": 0
@@ -1815,16 +1798,6 @@
     },
     {
       "from": "make:test",
-      "to": "script:design_tokens_check.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:test",
-      "to": "script:design_rules_check.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:test",
       "to": "script:kb_check.py",
       "kind": "invokes"
     },
@@ -1926,26 +1899,6 @@
     {
       "from": "make:check-mermaid",
       "to": "script:check_mermaid.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:ui-build",
-      "to": "script:ui_build.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:ui-check",
-      "to": "script:ui_check.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:design-check",
-      "to": "script:design_tokens_check.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:design-check",
-      "to": "script:design_rules_check.py",
       "kind": "invokes"
     },
     {
@@ -2094,6 +2047,11 @@
       "kind": "invokes"
     },
     {
+      "from": "make:ui-rework",
+      "to": "script:ui_rework_report.py",
+      "kind": "invokes"
+    },
+    {
       "from": "make:calibration",
       "to": "script:calibration.py",
       "kind": "invokes"
@@ -2176,11 +2134,6 @@
     {
       "from": "make:help",
       "to": "make:check-mermaid",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:help",
-      "to": "make:design-check",
       "kind": "invokes"
     },
     {
@@ -2375,7 +2328,7 @@
     },
     {
       "from": "make:help",
-      "to": "make:quarterly",
+      "to": "make:delivery",
       "kind": "invokes"
     },
     {
@@ -2401,6 +2354,11 @@
     {
       "from": "make:help",
       "to": "make:skill-evals",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:help",
+      "to": "make:ui-rework",
       "kind": "invokes"
     },
     {
@@ -2469,13 +2427,13 @@
       "kind": "reads"
     },
     {
-      "from": "script:design_rules_check.py",
+      "from": "script:doctor.py",
       "to": "path:/web/",
       "kind": "reads"
     },
     {
       "from": "script:doctor.py",
-      "to": "path:/web/",
+      "to": "path:/docs/repo-layout.md",
       "kind": "reads"
     },
     {
@@ -2539,6 +2497,16 @@
       "kind": "reads"
     },
     {
+      "from": "script:ledger_demo.py",
+      "to": "path:/data/finance/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:lib/flows/doc_paths.py",
+      "to": "path:/docs/repo-layout.md",
+      "kind": "reads"
+    },
+    {
       "from": "script:lib/flows/hashing.py",
       "to": "path:/scripts/",
       "kind": "reads"
@@ -2555,11 +2523,6 @@
     },
     {
       "from": "script:lib/travel/render.py",
-      "to": "path:/templates/",
-      "kind": "reads"
-    },
-    {
-      "from": "script:lib/ui_artifact.py",
       "to": "path:/templates/",
       "kind": "reads"
     },

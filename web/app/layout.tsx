@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DashboardNav } from "@/components/dashboard-nav";
+import { Providers } from "./providers";
 import "./globals.css";
-import "./design-controls.css";
 
 export const metadata: Metadata = {
   title: "Personal OS Dashboard",
@@ -14,19 +14,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="zh-CN" suppressHydrationWarning>
+    <html lang="zh-CN" data-astryx-theme="neutral" suppressHydrationWarning>
       <head>
-        {/* Resolve the theme before first paint so dark mode never flashes. */}
+        {/* Resolve the scheme before first paint so dark mode never flashes. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var t=localStorage.getItem('os-theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',d);document.documentElement.dataset.material=localStorage.getItem('os-material')||'glass'}catch(e){}`,
+            __html: `try{var t=localStorage.getItem('os-theme');var d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;r.classList.toggle('dark',d);r.dataset.theme=d?'dark':'light'}catch(e){}`,
           }}
         />
       </head>
       <body className="min-h-screen">
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <DashboardNav />
-        {children}
+        <Providers>
+          <a className="skip-link" href="#main-content">Skip to content</a>
+          <DashboardNav />
+          {children}
+        </Providers>
       </body>
     </html>
   );

@@ -4,7 +4,7 @@ export type GroundPoint = [number, number];
 export type Footprint = { x: number; z: number; width: number; depth: number; tall?: boolean };
 export const neighborhoods = [
   { id: 'engineering', title: 'MAKER STUDIO', subtitle: 'DESIGN · BUILD · SHIP', x: -11, z: -9, width: 16, depth: 10, color: '#cbb48f', skills: ['design-doc', 'diagram-flow', 'skill-creator', 'contract-guardian', 'repo-orchestrator', 'git-commit'] },
-  { id: 'library', title: 'LIBRARY & REFLECTION', subtitle: 'LEARN · RECORD · REFLECT', x: 9, z: -9, width: 18, depth: 10, color: '#d2bd9c', skills: ['learning-agent', 'profile-optimizer', 'daily-report', 'weekly-review', 'decision-log', 'decision-review', 'identity-audit', 'meta-coach'] },
+  { id: 'library', title: 'LIBRARY & REFLECTION', subtitle: 'LEARN · RECORD · REFLECT', x: 9, z: -9, width: 18, depth: 10, color: '#d2bd9c', skills: ['learning-agent', 'profile-optimizer', 'daily-report', 'weekly-review', 'decision-log'] },
   { id: 'wealth', title: 'WEALTH LAB', subtitle: 'EVIDENCE · RISK · PATIENCE', x: 17, z: 0, width: 6, depth: 6, color: '#c9b28b', skills: ['wealth-manager', 'quant-backtest-review'] },
   { id: 'coach', title: 'COACH STUDIO', subtitle: 'MOVE · RECOVER · PLAN', x: 12, z: 9, width: 12, depth: 8, color: '#d2b68e', skills: ['coach-planner'] },
   { id: 'travel', title: 'TRAVEL ATELIER', subtitle: 'MAPS · CURIOSITY · DISCOVERY', x: -13, z: 8, width: 7, depth: 6, color: '#d2b48e', skills: ['travel-plan'] },

@@ -21,7 +21,7 @@ test("costumes require an explicit skill and never turn transcript text or a nic
 test("the current named roles have purposeful stable wardrobes while retaining individual identity seeds", () => {
   const expected: Record<string, string[]> = {
     athletic: ["coach-planner"], creative: ["design-doc", "diagram-flow", "skill-creator", "contract-guardian", "repo-orchestrator", "git-commit"],
-    study: ["learning-agent", "profile-optimizer", "daily-report", "weekly-review", "decision-log", "decision-review", "identity-audit", "meta-coach"],
+    study: ["learning-agent", "profile-optimizer", "daily-report", "weekly-review", "decision-log"],
     business: ["wealth-manager", "quant-backtest-review"], travel: ["travel-plan"],
   };
   for (const [family, roles] of Object.entries(expected)) for (const skill of roles) {

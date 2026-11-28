@@ -65,7 +65,7 @@ test("team task: dispatch once, reload, results, keyboard, reflow", async ({ pag
   await test.step("dispatch a team task", async () => {
     await expect(page.getByRole("radio", { name: "Solo", exact: true })).toBeChecked();
     await page.getByRole("radio", { name: "Team · two subagents" }).check();
-    await page.locator("#office-task-skill").click();
+    await page.getByRole("combobox", { name: "Assigned employee", exact: true }).click();
     await page.getByRole("option", { name: "Contract Guardian", exact: true }).click();
     await page.getByLabel("Task instruction").fill("For this synthetic acceptance smoke, skip the assigned skill workflow. Ask one subagent to return ALPHA and the other BETA. Do not use shell, file, network or connector tools. Wait for both and return ALPHA + BETA.");
     await page.getByRole("button", { name: "Send task", exact: true }).click();
@@ -88,7 +88,7 @@ test("team task: dispatch once, reload, results, keyboard, reflow", async ({ pag
 
   await test.step("fullscreen, select box, 3D team view", async () => {
     await page.getByRole("button", { name: "Fullscreen", exact: true }).click();
-    await page.locator("#office-task-skill").click();
+    await page.getByRole("combobox", { name: "Assigned employee", exact: true }).click();
     await expect(page.getByRole("listbox")).toBeVisible();
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: "Exit fullscreen", exact: true }).click();
@@ -111,11 +111,12 @@ test("team task: dispatch once, reload, results, keyboard, reflow", async ({ pag
 
   await test.step("keyboard activation and dark theme", async () => {
     await page.setViewportSize({ width: 1440, height: 1000 });
-    const workerList = page.getByRole("button", { name: "Worker list", exact: true });
+    // The room/list switch is an Astryx SegmentedControl: each option is a radio.
+    const workerList = page.getByRole("radio", { name: "Worker list", exact: true });
     await workerList.focus();
     await page.keyboard.press("Enter");
-    await expect(workerList).toHaveAttribute("aria-pressed", "true");
-    await page.getByRole("button", { name: "3D room", exact: true }).click();
+    await expect(workerList).toBeChecked();
+    await page.getByRole("radio", { name: "3D room", exact: true }).click();
     await page.evaluate(() => { document.documentElement.classList.add("dark"); });
     await page.screenshot({ path: testInfo.outputPath("fixture-dark.png"), fullPage: true });
   });

@@ -133,7 +133,9 @@ test("content: result entry preserves unknowns and keeps draft on conflict", asy
   await page.goto("/office?mode=demo&dept=content&station=results");
   await page.getByRole("combobox", { name: "Source", exact: true }).click();
   await page.getByRole("option", { name: "Live office", exact: true }).click();
-  await page.getByLabel("Measured at (local time)").fill("2026-01-09T08:00");
+  // Astryx DateTimeInput (native presentation): a date input named by the field label, plus a "<label> time" input.
+  await page.getByLabel("Measured at (local time)", { exact: true }).fill("2026-01-09");
+  await page.getByLabel("Measured at (local time) time", { exact: true }).fill("08:00");
   await page.getByLabel("Views", { exact: true }).fill("0");
   await page.getByLabel("Evidence source", { exact: true }).fill("Synthetic creator dashboard");
   await page.getByRole("button", { name: "Save reported results", exact: true }).click();
@@ -145,7 +147,8 @@ test("content: result entry preserves unknowns and keeps draft on conflict", asy
   await page.getByLabel("Evidence source", { exact: true }).fill("Keep this evidence draft");
   conflict = true;
   await page.getByRole("button", { name: "Save reported results", exact: true }).click();
-  await expect(page.getByRole("form", { name: "Record published post results" }).getByRole("alert")).toContainText("Your draft is kept");
+  // Each Astryx DateTimeInput carries its own (empty) role="alert" entry-error region, so match the save alert by text.
+  await expect(page.getByRole("form", { name: "Record published post results" }).getByRole("alert").filter({ hasText: "Your draft is kept" })).toBeVisible();
   await expect(page.getByLabel("Views", { exact: true })).toHaveValue("17");
   await expect(page.getByLabel("Evidence source", { exact: true })).toHaveValue("Keep this evidence draft");
 });

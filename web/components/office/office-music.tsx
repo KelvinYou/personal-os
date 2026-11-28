@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Music2, Pause, Play } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Range } from "@/components/ui/input";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Slider } from "@astryxdesign/core/Slider";
 
 const VOLUME_KEY = "office-music-volume";
 
@@ -42,21 +42,19 @@ export function OfficeMusic() {
     <audio ref={audio} src="/office-audio/carefree.mp3" loop preload="none"
       onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
       onError={() => { setPlaying(false); setPending(false); setError("Music unavailable. Retry or reload the page."); }} />
-    <Button size="sm" aria-label={playing ? "Pause music" : "Play music"}
-      aria-pressed={playing} disabled={pending} onClick={() => void toggle()}
-      title="Carefree · Kevin MacLeod · 96 BPM">
-      {playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}
+    <ToggleButton size="sm" label={playing ? "Pause music" : "Play music"}
+      isPressed={playing} isDisabled={pending} onPressedChange={() => void toggle()}
+      tooltip="Carefree · Kevin MacLeod · 96 BPM"
+      icon={playing ? <Pause size={14} aria-hidden="true" /> : <Play size={14} aria-hidden="true" />}>
       {pending ? "Loading music…" : "BGM"}
-    </Button>
-    <label className="office-music-volume"><Music2 size={14} aria-hidden="true" />
-      <span className="sr-only">Music volume</span>
-      <Range aria-label="Music volume" min={0} max={100} step={1} value={volume}
-        onChange={event => {
-          const value = Number(event.target.value);
+    </ToggleButton>
+    <div className="office-music-volume"><Music2 size={14} aria-hidden="true" />
+      <Slider label="Music volume" isLabelHidden min={0} max={100} step={1} value={volume} width={64} valueDisplay="none"
+        onChange={(value: number) => {
           setVolume(value);
           try { localStorage.setItem(VOLUME_KEY, String(value)); } catch { /* Optional preference. */ }
         }} />
-    </label>
+    </div>
     <small className="office-music-credit">
       <a href="https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400037" target="_blank" rel="noreferrer">Carefree · Kevin MacLeod</a>
       {" · "}<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>

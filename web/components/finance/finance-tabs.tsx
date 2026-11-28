@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@astryxdesign/core/Badge";
 
 export interface FinanceTab { id: string; label: string; icon?: ReactNode; badge?: string; content: ReactNode }
 
@@ -51,7 +52,7 @@ export function FinanceTabs({ tabs, label }: { tabs: FinanceTab[]; label: string
     <div ref={listRef} role="tablist" aria-label={label} className="finance-tablist" onKeyDown={onKey}>
       {tabs.map(tab => <Button key={tab.id} variant="ghost" role="tab" id={`${base}-tab-${tab.id}`} aria-selected={active === tab.id} aria-controls={tab.id}
         tabIndex={active === tab.id ? 0 : -1} className="finance-tab" onClick={() => setActive(tab.id)}>
-        {tab.icon}{tab.label}{tab.badge && <span className="finance-tab-badge num">{tab.badge}</span>}
+        {tab.icon}{tab.label}{tab.badge && <Badge variant="neutral" className="num" label={tab.badge} />}
       </Button>)}
     </div>
     {tabs.map(tab => <div key={tab.id} id={tab.id} role="tabpanel" aria-labelledby={`${base}-tab-${tab.id}`} hidden={active !== tab.id} tabIndex={0} className="finance-tabpanel">

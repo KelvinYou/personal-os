@@ -1,3 +1,4 @@
+import { Collapsible } from "@astryxdesign/core/Collapsible";
 import { ArrowRight } from "lucide-react";
 import type { AttentionItem, Report } from "@/lib/report";
 import { StatusBadge } from "@/components/status-badge";
@@ -16,7 +17,7 @@ export function FinanceAttention({ report, hrefBase = "" }: { report: Report; hr
       <div className="min-w-0 flex-1">
         <p className="font-medium">{attentionTitle(item)}</p>
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
-        {item.observations.length > 0 && <details className="mt-2 text-sm"><summary className="cursor-pointer py-1 text-muted-foreground">Show {item.observations.length} observations</summary><ul className="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed">{item.observations.map((line, i) => <li key={i}>{line}</li>)}</ul></details>}
+        {item.observations.length > 0 && <Collapsible className="mt-2 text-sm" trigger={<span className="text-muted-foreground">Show {item.observations.length} observations</span>}><ul className="mt-2 list-disc space-y-1.5 pl-5 leading-relaxed">{item.observations.map((line, i) => <li key={i}>{line}</li>)}</ul></Collapsible>}
       </div>
       <a href={`${hrefBase}#${item.target}`} className="attention-link">{ACTION[item.target]}<ArrowRight size={15} aria-hidden="true" /></a>
     </li>)}

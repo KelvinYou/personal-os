@@ -4,6 +4,10 @@ import { Pencil, Trash2, Save, X, Plus, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Select } from "@/components/shared/select";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { NumberInput } from "@astryxdesign/core/NumberInput";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
 import type { Position, Report } from "@/lib/report";
 import { StatusBadge } from "@/components/status-badge";
 import { myr, signedPct } from "@/lib/utils";
@@ -41,8 +45,10 @@ const BLANK_NEW_DRAFT: NewDraft = {
   avg_cost: "",
 };
 
-const inputClass =
-  "w-24 rounded border border-border bg-background px-1.5 py-0.5 text-right text-sm";
+/** Drafts stay strings (the API diff and payload are string-based); the Astryx field reads and writes through this. */
+function DraftNumber({ label, value, onChange, placeholder, step }: { label: string; value: string; onChange: (text: string) => void; placeholder?: string; step?: number }) {
+  return <NumberInput label={label} isLabelHidden hasClear size="sm" width="6rem" placeholder={placeholder} step={step} value={value === "" ? null : Number(value)} onChange={n => onChange(n == null ? "" : String(n))} controlClassName="text-right" />;
+}
 
 export function PositionsTable({ report }: { report: Report }) {
   const { hidden } = usePrivacy();
@@ -175,78 +181,66 @@ export function PositionsTable({ report }: { report: Report }) {
     <div className="space-y-3">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <p className="text-xs text-muted-foreground">{stocks.positions.length} holdings · read-only until you choose Edit</p>
-      <Button variant={editMode ? "default" : "outline"} size="sm" aria-pressed={editMode} onClick={toggleEditMode}>
-        {editMode ? <><Check size={14} aria-hidden="true" />Done editing</> : <><Pencil size={14} aria-hidden="true" />Edit holdings</>}
-      </Button>
+      <ToggleButton size="sm" isPressed={editMode} onPressedChange={toggleEditMode}
+        icon={editMode ? <Check size={14} aria-hidden="true" /> : <Pencil size={14} aria-hidden="true" />}
+        label={editMode ? "Done editing" : "Edit holdings"} />
     </div>
     <div className="overflow-x-auto" role="region" aria-label="Investment holdings, scroll horizontally for all columns" tabIndex={0}>
-      <table className="w-full min-w-[46rem] text-sm">
-        <thead>
-          <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-            <th className="pb-2 pr-3 font-medium">Symbol</th>
-            <th className="pb-2 pr-3 text-right font-medium">Shares</th>
-            <th className="pb-2 pr-3 text-right font-medium">Avg cost</th>
-            <th className="pb-2 pr-3 text-right font-medium">Price</th>
-            <th className="pb-2 pr-3 text-right font-medium">Value (MYR)</th>
-            <th className="pb-2 pr-3 text-right font-medium">P&amp;L</th>
-            <th className="pb-2 pr-3 font-medium">Price source</th>
-            {editMode && <th className="pb-2 font-medium">Actions</th>}
-          </tr>
-        </thead>
-        <tbody>
+      <Table density="compact" verticalAlign="top" className="finance-table w-full min-w-[46rem] text-sm">
+        <TableHeader>
+          <TableRow isHeaderRow>
+            <TableHeaderCell scope="col">Symbol</TableHeaderCell>
+            <TableHeaderCell scope="col" className="text-right">Shares</TableHeaderCell>
+            <TableHeaderCell scope="col" className="text-right">Avg cost</TableHeaderCell>
+            <TableHeaderCell scope="col" className="text-right">Price</TableHeaderCell>
+            <TableHeaderCell scope="col" className="text-right">Value (MYR)</TableHeaderCell>
+            <TableHeaderCell scope="col" className="text-right">P&amp;L</TableHeaderCell>
+            <TableHeaderCell scope="col">Price source</TableHeaderCell>
+            {editMode && <TableHeaderCell scope="col">Actions</TableHeaderCell>}
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {stocks.positions.map((p) => {
             const staleDays = staleBySymbol.get(p.symbol);
             const isEditing = editingSymbol === p.symbol && draft !== null;
 
             return (
-              <tr key={p.symbol} className="border-b last:border-0 align-top">
-                <td className="py-2.5 pr-3">
+              <TableRow key={p.symbol}>
+                <TableCell>
                   <span className="font-medium text-foreground">{p.symbol}</span>
                   <span className="ml-2 text-[11px] text-muted-foreground">
                     {p.market}
                   </span>
-                </td>
-                <td className="num whitespace-nowrap py-2.5 pr-3 text-right text-muted-foreground">
+                </TableCell>
+                <TableCell className="num whitespace-nowrap text-right text-muted-foreground">
                   {isEditing ? (
-                    <input
-                      type="number"
-                      step="any"
-                      className={inputClass}
-                      value={draft.shares}
-                      onChange={(e) => setDraft({ ...draft, shares: e.target.value })}
-                    />
+                    <DraftNumber label={`${p.symbol} shares`} value={draft.shares} onChange={shares => setDraft({ ...draft, shares })} />
                   ) : (
                     <Private>{p.shares.toLocaleString()}</Private>
                   )}
-                </td>
-                <td className="num whitespace-nowrap py-2.5 pr-3 text-right text-muted-foreground">
+                </TableCell>
+                <TableCell className="num whitespace-nowrap text-right text-muted-foreground">
                   {isEditing ? (
-                    <input
-                      type="number"
-                      step="0.01"
-                      className={inputClass}
-                      value={draft.avg_cost}
-                      onChange={(e) => setDraft({ ...draft, avg_cost: e.target.value })}
-                    />
+                    <DraftNumber label={`${p.symbol} average cost`} step={0.01} value={draft.avg_cost} onChange={avg_cost => setDraft({ ...draft, avg_cost })} />
                   ) : (
                     `${p.avg_cost.toFixed(2)} ${p.currency}`
                   )}
-                </td>
-                <td className="num whitespace-nowrap py-2.5 pr-3 text-right">
+                </TableCell>
+                <TableCell className="num whitespace-nowrap text-right">
                   {p.price === null ? (
                     <span className="text-muted-foreground">—</span>
                   ) : (
                     `${p.price.toFixed(2)} ${p.currency}`
                   )}
-                </td>
-                <td className="num whitespace-nowrap py-2.5 pr-3 text-right">
+                </TableCell>
+                <TableCell className="num whitespace-nowrap text-right">
                   {p.market_value_myr === null ? (
                     <span className="text-muted-foreground">Not counted</span>
                   ) : (
                     <Money value={p.market_value_myr} />
                   )}
-                </td>
-                <td className="num whitespace-nowrap py-2.5 pr-3 text-right">
+                </TableCell>
+                <TableCell className="num whitespace-nowrap text-right">
                   {p.pnl_pct === null || p.pnl_myr === null ? (
                     <span className="text-muted-foreground">—</span>
                   ) : (
@@ -258,8 +252,8 @@ export function PositionsTable({ report }: { report: Report }) {
                       </span>
                     </span>
                   )}
-                </td>
-                <td className="py-2.5 pr-3">
+                </TableCell>
+                <TableCell>
                   {p.price_source === "none" ? (
                     <StatusBadge severity="Warning">No price</StatusBadge>
                   ) : (
@@ -274,8 +268,8 @@ export function PositionsTable({ report }: { report: Report }) {
                       )}
                     </span>
                   )}
-                </td>
-                {editMode && <td className="py-2.5">
+                </TableCell>
+                {editMode && <TableCell>
                   {isEditing ? (
                     <div className="flex flex-col gap-1.5">
                       <Button variant="default" size="sm"
@@ -311,60 +305,32 @@ export function PositionsTable({ report }: { report: Report }) {
                       </Button>
                     </div>
                   )}
-                </td>}
-              </tr>
+                </TableCell>}
+              </TableRow>
             );
           })}
 
           {adding ? (
-            <tr className="border-b last:border-0 align-top bg-muted/30">
-              <td className="py-2.5 pr-3">
+            <TableRow className="bg-muted/30">
+              <TableCell>
                 <div className="flex flex-col gap-1.5">
-                  <Select className={inputClass} aria-label="New position market" value={newDraft.market} onValueChange={value => setNewDraft({ ...newDraft, market: value as "US" | "MY" })} options={[{ value: "US", label: "US" }, { value: "MY", label: "MY" }]} />
-                  <input
-                    type="text"
-                    placeholder="symbol"
-                    className={inputClass}
-                    style={{ textAlign: "left" }}
-                    value={newDraft.symbol}
-                    onChange={(e) => setNewDraft({ ...newDraft, symbol: e.target.value })}
-                  />
+                  <Select aria-label="New position market" value={newDraft.market} onValueChange={value => setNewDraft({ ...newDraft, market: value as "US" | "MY" })} options={[{ value: "US", label: "US" }, { value: "MY", label: "MY" }]} />
+                  <TextInput label="New position symbol" isLabelHidden size="sm" width="6rem" placeholder="symbol" value={newDraft.symbol} onChange={symbol => setNewDraft({ ...newDraft, symbol })} />
                   {newDraft.market === "MY" && (
-                    <input
-                      type="text"
-                      placeholder="Code (e.g. 1234)"
-                      className={inputClass}
-                      style={{ textAlign: "left" }}
-                      value={newDraft.code}
-                      onChange={(e) => setNewDraft({ ...newDraft, code: e.target.value })}
-                    />
+                    <TextInput label="New position Bursa code" isLabelHidden size="sm" width="6rem" placeholder="Code (e.g. 1234)" value={newDraft.code} onChange={code => setNewDraft({ ...newDraft, code })} />
                   )}
                 </div>
-              </td>
-              <td className="py-2.5 pr-3">
-                <input
-                  type="number"
-                  step="any"
-                  placeholder="Shares"
-                  className={inputClass}
-                  value={newDraft.shares}
-                  onChange={(e) => setNewDraft({ ...newDraft, shares: e.target.value })}
-                />
-              </td>
-              <td className="py-2.5 pr-3">
-                <input
-                  type="number"
-                  step="0.01"
-                  placeholder="Avg cost"
-                  className={inputClass}
-                  value={newDraft.avg_cost}
-                  onChange={(e) => setNewDraft({ ...newDraft, avg_cost: e.target.value })}
-                />
-              </td>
-              <td className="py-2.5 pr-3 text-xs text-muted-foreground" colSpan={4}>
+              </TableCell>
+              <TableCell>
+                <DraftNumber label="New position shares" placeholder="Shares" value={newDraft.shares} onChange={shares => setNewDraft({ ...newDraft, shares })} />
+              </TableCell>
+              <TableCell>
+                <DraftNumber label="New position average cost" placeholder="Avg cost" step={0.01} value={newDraft.avg_cost} onChange={avg_cost => setNewDraft({ ...newDraft, avg_cost })} />
+              </TableCell>
+              <TableCell className="text-xs text-muted-foreground" colSpan={4}>
                 Price, value and P&amp;L appear after the next pipeline pricing run
-              </td>
-              <td className="py-2.5">
+              </TableCell>
+              <TableCell>
                 <div className="flex flex-col gap-1.5">
                   <Button variant="default" size="sm"
                     disabled={addingSaving}
@@ -382,11 +348,11 @@ export function PositionsTable({ report }: { report: Report }) {
                     <p className="max-w-[10rem] text-[11px] text-critical">{addError}</p>
                   )}
                 </div>
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ) : null}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
 
       {editMode && !adding && (

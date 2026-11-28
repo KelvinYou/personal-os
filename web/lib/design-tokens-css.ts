@@ -1,46 +1,37 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
+import { createRequire } from "node:module";
 
 /**
- * Standalone pages (the home 3D viewer iframe) cannot load globals.css, so they used to carry a
- * private palette. This derives colour custom properties (`--ds-<token>`, full colour values using
- * light-dark()) from the real token blocks so those pages follow the design system.
+ * Standalone pages (the home 3D viewer iframe) cannot load the app stylesheet. This copies the
+ * resolved Astryx neutral-theme colours (`light-dark(...)` literals) into `--ds-<name>` custom
+ * properties so those pages follow the same theme.
  */
-const files = ["app/globals.css", "app/design-controls.css"].map(name => path.resolve(process.cwd(), name));
-const triple = /^[\d.]+\s+[\d.]+%\s+[\d.]+%$/;
+const ALIASES: Record<string, string> = {
+  background: "--color-background-body",
+  card: "--color-background-card",
+  muted: "--color-background-muted",
+  foreground: "--color-text-primary",
+  "muted-foreground": "--color-text-secondary",
+  border: "--color-border",
+  ring: "--color-accent",
+};
+const literal = /^(?:#[0-9a-f]{3,8}|light-dark\(\s*#[0-9a-f]{3,8}\s*,\s*#[0-9a-f]{3,8}\s*\))$/i;
 
-function block(css: string, selector: RegExp): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const match of css.matchAll(new RegExp(`(?:^|[\\s}])${selector.source}\\s*\\{([^}]*)\\}`, "g"))) {
-    const body = match[1].replace(/\/\*[\s\S]*?\*\//g, "");
-    for (const [, name, value] of body.matchAll(/--([\w-]+):\s*([^;]+);/g)) out[name] = value.trim();
+/** Pure: build the `:root` rule from Astryx theme CSS (exported for tests). First literal wins. */
+export function tokenRule(themeCss: string): string {
+  const found: Record<string, string> = {};
+  for (const [, name, value] of themeCss.matchAll(/(--color-[\w-]+):\s*([^;]+);/g)) {
+    const v = value.trim();
+    if (!(name in found) && literal.test(v)) found[name] = v.replace(/\s+/g, "");
   }
-  return out;
-}
-
-const colour = (value: string) => (triple.test(value) ? `hsl(${value})` : /^#[0-9a-f]{3,8}$/i.test(value) ? value : null);
-
-/** Pure: build the `:root` rule from token CSS (exported for tests). */
-export function tokenRule(sources: string[]): string {
-  const light: Record<string, string> = {};
-  const dark: Record<string, string> = {};
-  for (const css of sources) {
-    Object.assign(light, block(css, /:root/));
-    Object.assign(dark, block(css, /\.dark/));
-  }
-  const decls: string[] = [];
-  for (const [name, value] of Object.entries(light)) {
-    const l = colour(value);
-    if (!l) continue;
-    const d = colour(dark[name] ?? value) ?? l;
-    decls.push(`--ds-${name}:${l === d ? l : `light-dark(${l},${d})`}`);
-  }
+  const decls = Object.entries(ALIASES).flatMap(([alias, token]) => (found[token] ? [`--ds-${alias}:${found[token]}`] : []));
   return decls.length ? `:root{${decls.join(";")}}` : "";
 }
 
 export async function designTokenRule(): Promise<string> {
   try {
-    return tokenRule(await Promise.all(files.map(file => readFile(file, "utf8"))));
+    const file = createRequire(`${process.cwd()}/package.json`).resolve("@astryxdesign/theme-neutral/theme.css");
+    return tokenRule(await readFile(file, "utf8"));
   } catch {
     return "";
   }

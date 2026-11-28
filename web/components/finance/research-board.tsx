@@ -6,7 +6,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { BookOpenCheck, Grid3x3, LineChart as LineIcon, ListChecks, Send, Table2, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input, Textarea } from "@/components/ui/input";
+import { NumberInput } from "@astryxdesign/core/NumberInput";
+import { TextArea } from "@astryxdesign/core/TextArea";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
 import { DataState } from "@/components/shared/data-state";
 import { LineChart } from "@/components/shared/line-chart";
 import { Private, usePrivacy } from "@/components/shared/privacy";
@@ -127,7 +130,7 @@ function Proposal({ view, demo, post, onReviewed }: { view: ProposalView; demo: 
     </div>
 
     <SectionCard icon={LineIcon} title={`Net worth, year 0 to ${horizon}`} description="If each path were cashed out at that year end: the home after loan, agent, legal and RPGT, plus any ETF; the renter's ETF. Both spend the same on housing each month; the cheaper side invests the difference."
-      action={<Button variant="outline" aria-pressed={real} onClick={() => setReal(v => !v)}>{real ? "Showing today's ringgit" : "Showing nominal ringgit"}</Button>}>
+      action={<ToggleButton label={real ? "Showing today's ringgit" : "Showing nominal ringgit"} isPressed={real} onPressedChange={setReal} />}>
       <NetWorthChart rows={scenario.rows} real={real} />
     </SectionCard>
 
@@ -157,8 +160,7 @@ function Proposal({ view, demo, post, onReviewed }: { view: ProposalView; demo: 
         {editableInputs.map(field => {
           const saved = proposal.inputs[field.key];
           const shown = field.unit === "%" ? +(((edits[field.key] ?? saved) * 100).toFixed(3)) : edits[field.key] ?? saved;
-          return <label key={field.key} className="grid gap-1 text-sm"><span>{field.label} <span className="text-muted-foreground">· {field.unit}</span></span>
-            <Input type="number" inputMode="decimal" step={field.step} min={0} value={shown} onChange={event => { const n = Number(event.target.value); if (Number.isFinite(n) && event.target.value !== "") edit(field.key, field.unit === "%" ? n / 100 : n); }} /></label>;
+          return <NumberInput key={field.key} label={`${field.label} · ${field.unit}`} step={field.step} min={0} value={shown} onChange={n => { if (Number.isFinite(n)) edit(field.key, field.unit === "%" ? n / 100 : n); }} />;
         })}
       </div>}
       {whatifError && <p className="mt-3 text-sm text-critical" role="alert">{whatifError}</p>}
@@ -166,8 +168,8 @@ function Proposal({ view, demo, post, onReviewed }: { view: ProposalView; demo: 
 
     <SectionCard title="Inputs and sources" description="Every input the Finance manager used, with the reason. Market rules come from the public research config.">
       <div role="region" aria-label="Proposal inputs" className="overflow-x-auto">
-        <table className="w-full text-left text-sm"><thead><tr><th className="py-2 pr-4">Input</th><th className="pr-4">Value</th><th>Why</th></tr></thead>
-          <tbody>{Object.entries(proposal.inputs).map(([key, value]) => <tr key={key} className="border-t align-top"><td className="py-2 pr-4">{key.replaceAll("_", " ")}</td><td className="num pr-4">{formatInput(key, value)}</td><td className="text-muted-foreground">{proposal.input_notes[key] ?? "—"}</td></tr>)}</tbody></table>
+        <Table density="compact" verticalAlign="top" className="w-full text-left text-sm"><TableHeader><TableRow isHeaderRow><TableHeaderCell scope="col">Input</TableHeaderCell><TableHeaderCell scope="col">Value</TableHeaderCell><TableHeaderCell scope="col">Why</TableHeaderCell></TableRow></TableHeader>
+          <TableBody>{Object.entries(proposal.inputs).map(([key, value]) => <TableRow key={key}><TableCell>{key.replaceAll("_", " ")}</TableCell><TableCell className="num">{formatInput(key, value)}</TableCell><TableCell className="text-muted-foreground">{proposal.input_notes[key] ?? "—"}</TableCell></TableRow>)}</TableBody></Table>
       </div>
     </SectionCard>
   </div>;
@@ -202,25 +204,26 @@ function ScenarioGrid({ result, selected, onSelect }: { result: RentVsBuyResult;
   const scale = useMemo(() => Math.max(...result.scenarios.map(s => Math.abs(s.final_gap)), 1), [result]);
   const etfs = result.etf_return_levels, growths = result.property_growth_levels;
   return <div role="region" aria-label="Scenario grid" className="overflow-x-auto">
-    <table className="research-grid w-full text-sm">
-      <thead><tr><th className="text-left">KL prices / ETF</th>{etfs.map(e => <th key={e} className="num">{pctOf(e)}</th>)}</tr></thead>
-      <tbody>{growths.map((g, gi) => <tr key={g}><th className="num text-left">{pctOf(g)} / yr</th>{etfs.map((e, ei) => {
+    <Table dividers="none" className="research-grid w-full text-sm">
+      <TableHeader><TableRow isHeaderRow><TableHeaderCell scope="col" className="text-left">KL prices / ETF</TableHeaderCell>{etfs.map(e => <TableHeaderCell key={e} scope="col" className="num">{pctOf(e)}</TableHeaderCell>)}</TableRow></TableHeader>
+      <TableBody>{growths.map((g, gi) => <TableRow key={g}><TableHeaderCell scope="row" className="num text-left">{pctOf(g)} / yr</TableHeaderCell>{etfs.map((e, ei) => {
         const i = gi * etfs.length + ei, s = result.scenarios[i], weight = Math.round(15 + 55 * Math.abs(s.final_gap) / scale);
-        return <td key={e}><button type="button" aria-pressed={selected === i} className="research-cell" data-side={s.final_gap >= 0 ? "buy" : "rent"} style={{ ["--weight" as string]: `${weight}%` }} onClick={() => onSelect(i)}
-          aria-label={`KL prices ${pctOf(g)}, ETF ${pctOf(e)}: ${leader(s.final_gap)}`}>
-          <span className="font-medium">{leader(s.final_gap)}</span><span className="num"><Amount value={Math.abs(s.final_gap)} /></span>
-        </button></td>;
-      })}</tr>)}</tbody>
-    </table>
+        // Heatmap cell: page CSS (.research-cell) overrides the toggle's ghost fill with the weighted series tint.
+        return <TableCell key={e}><ToggleButton isPressed={selected === i} className="research-cell" data-side={s.final_gap >= 0 ? "buy" : "rent"} style={{ ["--weight" as string]: `${weight}%` }} onPressedChange={() => onSelect(i)}
+          label={`KL prices ${pctOf(g)}, ETF ${pctOf(e)}: ${leader(s.final_gap)}`}>
+          <span className="grid gap-0.5 text-start"><span className="font-medium">{leader(s.final_gap)}</span><span className="num"><Amount value={Math.abs(s.final_gap)} /></span></span>
+        </ToggleButton></TableCell>;
+      })}</TableRow>)}</TableBody>
+    </Table>
   </div>;
 }
 
 function YearTable({ rows }: { rows: YearRow[] }) {
   return <div role="region" aria-label="Year-by-year projection" className="overflow-x-auto" tabIndex={0}>
-    <table className="research-table w-full text-right text-sm">
-      <thead><tr><th className="text-left">Year</th><th>Property value</th><th>Loan left</th><th>Home equity after sale</th><th>Buyer's ETF</th><th>Buy net worth</th><th>Rent net worth</th><th>Buy − rent</th><th>Own / month</th><th>Rent / month</th></tr></thead>
-      <tbody>{rows.map(r => <tr key={r.year} className="border-t"><td className="num text-left">{r.year}</td><td className="num"><Amount value={r.property_value} /></td><td className="num"><Amount value={r.loan_balance} /></td><td className="num"><Amount value={r.home_equity} signed /></td><td className="num"><Amount value={r.buyer_portfolio} /></td><td className="num"><Amount value={r.buy_net_worth} signed /></td><td className="num"><Amount value={r.rent_net_worth} /></td><td className="num">{r.gap >= 0 ? "Buy " : "Rent "}<Amount value={Math.abs(r.gap)} /></td><td className="num">{r.year ? <Amount value={r.owner_monthly_cost} /> : "—"}</td><td className="num">{r.year ? <Amount value={r.rent_monthly} /> : "—"}</td></tr>)}</tbody>
-    </table>
+    <Table density="compact" className="research-table w-full text-right text-sm">
+      <TableHeader><TableRow isHeaderRow>{["Year", "Property value", "Loan left", "Home equity after sale", "Buyer's ETF", "Buy net worth", "Rent net worth", "Buy − rent", "Own / month", "Rent / month"].map((h, i) => <TableHeaderCell key={h} scope="col" className={i ? "text-right" : "text-left"}>{h}</TableHeaderCell>)}</TableRow></TableHeader>
+      <TableBody>{rows.map(r => <TableRow key={r.year}><TableCell className="num text-left">{r.year}</TableCell><TableCell className="num text-right"><Amount value={r.property_value} /></TableCell><TableCell className="num text-right"><Amount value={r.loan_balance} /></TableCell><TableCell className="num text-right"><Amount value={r.home_equity} signed /></TableCell><TableCell className="num text-right"><Amount value={r.buyer_portfolio} /></TableCell><TableCell className="num text-right"><Amount value={r.buy_net_worth} signed /></TableCell><TableCell className="num text-right"><Amount value={r.rent_net_worth} /></TableCell><TableCell className="num text-right">{r.gap >= 0 ? "Buy " : "Rent "}<Amount value={Math.abs(r.gap)} /></TableCell><TableCell className="num text-right">{r.year ? <Amount value={r.owner_monthly_cost} /> : "—"}</TableCell><TableCell className="num text-right">{r.year ? <Amount value={r.rent_monthly} /> : "—"}</TableCell></TableRow>)}</TableBody>
+    </Table>
   </div>;
 }
 
@@ -240,8 +243,8 @@ function PublicPost({ view, demo, post }: { view: ProposalView; demo: boolean; p
     {!brief ? <p className="text-sm text-muted-foreground">No public post brief yet. Ask the Finance manager to add one to this proposal.</p> : <div className="grid gap-4">
       <p className="text-sm leading-6"><span className="font-medium">Reader moment: </span>{brief.reader_moment}</p>
       <div role="region" aria-label="Public scenario changes" className="overflow-x-auto">
-        <table className="w-full text-left text-sm"><thead><tr><th className="py-2 pr-4">Changed from your records</th><th>Public value and reason</th></tr></thead>
-          <tbody>{brief.owner_derived.map(key => <tr key={key} className="border-t align-top"><td className="py-2 pr-4">{key.replaceAll("_", " ")}</td><td><span className="num">{formatInput(key, brief.public_inputs[key as keyof typeof brief.public_inputs])}</span> · <span className="text-muted-foreground">{brief.public_notes[key]}</span></td></tr>)}</tbody></table>
+        <Table density="compact" verticalAlign="top" className="w-full text-left text-sm"><TableHeader><TableRow isHeaderRow><TableHeaderCell scope="col">Changed from your records</TableHeaderCell><TableHeaderCell scope="col">Public value and reason</TableHeaderCell></TableRow></TableHeader>
+          <TableBody>{brief.owner_derived.map(key => <TableRow key={key}><TableCell>{key.replaceAll("_", " ")}</TableCell><TableCell><span className="num">{formatInput(key, brief.public_inputs[key as keyof typeof brief.public_inputs])}</span> · <span className="text-muted-foreground">{brief.public_notes[key]}</span></TableCell></TableRow>)}</TableBody></Table>
       </div>
       {filed ? <p className="text-sm" role="status">Filed as <span className="font-medium">{filed}</span>. Approve it in <Link href="/office?dept=content&station=research" className="underline">Content Lab → Ideas</Link> to start production.</p>
         : <div className="flex flex-wrap items-center gap-3">
@@ -268,7 +271,7 @@ function ReviewForm({ view, demo, post, onReviewed }: { view: ProposalView; demo
   return <div className="research-review mt-6 grid gap-3 border-t pt-4">
     <h4 className="text-sm font-semibold">Your review</h4>
     {last && <p className="text-sm text-muted-foreground">Last: {statusLabel[last.decision]} on {last.reviewed_at.slice(0, 10)}{last.note ? ` — “${last.note}”` : ""}</p>}
-    <Textarea aria-label="Note to the Finance manager" placeholder="Note to the Finance manager (required when asking for a revision)" value={note} maxLength={1500} onChange={event => setNote(event.target.value)} disabled={demo || busy} />
+    <TextArea label="Note to the Finance manager" isLabelHidden placeholder="Note to the Finance manager (required when asking for a revision)" value={note} htmlMaxLength={1500} onChange={setNote} isDisabled={demo || busy} />
     <div className="flex flex-wrap gap-2">
       <Button onClick={() => void decide("accepted")} disabled={demo || busy}>Accept</Button>
       <Button variant="outline" onClick={() => void decide("revise")} disabled={demo || busy}>Ask for revision</Button>

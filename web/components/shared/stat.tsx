@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-// Copied from repos/ai-stock-analysis/web/components/shared/ — see section-card.tsx.
+import { Card } from "@astryxdesign/core/Card";
 import { cn } from "@/lib/utils";
 
 export function Stat({
@@ -18,12 +18,7 @@ export function Stat({
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "finance-stat min-w-0 [overflow-wrap:anywhere] flex flex-col gap-2 rounded-[var(--radius-panel)] border bg-card p-5",
-        className,
-      )}
-    >
+    <Card className={cn("finance-stat min-w-0 [overflow-wrap:anywhere] flex flex-col gap-2", className)}>
       <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">{Icon && <Icon size={16} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />}{label}</div>
       <div
         className={cn(
@@ -38,6 +33,6 @@ export function Stat({
       {hint && (
         <div className="text-xs leading-relaxed text-muted-foreground">{hint}</div>
       )}
-    </div>
+    </Card>
   );
 }

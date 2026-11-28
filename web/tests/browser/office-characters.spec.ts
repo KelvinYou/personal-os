@@ -22,11 +22,13 @@ test("characters: cast preview, angles, poses, responsive and keyboard", async (
   fs.writeFileSync(testInfo.outputPath("01-cast-page.png"), await page.screenshot({ fullPage: true }));
   await stageShot(page, testInfo, "01-lineup.png");
 
+  const choice = page.getByRole("combobox", { name: "Character", exact: true });
   const select = async (name: string) => {
-    await page.locator("#character-choice").click();
+    await choice.click();
     await page.getByRole("option", { name, exact: true }).click();
   };
-  const btn = (name: string) => page.getByRole("button", { name, exact: true });
+  // Pose and angle are Astryx SegmentedControls: each option is a radio.
+  const btn = (name: string) => page.getByRole("radio", { name, exact: true });
 
   await select("Coach Planner");
   await page.locator(".office-character-captions").getByText("Mini Characters · active", { exact: true }).waitFor();
@@ -52,13 +54,12 @@ test("characters: cast preview, angles, poses, responsive and keyboard", async (
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
   }
 
-  await page.locator("#character-choice").focus();
+  await choice.focus();
   await page.keyboard.press("Enter");
   await page.getByRole("listbox").waitFor();
   await page.keyboard.press("Escape");
   await page.getByRole("listbox").waitFor({ state: "hidden" });
-  await page.waitForFunction(() => document.getElementById("character-choice") === document.activeElement);
-  expect(await page.locator("#character-choice").evaluate((el) => el === document.activeElement)).toBe(true);
+  await expect(choice).toBeFocused();
 
   expect(runtime).toEqual([]);
   expect(errors).toEqual([]);

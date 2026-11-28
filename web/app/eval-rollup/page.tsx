@@ -3,6 +3,7 @@ import { DataState } from "@/components/shared/data-state";
 import { SectionCard } from "@/components/shared/section-card";
 import { Stat } from "@/components/shared/stat";
 import { StatusBadge } from "@/components/status-badge";
+import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from "@astryxdesign/core/Table";
 import { loadCorrectionRecurrence, loadEvalRollupHistory } from "@/lib/eval-rollup";
 import { pct } from "@/lib/utils";
 
@@ -67,51 +68,51 @@ export default async function Page() {
           title="月度明细"
           description={`超过 ${latest?.bug_share_threshold_pct ?? 50}% 标 Warning —— 不是"这次做得差"，是"AGENTS.md 该改了"`}
         >
-          <div className="overflow-x-auto" role="region" aria-label="月度 signal 明细" tabIndex={0}>
-            <table className="w-full min-w-[30rem] text-sm [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap">
-              <thead>
-                <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-                  <th className="pb-2 pr-3 font-medium">月份</th>
-                  <th className="pb-2 pr-3 text-right font-medium">Sessions</th>
-                  <th className="pb-2 pr-3 font-medium">Signal</th>
-                  <th className="pb-2 text-right font-medium">占比</th>
-                </tr>
-              </thead>
-              <tbody>
+          <div role="region" aria-label="月度 signal 明细" tabIndex={0}>
+            <Table>
+              <TableHeader>
+                <TableRow isHeaderRow>
+                  <TableHeaderCell scope="col">月份</TableHeaderCell>
+                  <TableHeaderCell scope="col" className="text-right">Sessions</TableHeaderCell>
+                  <TableHeaderCell scope="col">Signal</TableHeaderCell>
+                  <TableHeaderCell scope="col" className="text-right">占比</TableHeaderCell>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {[...history].reverse().flatMap((r) => {
                   const rows = Object.entries(r.signals).sort(
                     (a, b) => b[1].share_pct - a[1].share_pct,
                   );
                   if (rows.length === 0) {
                     return (
-                      <tr key={r.month} className="border-b last:border-0">
-                        <td className="py-2 pr-3 text-foreground">{r.month}</td>
-                        <td className="num py-2 pr-3 text-right">{r.session_count}</td>
-                        <td className="py-2 pr-3 text-muted-foreground" colSpan={2}>
+                      <TableRow key={r.month}>
+                        <TableCell>{r.month}</TableCell>
+                        <TableCell className="num text-right">{r.session_count}</TableCell>
+                        <TableCell className="text-muted-foreground" colSpan={2}>
                           无 signal
-                        </td>
-                      </tr>
+                        </TableCell>
+                      </TableRow>
                     );
                   }
                   return rows.map(([code, s], i) => (
-                    <tr key={`${r.month}-${code}`} className="border-b last:border-0">
-                      <td className="py-2 pr-3 text-foreground">{i === 0 ? r.month : ""}</td>
-                      <td className="num py-2 pr-3 text-right">
+                    <TableRow key={`${r.month}-${code}`}>
+                      <TableCell>{i === 0 ? r.month : ""}</TableCell>
+                      <TableCell className="num text-right">
                         {i === 0 ? r.session_count : ""}
-                      </td>
-                      <td className="py-2 pr-3 text-foreground">{code}</td>
-                      <td className="num py-2 text-right">
+                      </TableCell>
+                      <TableCell>{code}</TableCell>
+                      <TableCell className="num text-right">
                         {s.share_pct >= r.bug_share_threshold_pct ? (
                           <StatusBadge severity="Warning">{pct(s.share_pct, 0)}</StatusBadge>
                         ) : (
                           pct(s.share_pct, 0)
                         )}
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   ));
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         </SectionCard>
       )}
@@ -133,46 +134,46 @@ export default async function Page() {
             description={<>纠错写入 <code>reports/corrections/pending.md</code> 后会出现在这里。</>}
           />
         ) : (
-          <div className="overflow-x-auto" role="region" aria-label="纠错复发明细" tabIndex={0}>
-            <table className="w-full min-w-[32rem] text-sm [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap">
-              <thead>
-                <tr className="border-b text-left text-[11px] uppercase tracking-wide text-muted-foreground">
-                  <th className="pb-2 pr-3 font-medium">月份</th>
-                  <th className="pb-2 pr-3 text-right font-medium">纠错数</th>
-                  <th className="pb-2 pr-3 text-right font-medium">复发</th>
-                  <th className="pb-2 pr-3 text-right font-medium">复发率</th>
-                  <th className="pb-2 font-medium">复发的 class</th>
-                </tr>
-              </thead>
-              <tbody>
+          <div role="region" aria-label="纠错复发明细" tabIndex={0}>
+            <Table verticalAlign="top">
+              <TableHeader>
+                <TableRow isHeaderRow>
+                  <TableHeaderCell scope="col">月份</TableHeaderCell>
+                  <TableHeaderCell scope="col" className="text-right">纠错数</TableHeaderCell>
+                  <TableHeaderCell scope="col" className="text-right">复发</TableHeaderCell>
+                  <TableHeaderCell scope="col" className="text-right">复发率</TableHeaderCell>
+                  <TableHeaderCell scope="col">复发的 class</TableHeaderCell>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
                 {[...corrections].reverse().map((r) => {
                   const classes = [...new Set(r.repeat_entries.map((e) => e.class))];
                   return (
-                    <tr key={r.month} className="border-b align-top last:border-0">
-                      <td className="py-2 pr-3 text-foreground">{r.month}</td>
-                      <td className="num py-2 pr-3 text-right">{r.logged}</td>
-                      <td className="num py-2 pr-3 text-right">{r.repeats}</td>
-                      <td className="num py-2 pr-3 text-right">
+                    <TableRow key={r.month}>
+                      <TableCell>{r.month}</TableCell>
+                      <TableCell className="num text-right">{r.logged}</TableCell>
+                      <TableCell className="num text-right">{r.repeats}</TableCell>
+                      <TableCell className="num text-right">
                         {r.repeat_rate_pct === null ? "—" : pct(r.repeat_rate_pct, 0)}
-                      </td>
-                      <td className="py-2 text-foreground">
+                      </TableCell>
+                      <TableCell>
                         {classes.length ? classes.join(", ") : <span className="text-muted-foreground">无</span>}
                         {r.unclassified > 0 && (
                           <span className="block text-xs text-muted-foreground">{r.unclassified} 条未标 class，复发数偏低</span>
                         )}
-                      </td>
-                    </tr>
+                      </TableCell>
+                    </TableRow>
                   );
                 })}
-              </tbody>
-            </table>
+              </TableBody>
+            </Table>
           </div>
         )}
       </SectionCard>
 
       <footer className="border-t pt-6 text-[11px] leading-relaxed text-muted-foreground">
         <code>judgement</code> / <code>agents_md_change</code> / <code>notes</code>{" "}
-        字段永远不在这份汇总里——它们是人工或 /meta-coach 填的评审字段，本页只读
+        字段永远不在这份汇总里——它们是人工填的评审字段，本页只读
         signals 计数，不代替评审。
       </footer>
     </main>

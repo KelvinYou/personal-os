@@ -4,7 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { TrackedAssetsChart } from "@/components/tracked-assets-chart";
 import { AllocationBar } from "@/components/allocation-bar";
 import { FinanceJournal } from "@/components/finance-journal";
-import fixture from "@/app/design-system/finance-activity.fixture.json";
+import fixture from "./fixtures/finance-activity.fixture.json";
 import type { ActivityReport } from "@/lib/activity";
 
 test("asset history renders Python-projected changes without exposing amounts", () => {

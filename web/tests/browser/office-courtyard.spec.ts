@@ -22,7 +22,7 @@ test("courtyard: canonical skill employees, stable filtered seat, selection, dem
   await page.locator(".office-host-label").waitFor();
   // Repository skills own membership. A fixed headcount breaks every legitimate expansion.
   const expected = loadOfficeSkills(path.resolve(process.cwd(), "..")).map(skill => skill.name).sort();
-  const names = await page.locator(".office-worker-chip strong").allTextContents();
+  const names = await page.locator(".office-worker-chip strong:visible").allTextContents();
   expect(names.map(name => name.trim()).sort()).toEqual(expected);
   await page.getByRole("button", { name: "Name labels", exact: true }).click();
   await viewportShot(page, testInfo, "01-courtyard-overview.png");
@@ -46,13 +46,13 @@ test("courtyard: canonical skill employees, stable filtered seat, selection, dem
 
   await viewportShot(page, testInfo, "00-before-filter.png");
   const before = await anchor();
-  await page.locator("#office-filter").click();
+  await page.getByRole("combobox", { name: "Show workers", exact: true }).click();
   await page.getByRole("option", { name: "Standby", exact: true }).click();
   await page.waitForTimeout(300); // let the filtered layout settle before measuring the anchor
   await viewportShot(page, testInfo, "00-after-filter.png");
   const after = await anchor();
   expect(Math.hypot(before[0] - after[0], before[1] - after[1]), "filtering keeps the employee in the same physical seat").toBeLessThan(1);
-  await page.locator("#office-filter").click();
+  await page.getByRole("combobox", { name: "Show workers", exact: true }).click();
   await page.getByRole("option", { name: "All states", exact: true }).click();
 
   for (const width of [1440, 390, 320]) {

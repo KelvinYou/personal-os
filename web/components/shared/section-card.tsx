@@ -1,10 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-// Copied from repos/ai-stock-analysis/web/components/shared/, not imported.
-// The two repos have different visibility (that one is public, this reads
-// private finance data), so a compile-time dependency between them is
-// deliberately avoided — see plan-wealth-dashboard.md Phase C.
+import { Card } from "@astryxdesign/core/Card";
 import { cn } from "@/lib/utils";
 
+/** Section heading + Astryx Card body. */
 export function SectionCard({
   id,
   title,
@@ -38,9 +36,9 @@ export function SectionCard({
         </div>
         {action}
       </header>
-      <div className={cn("content-surface rounded-[var(--radius-panel)] border bg-card", flush ? "p-0" : "p-5 md:p-6")}>
+      <Card className="content-surface min-w-0" padding={flush ? 0 : undefined}>
         {children}
-      </div>
+      </Card>
     </section>
   );
 }

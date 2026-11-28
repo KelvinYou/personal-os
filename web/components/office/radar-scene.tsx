@@ -15,6 +15,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { MathUtils, PCFShadowMap, Vector3, type Group, type Mesh, type MeshBasicMaterial, type PerspectiveCamera } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Button } from "@/components/ui/button";
+import { Button as AstryxButton } from "@astryxdesign/core/Button";
+import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 import { buildCharacter, walkPose } from "@/lib/character-builder.mjs";
 import { characterProfile, characterWardrobe } from "@/lib/office-character";
 import { pads, radarSlots, ROOM, STATION_Z, stations, toolLabels, waitedFor, zoneLabels, type RadarWorker, type Slot } from "@/lib/office-radar";
@@ -454,9 +456,10 @@ export default function RadarScene(props: SceneProps) {
       // The badge is CSS content (data-badge), so the button's text and accessible name stay the building name;
       // the department buttons above the town carry the same count as readable text.
       const badge = anchor.kind === "department" ? badges[anchor.id.slice(5) as Department] : undefined;
-      return <Button key={label.id} size="sm" variant={current ? "default" : "outline"} aria-pressed={current} className={`town-anchor town-anchor-${anchor.kind}`} data-badge={badge || undefined} style={{ left: label.x, top: label.y }} onClick={anchor.action}>{anchor.title}</Button>;
+      // Absolutely positioned over the WebGL canvas: ToggleButton takes className + style for placement.
+      return <ToggleButton key={label.id} size="sm" label={anchor.title} isPressed={current} className={`town-anchor town-anchor-${anchor.kind}`} data-badge={badge || undefined} style={{ left: label.x, top: label.y }} onPressedChange={() => anchor.action()} />;
     })}
-    <Button variant="outline" size="sm" className="office-label-toggle" aria-pressed={showLabels} onClick={() => setShowLabels(value => !value)}>Name labels <span aria-hidden="true">{showLabels ? "On" : "Off"}</span></Button>
+    <ToggleButton size="sm" className="office-label-toggle" label="Name labels" isPressed={showLabels} onPressedChange={setShowLabels}>Name labels <span aria-hidden="true">{showLabels ? "On" : "Off"}</span></ToggleButton>
     {showLabels && <svg className="office-label-leaders" aria-hidden="true">{labels.filter(label => label.id !== "__done_more" && Math.abs(label.ay - label.y) > 2).map(label => <line key={label.id} x1={label.x} y1={label.y} x2={label.ax} y2={label.ay} />)}</svg>}
     {showLabels && labels.map(label => {
       if (label.id === "__done_more") return hiddenDone ? <span key={label.id} className="radar-more-label" style={{ left: label.x, top: label.y }}>+{hiddenDone} more done</span> : null;
@@ -464,9 +467,9 @@ export default function RadarScene(props: SceneProps) {
       if (!worker) return null;
       const since = waitedFor(worker.attention_since, props.now);
       const detail = labelDetail(worker, props.now);
-      return <button key={label.id} type="button" className={`office-floating-label radar-label attention-${worker.attention} ${worker.parent_session_id ? "radar-label-sub" : ""} ${worker.session_id === props.selectedId ? "office-label-selected" : ""}`} style={{ left: label.x, top: label.y }} aria-label={`${personName(worker)}: ${zoneLabels[worker.attention]}${since ? ` for ${since}` : ""}${worker.badge ? `, skill ${worker.badge}` : ""}`} onClick={() => props.onSelect(worker.session_id)}>
-        <span /><strong>{personName(worker)}</strong><i /><span className="office-label-state">{detail}</span>{worker.badge && !worker.parent_session_id && <em className="radar-badge">{worker.badge}</em>}
-      </button>;
+      return <AstryxButton key={label.id} variant="ghost" className={`office-floating-label radar-label attention-${worker.attention} ${worker.parent_session_id ? "radar-label-sub" : ""} ${worker.session_id === props.selectedId ? "office-label-selected" : ""}`} style={{ left: label.x, top: label.y }} label={`${personName(worker)}: ${zoneLabels[worker.attention]}${since ? ` for ${since}` : ""}${worker.badge ? `, skill ${worker.badge}` : ""}`} onClick={() => props.onSelect(worker.session_id)}>
+        <span className="office-row-body"><span /><strong>{personName(worker)}</strong><i /><span className="office-label-state">{detail}</span>{worker.badge && !worker.parent_session_id && <em className="radar-badge">{worker.badge}</em>}</span>
+      </AstryxButton>;
     })}
   </div>;
 }
