@@ -166,14 +166,14 @@ def check_web(r: Report, as_error: bool) -> None:
 
 
 def _agents_md_paths() -> list[str]:
-    """抽取 AGENTS.md 目录结构块里声明的每条路径。
+    """抽取 docs/repo-layout.md 目录结构块里声明的每条路径。
 
-    这一项存在的理由：AGENTS.md 每次会话强制注入（CLAUDE.md 只是 import 它），
+    这一项存在的理由：AGENTS.md 把每个 agent 指向 docs/repo-layout.md，
     路径写错会直接让 agent 读错文件。
     一次性人工核对挡不住后续 schema 改动带来的复发，所以做成自检项。
     """
-    text = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
-    # AGENTS.md 于 fc6a5ed 全文译为英文，标题从「目录结构」变成「Directory Structure」。
+    text = (ROOT / "docs" / "repo-layout.md").read_text(encoding="utf-8")
+    # 该文档于 fc6a5ed 全文译为英文，标题从「目录结构」变成「Directory Structure」。
     # 两种都认，避免再翻一次语言就把自检打哑。
     heading = re.search(r"^##\s*(?:目录结构|Directory Structure)\s*$", text, re.M)
     if not heading:
@@ -196,7 +196,7 @@ def check_doc_paths(r: Report, data_available: bool) -> None:
         r.add(
             "error",
             "Doc paths",
-            "AGENTS.md 里找不到 `## Directory Structure`（或旧标题 `## 目录结构`）下的代码块 —— 无法校验",
+            "docs/repo-layout.md 里找不到 `## Directory Structure`（或旧标题 `## 目录结构`）下的代码块 —— 无法校验",
             ["恢复该块，或同步改 scripts/doctor.py 的解析逻辑"],
         )
         return
@@ -212,11 +212,11 @@ def check_doc_paths(r: Report, data_available: bool) -> None:
         r.add(
             "error",
             "Doc paths",
-            f"AGENTS.md 目录结构有 {len(broken)} 条路径不存在: {', '.join(broken)}{suffix}",
-            ["改 AGENTS.md 使其与真实布局一致 —— 它是注入给 agent 的地图"],
+            f"docs/repo-layout.md 目录结构有 {len(broken)} 条路径不存在: {', '.join(broken)}{suffix}",
+            ["改 docs/repo-layout.md 使其与真实布局一致 —— 它是注入给 agent 的地图"],
         )
     else:
-        r.add("ok", "Doc paths", f"AGENTS.md 目录结构 {len(paths) - skipped} 条路径全部存在{suffix}")
+        r.add("ok", "Doc paths", f"docs/repo-layout.md 目录结构 {len(paths) - skipped} 条路径全部存在{suffix}")
 
 
 def check_flows_freshness(r: Report) -> None:

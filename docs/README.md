@@ -12,7 +12,6 @@ Durable, agent-readable docs for Personal-OS. Private personal state lives under
 | [`DECISIONS.md`](DECISIONS.md) | Settled trade-offs |
 | [`ROADMAP.md`](ROADMAP.md) | Unfinished work; links into `plans/` |
 | [`dev-sop.md`](dev-sop.md) | Feature and bug-fix workflow |
-| [`design-system.md`](design-system.md) | Shared interface principles |
 | [`design/`](design/) | Implementation-ready technical designs |
 | [`plans/`](plans/) | Multi-phase plans with per-phase status |
 | [`knowledge/`](knowledge/) | Evergreen, cross-project notes |

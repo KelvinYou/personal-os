@@ -8,6 +8,8 @@ __pycache__/
 /*.zip
 /*.zip.sha256
 weekly_report_prompt.md
+# Personal idea research belongs in data/ideas/, never in the public repo
+/research_notes/
 .claude/projects/*/memory/
 .claude/skills/*-workspace/
 .agents/skills/*-workspace/
@@ -23,5 +25,17 @@ docs/knowledge/_graph.md
 .env
 .credentials/
 
+# === Local caches ===
+/.cache/
+
 # === macOS ===
 .DS_Store
+
+# === Local scratch / personal documents in the project root ===
+/output/
+/outputs/
+/tmp/
+/*.png
+/*.pdf
+/*.xlsx
+

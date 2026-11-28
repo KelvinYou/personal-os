@@ -13,7 +13,7 @@ IDEA_ENGINE ?= demo
 IDEA_MODEL ?= sonnet
 IDEA_CONFIG ?= config/idea_pipeline.yaml
 
-.PHONY: office office-check office-push-test finance-push agent-wait ui-build ui-check coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid design-check kb-check kb-index kb-eval kb-graph migrate decisions-due decision-new calibration quarterly wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence help
+.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence help
 
 ## 建立 .venv 并安装依赖 (public repo 即可跑)
 setup:
@@ -41,12 +41,16 @@ doctor:
 doctor-web:
 	@python3 $(SCRIPTS_DIR)/doctor.py --web
 
+## Remove isolated Next.js build caches (web/.next-*: Playwright, verify and one-off builds) and Playwright output; keeps web/.next
+clean-web:
+	@find web -maxdepth 1 -name '.next-*' -type d -exec rm -rf {} +
+	@rm -rf web/test-results
+	@echo "[Status: OK] isolated web build caches removed; web/.next kept"
+
 ## 跑 Python 测试 + mermaid 渲染检查 + web typecheck
 test:
 	@$(PYTHON) -m unittest discover -s tests -t . -v
 	@python3 $(SCRIPTS_DIR)/check_mermaid.py
-	@python3 $(SCRIPTS_DIR)/design_tokens_check.py
-	@python3 $(SCRIPTS_DIR)/design_rules_check.py
 	@$(PYTHON) $(SCRIPTS_DIR)/kb_check.py
 	@$(PYTHON) $(SCRIPTS_DIR)/kb_eval.py
 	@if [ -d web/node_modules ]; then \
@@ -156,23 +160,6 @@ travel-check-all:
 ## 不依赖 node —— 查的是「语法合法但渲染错」的那几类 bug (literal \n / 未声明 classDef)
 check-mermaid:
 	@python3 $(SCRIPTS_DIR)/check_mermaid.py
-
-## Build a standalone HTML page that embeds the shared design assets (writes ui-artifact.json beside it)
-## 用法: make ui-build SPEC=path/spec.json OUT=/abs/path/index.html
-ui-build:
-	@test -n "$(SPEC)" -a -n "$(OUT)" || (echo 'Usage: make ui-build SPEC=spec.json OUT=/abs/path/index.html'; exit 1)
-	@$(PYTHON) $(SCRIPTS_DIR)/ui_build.py --input "$(SPEC)" --output "$(OUT)"
-
-## Check delivered standalone HTML for real design-system reuse (embedded, current, ordered, offline)
-## 用法: make ui-check MANIFEST=/abs/path/ui-artifact.json  或  make ui-check HTML="a.html b.html"
-ui-check:
-	@test -n "$(MANIFEST)$(HTML)" || (echo 'Usage: make ui-check MANIFEST=ui-artifact.json | HTML="page.html ..."'; exit 1)
-	@$(PYTHON) $(SCRIPTS_DIR)/ui_check.py $(if $(MANIFEST),--manifest "$(MANIFEST)",--html $(HTML))
-
-## WCAG contrast for globals.css tokens (light + dark) + ratchet against native controls / hardcoded hex in web/; FAIL blocks make test
-design-check:
-	@python3 $(SCRIPTS_DIR)/design_tokens_check.py
-	@python3 $(SCRIPTS_DIR)/design_rules_check.py
 
 ## Validate knowledge-note frontmatter, links, freshness, and the public/private boundary
 kb-check:
@@ -312,6 +299,14 @@ finance-push:
 agent-wait:
 	@$(PYTHON) $(SCRIPTS_DIR)/agent_wait.py $(if $(DATE),--date $(DATE),)
 
+## AI delivery ledger for a week: commits, AI share, reverts, fix share, commit size, tokens vs 4-week baseline; 用法: make delivery [DATE=YYYY-MM-DD] [WEEKS=4]
+delivery:
+	@$(PYTHON) $(SCRIPTS_DIR)/delivery_ledger.py $(if $(DATE),--date $(DATE),) $(if $(WEEKS),--weeks $(WEEKS),)
+
+## Mean UI rework rounds per route (figma vs code) from commit trailers; 用法: make ui-rework [SINCE="30 days ago"]
+ui-rework:
+	@$(PYTHON) $(SCRIPTS_DIR)/ui_rework_report.py $(if $(SINCE),--since "$(SINCE)",)
+
 ## 决策校准分析 (Brier score + 分布)
 calibration:
 	@$(PYTHON) $(SCRIPTS_DIR)/calibration.py
@@ -331,7 +326,7 @@ evals:
 evals-list:
 	@python3 $(SCRIPTS_DIR)/session_eval.py --list
 
-## 月度 signal 汇总 —— meta-coach 读这份，不读单条 eval
+## 月度 signal 汇总 —— 人工审计读这份，不读单条 eval
 ## 用法: make eval-rollup 或 make eval-rollup MONTH=2026-07
 eval-rollup:
 	@python3 $(SCRIPTS_DIR)/session_eval.py --rollup $(if $(MONTH),$(MONTH),$(shell $(PYTHON) $(SCRIPTS_DIR)/local_today.py --month))
@@ -340,11 +335,6 @@ eval-rollup:
 ## Summarize independently reviewed synthetic skill regression evidence
 skill-evals:
 	@python3 $(SCRIPTS_DIR)/skill_regressions.py $(if $(JSON),--json,)
-
-## 季度身份审计 (需 ≥ 12 周日志)
-## 用法: make quarterly 或 make quarterly QUARTER=2026-Q1
-quarterly:
-	@echo "[Identity Audit] Run: /identity-audit $(if $(QUARTER),$(QUARTER),)"
 
 ## 完整流程: lint + 检查 + 聚合
 report: lint check weekly
@@ -365,7 +355,6 @@ help:
 	@echo "  make daily DATE=...     — 生成指定日期的日志模板"
 	@echo "  make lint               — 校验所有日志的 frontmatter schema"
 	@echo "  make check-mermaid      — 检查 Mermaid 图"
-	@echo "  make design-check       — globals.css token 的 WCAG 对比度 + web/ 原生控件/硬编码色棘轮检查"
 	@echo "  make kb-check           — 检查知识笔记契约"
 	@echo "  make kb-index           — 生成知识目录"
 	@echo "  make kb-eval            — 运行知识检索评估"
@@ -404,10 +393,11 @@ help:
 	@echo "  make posts-check        — validate private content-lab records and generated contract drift"
 	@echo "  make content-run        — drain the Content Lab queue now (autonomous headless run)"
 	@echo "  make flows              — 重新生成 /flows 数据流仪表盘的数据"
-	@echo "  make quarterly          — 季度身份审计 (可选: QUARTER=2026-Q1)"
+	@echo "  make delivery           — AI delivery ledger: commits, AI share, reverts, fix share, commit size, tokens (可选: DATE=... WEEKS=4)"
 	@echo "  make eval               — 最近一次 session 转 eval (可选: SESSION=recent-3)"
 	@echo "  make evals              — 批量回填最近 N 次 session (可选: N=30)"
 	@echo "  make evals-list         — 列出可用 transcript"
 	@echo "  make eval-rollup        — 月度 agent signal 汇总 (可选: MONTH=2026-07)"
 	@echo "  make skill-evals        — synthetic skill regression review counts (JSON=1 for dashboard report)"
+	@echo "  make ui-rework          — mean UI rework rounds per route from commit trailers (可选: SINCE=\"30 days ago\")"
 	@echo "  make help               — 显示本帮助"

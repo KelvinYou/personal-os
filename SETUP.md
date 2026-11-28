@@ -110,8 +110,7 @@ make setup-private DATA_REPO=git@github.com:you/my-personal-os-data.git
 
 - `make wealth` / `make web`（读 `data/finance/*.yaml`）
 - `make check` / `make weekly` / `make report`（读 `data/daily/`）
-- 依赖日志的 skills：`/weekly-review`、`/coach-planner`、`/identity-audit`、
-  `/meta-coach`
+- 依赖日志的 skills：`/weekly-review`、`/coach-planner`
 
 仍然可用：`make doctor`、`make test`、`make check-mermaid`、`make eval*`
 （session eval 读的是 `~/.claude/projects/`，与私仓无关）、
@@ -174,7 +173,7 @@ make check         # 逻辑引擎（有日志才有意义）
 4. **做了任何非琐碎取舍时**：`/decision-log` 记一条，写下预期结果和 review 日期。
    `make decisions-due` 到期会提醒。
 5. **月度**：`make eval-rollup` 看 agent 自己这个月的 signal 分布，
-   `/meta-coach` 审计建议质量。审计对象是 agent，不是你。
+   人工判断哪个 signal 该变成规则。审计对象是 agent，不是你。
 
-前四周不要碰 `/identity-audit`（需 ≥ 12 周日志）和 `make calibration`
+前四周不要碰 `make calibration`
 （需要已 reviewed 的决策）—— 数据不够时它们只会输出噪音。

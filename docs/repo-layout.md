@@ -1,0 +1,64 @@
+# Repository Layout
+
+Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the `/flows` graph parse this file.
+
+## Directory Structure
+> This block is validated line-by-line via `test -e` by `make doctor` (entries under `data/` are exempt when it isn't checked out).
+> If you change the layout, update this too — `AGENTS.md` sends every agent here for the map, and a wrong path makes an agent read the wrong file outright.
+```
+/config/                  — public regulatory and pipeline settings (wealth_rules.yaml / idea_pipeline.yaml); personal thresholds live in data/config/
+/market/                  — externally observable market facts (interest_rates / fx.yaml, jobs/); public, no personal info
+/data/                    — user's own independent private repo; ignored by the public parent
+/data/config/             — private thresholds.yaml and settings.yaml (timezone); required for personal runs
+/data/daily/              — daily engineer logs (YYYY-MM-DD.md); 90-day hot window, older entries folded by make archive
+/data/archive/            — cold-data archive (YYYY-Qn.md weekly summaries + body.csv full body-composition series)
+/data/protocol/           — standing protocol; standard_week.md is the single human-readable schedule, not re-shuffled weekly; standard_week.yaml is only a Calendar-anchors projection
+/data/finance/            — financial holdings (savings / portfolio / policy.yaml)
+/data/ideas/              — private startup-idea briefs, evidence, immutable runs, and append-only test events
+/data/office/             — private canonical collaboration tasks, resource claims, and handoff evidence; separate from disposable observation caches
+/data/runtime/ai-office/  — private, disposable Codex observation projection; source records remain in the client's own directory
+/data/reports/            — weekly report archive + weekly delta (only generated when there are exceptions)
+/data/travel/             — private trip plans (city-YYYY-MM.md); language exception: may be written in the traveler's preferred language, since map queries and mini-program names must stay in the local script
+/data/user_profile.md     — global user profile (routine/diet/training preferences)
+/docs/                    — long-form docs; route through INDEX.md; VISION / ROADMAP / DECISIONS remain their named owners
+/docs/INDEX.md            — durable-doc routing, source-of-truth matrix, and agent read order
+/docs/repo-layout.md    — this directory map; validated by `make doctor`, parsed by the flow graph
+/docs/commands.md       — full `make` command reference
+/docs/agent-protocol.md — collaboration protocol: writing, artifacts, images, posts, wrap-up, audits, corrections
+/docs/knowledge/          — evergreen cross-project notes; new notes use the minimal knowledge-note contract
+/docs/personal-direction.md — public routing note for optional private data/reference/personal-direction.md
+/docs/voice-guide.md      — public routing note for optional private data/reference/voice-guide.md
+/docs/artifact-design-guide.md — shared authored-artifact design and delivery; private selected style in data/reference/artifact-style.md
+/docs/presentation-guide.md — PPT format adapter; inherits shared artifact design
+/docs/social-post-visual-guide.md — social-post format adapter; identity stays under data/posts/
+/docs/dev-sop.md          — feature/bug-fix SOP (design → implement → test → review → merge; simple vs. complex/subtask-loop paths)
+/docs/design/             — technical design docs (implementation-ready specs, ADR-adjacent)
+/docs/plans/              — multi-phase project plans with phase-by-phase status; ROADMAP §4 links into these, don't duplicate their checklists
+/docs/analysis/           — Personal-OS quantitative and wealth analysis; stock-pipeline analysis is owned by repos/ai-stock-analysis
+/docs/drafts/             — content drafts pending external publish (profile copy, public-mirror README) — copy manually, don't paste blind
+/ARCHITECTURE.md          — system architecture + invariants; read before changing data flow/contracts
+/SETUP.md                 — first-time bootstrap flow; the top comment block is an interactive script for the agent
+/templates/               — blank template files
+/reports/evals/           — session eval records (produced by make eval; audits the agent itself, not me); not private, so it lives here rather than data/
+/reports/corrections/     — pending.md is the correction queue (see [agent-protocol.md](agent-protocol.md#correction-queue)); archive.md holds merged/rejected entries
+/scripts/                 — automation scripts (Python 3)
+/tests/                   — unit tests + fixtures (never read real private data)
+/web/                     — local wealth dashboard (Next.js, localhost only)
+/.agents/skills/          — AI agent skills (weekly-review / wealth-manager / ...)
+/repos/                   — external project submodules, managed centrally + read by skills
+/repos/portfolio-website  — personal website (unified entry point for career-related content)
+/repos/ai-stock-analysis  — stock analysis tool; sole owner of stock price data, ticker research snapshots, and pipeline/backtest analysis docs
+/repos/notes    — public notes submodule; sole owner of the nutrition dataset
+/.agents/skills/travel-plan/ — trip-plan skill; owns the verification gate that must run BEFORE a plan is drafted (verify-class defects outnumber lint-class 26:17 and no review pass finds them)
+/scripts/travel_lint.py   — travel-plan consistency linter (`make travel-lint`); only checks what needs no external source
+/scripts/lib/travel/      — lint rules; each rule maps to a defect in tests/fixtures/travel_known_defects.yaml
+/scripts/deck_lint.py     — PPTX visual-acceptance lint (`make deck-lint`): cover artwork, dominant element, geometry-derived layout rhythm; rules in scripts/lib/deck.py; scripts/deck_hook.py gates delivery as a Claude Code Stop hook
+/scripts/verify_hook.py   — Claude Code Stop hook: runs Python and/or web checks for code changed this session and blocks newly added skip/only/xfail test markers (docs/dev-sop.md § Agent session discipline)
+/scripts/delivery_ledger.py — AI delivery ledger (`make delivery`, weekly §4.7): outcome metrics from git log + Claude Code token use; parsing in scripts/lib/delivery.py
+/scripts/nutrition.py     — nutrition query adapter (reads repos/notes)
+/scripts/lib/nutrition/   — shared implementation for the nutrition adapter (basis conversion, macro/cost derivation)
+/scripts/flow_graph.py    — derives web/public/flows.json for the `/flows` dashboard (`make flows`); structural parts auto-derived, see lib/flows/
+/scripts/lib/flows/       — Makefile/script/submodule parsing for the flow graph; a `# flow: <group>` header in a script is the only manual input it reads
+/scripts/office_monitor.py — on-demand, read-only Codex + Claude Code session observation for the local `/office` attention radar
+/scripts/lib/office/      — bounded incremental transcript adapters; attention.py owns zones, replay segments and the agent-wait definition
+```

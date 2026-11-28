@@ -4,18 +4,22 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 
 ## Start here
 
+- Agent protocol: [`agent-protocol.md`](agent-protocol.md) — writing, artifacts, images, posts, wrap-up, audits and the correction queue; `AGENTS.md` keeps only the always-on rules
+- Directory map: [`repo-layout.md`](repo-layout.md) — validated by `make doctor`; commands in [`commands.md`](commands.md)
 - System direction: [`VISION.md`](VISION.md); owner preferences live in `data/reference/personal-direction.md` when provided
 - Architecture and invariants: [`../ARCHITECTURE.md`](../ARCHITECTURE.md)
 - Settled decisions: [`DECISIONS.md`](DECISIONS.md)
 - Unfinished work: [`ROADMAP.md`](ROADMAP.md) and [`plans/`](plans/)
-- Interface design: [`design-system.md`](design-system.md); applications and skills own their implementation assets; start reuse with [the catalog](design/interface-patterns.md) and the local `/design-system` reference
+- Interface design: [Astryx](https://github.com/meta/astryx) components and tokens; setup notes in [`../web/README.md`](../web/README.md#interface-design)
 - Travel source/build contract: [`design/travel-md-html-build.md`](design/travel-md-html-build.md); content remains in private `data/travel/`
 - Skill regression evidence: [`../reports/skill-regressions/README.md`](../reports/skill-regressions/README.md); synthetic cases, independent reviews and the local `/skill-regressions` view
+- Knowledge base: [note contract, index, retrieval eval and graph](design/knowledge-base.md) behind `make kb-check` / `kb-index` / `kb-eval` / `kb-graph`; notes live in `knowledge/`
 - Implementation-ready designs: [`design/`](design/)
 - Office collaboration: [task, handoff and managed-team contract](design/office-collaboration.md); private board, advisory resource claims and fresh read-only teams
 - Office attention radar: [purpose, observation v2, zones, replay and agent-wait metric](design/office-attention-radar.md) — owns the office direction; the garden town below is frozen as the classic view
 - Proposed immersive Office: [fullscreen world, Lab/Finance boards and Malaysia sky](design/office-immersive-world.md) — draft implementation plan; both departments operate inside one fullscreen world
 - Content Lab: [technical design](design/office-content-lab.md) and [delivery plan](plans/office-content-lab.md) — implemented XHS research/production briefs, output review and recorded results in the default 3D Office; online production supports explicit client handoff
+- Malaysian folklore party game: delivery plan in private `data/plans/malaysian-folklore-web-game.md` — same-room multiplayer rule-based horror for friend dinners, XHS-first, solo prologue, licence-only revenue; planned, separate public repo
 - Finance workbench: [durable funding tasks, policy audit and cash-only planning](design/finance-workbench.md) — private revisions and saved results; existing holdings and transaction evidence keep their owners
 - Finance research desk: [Finance manager proposals, buy-vs-rent model and owner review](design/finance-research.md) — Python owns every number; public market rules in `config/research/`
 - Office town: [Lab and Finance as departments of one flat town](design/office-world.md) — `/office` shows both buildings at once; no doors, street or page changes; `?dept=`/`?station=` deep links
@@ -23,6 +27,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 - Office posts: [private carousel reader and library board](design/office-posts.md), now at `/posts`; content remains under `data/posts/`, accessed only through local private endpoints
 - Time-bound evidence: [`analysis/`](analysis/); check each document's re-verification date before citing it
 - Evergreen, cross-project notes: [`knowledge/`](knowledge/)
+- Solo startup engineering: [database and Git practices from prototype to production](knowledge/solo-startup-database-and-git.md)
 - 3D construction: [fast world workflow](design/3d-world-workflow.md) — local asset catalog/import, warm previews, scoped final checks and the world-builder skill
 - 3D scenes: [scene standard](design/3d-scene-standard.md) (units, colour, lighting, palettes, acceptance) for any runtime 3D change; [AI assisted asset workflow](knowledge/ai-3d-asset-workflow.md) for generating an asset; private scene evidence remains in the project record
 - Video editing reference: [`workflow and creative acceptance`](knowledge/video-editing-workflow.md), then [`HDR to SDR and export checks`](knowledge/hdr-to-sdr-video.md); personal cases belong under `data/reference/video-editing/`
@@ -40,9 +45,10 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 | Authored artifact design and delivery | [`artifact-design-guide.md`](artifact-design-guide.md); private appearance in `data/reference/artifact-style.md` | Duplicate palette/style rules in medium adapters |
 | Presentation format | [`presentation-guide.md`](presentation-guide.md) | Social account identity or portrait carousel constraints |
 | Post format and identity | [`social-post-visual-guide.md`](social-post-visual-guide.md); private `data/posts/brand.md` and `README.md` | Account identity in general-purpose artifact defaults |
-| Shared interface design | [`design-system.md`](design-system.md) | Repeated principle lists in individual skills; personal preferences |
+| Shared interface design | [Astryx](https://github.com/meta/astryx) (upstream); wiring in [`../web/README.md`](../web/README.md#interface-design) | Local token files, custom primitives or design lint rules |
 | 3D scene conventions and palettes | [`design/3d-scene-standard.md`](design/3d-scene-standard.md) | Per-design-doc lighting, colour or unit rules |
-| Proposed UI artifact enforcement | [`design/ui-artifact-enforcement.md`](design/ui-artifact-enforcement.md) — draft review; not an active gate | Claiming configured hooks or provenance metadata prove runtime enforcement |
+| Agent collaboration conventions | [`agent-protocol.md`](agent-protocol.md); always-on subset in `AGENTS.md` | A second copy of a rule in `AGENTS.md` or a skill |
+| Directory layout and `make` commands | [`repo-layout.md`](repo-layout.md), [`commands.md`](commands.md) | Path or command lists in README or skills |
 | Product direction | `docs/VISION.md` | A second active direction document |
 | Settled trade-offs | `docs/DECISIONS.md` | Reopening them without a new decision |
 | Unfinished implementation work | `docs/ROADMAP.md` and linked plans | A second checklist in a design doc |

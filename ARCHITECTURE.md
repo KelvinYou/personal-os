@@ -272,14 +272,8 @@ graph TD
     subgraph Specialists ["专项 Agents (Personal-OS)"]
         DR["/daily-report<br/>Brain Dump → 结构化日志"]
         DJL["/decision-log<br/>决策捕获"]
-        DJR["/decision-review<br/>决策回顾 + 校准"]
         WM["/wealth-manager<br/>Tracked Assets + portfolio analysis"]
         LA["/learning-agent<br/>技能雷达 + 学习规划<br/>读取 profile"]
-    end
-
-    subgraph Meta ["Meta-Cognition Layer (月度/季度)"]
-        MC["/meta-coach<br/>月度 agent 审计"]
-        IA["/identity-audit<br/>季度行为身份审计"]
     end
 
     LOGS["Available manual daily logs"] --> WR
@@ -291,9 +285,6 @@ graph TD
     CP -. "读取近期日志" .-> LOGS
     CP -. "读取上周目标" .-> REPORT
 
-    REPORT --> MC
-    SCHED --> MC
-    LOGS --> IA
 ```
 
 > Claude Code 的通用 skill（`/git-commit`、`/skill-creator`、`/review` 等）不属于 Personal-OS 系统组件，故不列入本图。
@@ -332,10 +323,7 @@ graph TD
 | `/daily-report` | `templates/daily.md` + `data/user_profile.md` + （若存在）当日现有 daily.md（合并模式） |
 | `decisions_due.py` | `data/decisions/*.md` frontmatter only（status + review_date） |
 | `/decision-log` | `templates/decision.md`（schema）+ brain dump input |
-| `/decision-review` | `data/decisions/*.md` 完整内容（frontmatter + body） |
 | `calibration.py` | `data/decisions/*.md` frontmatter（confidence + calibration_delta） |
-| `/meta-coach` | 最近 4 周 weekly reports + timetables + daily logs；不读 decisions |
-| `/identity-audit` | 一季度 daily logs + weekly reports + `data/user_profile.md` + decisions（category 分布） |
 
 ### 8.4 Breaker 评估不变式
 
@@ -369,8 +357,8 @@ graph TD
 ### 8.7 Decision Journal 不变量
 
 - **Schema source**: `templates/decision.md` 是 decision frontmatter 的唯一 schema 定义
-- **写入所有权**：`/decision-log` skill 写所有捕获字段（id ~ status）；`/decision-review` skill 独占写 review 字段（actual_outcome / calibration_delta / lesson）
-- **读契约**：`weekly-review` 不读 decisions（保持职责分离）；`decisions_due.py` 只读 frontmatter 元数据；未来 meta-coach（L2）读 decisions
+- **写入所有权**：`/decision-log` skill 写所有捕获字段（id ~ status）；review 字段（actual_outcome / calibration_delta / lesson）由人到期手填
+- **读契约**：`weekly-review` 不读 decisions（保持职责分离）；`decisions_due.py` 只读 frontmatter 元数据
 - **时间契约**：`review_date` 使用 KL 本地日期，与 daily.md 一致；默认 `date_decided + 30d`
 - **expected_outcome immutable**：一旦写入，review 流程不得修改 expected_outcome 字段（防事后合理化）
 - **Push 机制**：review 时 outcome 不明确 → `calibration_delta: too_early` + `status: pushed` + `review_date += 30d`

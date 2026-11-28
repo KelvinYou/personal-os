@@ -1,4 +1,4 @@
-"""Extract the documented top-level paths from AGENTS.md's Directory Structure block.
+"""Extract the documented top-level paths from docs/repo-layout.md's Directory Structure block.
 
 This is the same block scripts/doctor.py validates with `test -e`; the flow
 graph reuses it as the canonical list of "known" data directories so a data
@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 def agents_md_paths(root: Path) -> list[str]:
-    text = (root / "AGENTS.md").read_text(encoding="utf-8")
+    text = (root / "docs" / "repo-layout.md").read_text(encoding="utf-8")
     heading = re.search(r"^##\s*(?:目录结构|Directory Structure)\s*$", text, re.M)
     if not heading:
         return []

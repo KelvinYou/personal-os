@@ -2,7 +2,7 @@
 
 A personal management system: structured logs, a logic engine and AI agents drive data-driven self-management.
 
-> Architecture: [ARCHITECTURE.md](ARCHITECTURE.md) | Direction: [docs/VISION.md](docs/VISION.md) | Collaboration rules and full directory tree: [AGENTS.md](AGENTS.md)
+> Architecture: [ARCHITECTURE.md](ARCHITECTURE.md) | Direction: [docs/VISION.md](docs/VISION.md) | Collaboration rules: [AGENTS.md](AGENTS.md) | Full directory tree: [docs/repo-layout.md](docs/repo-layout.md)
 
 ## Core Loop
 
@@ -14,7 +14,7 @@ Brain Dump → /daily-report → logic-engine alerts → /coach-planner → dail
 
 ## Directory Map
 
-[AGENTS.md](AGENTS.md) is the only owner of the full directory tree (`make doctor` validates it line by line). This is an entry map only.
+[docs/repo-layout.md](docs/repo-layout.md) is the only owner of the full directory tree (`make doctor` validates it line by line). This is an entry map only.
 
 | Path | Purpose |
 |------|---------|
@@ -48,7 +48,7 @@ and copies the config examples for you to personalize. Review
 If `data/` already has files, the command refuses to overwrite them; move them
 into your private repo first. This repo never records your private repo URL or commit.
 
-Common commands (purpose only; the full list is in [AGENTS.md](AGENTS.md#common-commands)):
+Common commands (purpose only; the full list is in [docs/commands.md](docs/commands.md)):
 
 | Command | Purpose |
 |---------|---------|
@@ -64,7 +64,9 @@ Common commands (purpose only; the full list is in [AGENTS.md](AGENTS.md#common-
 | `make archive` | Fold logs outside the 90-day hot window |
 | `make decisions-due` / `make decision-new` | List decisions due for review / create a decision entry |
 | `make calibration` | Decision calibration analysis |
-| `make quarterly` | Quarterly identity audit |
+| `make delivery` | AI delivery ledger: commits, AI share, reverts, tokens vs 4-week baseline |
+| `make travel-build` / `make travel-lint` | Render / lint a travel plan |
+| `make content-run` | Drain the Content Lab queue |
 
 COROS uses the official OAuth MCP connector in your AI client. Follow
 [the official setup guide](https://support.coros.com/hc/en-us/articles/50841795180948-Connect-Your-COROS-to-AI)
@@ -78,13 +80,10 @@ The wealth module currently targets Malaysia and MYR/USD; COROS, Calendar and th
 
 ## Web App
 
-`web/` is a local-only Next.js app: the Tracked Assets dashboard, the virtual office and design references.
+`web/` is a local-only Next.js app: the Tracked Assets dashboard and the virtual office.
 
 ![Virtual office in demo mode](docs/images/web-office.png)
 *`/office` in demo mode: one skill employee per workspace.*
-
-![Design system reference](docs/images/web-design-system.png)
-*`/design-system`: the local interface library, synthetic data only.*
 
 ```bash
 cd web && npm install   # first run only
@@ -100,7 +99,7 @@ make flows              # regenerate web/public/flows.json for /flows
 | `/office` | Virtual office, plus `/office/team`, `/office/collaboration`, `/office/characters` |
 | `/home-design` | Home design preview |
 | `/flows` | Makefile, script and submodule flow graph |
-| `/design-system` | Local interface design reference |
+| `/posts` | Final post carousels and publication copy from the private post collection |
 | `/skill-regressions` | Skill regression evidence |
 | `/eval-rollup` | Monthly agent-signal rollup |
 
@@ -110,7 +109,7 @@ Rules that keep the app safe and consistent:
 - **The page does not compute.** Every number comes from `scripts/wealth_check.py --json`, the same code `make wealth` runs, and `web/lib/report.ts` only spawns it, parses the JSON and renders. To change a definition, edit `scripts/lib/wealth/`; the CLI and web change together.
 - **Shared components are copied, not imported.** `web/components/shared/` is copied from `repos/ai-stock-analysis/web/components/shared/`. The repos differ in visibility, and a compile-time dependency would let a public-repo change break this private app.
 - **Balance-sheet scope.** Finance renders report v4: gross tracked assets, known outstanding MYR debt, recorded monthly commitments and assets after known debt. Missing loan balances stay unknown, so the adjusted figure is not full net worth. Credit-card `outstanding` requires `as_of`; `statement_due` and `payment_due_date` describe a separate payment obligation. Monthly installments are not deducted from assets. Optional private `data/finance/travel-cash.yaml` wallets are shown in CNY without conversion and excluded from MYR totals. History and allocation keep their gross-asset basis.
-- **Interface design** follows [the shared design guide](docs/design-system.md); the dashboard is the visual baseline for standalone HTML such as travel exports. Before changing any 3D scene, camera or movement control, read [docs/design/3d-scene-standard.md](docs/design/3d-scene-standard.md).
+- **Interface design** uses [Astryx](https://github.com/meta/astryx) (`@astryxdesign/core` + `@astryxdesign/theme-neutral`); there is no local design system, token file or design lint. Before changing any 3D scene, camera or movement control, read [docs/design/3d-scene-standard.md](docs/design/3d-scene-standard.md).
 
 Tests: `make test` runs Python tests, web typecheck and Vitest. `make test-browser` runs Playwright against an isolated dev server and is not part of `make test`; run it before and after any 3D movement or camera change.
 
@@ -124,16 +123,19 @@ Tests: `make test` runs Python tests, web typecheck and Vitest. `make test-brows
 | `/wealth-manager` | Portfolio analysis, buy-the-dip timing, net-asset summary |
 | `/learning-agent` | AI-era skill radar and learning plan |
 | `/decision-log` | Capture decisions |
-| `/decision-review` | Review decisions and calibrate |
-| `/meta-coach` | Monthly audit of the agent's advice quality |
-| `/identity-audit` | Quarterly behavior vs. claimed identity audit |
 | `/profile-optimizer` | Rewrite LinkedIn / portfolio copy and ordering from JD data |
 | `/contract-guardian` | Semantic-contract review for cross-layer changes (schema / scripts / docs) |
 | `/quant-backtest-review` | Adversarial review of ai-stock-analysis backtests and signal code |
 | `/repo-orchestrator` | Multi-repo coordination: submodule sync, integration checks, pre-commit gate |
+| `/social-post` | Plan, generate and review XHS image-carousel posts |
+| `/travel-plan` | Trip plans with a verification gate before drafting |
+| `/design-doc` | Size the right planning doc (plan, design doc, ADR) for a change |
+| `/verify-web` | Drive the local web app and capture evidence before calling a change done |
+| `/content-ideas` · `/world-builder` | Content Lab idea pipeline / 3D world building |
+| `/git-commit` · `/diagram-flow` | Safe atomic commits across submodules / Mermaid and pipeline diagrams |
 | `/skill-creator` | Create, optimize and eval skills (upstream open-source skill, not maintained here) |
 
-`/git-commit` and `/diagram-flow` moved to [agent-toolkit](https://github.com/KelvinYou/agent-toolkit) and install as a plugin:
+`/git-commit` and `/diagram-flow` are also published as a plugin in [agent-toolkit](https://github.com/KelvinYou/agent-toolkit):
 
 ```
 /plugin marketplace add KelvinYou/agent-toolkit

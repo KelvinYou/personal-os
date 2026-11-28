@@ -11,7 +11,7 @@ from pathlib import Path
 
 
 def _iter_source_files(root: Path) -> list[Path]:
-    files = [root / "Makefile", root / "AGENTS.md"]
+    files = [root / "Makefile", root / "AGENTS.md", root / "docs" / "repo-layout.md"]
     scripts_dir = root / "scripts"
     files += sorted(
         p for p in scripts_dir.rglob("*.py") if "__pycache__" not in p.parts
