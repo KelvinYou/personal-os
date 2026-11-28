@@ -1,17 +1,49 @@
 {
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/scripts/design_hook.sh\" pre",
-            "timeout": 10
-          }
-        ]
-      }
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*.local)",
+      "Read(./.credentials/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gcloud/**)"
     ],
+    "allow": [
+      "Bash",
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "WebFetch",
+      "WebSearch",
+      "Task",
+      "Skill",
+      "NotebookEdit",
+      "mcp__plugin_claude-mem_mcp-search__work_state_write",
+      "WebFetch(domain:kelvinyou.vercel.app)",
+      "WebFetch(domain:play.mylepakcity.com)",
+      "WebFetch(domain:mylepakcity.com)",
+      "WebFetch(domain:ab.chatgpt.com)",
+      "WebFetch(domain:www.free-stock-music.com)",
+      "WebFetch(domain:incompetech.com)",
+      "WebFetch(domain:pixabay.com)",
+      "WebFetch(domain:api.data.gov.my)",
+      "WebFetch(domain:developer.data.gov.my)",
+      "WebFetch(domain:huggingface.co)",
+      "WebFetch(domain:http-intake.logs.us5.datadoghq.com)",
+      "WebFetch(domain:downloads.claude.ai)",
+      "WebFetch(domain:api.mtrec.name.my)",
+      "mcp__plugin_claude-mem_mcp-search__search",
+      "WebFetch(domain:openapi-malaysia-transport.s3.ap-southeast-1.amazonaws.com)"
+    ],
+    "defaultMode": "bypassPermissions",
+    "additionalDirectories": [
+      "/Users/kelvin/Documents/coding/next-stop",
+      "/Users/kelvin/Documents/coding/interview-cue"
+    ]
+  },
+  "hooks": {
     "Stop": [
       {
         "hooks": [
@@ -20,6 +52,12 @@
             "command": "\"$CLAUDE_PROJECT_DIR/.venv/bin/python3\" \"$CLAUDE_PROJECT_DIR/scripts/deck_hook.py\"",
             "timeout": 30,
             "statusMessage": "Checking changed decks..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.venv/bin/python3\" \"$CLAUDE_PROJECT_DIR/scripts/verify_hook.py\"",
+            "timeout": 240,
+            "statusMessage": "Verifying code changed this session..."
           }
         ]
       }
@@ -46,19 +84,64 @@
           }
         ]
       }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/scripts/design_hook.sh\" post",
-            "timeout": 30,
-            "statusMessage": "Checking design-system rules..."
-          }
-        ]
-      }
     ]
-  }
+  },
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "enabledPlugins": {
+    "superpowers@claude-plugins-official": false
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "allowUnsandboxedCommands": false,
+    "network": {
+      "allowedDomains": [
+        "github.com",
+        "api.github.com",
+        "codeload.github.com",
+        "*.githubusercontent.com",
+        "registry.npmjs.org",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "finance.yahoo.com",
+        "*.finance.yahoo.com",
+        "fc.yahoo.com",
+        "www.sec.gov",
+        "data.sec.gov",
+        "fred.stlouisfed.org",
+        "api.stlouisfed.org",
+        "oauth2.googleapis.com",
+        "www.googleapis.com",
+        "accounts.google.com",
+        "ntfy.sh",
+        "api.anthropic.com",
+        "kenney.nl"
+      ],
+      "allowLocalBinding": true
+    },
+    "filesystem": {
+      "allowWrite": [
+        "~/.npm",
+        "~/Library/Caches/pip"
+      ]
+    },
+    "excludedCommands": [
+      "make test-browser",
+      "make test-browser *",
+      "npm run test:browser",
+      "npm run test:browser *",
+      "npx playwright *",
+      "make scene-preview",
+      "make scene-preview *",
+      "node ../.agents/skills/verify-web/scripts/drive.mjs *",
+      "make content-run",
+      "make test",
+      "npm test",
+      "npm run test",
+      "npm run --silent test"
+    ]
+  },
+  "skipDangerousModePermissionPrompt": true
 }
