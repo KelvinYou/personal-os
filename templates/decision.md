@@ -10,7 +10,7 @@ decision_type:            # proactive | reactive | default
 expected_outcome:         # 1 句话，必须可证伪
 review_date:              # 触发回顾的日期（默认 +30d）
 status:                   # open | reviewed | pushed | expired
-# 以下字段由 /decision-review 写入
+# 以下字段到 review_date 时手填
 actual_outcome:           # null 直到 review
 calibration_delta:        # null | "as_expected" | "better" | "worse" | "too_early" | "irrelevant"
 confidence:               # null | 0.0-1.0 — review 时回填，用于 Brier score 校准

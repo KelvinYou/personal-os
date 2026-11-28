@@ -15,7 +15,7 @@ Design, borrowed from `decision-log` because the failure mode is identical:
     what would falsify it.
   * `judgement` and `notes` are written as null and stay null. A generator
     that graded its own transcript would be the auditor writing to what it
-    audits; `meta-coach` or a human fills those in afterwards.
+    audits; a human fills those in afterwards.
   * The record is append-only in practice: regenerating overwrites the facts
     block but refuses to clobber review fields that already have values
     (unless --force).
@@ -268,7 +268,7 @@ def render(s: Session) -> str:
     add(f"duration_min: {s.duration_min if s.duration_min is not None else 'null'}")
     add(f"signals: {_yaml_list(sorted(c for c, *_ in signals))}")
     add(f"suggested_judgement: {suggest_judgement(signals)}")
-    add("# --- review fields: null until a human or meta-coach fills them ---")
+    add("# --- review fields: null until a human fills them ---")
     add("judgement: null   # success | partial | failure")
     add("agents_md_change: null   # what instruction change this session argues for, or 'none'")
     add("notes: null")
@@ -404,7 +404,7 @@ ROLLUP_SCHEMA_VERSION = 1
 def compute_rollup(month: str) -> dict | None:
     """Signal frequencies across one month of evals, as a plain dict.
 
-    This is the part `meta-coach` (and the web dashboard) reads. One bad
+    This is the part a human reviewer (and the web dashboard) reads. One bad
     session proves nothing; the same signal firing in eight of eleven
     sessions is an AGENTS.md bug — that's what `bug_share_threshold_pct`
     marks, not a decorative cutoff.
@@ -509,7 +509,7 @@ def _print_rollup_text(data: dict) -> None:
         print("\n提议的 AGENTS.md 改动:")
         for c in data["proposed_agents_md_changes"]:
             print(f"  · {c['file']}: {c['change']}")
-    print("\n[Next] /meta-coach —— 让它读这份 rollup，判断哪个 signal 该变成 AGENTS.md 条目。")
+    print("\n[Next] 读这份 rollup，判断哪个 signal 该变成 AGENTS.md 条目。")
 
 
 def rollup(month: str, as_json: bool = False) -> int:

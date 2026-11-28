@@ -67,7 +67,7 @@ class ActivityTests(unittest.TestCase):
             Transaction.model_validate(event().model_dump() | changes)
 
     def test_catalog_fixture_has_correct_python_projection(self):
-        fixture = json.loads((ROOT / "web/app/design-system/finance-activity.fixture.json").read_text())
+        fixture = json.loads((ROOT / "web/tests/fixtures/finance-activity.fixture.json").read_text())
         report = ActivityReport.model_validate(fixture)
         self.assertEqual([m.model_dump(mode="json") for m in monthly_assets(fixture["points"])], fixture["months"])
         self.assertEqual(report.current_month, report.months[-1])

@@ -14,8 +14,7 @@ drop the rest. The exception is a date with fitness data but *no* daily file
 landed anywhere, so it gets a daily log created before anything is pruned.
 
 `data/daily/*.md` is real data, but nothing consumes it at per-day granularity
-beyond the current week: weekly-review reads the target week, identity-audit
-wants 12-week distributions, meta-coach reads reports rather than logs, and the
+beyond the current week: weekly-review reads the target week, and the
 body-composition trend needs only the sparse `body.*` points. So days past the
 hot window collapse into one digest row per ISO week, with three carve-outs
 kept as full files — incident days, plan-break days, and measurement days —

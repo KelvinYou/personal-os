@@ -125,7 +125,7 @@ def main() -> None:
     elif with_confidence:
         print(f"\n  Confidence data on {len(with_confidence)} decisions (need ≥ 5 for Brier score)")
     else:
-        print("\n  No confidence data yet. Add via /decision-review to enable Brier score.")
+        print("\n  No confidence data yet. Fill actual_outcome / calibration_delta in data/decisions/*.md to enable Brier score.")
 
     # Lessons extracted
     with_lessons = [d for d in reviewed if d.get("lesson")]

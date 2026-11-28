@@ -146,7 +146,6 @@ def main():
                 print(json.dumps(result, indent=2), flush=True)
                 if args.command == 'check':
                     catalog()
-                    run(['make', 'design-check'])
                     run(['make', 'test'])
                     if result['suites']:
                         run(['make', 'test-browser', 'SUITES=' + ' '.join(result['suites'])])

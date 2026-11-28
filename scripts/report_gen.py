@@ -221,7 +221,7 @@ def run_checks() -> list[str]:
         for path, meta in due:
             title = meta.get("id", path.stem)
             print(f"  → {title}  (review_date: {meta.get('review_date')})")
-        print("  Run: /decision-review")
+        print("  Fill actual_outcome / calibration_delta / lesson in each file")
 
     print("=" * 50)
 
