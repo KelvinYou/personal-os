@@ -150,6 +150,12 @@ committed in the child repository. If the child is dirty, show the files and
 state that the parent can only record the current commit, not the uncommitted
 files.
 
+`portfolio-website` deploys independently from its own `main` (Vercel), so its
+pointer does not need to follow every site commit. Propose a bump only when
+Personal-OS reads the new content (for example `profile-optimizer` needs the
+current resume or project data) or the user asks; otherwise report the drift and
+leave the pointer as is.
+
 Use recent commit subjects and path-level diffs to infer intent; do not rely on
 the submodule bump message alone. A data refresh, a pipeline change, and a web
 redesign have different verification needs even if all end as one gitlink.
