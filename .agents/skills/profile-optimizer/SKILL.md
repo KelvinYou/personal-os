@@ -1,6 +1,6 @@
 ---
 name: profile-optimizer
-description: "Optimizes the user's LinkedIn / Jobstreet / portfolio content based on real MY/SG hiring data: analyzes skill gaps, rewrites experience bullets, and gives section-ordering and trimming recommendations. Triggers when the user asks 'help me optimize LinkedIn', 'how should I change my profile', 'how should my resume be laid out', 'portfolio ordering', 'check my profile before I apply to this role', 'how should my jobstreet profile read', 'is my headline any good', wants recruiters/HR to notice them more easily, or wants to rewrite their own content against a benchmark profile. Should also trigger even if the user just pastes a chunk of their own profile and wants feedback. Do not confuse with learning-agent — learning-agent fetches JD data and identifies what to learn; profile-optimizer consumes that data to rewrite your profile text and layout."
+description: "Optimizes the user's LinkedIn / Jobstreet / portfolio content based on real MY/SG hiring data: analyzes skill gaps, rewrites experience bullets, and gives section-ordering and trimming recommendations. Triggers when the user asks 'help me optimize LinkedIn', 'how should I change my profile', 'how should my resume be laid out', 'portfolio ordering', 'check my profile before I apply to this role', 'how should my jobstreet profile read', 'is my headline any good', wants recruiters/HR to notice them more easily, or wants to rewrite their own content against a benchmark profile. Also triggers for 'review my resume like a recruiter / hiring manager', 'screen my resume against this JD', 'will this pass ATS', or 'how does my resume match this job'. Should also trigger even if the user just pastes a chunk of their own profile and wants feedback. Do not confuse with learning-agent — learning-agent fetches JD data and identifies what to learn; profile-optimizer consumes that data to rewrite your profile text and layout."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -25,6 +25,10 @@ Core value: help a recruiter catch the key signals within the first 6 seconds of
    is the user's job to fork multiple profiles for — the skill should not hedge across multiple directions in one output.
 5. **Honestly flag uncertainty**: when the JD data sample is insufficient (< 30 items) or `trends.json` is more than
    30 days old, **state this explicitly at the top of the report** — don't pretend the signal is strong.
+6. **Scores are a checklist, not a forecast**: an LLM reading a resume "as a recruiter" diverges from real
+   recruiters, and LLM judges disagree with each other on a large share of resumes (evidence in
+   `references/methodology.md` §7). Every lens score must cite the profile line it is based on, and the report must
+   never claim a score predicts callbacks. The only outcome signal is the user's own application results.
 
 ## Input collection (always the first step)
 
@@ -35,6 +39,8 @@ Before running, you must get from the user:
 | Current profile content | ✅ | file path / pasted text / LinkedIn PDF export |
 | Target direction | ✅ | e.g. "Senior Backend Engineer in fintech, SG" |
 | Benchmark profile (reference) | ⬜ | user **manually pastes** 1-3 profile texts of people they admire |
+| Specific JD | ⬜ | pasted text or a file under `data/career/applications/`; enables JD-match mode (Step 2b) |
+| Rendered resume PDF | ⬜ | path to the file the user actually uploads; enables the ATS parse check (Step 3b) |
 
 If the user only gives a profile without a target direction, **stop and ask**, don't guess.
 Even if the user currently works at dtcpay, don't assume their next application targets the same direction.
@@ -96,6 +102,37 @@ in the bullets) against the top-30 for the target direction in trends.json:
 **Note**: normalize skill spelling ("PostgreSQL" / "Postgres" / "psql" count as one),
 otherwise you get false gaps.
 
+**Before recommending a keyword**, search the owner's content (portfolio `src/constants/data.ts` comments, blog
+posts) for a documented decision against it. For example, the owner deliberately leaves "agentic AI" off the
+resume. A JD count does not override a decision the owner wrote down; mention the trade-off instead.
+
+### Step 2b: JD-match mode (only when the user supplies a specific JD)
+
+A JD the user pastes or points to is user-supplied data, so it does not break the "no web search" rule. It does not
+replace trends.json: market-level gaps still come from Step 2.
+
+1. Split the JD into **must-have** and **nice-to-have** requirements (use the JD's own wording; when it doesn't
+   separate them, treat "required / must / X+ years" as must-have).
+2. For each requirement, quote the profile line that satisfies it, or mark it **missing**. Classify each missing
+   requirement as Type A (has it, didn't write it) or Type B (doesn't have it), as in methodology §2.
+3. Rewrite only Type A gaps, and only from the user's real experience. Never add a Type B keyword to make the match
+   look better.
+4. Output a match table plus one line: "Apply as-is / apply after N edits / weak fit (missing must-haves: …)".
+
+### Step 2c: Three-lens review (evidence required)
+
+Read the profile three times, once per reader, using the rubric in `references/methodology.md` §7:
+
+| Lens | Reads for | Question it answers |
+|------|-----------|---------------------|
+| Recruiter (6-second scan) | headline, current title, company context, first bullet of each role, location/work rights | "Do I forward this?" |
+| Hiring manager (deep read) | scope, ownership, technical decisions, proof links (GitHub/demo/blog) | "Do I want to interview this person?" |
+| ATS / parser | section headers, contact block, dates, keyword spelling, reading order | "Does the text survive extraction?" |
+
+Each lens gets a 1-5 score per criterion, and **every score cites the exact profile line or says "not found"**. A
+score without a quote is invalid. Flag any finding where two lenses disagree (e.g. strong for HM, invisible to the
+recruiter scan): those are usually the highest-value fixes.
+
 ### Step 3: Bullet rewriting
 
 For every bullet in experience and projects, apply the **XYZ formula** (see `references/methodology.md` for details):
@@ -125,6 +162,15 @@ Output format (give 3 options + a recommendation per bullet):
   number for X", don't fill it in blindly)
 - Using generic templates (every bullet must be rewritten from the user's original text — no empty phrases like
   "led cross-functional team to drive...")
+- Generic LLM vocabulary in rewrites ("spearheaded", "leveraged", "robust", "seamless", "cutting-edge",
+  "drove synergy"): see the AI-tell list in methodology §6. Scan the user's current text for it too.
+
+### Step 3b: ATS parse check (only when a rendered PDF is supplied)
+
+Extract the PDF's plain text (`pdftotext -layout <file> -`, or the `pdf` skill if it isn't installed) and check
+the criteria in methodology §8: reading order, contact fields, date format, standard section headers, ligature or
+icon-font garbage, and whether the target keywords survive extraction with their canonical spelling. Report each
+failure with the extracted text that shows it.
 
 ### Step 4: Ordering and trimming recommendations
 
@@ -173,11 +219,18 @@ reference_profiles_count: 0
 Report sections (in order):
 
 1. **TL;DR** — 3 lines: top gap, the single most important bullet to change, biggest ordering adjustment
-2. **Skill Gap table** — three-color classification, citing JD frequency
-3. **Bullet rewrites** — ordered by importance, 3 candidates + recommendation per bullet
-4. **Ordering and trimming** — concrete before/after section order
-5. **Benchmark comparison** (if applicable) — extracted patterns + how you'd apply them
-6. **Action list** — ≤ 5 items, marked P0/P1, each completable in < 30 minutes
+2. **Outcome baseline** — applications / replies / interviews from `data/career/applications/` (or "no
+   tracking data"). If fewer than ~20 applications, say the content cannot yet be judged from outcomes.
+3. **Three-lens review** — per-lens score table with quoted evidence; cross-lens disagreements first
+4. **JD match** (if a JD was supplied) — must-have / nice-to-have table and the apply verdict
+5. **Skill Gap table** — three-color classification, citing JD frequency
+6. **ATS parse check** (if a PDF was supplied) — pass/fail per criterion with extracted-text evidence
+7. **Bullet rewrites** — ordered by importance, 3 candidates + recommendation per bullet
+8. **Ordering and trimming** — concrete before/after section order
+9. **Benchmark comparison** (if applicable) — extracted patterns + how you'd apply them
+10. **Action list** — ≤ 5 items, marked P0/P1, each completable in < 30 minutes. If no human has reviewed the
+    resume yet, one item is "get one recruiter or hiring manager in the target market to read it" — the lens
+    review does not replace that.
 
 ### Step 7: Don't publish on the user's behalf (LinkedIn/Jobstreet exception noted above)
 
@@ -196,6 +249,8 @@ Report sections (in order):
 - ❌ Replacing learning-agent's JD fetching (this skill depends on its output)
 - ❌ Mixed optimization across multiple target roles (one direction per run — if the user applies to multiple, they run this separately for each)
 - ❌ Judging the user's actual competence or career choices (this only optimizes text expression, not career coaching)
+- ❌ Re-running the lens review to push a score up, or presenting a lens score as a pass probability
+- ❌ Screening other people's resumes (employer-side ranking is a different job with fairness obligations)
 
 ## Language and style
 

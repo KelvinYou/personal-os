@@ -122,7 +122,7 @@ anchors only when the renderer supports a reliable canonical-ID mapping.
 
 With one consumer, keep types and layout local to that consumer. After a second
 real consumer appears, extract only the proven, framework-independent
-model-and-layout seam into a package. Framework bindings, design-system tones,
+model-and-layout seam into a package. Framework bindings, theme tones,
 and product-specific concerns stay in adapters.
 
 Do not extract a shared renderer package across repositories at small scale —

@@ -158,7 +158,8 @@ redesign have different verification needs even if all end as one gitlink.
 
 Before proposing a parent bump, check the relevant invariants:
 
-- `AGENTS.md` is the single collaboration-contract owner; `CLAUDE.md` should
+- `AGENTS.md` is the short always-loaded entry point and `docs/agent-protocol.md`,
+  `docs/repo-layout.md` and `docs/commands.md` own the detail; `CLAUDE.md` should
   not become a competing copy.
 - `ARCHITECTURE.md` and `docs/plan*.md` agree on implemented versus proposed
   layers. Flag stale status claims instead of silently editing historical docs.

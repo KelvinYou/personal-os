@@ -69,6 +69,11 @@ analyses can all take this path without reinstalling the environment every time)
    If yfinance's `news_headlines` comes back empty (this part of yfinance frequently breaks), use
    WebSearch to supplement recent news and feed it to the Sentiment analyst below as real input —
    don't let it analyze against empty data.
+1b. **Evidence gate (before any analyst call)**: run `repos/ai-stock-analysis/.venv/bin/stock-preflight <TICKER> [--fix]`
+   from `repos/ai-stock-analysis`. Exit 0 = go (a macro snapshot repaired from FRED is passed to the Macro
+   analyst instead of web-search macro figures). Exit 2 = **stop**: report the printed gap codes and causes
+   to the user, do not run analysts, do not substitute web search for the missing class. Exit 1 = run
+   `stock-fetch` first. A "no filing index" note is advisory.
 2. **Layer 2 (4 analysts, run 4 Agent calls in parallel)**: for each, use the system prompt from
    `src/stock_analysis/agents/{fundamentals,sentiment,technical,macro}.py` verbatim (this is the
    sole authoritative source for these analyst personas — don't rewrite it yourself) plus the

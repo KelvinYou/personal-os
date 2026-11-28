@@ -240,6 +240,12 @@ a first line under 72 characters. Describe intent rather than listing filenames.
 Do not add a model-specific `Co-Authored-By` line unless the user or repository
 policy explicitly requires one; use the configured Git identity otherwise.
 
+When a commit changes `web/app` or `web/components`, end the message with two
+trailers: `UI-Rework: <N>` (times owner review sent the UI back before approval,
+`0` if approved first time) and `UI-Route: figma|code`. Ask the owner for N if it
+is not already stated; never guess it and never write `0` by default. Contract
+and report: `docs/dev-sop.md` "UI routing", `make ui-rework`.
+
 For a hook failure, do not amend the previous commit and do not skip the hook.
 Inspect the failure, make only an in-scope fix when authorized, re-stage the
 same group, and create a new commit after the hook passes. If the failure is

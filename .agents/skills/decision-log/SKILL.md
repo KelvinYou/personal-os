@@ -70,7 +70,7 @@ Walk the user through step by step:
 - `date_decided`: today's date
 - `review_date`: `date_decided + 30d`
 - `status`: `open`
-- `actual_outcome` / `calibration_delta` / `lesson`: leave blank (filled in by `/decision-review`)
+- `actual_outcome` / `calibration_delta` / `lesson`: leave blank (the owner fills them by hand at review_date)
 
 ### Markdown body
 Free text. Write it if the user gave context, otherwise just a heading. No forced sectioning.
@@ -85,5 +85,5 @@ Free text. Write it if the user gave context, otherwise just a heading. No force
 
 - Never give decision advice ("you should choose A")
 - Never log a trivial decision with stakes = low
-- Never modify `actual_outcome` / `calibration_delta` / `lesson` (that's `/decision-review`'s job)
+- Never modify `actual_outcome` / `calibration_delta` / `lesson` (the owner fills them by hand at review time)
 - Never read or modify the daily log

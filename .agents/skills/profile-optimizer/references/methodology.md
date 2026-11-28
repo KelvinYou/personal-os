@@ -1,6 +1,6 @@
 # Profile Optimization Methodology
 
-Detailed methodology. SKILL.md references this document in Steps 3-5.
+Detailed methodology. SKILL.md references this document in Steps 2-5.
 
 ## 1. XYZ Formula (core of bullet rewriting)
 
@@ -231,3 +231,91 @@ Each item:
 - **Hiding a key skill at the very end** — move the target direction's core skills to the front of the skills section
 - **Company nobody's heard of, with no explanation**: add a line like "(SEA fintech, 200K MAU)" for context
 - **Project has no link** — GitHub / demo / blog, at least one, otherwise credibility is low
+
+### AI-tell vocabulary
+
+Readers who screen many applications recognise LLM-default phrasing, and it hides the user's real voice. Flag these
+in the user's current text and never use them in rewrites:
+
+- Verbs: "spearheaded", "leveraged", "orchestrated" (outside a literal orchestration system), "championed",
+  "drove" (without a measured outcome)
+- Adjectives: "robust", "seamless", "cutting-edge", "scalable" (without a number), "innovative", "dynamic"
+- Frames: "in today's fast-paced…", "passionate about leveraging…", "a proven track record of…"
+
+Replace each with the plain verb for what actually happened (built, cut, moved, shipped, fixed) and a number or a
+named system.
+
+---
+
+## 7. Three-lens review rubric
+
+### Why scores need evidence (the research behind this section)
+
+Checked 2026-11-20. No public resume-review skill or tool showed evidence that its feedback raises callbacks. What
+the research does show:
+
+- **LLMs scoring as recruiters diverge from human experts.** Varshney & Ganuthula (arXiv 2507.08019, 2025) compared
+  Claude, GPT and Gemini with three recruitment experts on controlled resume sets: all three models differed
+  significantly from the humans, and Claude adjusted least to company context.
+- **LLM judges disagree with each other.** AutoScreen-FW (arXiv 2603.18390, 2026): three LLM judges disagreed on the
+  final verdict for 39% of resumes.
+- **AI writing help has a small, uncertain upside.** Cui, Dias & Ye (staggered rollout of an AI cover-letter tool on a
+  job platform): callback rate rose for users, but only significant at the 10% level and with self-selected usage.
+
+So the lens review is a structured **checklist** that finds concrete, fixable defects. It does not predict a hiring
+decision. Two rules follow: (1) every score quotes its evidence, so the user can dispute it line by line; (2) the
+report points to outcome data and human review as the real tests.
+
+### Recruiter lens (6-second scan)
+
+| Criterion | 5 | 1 |
+|-----------|---|---|
+| Target title is legible | headline/title matches the target role's wording | must infer the role from bullets |
+| Company context | unknown companies have a one-line context ("SEA fintech, 9K users") | bare company names |
+| First bullet per role | outcome + number in the first third of the sentence | duty description |
+| Logistics | location and work rights visible (SG roles: visa status) | missing, so the recruiter must ask |
+| Length / density | 1 page for < 8 years, scannable bullets ≤ 2 lines | dense paragraphs |
+
+### Hiring-manager lens (deep read)
+
+| Criterion | 5 | 1 |
+|-----------|---|---|
+| Scope and ownership | says what the user owned vs. contributed to | "worked on", team-level claims |
+| Technical decisions | names the trade-off made (the Z in XYZ) | lists technologies only |
+| Proof | each headline project has a working link (GitHub / demo / write-up) | no links or dead links |
+| Claim–evidence match | every listed skill is visible in a bullet or a linked repo | skills with no trace anywhere |
+| Seniority consistency | title, scope and years tell one story | inflated or contradictory |
+
+For a portfolio website, the HM lens also opens each linked project: does the README or demo show the claim from
+the resume within 1 minute?
+
+### ATS / parser lens
+
+Scored from the Step 3b extraction when a PDF is available; otherwise from the source text with a note that the
+rendered file was not checked.
+
+### Output format
+
+```markdown
+| Lens | Criterion | Score | Evidence (quoted) | Fix |
+|------|-----------|-------|-------------------|-----|
+| Recruiter | First bullet per role | 2 | "Built internal admin tools for…" (dtcpay, bullet 1) | Lead with the outcome bullet (#3) |
+```
+
+List cross-lens disagreements first, then scores ≤ 2, then everything else.
+
+---
+
+## 8. ATS parse criteria
+
+Check the plain-text extraction of the exact file the user uploads:
+
+| Check | Pass condition |
+|-------|----------------|
+| Reading order | sections come out in visual order; a two-column layout does not interleave lines |
+| Contact block | name, email, phone and location each extract as plain text (not icons only) |
+| Section headers | standard words: Experience, Projects, Skills, Education |
+| Dates | one consistent format (e.g. `Jan 2024 – Present`) per role |
+| Glyphs | no icon-font boxes, broken ligatures (`ﬁ`), or merged words |
+| Keywords | target keywords from the JD / trends top-30 appear with canonical spelling |
+| Links | URLs extract as text, not only as hidden hyperlinks behind a label |
