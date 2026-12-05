@@ -17,6 +17,14 @@ office:
   max_segments: 120               # replay change points kept per session
   wait_median_warning_seconds: 600
   claude_enabled: true            # read ~/.claude/projects transcripts (read-only)
+  # Estimated list prices, USD per million tokens (office-attention-radar.md §3.1). Claude API
+  # list prices cached 2026-11-03; cache writes = 1.25x (5 min) / 2x (1 h) input. Haiku 5.5 doubles
+  # input/output above 100K-token prompts, so its estimate is a floor. Unlisted models show tokens only.
+  prices:
+    claude-fable-5-2: {input: 8.0, output: 40.0, cache_read: 0.2, cache_write_5m: 10.0, cache_write_1h: 16.0}
+    claude-opus-5-5: {input: 4.0, output: 20.0, cache_read: 0.2, cache_write_5m: 5.0, cache_write_1h: 8.0}
+    claude-sonnet-5-5: {input: 2.0, output: 10.0, cache_read: 0.1, cache_write_5m: 2.5, cache_write_1h: 4.0}
+    claude-haiku-5-5: {input: 0.1, output: 0.5, cache_read: 0.01, cache_write_5m: 0.125, cache_write_1h: 0.2}
   collaboration:
     enabled: false
     lease_seconds: 900

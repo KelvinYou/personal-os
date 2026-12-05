@@ -1,4 +1,4 @@
-import type { AttentionZone, OfficeSegment, OfficeSession, OfficeSnapshot, OfficeState, ToolKind } from "@/lib/office-contract";
+import type { AttentionZone, OfficeSegment, OfficeSession, OfficeSnapshot, OfficeState, OfficeSubagent, OfficeUsage, ToolKind } from "@/lib/office-contract";
 
 // Entirely synthetic. Demo mode never queries client sessions or private files.
 export const demoStates = {
@@ -33,6 +33,10 @@ const TEAM: DemoPerson[] = [
   { state: "unknown", attention: "done", tool: null, since: 240, runtime_skill: null, label: "No recent observation", steps: [[600, "working", "working", "command"], [240, "unknown", "done", null]] },
 ];
 
+// Synthetic token counts: deterministic per index, roughly the shape of a cached agent turn.
+const demoUsage = (n: number): OfficeUsage => ({ input: 40 + n * 7, output: 4000 + n * 1300, cache_read: 600000 + n * 90000, cache_write: 30000 + n * 4000 });
+const demoCost = (u: OfficeUsage) => Math.round((u.input * 4 + u.output * 20 + u.cache_read * 0.2 + u.cache_write * 5) / 1e2) / 1e4;
+
 function session(index: number, person: DemoPerson, coverage: "observed" | "partial"): OfficeSession {
   const id = `demo-session-${String(index + 1).padStart(2, "0")}`;
   const segments: OfficeSegment[] = person.steps.map(([ago, state, attention, tool]) => ({ at: minutes(ago), state, attention, tool }));
@@ -45,8 +49,16 @@ function session(index: number, person: DemoPerson, coverage: "observed" | "part
     activity_label: person.label, last_tool_outcome: null, coverage,
     events: meta.events.map((label, n) => ({ id: `demo-${index}-${n}`, at: minutes(person.since + 2 - n), kind: person.state, label })), artifact_refs: [],
     attention: person.attention, attention_since: minutes(person.since), tool: person.tool, segments,
+    model: person.parent !== undefined ? "claude-haiku-5-5" : "claude-opus-5-5", agent_type: person.parent !== undefined ? "web-fetch" : null,
+    usage: demoUsage(index), cost_usd: person.parent !== undefined ? demoCost(demoUsage(index)) / 40 : demoCost(demoUsage(index)), subagents: [],
   };
 }
+
+const subagentOf = (s: OfficeSession): OfficeSubagent => ({ session_id: s.session_id, agent_type: s.agent_type, model: s.model, state: s.state,
+  attention: s.attention, started_at: s.started_at, last_event_at: s.last_event_at, usage: s.usage, cost_usd: s.cost_usd });
+// A delegate that already finished: listed in its parent's tree, absent from the room.
+const FINISHED: OfficeSubagent = { session_id: "demo-session-05:explore", agent_type: "Explore", model: "claude-haiku-5-5", state: "idle", attention: "done",
+  started_at: minutes(40), last_event_at: minutes(32), usage: { input: 12, output: 2600, cache_read: 180000, cache_write: 22000 }, cost_usd: 0.0068 };
 
 export function demoSnapshot(scenario: DemoScenario, state: OfficeState): OfficeSnapshot {
   const coverage = scenario === "partial" ? "partial" : "observed";
@@ -55,8 +67,16 @@ export function demoSnapshot(scenario: DemoScenario, state: OfficeState): Office
     steps: [[120, "working", "working", "read"], [5, state, stateZone[state], state === "working" ? "edit" : null]],
   }];
   return {
-    schema_version: 2, source_status: scenario === "partial" ? "partial" : "connected", source: "demo", source_coverage: { codex: "connected", claude: "connected" },
+    schema_version: 3, source_status: scenario === "partial" ? "partial" : "connected", source: "demo", source_coverage: { codex: "connected", claude: "connected" },
     observed_at: DEMO_NOW, poll_interval_ms: 3000, stale_after_seconds: 180, warnings: scenario === "partial" ? ["history_partial"] : [],
-    sessions: people.map((person, index) => session(index, person, coverage)),
+    sessions: withTrees(people.map((person, index) => session(index, person, coverage)), scenario),
   };
+}
+
+function withTrees(sessions: OfficeSession[], scenario: DemoScenario): OfficeSession[] {
+  return sessions.map(s => {
+    const children = sessions.filter(c => c.parent_session_id === s.session_id).map(subagentOf);
+    if (scenario === "team" && s.session_id === "demo-session-05") children.unshift(FINISHED);
+    return children.length ? { ...s, subagents: children } : s;
+  });
 }

@@ -1,5 +1,6 @@
 """Exercise JSONL protocol through a deterministic synthetic executable."""
 import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -62,7 +63,6 @@ class AppServerTests(unittest.TestCase):
                 client.close()
 
     def test_cleanup_kills_descendant_even_after_the_server_leader_exits(self):
-        import subprocess
         import time
         with tempfile.TemporaryDirectory() as directory:
             binary = Path(directory) / "fake-codex"
@@ -82,9 +82,18 @@ for line in sys.stdin:
             child = int(Path(str(binary) + ".pid").read_text())
             client.process.wait(timeout=5)
             client.close()
-            time.sleep(.1)
-            state = subprocess.run(["ps", "-p", str(child), "-o", "stat="], capture_output=True, text=True).stdout.strip()
-            self.assertTrue(not state or state.startswith("Z"), state)
+            # Poll with signal 0 instead of `ps`: the Claude Code sandbox blocks `ps`,
+            # but a process may always probe its own descendants. The orphaned child is
+            # reaped by launchd/init once killed, so it must vanish within the deadline.
+            deadline = time.monotonic() + 3
+            while True:
+                try:
+                    os.kill(child, 0)
+                except ProcessLookupError:
+                    break
+                if time.monotonic() > deadline:
+                    self.fail(f"descendant {child} survived cleanup")
+                time.sleep(.05)
 
 
 if __name__ == "__main__":

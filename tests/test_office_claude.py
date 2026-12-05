@@ -125,6 +125,42 @@ class ClaudeObservationTests(ClaudeFixture):
         snap = self.monitor.snapshot(NOW + timedelta(seconds=5))
         self.assertFalse(any(s["parent_session_id"] for s in snap["sessions"]))
 
+    def reply(self, seconds, ident, model="claude-opus-5-5", **usage):
+        counters = {"input_tokens": 0, "output_tokens": 0, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0, **usage}
+        return {"type": "assistant", "cwd": self.cwd, "timestamp": at(seconds), "message": {"id": ident, "model": model, "role": "assistant", "content": [{"type": "text", "text": "SECRET_TEXT"}], "usage": counters}}
+
+    def test_usage_counts_each_message_once_and_prices_by_model(self):
+        priced = OfficeCfg.model_validate({**CFG.model_dump(), "prices": {"claude-opus-5-5": {"input": 4, "output": 20, "cache_read": 0.2, "cache_write_5m": 5, "cache_write_1h": 8}}})
+        self.monitor = Monitor(self.codex, self.workspace, self.cache, priced, self.projects)
+        p = self.transcript()
+        # Claude Code repeats a message's usage on every content-block record.
+        same = dict(input_tokens=10, output_tokens=100, cache_read_input_tokens=1000, cache_creation_input_tokens=300, cache_creation={"ephemeral_1h_input_tokens": 200})
+        self.add(p, self.prompt(0), self.reply(1, "msg-1", **same), self.reply(1, "msg-1", **same), self.reply(2, "msg-2", input_tokens=5, output_tokens=50))
+        session = self.session(3)
+        self.assertEqual(session["usage"], {"input": 15, "output": 150, "cache_read": 1000, "cache_write": 300})
+        self.assertEqual(session["model"], "claude-opus-5-5")
+        self.assertAlmostEqual(session["cost_usd"], round((15 * 4 + 150 * 20 + 1000 * 0.2 + 100 * 5 + 200 * 8) / 1e6, 4))
+        # Incremental reads keep the same totals; an unpriced model voids the estimate instead of undercounting.
+        self.assertEqual(self.session(3)["usage"]["output"], 150)
+        self.add(p, self.reply(4, "msg-3", model="claude-unknown-9", output_tokens=1), self.reply(5, "msg-4", model="<synthetic>", output_tokens=999))
+        session = self.session(6)
+        self.assertEqual(session["usage"]["output"], 151)
+        self.assertIsNone(session["cost_usd"])
+
+    def test_parent_lists_every_subagent_with_type_and_tokens_even_after_it_leaves_the_room(self):
+        p = self.transcript(); self.add(p, self.prompt(0), self.tool(1, "Agent", "spawn-1"))
+        sub = self.transcript(MAIN, subagent="abc123"); self.add(sub, self.prompt(2), self.reply(3, "msg-s", model="claude-haiku-5-5", output_tokens=40))
+        sub.with_name("agent-abc123.meta.json").write_text(json.dumps({"agentType": "Explore", "description": "SECRET_PROMPT", "model": "claude-haiku-5-5"}))
+        parent = self.session(4)
+        self.assertEqual([(s["session_id"], s["agent_type"], s["model"], s["usage"]["output"]) for s in parent["subagents"]], [(f"{MAIN}:abc123", "Explore", "claude-haiku-5-5", 40)])
+        old = (NOW - timedelta(seconds=CFG.review_window_seconds + 60)).timestamp()
+        import os; os.utime(sub, (old, old))
+        snap = self.monitor.snapshot(NOW + timedelta(seconds=5))
+        self.assertFalse(any(s["parent_session_id"] for s in snap["sessions"]))
+        parent = next(s for s in snap["sessions"] if s["session_id"] == MAIN)
+        self.assertEqual([s["agent_type"] for s in parent["subagents"]], ["Explore"])
+        self.assertNotIn("SECRET_PROMPT", json.dumps(snap))
+
     def test_skill_attribution_becomes_a_badge_and_invalid_names_are_dropped(self):
         p = self.transcript(); self.add(p, self.prompt(0), self.tool(1, "Read", "r-1", skill="weekly-review"))
         self.assertEqual(self.session(2)["role_ids"], ["weekly-review"])

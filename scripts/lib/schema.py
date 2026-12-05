@@ -321,6 +321,16 @@ class OfficeContentPipelineCfg(BaseModel):
     model: str | None = Field(default=None, pattern=r"^[a-z0-9.\-\[\]]{1,64}$")
 
 
+class OfficePriceCfg(BaseModel):
+    """List price of one model in USD per million tokens (docs/design/office-attention-radar.md §3.1)."""
+    model_config = ConfigDict(extra="forbid")
+    input: float = Field(ge=0)
+    output: float = Field(ge=0)
+    cache_read: float = Field(ge=0)
+    cache_write_5m: float = Field(ge=0)
+    cache_write_1h: float = Field(ge=0)
+
+
 class OfficeCfg(BaseModel):
     """Operational limits, explicitly configured in the owner's thresholds file."""
     model_config = ConfigDict(extra="forbid")
@@ -340,6 +350,8 @@ class OfficeCfg(BaseModel):
     max_segments: int = Field(default=120, ge=10, le=1000)
     wait_median_warning_seconds: int = Field(default=600, ge=60, le=86400)
     claude_enabled: bool = True
+    # Model id -> list price. A session using an unlisted model shows tokens without a cost.
+    prices: dict[str, OfficePriceCfg] = Field(default_factory=dict)
     collaboration: OfficeCollaborationCfg | None = None
     execution: OfficeExecutionCfg | None = None
     push: OfficePushCfg | None = None

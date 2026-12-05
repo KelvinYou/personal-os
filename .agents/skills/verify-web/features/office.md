@@ -23,8 +23,16 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
   Lab summary board appear only for the selected building; projected buttons and person labels push each
   other up instead of overlapping. Deep links: `?dept=finance&station=assets|notices|analysis`. Old
   `/office/world[?place=finance]` links redirect here.
+- Lab key (Lab only, above the scene): "Each person is one Claude Code or Codex session…" plus the
+  four zones with what each asks of the owner.
 - Radar scene: four zones (Needs you, Ready for review, Working stations, Done shelf), floating
-  labels with zone time and skill badge, `Name labels` toggle, camera reset/zoom/focus.
+  labels with client (`Claude` / `Codex` / `Demo`), zone time and skill badge; subagent labels show
+  their agent type. `Name labels` toggle, camera reset/zoom/focus.
+- Session details: Model, Tokens, Est. cost (`Not priced` without an `office.prices` entry),
+  `With subagents` total, and a **Subagents** tree listing every delegate in the history window
+  (fresh ones are buttons that open them). Demo seeds a finished `Explore` delegate on the parent of
+  `web-fetch`. Drive:
+  `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --wait-for .radar-label --click 'web-fetch: Working for 4m' --click 'Open parent session' --expect-text 'Subagents' --expect-text 'With subagents' --label lab-subagent-tree --read-only`
 - Attention queue (right panel, "LOOK AT NEXT"): needs-you then review, oldest first; a row opens
   session details with `Back to queue`. Below it, `ELSEWHERE IN TOWN` lists other departments' owner
   decisions (`web/lib/office-attention.ts`): `Content Lab: N posts to review` / `N runs failed` and
@@ -131,7 +139,8 @@ node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
   --route /office/characters --wait-for canvas --click Seated --click Side --width 390 --label mini-seated
 ```
 
-The radar shares these figures, original Modular Space Kit floor/wall/gate modules and Furniture Kit props.
+The radar shares these figures and the Furniture Kit props. Its town has Blender timber-and-plaster
+pavilions, department-coloured terrace tiles, and stone paving on the avenue and plaza.
 Wait for `.radar-canvas-shell[data-assets-ready="true"]` in addition to labels before capturing the world.
 Home uses the same source geometry; its architectural style stays Walnut House.
 

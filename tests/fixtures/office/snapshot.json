@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "source_status": "connected",
   "source": "local_transcripts",
   "source_coverage": {
@@ -47,6 +47,33 @@
           "state": "working",
           "attention": "working",
           "tool": "command"
+        }
+      ],
+      "model": "gpt-6.2-sol",
+      "agent_type": null,
+      "usage": {
+        "input": 1200,
+        "output": 340,
+        "cache_read": 8000,
+        "cache_write": 0
+      },
+      "cost_usd": null,
+      "subagents": [
+        {
+          "session_id": "00000000-0000-4000-8000-000000000001:a1b2",
+          "agent_type": "Explore",
+          "model": "claude-haiku-5-5",
+          "state": "idle",
+          "attention": "review",
+          "started_at": "2026-11-01T11:58:00Z",
+          "last_event_at": "2026-11-01T11:59:00Z",
+          "usage": {
+            "input": 10,
+            "output": 200,
+            "cache_read": 5000,
+            "cache_write": 1500
+          },
+          "cost_usd": 0.0003
         }
       ]
     }

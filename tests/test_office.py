@@ -149,6 +149,18 @@ class OfficeTests(unittest.TestCase):
         self.assertEqual(snapshot["sessions"][0]["state"], "working")
         self.assertIn("history_partial", snapshot["warnings"])
 
+    def test_codex_tokens_are_cumulative_and_unpriced_models_have_no_cost(self):
+        p = self.file()
+        usage = lambda n: event("token_count", info={"total_token_usage": {"input_tokens": 100 * n, "cached_input_tokens": 60 * n, "output_tokens": 7 * n}})
+        self.append(p, {"timestamp": NOW.isoformat(), "type": "turn_context", "payload": {"model": "gpt-6.2-sol"}}, event("task_started"), usage(1), usage(3))
+        session = self.snap()["sessions"][0]
+        self.assertEqual((session["model"], session["usage"]), ("gpt-6.2-sol", {"input": 120, "output": 21, "cache_read": 180, "cache_write": 0}))
+        self.assertIsNone(session["cost_usd"])
+        priced = CFG.model_copy(update={"prices": {"gpt-6.2-sol": {"input": 1, "output": 10, "cache_read": 0.1, "cache_write_5m": 0, "cache_write_1h": 0}}})
+        priced = OfficeCfg.model_validate(priced.model_dump())
+        session = Monitor(self.source, self.workspace, self.root / "other-cache", priced).snapshot(NOW)["sessions"][0]
+        self.assertAlmostEqual(session["cost_usd"], round((120 * 1 + 21 * 10 + 180 * 0.1) / 1e6, 4))
+
     def test_snapshot_field_parity_with_the_web_boundary_fixture(self):
         p = self.file(); self.append(p, event("task_started"))
         actual = self.snap()

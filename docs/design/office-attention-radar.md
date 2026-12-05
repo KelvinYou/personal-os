@@ -52,7 +52,7 @@ New design decisions: four attention zones, tool stations, subagent scale, a day
 ~/.claude/projects/<slug>*/<id>/subagents/agent-*.jsonl
   -> lib/office/claude.py   ClaudeAdapter [NEW]
        -> lib/office/attention.py         [NEW: zone + wait rules, single owner]
-       -> Monitor.snapshot  schema v2     [MODIFIED]
+       -> Monitor.snapshot  schema v3     [MODIFIED]
        -> data/runtime/ai-office/projection.json [cache, rebuildable]
   -> office_monitor.py --json -> /api/office/state -> office-contract.ts v2
        -> projectRadar (office-radar.ts)  [NEW view model]
@@ -64,7 +64,7 @@ Both adapters read the client's own records, exactly like the original Codex
 observation. One project-scoped Claude Code hook adds exact permission waits
 (§4.1); no other client configuration is changed.
 
-## 3. Observation schema v2
+## 3. Observation schema v3
 
 Breaking change, owned by Python. `parseOfficeSnapshot` accepts only v2;
 fixtures and browser mocks move to v2 in the same change.
@@ -84,10 +84,29 @@ Session keys (v1 keys plus four):
 | `attention_since` | ISO or null | When the session entered this zone |
 | `tool` | `edit`, `read`, `command`, `web`, `agent`, `think`, `other`, null | Current station while working |
 | `segments` | `[{at, state, attention, tool}]` | Change points, oldest first, bounded by `max_segments` |
+| `model` | model id or null | Last model seen (v3) |
+| `agent_type` | name or null | Claude subagent type from `agent-<id>.meta.json` `agentType` (v3) |
+| `usage` | `{input, output, cache_read, cache_write}` or null | Token totals across models (v3, §3.1) |
+| `cost_usd` | number or null | Estimated list-price USD (v3, §3.1) |
+| `subagents` | `[{session_id, agent_type, model, state, attention, started_at, last_event_at, usage, cost_usd}]` | Every subagent of this session inside the history window, oldest first (v3) |
 
 Privacy is unchanged: only fixed labels, tool kinds, timestamps and ids leave
 the adapter. No prompt, response, tool argument, tool output, title or path is
 read into the projection. The Claude `ai-title` and message text are never parsed.
+
+### 3.1 Tokens, estimated cost and the subagent tree (v3, 2026-11-30)
+
+- Claude: each assistant record's `message.usage` and `message.model`. Claude Code repeats a
+  message's usage on every content-block record, so one message id counts once. Cache writes are
+  split into 5-minute and 1-hour lifetimes for pricing and summed for display.
+- Codex: the last `token_count` event's cumulative `total_token_usage` (its input includes cached
+  input, which is moved to `cache_read`); the model comes from `turn_context`.
+- Cost: `office.prices` in the owner's thresholds (model id → USD per million tokens). A session
+  with tokens from an unlisted model shows tokens and `cost_usd: null`, never a partial sum. It is a
+  list-price estimate, not a subscription bill.
+- Subagent tree: every subagent file inside `history_days` is read (own `max_candidates` budget) and
+  summarised on its parent; only fresh ones (inside the review window) stand in the room.
+- Model ids and agent types pass fixed patterns; the meta file's free-text description is never read out.
 
 ## 4. Attention rules (single owner: `lib/office/attention.py`)
 
@@ -220,7 +239,7 @@ States: loading, live, partial coverage (one source unavailable), empty (no sess
 
 | Contract | Owner | Consumers | Verification |
 |---|---|---|---|
-| Observation v2 | `monitor.py` + `attention.py` | office_monitor CLI, state API, contract parser, fixtures | `tests/test_office.py`, `tests/test_office_claude.py`, `web/tests/office.test.ts` |
+| Observation v3 | `monitor.py` + `attention.py` | office_monitor CLI, state API, contract parser, fixtures | `tests/test_office.py`, `tests/test_office_claude.py`, `web/tests/office.test.ts` |
 | Claude adapter | `lib/office/claude.py` | Monitor, waits | synthetic transcripts only; no real sessions in tests |
 | Wait metric | `lib/office/waits.py` | `agent_wait.py`, `weekly_synthesis.py` | `tests/test_office_waits.py` |
 | Radar view model | `web/lib/office-radar.ts` | scene, queue, timeline | `web/tests/office-radar.test.ts` (zones, slots, replay) |
@@ -230,7 +249,8 @@ States: loading, live, partial coverage (one source unavailable), empty (no sess
 ## 10. Known limits
 
 - Permission waits are exact for Claude sessions started with the hook (§4.1, owner-approved 2026-11-08) and inferred for older sessions. Codex permission waits remain unobserved.
-- Claude subagents are shown only while fresh (inside the review window) to keep the room readable; their wait is not counted (the parent waits).
+- Claude subagents stand in the room only while fresh (inside the review window) to keep it readable; older ones are listed in their parent's tree. Their wait is not counted (the parent waits).
+- Token totals are partial when a transcript is larger than `max_read_bytes` on first read (`coverage: partial`); Codex attributes all cumulative tokens to the latest model.
 - Codex subagent linkage is not recorded in the rollout; Codex parents stay null.
 - Replay covers the history window (`history_days`) and segment cap only.
 

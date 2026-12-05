@@ -17,7 +17,7 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 import { DataState } from "@/components/shared/data-state";
 import { PortalRootContext, Select } from "@/components/shared/select";
-import type { OfficeState } from "@/lib/office-contract";
+import type { OfficeState, OfficeSubagent, OfficeUsage } from "@/lib/office-contract";
 import { attentionQueue, projectRadar, toolLabels, waitedFor, zoneLabels, type RadarWorker } from "@/lib/office-radar";
 import type { OfficeSkill } from "@/lib/office-room";
 import type { ExecutionSnapshot } from "@/lib/office-execution-contract";
@@ -300,6 +300,7 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
               : <Button variant="outline" size="sm" disabled={screen.screen === "pending"} onClick={() => void screen.enter()}><Maximize2 size={14} aria-hidden="true" />Fullscreen</Button>}
           </div></div>
         {screen.note && <p className="world-fullscreen-note" role="status">{screen.note}{screen.screen === "expanded" ? " Press Escape or Exit fullscreen to leave." : ""}</p>}
+        {lab && <LabKey />}
         <div className="office-viewport">
           <SceneBoundary key={sceneVersion} onRetry={() => setSceneVersion(n => n + 1)}><RadarScene workers={workers} selectedId={selectedId} animate={motion && !reduceMotion} now={now} replay={!!replayAt} cameraCommand={camera} onSelect={select} onDeselect={() => setSelectedId(null)} department={department} station={station} financeNotice={notice.title} onDepartment={showDepartment} onStation={chooseStation} contentStation={contentStation} contentSummary={contentSummary} onContentStation={chooseContentStation} badges={badges} /></SceneBoundary>
           <div className="office-camera-controls" aria-label="Camera controls"><IconButton variant="ghost" label="Reset camera view" tooltip="Reset view" icon={<RotateCcw size={16} aria-hidden="true" />} onClick={() => control("reset")} /><span /><IconButton variant="ghost" label="Zoom out" icon={<Minus size={17} aria-hidden="true" />} onClick={() => control("out")} /><IconButton variant="ghost" label="Zoom in" icon={<Plus size={17} aria-hidden="true" />} onClick={() => control("in")} /><span /><IconButton variant="ghost" label="Focus selected person" icon={<Focus size={17} aria-hidden="true" />} isDisabled={!selected} onClick={() => control("focus")} /></div>
@@ -310,7 +311,7 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
       </section>
 
       <aside id="office-world-panel" className="office-detail radar-aside" hidden={screen.immersive && !panelOpen} aria-label={content ? "Content Lab workstations" : financeDepartment ? "Finance workstations" : selected ? "Session details" : "Attention queue"}>
-        {content ? <ContentAside station={contentStation} onStation={chooseContentStation} data={contentData} wide={contentWide} onWide={() => setContentWide(v => !v)} sceneOpen={contentScene} onScene={() => setContentScene(v => !v)} /> : financeDepartment ? <FinanceAside notice={notice} station={station} demo={mode === "demo"} onStation={chooseStation} /> : selected ? <RadarDetails worker={selected} now={now} onClose={() => setSelectedId(null)} onParent={select} /> : <AttentionQueue queue={queue} now={now} onSelect={select} replay={!!replayAt} elsewhere={townWaits} onWait={openWait} />}
+        {content ? <ContentAside station={contentStation} onStation={chooseContentStation} data={contentData} wide={contentWide} onWide={() => setContentWide(v => !v)} sceneOpen={contentScene} onScene={() => setContentScene(v => !v)} /> : financeDepartment ? <FinanceAside notice={notice} station={station} demo={mode === "demo"} onStation={chooseStation} /> : selected ? <RadarDetails worker={selected} now={now} onClose={() => setSelectedId(null)} onParent={select} inRoom={id => workers.some(worker => worker.session_id === id)} /> : <AttentionQueue queue={queue} now={now} onSelect={select} replay={!!replayAt} elsewhere={townWaits} onWait={openWait} />}
         <div ref={panelSlot} className="world-panel-slot" />
       </aside>
     </div>
@@ -347,6 +348,20 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
   </main></PrivacyProvider>;
 }
 
+const keyZones = [
+  ["needs_you", "Needs you", "answer in its terminal"],
+  ["review", "Ready for review", "turn ended, check the result"],
+  ["working", "Working", "at the station of the tool in use"],
+  ["done", "Done today", "finished or quiet"],
+] as const;
+/** Readable key for the floor: the painted zone names are too small at overview distance. */
+function LabKey() {
+  return <div className="lab-key" aria-label="How to read the Lab">
+    <p><strong>Each person is one Claude Code or Codex session</strong> in this workspace; a small linked person is its subagent. Where they stand says what they need:</p>
+    <ul>{keyZones.map(([zone, title, text]) => <li key={zone} className={`attention-${zone}`}><i aria-hidden="true" /><span><strong>{title}</strong> · {text}</span></li>)}</ul>
+  </div>;
+}
+
 const waitPlace = { content: "Content Lab", finance: "Finance" } as const;
 function AttentionQueue({ queue, now, onSelect, replay, elsewhere, onWait }: { queue: RadarWorker[]; now: number; onSelect: (id: string) => void; replay: boolean; elsewhere: TownWait[]; onWait: (wait: TownWait) => void }) {
   // Other departments' waits are current records, not part of the replayed day.
@@ -370,22 +385,49 @@ function AttentionQueue({ queue, now, onSelect, replay, elsewhere, onWait }: { q
   </div>;
 }
 
-function RadarDetails({ worker, now, onClose, onParent }: { worker: RadarWorker; now: number; onClose: () => void; onParent: (id: string) => void }) {
+const compact = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
+const tokens = (u: OfficeUsage) => `${compact.format(u.output)} out · ${compact.format(u.input + u.cache_read + u.cache_write)} in`;
+const usd = (n: number) => n < 0.01 ? "< $0.01" : `$${n.toFixed(2)}`;
+// Estimated list price: null on any session or delegate means at least one model is unpriced.
+const treeCost = (own: number | null, children: OfficeSubagent[]) => own === null || children.some(c => c.usage && c.cost_usd === null) ? null : children.reduce((sum, c) => sum + (c.cost_usd ?? 0), own);
+
+function SubagentTree({ items, inRoom, onOpen }: { items: OfficeSubagent[]; inRoom: (id: string) => boolean; onOpen: (id: string) => void }) {
+  return <section className="office-subagents" aria-label="Subagents">
+    <div className="office-section-heading"><h3>Subagents</h3><span>{items.length} THIS WINDOW</span></div>
+    <ol>{items.map(child => {
+      const body = <span className="office-row-body">
+        <i className={`attention-${child.attention}`} aria-hidden="true" />
+        <span><strong>{child.agent_type ?? "Subagent"}</strong><small>{[stateLabels[child.state], child.model].filter(Boolean).join(" · ")}</small></span>
+        <span className="office-subagent-usage">{child.usage ? <b>{compact.format(child.usage.output)} out</b> : <b>—</b>}<small>{child.cost_usd !== null ? usd(child.cost_usd) : child.usage ? "not priced" : ""}</small></span>
+      </span>;
+      return <li key={child.session_id}>{inRoom(child.session_id)
+        ? <AstryxButton variant="secondary" className="radar-queue-row office-rich-button" label={`Open ${child.agent_type ?? "subagent"}`} onClick={() => onOpen(child.session_id)}>{body}</AstryxButton>
+        : <div className="office-subagent-row">{body}</div>}</li>;
+    })}</ol>
+  </section>;
+}
+
+function RadarDetails({ worker, now, onClose, onParent, inRoom }: { worker: RadarWorker; now: number; onClose: () => void; onParent: (id: string) => void; inRoom: (id: string) => boolean }) {
   const [evidence, setEvidence] = useState(false);
   const since = waitedFor(worker.attention_since, now);
   return <div className="radar-details">
     <div className="office-detail-top"><span>{worker.parent_session_id ? "SUBAGENT" : "SESSION"}</span><Button variant="ghost" size="sm" onClick={onClose}>Back to queue</Button></div>
-    <h2>{worker.parent_session_id ? "Subagent" : workerName(worker)}</h2>
+    <h2>{worker.parent_session_id ? worker.agent_type ?? "Subagent" : workerName(worker)}</h2>
     <p className={`radar-zone attention-${worker.attention}`}><i />{zoneLabels[worker.attention]}{since && worker.attention !== "done" ? ` · ${since}` : ""}</p>
     <p className="office-worker-bio">{worker.activity_label}{worker.attention === "working" && worker.tool ? ` · ${toolLabels[worker.tool]}` : ""}</p>
     <dl className="office-session-meta">
       <div><dt>Client</dt><dd>{worker.agent ? "Office-owned run" : runtimeName[worker.runtime]}</dd></div>
       {worker.badge && <div><dt>Skill</dt><dd>{worker.badge}</dd></div>}
       <div><dt>State</dt><dd>{stateLabels[worker.state]}</dd></div>
+      {worker.model && <div><dt>Model</dt><dd>{worker.model}</dd></div>}
+      {worker.usage && <div><dt>Tokens</dt><dd title={`input ${worker.usage.input} · cache read ${worker.usage.cache_read} · cache write ${worker.usage.cache_write} · output ${worker.usage.output}`}>{tokens(worker.usage)}</dd></div>}
+      {worker.usage && <div><dt>Est. cost</dt><dd>{worker.cost_usd !== null ? usd(worker.cost_usd) : "Not priced"}</dd></div>}
+      {!!worker.subagents?.length && <div><dt>With subagents</dt><dd>{(cost => cost !== null ? usd(cost) : "Not priced")(treeCost(worker.cost_usd, worker.subagents))}</dd></div>}
       <div><dt>Last event</dt><dd>{time(worker.last_event_at)}</dd></div>
       <div><dt>Session</dt><dd>{worker.session_id}</dd></div>
     </dl>
     {worker.parent_session_id && <Button variant="outline" size="sm" onClick={() => onParent(worker.parent_session_id!)}>Open parent session <ArrowUpRight size={14} /></Button>}
+    {!!worker.subagents?.length && <SubagentTree items={worker.subagents} inRoom={inRoom} onOpen={onParent} />}
     {worker.attention === "needs_you" && worker.activity_label.startsWith("Tool pending") && <div className="office-tool-notice">Inferred: Claude Code does not record an open approval prompt, and a long command looks the same. Check the terminal.</div>}
     {!!worker.events.length && <section className="office-events"><div className="office-section-heading"><h3>Recent activity</h3><span>{worker.runtime === "demo" ? "Sample" : "Recorded"}</span></div><ol>{[...worker.events].reverse().map(event => <li key={event.id}><span /><div>{event.label}<small>{time(event.at)}</small></div></li>)}</ol></section>}
     <Button variant="ghost" size="sm" aria-expanded={evidence} onClick={() => setEvidence(value => !value)}>{evidence ? "Hide evidence" : "Inspect evidence"}<ArrowUpRight size={15} aria-hidden="true" /></Button>

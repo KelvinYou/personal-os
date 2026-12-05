@@ -21,8 +21,8 @@ from lib.office.attention import expand_segments, iso, timestamp, zone
 from lib.office.claude import Event
 from lib.schema import OfficeCfg
 
-SCHEMA_VERSION = 2
-CACHE_VERSION = 2
+SCHEMA_VERSION = 3
+CACHE_VERSION = 3
 STATES = {"working", "waiting", "idle", "completed", "error", "unknown"}
 SAFE_ACTIVITIES = {
     "session": "Session discovered", "started": "Working on a turn",
@@ -37,6 +37,10 @@ SAFE_ACTIVITIES = {
 ATTENTION_LABELS = {"input": "Waiting for your input", "pending": "Tool pending: approval or long run", "failed": "Turn reported a failure"}
 PROMPT_LABEL = "Waiting for your approval"
 MAX_PENDING_CALLS = 16
+MAX_MODELS = 8
+COUNTERS = ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h")
+
+SUBAGENT_KEYS = ("session_id", "agent_type", "model", "state", "attention", "started_at", "last_event_at", "usage", "cost_usd")
 
 __all__ = ["Monitor", "activity", "iso", "timestamp", "SCHEMA_VERSION"]
 
@@ -99,6 +103,56 @@ def codex_events(record: dict) -> list[Event]:
     payload = record["payload"]
     call = payload.get("call_id") if isinstance(payload.get("call_id"), str) else None
     return [Event(label, state, outcome, tool=LABEL_TOOLS.get(label), opens=call if label == "waiting" else None, closes=call if label == "tool_done" else None)]
+
+
+def codex_usage(record: dict) -> tuple[str | None, dict[str, int] | None]:
+    """Codex: (model from turn_context, cumulative counters from token_count). Input includes cached tokens there."""
+    payload = record.get("payload")
+    if not isinstance(payload, dict): return None, None
+    if record.get("type") == "turn_context":
+        model = payload.get("model")
+        return (model if isinstance(model, str) and claude.MODEL.match(model) else None), None
+    if record.get("type") != "event_msg" or payload.get("type") != "token_count": return None, None
+    info = payload.get("info")
+    total = info.get("total_token_usage") if isinstance(info, dict) else None
+    if not isinstance(total, dict): return None, None
+    count = lambda key: total.get(key) if isinstance(total.get(key), int) and total.get(key) >= 0 else 0
+    cached = min(count("cached_input_tokens"), count("input_tokens"))
+    return None, {"input": count("input_tokens") - cached, "output": count("output_tokens"), "cache_read": cached,
+                  "cache_write_5m": count("cache_write_input_tokens"), "cache_write_1h": 0}
+
+
+def add_usage(result: dict, ident: str, model: str, counters: dict[str, int]) -> None:
+    """Claude: count each message id once; a repeated id replaces its earlier counters."""
+    by_model: dict = result["usage"]
+    previous = result.get("usage_msg")
+    if previous and previous[0] == ident and previous[1] in by_model:
+        for key in COUNTERS: by_model[previous[1]][key] -= previous[2][key]
+    if model not in by_model:
+        if len(by_model) >= MAX_MODELS: return
+        by_model[model] = dict.fromkeys(COUNTERS, 0)
+    for key in COUNTERS: by_model[model][key] += counters[key]
+    result["usage_msg"] = [ident, model, counters]
+    result["model"] = model
+
+
+def usage_totals(by_model: dict) -> dict | None:
+    """Summed counters across models, with both cache-write lifetimes as one number; None before any usage."""
+    if not by_model: return None
+    total = {key: sum(c[key] for c in by_model.values()) for key in COUNTERS}
+    return {"input": total["input"], "output": total["output"], "cache_read": total["cache_read"], "cache_write": total["cache_write_5m"] + total["cache_write_1h"]}
+
+
+def usage_cost(by_model: dict, prices: dict) -> float | None:
+    """Estimated list-price USD; None when any model with tokens has no configured price."""
+    if not by_model: return None
+    cost = 0.0
+    for model, counters in by_model.items():
+        if not any(counters.values()): continue
+        price = prices.get(model)
+        if price is None: return None
+        cost += sum(counters[key] * getattr(price, key) for key in COUNTERS) / 1_000_000
+    return round(cost, 4)
 
 
 def phase_of(state: str, pending: list) -> str:
@@ -168,7 +222,7 @@ class Monitor:
             if not Path(cwd).resolve().is_relative_to(self.workspace): return None
         except (OSError, ValueError): return None
         date = timestamp(record.get("timestamp")) or timestamp(payload.get("timestamp"))
-        return {"id": ident, "started_at": iso(date) if date else None, "parent": None}
+        return {"id": ident, "started_at": iso(date) if date else None, "parent": None, "agent_type": None}
 
     def _apply(self, result: dict, event: Event, date: datetime, start: int, identity: str) -> None:
         state = event.state
@@ -200,6 +254,16 @@ class Monitor:
         event_id = hashlib.sha256(f"{identity}:{start}:{iso(date)}:{event.label}".encode()).hexdigest()[:24]
         result["events"] = (result["events"] + [{"id": event_id, "at": iso(date), "kind": event.label, "label": SAFE_ACTIVITIES[event.label]}])[-self.cfg.recent_events:]
 
+    @staticmethod
+    def _usage(runtime: str, result: dict, record: dict) -> None:
+        if runtime == "claude":
+            found = claude.usage(record)
+            if found: add_usage(result, *found)
+            return
+        model, total = codex_usage(record)
+        if model: result["model"] = model
+        if total: result["usage"] = {result["model"] or "unknown": total}
+
     def _read(self, runtime: str, path: Path, prior: dict | None, parent: str | None = None) -> dict | None:
         if not isinstance(prior, dict): prior = None
         stat = path.stat()
@@ -221,7 +285,8 @@ class Monitor:
             if meta is None: return None
             result = {"identity": identity, "prefix": prefix, "prefix_bytes": prefix_bytes, "offset": 0, "id": meta["id"], "parent": meta["parent"], "runtime": runtime,
                       "started_at": meta["started_at"], "last_event_at": None, "state": "unknown", "activity": "session", "events": [], "coverage_gap": False,
-                      "last_tool_outcome": None, "waiting_call": None, "pending_calls": [], "tool": None, "skill": None, "segments": [], "phase_since": None}
+                      "last_tool_outcome": None, "waiting_call": None, "pending_calls": [], "tool": None, "skill": None, "segments": [], "phase_since": None,
+                      "agent_type": meta["agent_type"], "model": None, "usage": {}, "usage_msg": None}
         parse = codex_events if runtime == "codex" else claude.events
         offset = result["offset"]
         if stat.st_size == offset: return result
@@ -265,6 +330,7 @@ class Monitor:
                     result["coverage_gap"] = True; continue
                 if not isinstance(record, dict):
                     result["coverage_gap"] = True; continue
+                self._usage(runtime, result, record)
                 found = parse(record)
                 if not found: continue
                 date = timestamp(record.get("timestamp"))
@@ -337,7 +403,8 @@ class Monitor:
                 "state": state, "evidence": "local_transcript", "started_at": entry["started_at"], "last_event_at": entry["last_event_at"], "activity_label": label,
                 "last_tool_outcome": entry["last_tool_outcome"], "coverage": "partial" if entry["coverage_gap"] else "observed", "events": entry["events"], "artifact_refs": [],
                 "attention": attention, "attention_since": iso(since) if since else None, "tool": entry["tool"] if attention == "working" else None,
-                "segments": expand_segments(segments, now, self.cfg, exact)}
+                "segments": expand_segments(segments, now, self.cfg, exact), "model": entry["model"], "agent_type": entry["agent_type"],
+                "usage": usage_totals(entry["usage"]), "cost_usd": usage_cost(entry["usage"], self.cfg.prices), "subagents": []}
 
     def _snapshot_locked(self, now: datetime) -> dict:
         target = self.cache_dir / "projection.json"
@@ -349,21 +416,30 @@ class Monitor:
                 cache = raw.get("files", {})
                 if not isinstance(cache, dict): cache = {}
         except (FileNotFoundError, ValueError): pass
-        files = {}; warnings: set = set(); seen_ids = set()
+        files = {}; warnings: set = set(); seen_ids = set(); hidden: set = set()
         candidates, coverage = self._candidates(now, warnings)
+        # Subagents older than the review window stay out of the room but still feed their parent's tree.
+        fresh = (now - timedelta(seconds=self.cfg.review_window_seconds)).timestamp()
         for runtime, key, path, parent in candidates:
-            if len(files) >= self.cfg.max_sessions:
-                warnings.add("session_limit"); break
             try:
+                tree_only = parent is not None and path.stat().st_mtime < fresh
+                if not tree_only and len(files) - len(hidden) >= self.cfg.max_sessions:
+                    warnings.add("session_limit"); continue
                 entry = self._read(runtime, path, cache.get(key), parent)
                 if entry:
                     if entry["id"] in seen_ids:
                         warnings.add("duplicate_session"); continue
                     seen_ids.add(entry["id"])
                     files[key] = entry
+                    if tree_only: hidden.add(key)
             except (OSError, ValueError, TypeError, KeyError): warnings.add("record_unavailable")
         found = self._signals()
-        sessions = [self._session(entry, now, warnings, found) for entry in files.values()]
+        built = {key: self._session(entry, now, warnings if key not in hidden else set(), found) for key, entry in files.items()}
+        sessions = [session for key, session in built.items() if key not in hidden]
+        by_id = {session["session_id"]: session for session in sessions}
+        for session in sorted(built.values(), key=lambda s: (s["started_at"] or "", s["session_id"])):
+            parent = by_id.get(session["parent_session_id"] or "")
+            if parent is not None: parent["subagents"].append({key: session[key] for key in SUBAGENT_KEYS})
         sessions.sort(key=lambda s: (s["last_event_at"] or "", s["session_id"]), reverse=True)
         output = {"schema_version": SCHEMA_VERSION, "source_status": "partial" if warnings else "connected", "source": "local_transcripts", "source_coverage": coverage,
                   "observed_at": iso(now), "poll_interval_ms": self.cfg.poll_interval_ms, "stale_after_seconds": self.cfg.stale_after_seconds, "warnings": sorted(warnings), "sessions": sessions}

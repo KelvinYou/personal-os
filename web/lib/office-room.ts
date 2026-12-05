@@ -22,6 +22,7 @@ export function projectRoom(observed: OfficeSession[], execution: ExecutionSnaps
       activity_label: `${agent.role === "coordinator" ? "Coordinator" : agent.assignment} · ${state === "unknown" ? "Connection unavailable" : agent.status}`,
       last_tool_outcome: null, coverage: "observed", events: [], artifact_refs: [], agent,
       attention: ownedZone[state], attention_since: agent.updated_at, tool: state === "working" ? "other" : null, segments: [],
+      model: null, agent_type: null, usage: null, cost_usd: null, subagents: [],
     });
   }
   if (scope === "all") for (const session of [...observed].sort((a,b)=>a.session_id.localeCompare(b.session_id))) {
@@ -51,7 +52,8 @@ export function projectSkillRoom(roster: OfficeSkill[], observed: OfficeSession[
       ...(current ?? { parent_session_id: null, runtime: "codex" as const, state: "idle" as const,
         evidence: "local_transcript" as const, started_at: null, last_event_at: null,
         last_tool_outcome: null, coverage: "observed" as const, events: [], artifact_refs: [],
-        attention: "done" as const, attention_since: null, tool: null, segments: [] }),
+        attention: "done" as const, attention_since: null, tool: null, segments: [],
+        model: null, agent_type: null, usage: null, cost_usd: null, subagents: [] }),
       session_id: `skill:${skill.id}`, role_ids: [skill.id], skill, sessions, standby: !current,
       activity_label: current ? `${sessions.length} linked ${sessions.length === 1 ? "session" : "sessions"} · ${current.activity_label}` : "Standby · No linked task",
     };

@@ -22,6 +22,10 @@ AGENT_FILE = re.compile(r"^agent-([a-z0-9]{1,40})\.jsonl$")
 TOOL_RESULT_ID = re.compile(rb'"tool_use_id"\s*:\s*"([A-Za-z0-9_\-]{1,80})"')
 IGNORED_GIANT = (b'"type":"api-request-blob"', b'"type":"file-history-snapshot"', b'"type":"attachment"', b'"type":"api-request"')
 INTERRUPT_MARK = "[Request interrupted by user"
+# Model ids such as claude-opus-5-5 or gpt-6.2-sol; "<synthetic>" placeholders are rejected.
+MODEL = re.compile(r"^[a-z0-9][a-z0-9.\-]{0,63}$")
+META_MAX_BYTES = 65536
+AGENT_TYPE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9:_-]{0,63}$")  # built-ins are capitalised (Explore, Plan)
 
 
 class Event(NamedTuple):
@@ -49,30 +53,34 @@ def candidates(projects: Path, workspace: Path, now: datetime, cfg: OfficeCfg) -
 
     Directory names are a prefix filter only; the cwd recorded inside each file
     decides membership (a sibling such as `<workspace>-other` is rejected there).
-    Subagents are included only while fresh, so finished delegates leave the room.
+    Subagents inside the history window are returned for their parent's tree;
+    the monitor puts only fresh ones in the room. Sessions and subagents each
+    have their own `max_candidates` budget so delegates never crowd out sessions.
     """
     if not projects.is_dir(): raise FileNotFoundError("source_unavailable")
     slug = workspace_slug(workspace)
     oldest = (now - timedelta(days=cfg.history_days)).timestamp()
-    fresh = (now - timedelta(seconds=cfg.review_window_seconds)).timestamp()
     found: list[tuple[float, str, Path, str | None]] = []
+    agents: list[tuple[float, str, Path, str | None]] = []
     limited = False
     for folder in projects.iterdir():
         if folder.is_symlink() or not folder.is_dir(): continue
         if folder.name != slug and not folder.name.startswith(slug + "-"): continue
         for entry in folder.iterdir():
-            if len(found) >= cfg.max_candidates:
-                limited = True; break
             if entry.is_symlink(): continue
             if entry.suffix == ".jsonl" and _uuid(entry.stem):
                 mtime = entry.stat().st_mtime
-                if mtime >= oldest: found.append((mtime, f"claude:{folder.name}/{entry.name}", entry, None))
+                if mtime < oldest: continue
+                if len(found) >= cfg.max_candidates: limited = True; continue
+                found.append((mtime, f"claude:{folder.name}/{entry.name}", entry, None))
             elif entry.is_dir() and _uuid(entry.name) and (entry / "subagents").is_dir():
                 for agent in (entry / "subagents").iterdir():
                     if agent.is_symlink() or not AGENT_FILE.match(agent.name): continue
                     mtime = agent.stat().st_mtime
-                    if mtime >= fresh: found.append((mtime, f"claude:{folder.name}/{entry.name}/{agent.name}", agent, entry.name))
-        if limited: break
+                    if mtime < oldest: continue
+                    if len(agents) >= cfg.max_candidates: limited = True; break
+                    agents.append((mtime, f"claude:{folder.name}/{entry.name}/{agent.name}", agent, entry.name))
+    found += agents
     found.sort(key=lambda item: (item[0], item[1]), reverse=True)
     return [(key, path, parent) for _, key, path, parent in found], limited
 
@@ -101,8 +109,38 @@ def metadata(path: Path, parent: str | None, workspace: Path, cfg: OfficeCfg) ->
             except (OSError, ValueError): return None
             date = timestamp(record.get("timestamp"))
             from lib.office.attention import iso
-            return {"id": session_identity(path, parent), "started_at": iso(date) if date else None, "parent": parent}
+            return {"id": session_identity(path, parent), "started_at": iso(date) if date else None, "parent": parent,
+                    "agent_type": agent_type(path) if parent else None}
     return None
+
+
+def agent_type(path: Path) -> str | None:
+    """The subagent's configured type from its sidecar `agent-<id>.meta.json`; the free-text description is never read out."""
+    meta = path.with_name(path.name[:-len(".jsonl")] + ".meta.json")
+    try:
+        if meta.is_symlink() or meta.stat().st_size > META_MAX_BYTES: return None
+        value = json.loads(meta.read_bytes()).get("agentType")
+    except (OSError, ValueError, UnicodeError, AttributeError): return None
+    return value if isinstance(value, str) and AGENT_TYPE.match(value) else None
+
+
+def usage(record: dict) -> tuple[str, str, dict[str, int]] | None:
+    """(message id, model, token counters) of one assistant record, or None.
+
+    Claude Code writes one record per content block and repeats the message's
+    usage on each, so callers count a message id once (the monitor keeps the last).
+    """
+    if record.get("type") != "assistant": return None
+    message = record.get("message")
+    if not isinstance(message, dict): return None
+    ident, model, raw = message.get("id"), message.get("model"), message.get("usage")
+    if not isinstance(ident, str) or not isinstance(model, str) or not MODEL.match(model) or not isinstance(raw, dict): return None
+    count = lambda source, key: source.get(key) if isinstance(source, dict) and isinstance(source.get(key), int) and source.get(key) >= 0 else 0
+    written = count(raw, "cache_creation_input_tokens")
+    hour = count(raw.get("cache_creation"), "ephemeral_1h_input_tokens")
+    hour = min(hour, written)
+    return ident[:80], model, {"input": count(raw, "input_tokens"), "output": count(raw, "output_tokens"), "cache_read": count(raw, "cache_read_input_tokens"),
+                               "cache_write_5m": written - hour, "cache_write_1h": hour}
 
 
 def events(record: dict) -> list[Event]:

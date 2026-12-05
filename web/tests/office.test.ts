@@ -20,7 +20,7 @@ test("Python observation fixture is accepted without changing lifecycle meanings
   assert.equal(value.sessions[0].activity_label, "Running a command");
 });
 test("schema drift, wrong source, duplicate identity and invalid states fail visibly", () => {
-  const mutations: Array<(v: any) => unknown> = [v => v.schema_version = 1, v => v.sessions[0].state = "success", v => v.sessions[0].attention = "later", v => v.sessions[0].segments.push({ at: "x", state: "working", attention: "working", tool: null }), v => delete v.source_coverage, v => v.source = "demo", v => v.sessions.push(v.sessions[0]), v => v.sessions[0].last_event_at = "yesterday", v => delete v.sessions[0].coverage, v => v.sessions[0].raw_prompt = "should not cross the boundary"];
+  const mutations: Array<(v: any) => unknown> = [v => v.schema_version = 1, v => v.sessions[0].state = "success", v => v.sessions[0].attention = "later", v => v.sessions[0].segments.push({ at: "x", state: "working", attention: "working", tool: null }), v => delete v.source_coverage, v => v.source = "demo", v => v.sessions.push(v.sessions[0]), v => v.sessions[0].last_event_at = "yesterday", v => delete v.sessions[0].coverage, v => v.sessions[0].raw_prompt = "should not cross the boundary", v => v.sessions[0].usage.output = -1, v => v.sessions[0].cost_usd = "1.00", v => v.sessions[0].subagents[0].description = "free text", v => delete v.sessions[0].subagents[0].usage, v => v.sessions[0].model = ""];
   for (const mutate of mutations) {
     const value = copy(); mutate(value);
     assert.throws(() => contract.parseOfficeSnapshot(value), /office_/);

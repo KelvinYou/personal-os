@@ -143,7 +143,10 @@ function SelectedOutline({ department }: { department: Department }) {
 
 /** Department names over each building's back wall. */
 function BuildingSigns() {
-  return <group>{departmentOrder.map(id => { const area = departments[id]; return <TownSign key={id} at={[area.x, 4.9, area.z - area.depth / 2 + .2]} title={id === "lab" ? "LAB / DEVELOPMENT & EXPERIMENTS" : id === "content" ? "CONTENT LAB / RESEARCH & MAKE" : "FINANCE / REVIEW & PLAN"} width={id === "lab" ? 10 : 8} ratio={9} />; })}</group>;
+  return <group>{departmentOrder.map(id => {
+    const area = departments[id];
+    return <TownSign key={id} at={[area.x, 4.73, area.z - area.depth / 2 + .455]} title={area.title.toUpperCase()} width={id === "content" ? 5.8 : 4.8} ratio={12} />;
+  })}</group>;
 }
 
 function RadarPerson({ worker, slot, selected, animate, onSelect }: { worker: RadarWorker; slot: Slot; selected: boolean; animate: boolean; onSelect: () => void }) {
@@ -359,10 +362,13 @@ function AnchorProjector({ anchors, badges, placed, onPosition }: { anchors: Anc
 }
 
 /** People are sessions: a stable person name, never the skill (skills are badges). */
-export const personName = (worker: Pick<RadarWorker, "session_id" | "parent_session_id">) => worker.parent_session_id ? "Subagent" : characterProfile(worker.session_id).name;
+export const personName = (worker: Pick<RadarWorker, "session_id" | "parent_session_id"> & { agent_type?: string | null }) => worker.parent_session_id ? worker.agent_type ?? "Subagent" : characterProfile(worker.session_id).name;
+const clientName = { claude: "Claude", codex: "Codex", demo: "Demo" } as const;
 function labelDetail(worker: RadarWorker, now: number) {
   const since = waitedFor(worker.attention_since, now);
-  return worker.attention === "working" ? worker.tool ? toolLabels[worker.tool] : "Working" : worker.attention === "done" ? "Done" : `${worker.attention === "needs_you" ? "Waiting" : "Ready"} ${since}`;
+  const state = worker.attention === "working" ? worker.tool ? toolLabels[worker.tool] : "Working" : worker.attention === "done" ? "Done" : `${worker.attention === "needs_you" ? "Waiting" : "Ready"} ${since}`;
+  // The client tells the owner which terminal to open; subagents share their parent's.
+  return worker.parent_session_id ? state : `${clientName[worker.runtime]} · ${state}`;
 }
 const labelText = (worker: RadarWorker, now: number) => `${personName(worker)} ${labelDetail(worker, now)}`;
 
