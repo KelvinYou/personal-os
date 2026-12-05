@@ -1,0 +1,249 @@
+# Workflow registry — the one list of every AI-run or scheduled workflow.
+#
+# Each [[workflow]] says how it starts (trigger), which skill owns the
+# judgement, and which deterministic make targets / scripts it runs.
+# `make workflows` prints this table; `make doctor` and `make flows` validate
+# it against .agents/skills/, .claude/skills/, the Makefile, the hooks in
+# .claude/settings.json and the launchd jobs on this machine.
+#
+# Fields:
+#   id        unique slug
+#   title     one line, what it produces
+#   area      life | dev
+#   trigger   manual (the owner asks) | hook (Claude Code lifecycle event)
+#             | schedule (launchd job)
+#   skill     owning skill under .agents/skills/ (optional)
+#   make      make targets it runs (optional)
+#   event     hook only: the Claude Code hook event (Stop, SessionStart, …)
+#   scripts   hook only: scripts/<name>.py the hook runs
+#   launchd   schedule only: the launchd label (~/Library/LaunchAgents/<label>.plist)
+#   schedule  schedule only: when it runs, in words
+#   claude    false when the skill is deliberately not exposed to Claude Code
+
+# --- Life loop -----------------------------------------------------------
+
+[[workflow]]
+id = "daily-log"
+title = "Brain dump to structured daily log, then schema lint"
+area = "life"
+trigger = "manual"
+skill = "daily-report"
+make = ["today", "daily", "lint"]
+
+[[workflow]]
+id = "logic-engine"
+title = "Threshold alerts and circuit breakers over recent logs"
+area = "life"
+trigger = "manual"
+make = ["check", "report"]
+
+[[workflow]]
+id = "weekly-review"
+title = "Weekly synthesis report and next-week P0/P1/P2 objectives"
+area = "life"
+trigger = "manual"
+skill = "weekly-review"
+make = ["weekly", "report"]
+
+[[workflow]]
+id = "coach-planner"
+title = "Day / week timetables, calendar and training sync"
+area = "life"
+trigger = "manual"
+skill = "coach-planner"
+make = ["sync-calendar", "sync-protocol", "coros-health"]
+
+[[workflow]]
+id = "decisions"
+title = "Capture decisions, list due reviews, calibration score"
+area = "life"
+trigger = "manual"
+skill = "decision-log"
+make = ["decision-new", "decisions-due", "calibration"]
+
+[[workflow]]
+id = "wealth"
+title = "Portfolio, savings allocation and finance research"
+area = "life"
+trigger = "manual"
+skill = "wealth-manager"
+make = ["wealth", "finance-push"]
+
+[[workflow]]
+id = "momentum-shadow"
+title = "Monthly momentum shadow run in repos/ai-stock-analysis"
+area = "life"
+trigger = "schedule"
+launchd = "com.personal-os.momentum-shadow"
+schedule = "monthly, day 1 at 10:07"
+
+[[workflow]]
+id = "backtest-review"
+title = "Run and adversarially review ai-stock-analysis backtests"
+area = "life"
+trigger = "manual"
+skill = "quant-backtest-review"
+
+[[workflow]]
+id = "travel"
+title = "Trip plans: lint, render and check travel sources"
+area = "life"
+trigger = "manual"
+skill = "travel-plan"
+make = ["travel-lint", "travel-build", "travel-check", "travel-build-all", "travel-check-all"]
+
+[[workflow]]
+id = "learning"
+title = "Skill radar and MY/SG hiring-market scan"
+area = "life"
+trigger = "manual"
+skill = "learning-agent"
+
+[[workflow]]
+id = "profile"
+title = "LinkedIn / Jobstreet / resume rewrite against market data"
+area = "life"
+trigger = "manual"
+skill = "profile-optimizer"
+
+[[workflow]]
+id = "knowledge-base"
+title = "Knowledge notes: check, index, retrieval eval, graph"
+area = "life"
+trigger = "manual"
+make = ["kb-check", "kb-index", "kb-eval", "kb-graph"]
+
+[[workflow]]
+id = "startup-ideas"
+title = "Startup idea validation pipeline"
+area = "life"
+trigger = "manual"
+make = ["idea-validate", "idea-init", "idea-evaluate", "idea-confirm-test", "idea-record-result", "idea-add-evidence"]
+
+# --- Content -------------------------------------------------------------
+
+[[workflow]]
+id = "content-lab"
+title = "Content Lab queue: ideas drained headlessly into drafts"
+area = "life"
+trigger = "manual"
+skill = "content-ideas"
+make = ["content-run", "posts-check"]
+
+[[workflow]]
+id = "social-post"
+title = "XHS / TikTok image-carousel posts with visual QA"
+area = "life"
+trigger = "manual"
+skill = "social-post"
+make = ["post-chart", "posts-check"]
+
+# --- Agent audit loop ----------------------------------------------------
+
+[[workflow]]
+id = "agent-audit"
+title = "Session evals, monthly rollup and skill regression evidence"
+area = "dev"
+trigger = "manual"
+skill = "skill-creator"
+make = ["eval", "evals", "eval-rollup", "skill-evals"]
+
+[[workflow]]
+id = "delivery-ledger"
+title = "Weekly AI delivery ledger, agent wait time and UI rework rounds"
+area = "dev"
+trigger = "manual"
+make = ["delivery", "agent-wait", "ui-rework"]
+
+# --- Dev harness ---------------------------------------------------------
+
+[[workflow]]
+id = "stop-gate"
+title = "Block Stop until changed decks and code pass their checks"
+area = "dev"
+trigger = "hook"
+event = "Stop"
+scripts = ["deck_hook.py", "verify_hook.py"]
+
+[[workflow]]
+id = "office-signal"
+title = "Office attention signal at session start and on notifications"
+area = "dev"
+trigger = "hook"
+event = "SessionStart, Notification"
+scripts = ["office_signal.py"]
+
+[[workflow]]
+id = "office"
+title = "Local virtual office and its private configuration check"
+area = "dev"
+trigger = "manual"
+make = ["office", "office-check", "office-push-test"]
+
+[[workflow]]
+id = "verify-web"
+title = "Drive web/ changes in an isolated launch and keep evidence"
+area = "dev"
+trigger = "manual"
+skill = "verify-web"
+make = ["web", "test-browser"]
+
+[[workflow]]
+id = "world-builder"
+title = "3D scene assets, previews and acceptance checks"
+area = "dev"
+trigger = "manual"
+skill = "world-builder"
+make = ["scene-assets", "scene-plan", "scene-preview", "scene-check", "scene-stop", "scene-reset", "blender-build"]
+
+[[workflow]]
+id = "web-ui"
+title = "Build or change web/ UI with Astryx components"
+area = "dev"
+trigger = "manual"
+skill = "astryx-project"
+
+[[workflow]]
+id = "repo-integration"
+title = "Multi-repo sync, integration checks and safe commits"
+area = "dev"
+trigger = "manual"
+skill = "repo-orchestrator"
+make = ["doctor", "test", "lint", "report"]
+
+[[workflow]]
+id = "git-commit"
+title = "Atomic commits across the repo and its submodules"
+area = "dev"
+trigger = "manual"
+skill = "git-commit"
+
+[[workflow]]
+id = "schema-contract"
+title = "Guard daily-log schema / template parity and migrations"
+area = "dev"
+trigger = "manual"
+skill = "contract-guardian"
+make = ["lint", "migrate"]
+
+[[workflow]]
+id = "design-doc"
+title = "Implementation plan, design doc or ADR sized to the change"
+area = "dev"
+trigger = "manual"
+skill = "design-doc"
+
+[[workflow]]
+id = "diagrams"
+title = "Mermaid diagram correctness and portability"
+area = "dev"
+trigger = "manual"
+skill = "diagram-flow"
+make = ["check-mermaid"]
+
+[[workflow]]
+id = "flows"
+title = "Regenerate the /flows pipeline graph from Makefile, scripts and this registry"
+area = "dev"
+trigger = "manual"
+make = ["flows", "workflows"]

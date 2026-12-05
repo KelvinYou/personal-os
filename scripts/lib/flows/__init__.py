@@ -8,6 +8,7 @@ from .annotations import read_flow_group
 from .path_scanner import scan_script
 from .submodules import submodule_nodes_and_edges
 from .graph import compute_ranks
+from .registry import load_registry, validate, validate_schedules
 
 __all__ = [
     "agents_md_paths",
@@ -17,4 +18,7 @@ __all__ = [
     "scan_script",
     "submodule_nodes_and_edges",
     "compute_ranks",
+    "load_registry",
+    "validate",
+    "validate_schedules",
 ]

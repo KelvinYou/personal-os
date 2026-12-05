@@ -3,8 +3,9 @@
 ## Sub-features
 
 - h1 "Flows" with generation time and node/edge counts.
-- `Pipeline graph` card: make targets, scripts, data paths, submodules; click a node for detail,
-  drag/scroll to pan and zoom.
+- `Pipeline graph` card: workflows (from `config/workflows.toml`, leftmost column), make targets,
+  scripts, data paths, submodules; click a node for detail (a workflow shows trigger, skill and
+  schedule), drag/scroll to pan and zoom.
 
 ## How to get to it (user POV)
 

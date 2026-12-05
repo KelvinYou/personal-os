@@ -4,7 +4,7 @@ import path from "node:path";
 const REPO_ROOT = path.resolve(process.cwd(), "..");
 const FLOWS_JSON = path.join(REPO_ROOT, "web", "public", "flows.json");
 
-export type FlowNodeKind = "make-target" | "script" | "data-path" | "submodule";
+export type FlowNodeKind = "workflow" | "make-target" | "script" | "data-path" | "submodule";
 export type FlowEdgeKind = "depends-on" | "invokes" | "reads" | "writes" | "provides";
 
 export interface FlowNode {

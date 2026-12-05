@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lib.flows import compute_input_hash  # noqa: E402
+from lib.flows import compute_input_hash, load_registry, validate, validate_schedules  # noqa: E402
 
 # PERSONAL_OS_ROOT 只为验证 public-only checkout 那条路径而存在 ——
 # 不指向它就没法证明「data 缺失被报成 expected 而不是 error」。
@@ -248,6 +248,22 @@ def check_flows_freshness(r: Report) -> None:
         )
 
 
+def check_workflow_registry(r: Report) -> None:
+    """config/workflows.toml 是唯一的 workflow 清单 —— 校验它没和 skills /
+    Makefile / hooks / launchd 漂移。详细表格看 make workflows。"""
+    workflows, problems = load_registry(ROOT)
+    problems += validate(ROOT, workflows)
+    problems += validate_schedules(workflows, Path.home() / "Library" / "LaunchAgents")
+    errors = [p.message for p in problems if p.level == "error"]
+    warnings = [p.message for p in problems if p.level == "warning"]
+    if errors:
+        r.add("error", "Workflow registry", f"{len(errors)} 处错误", errors + warnings + ["make workflows"])
+    elif warnings:
+        r.add("warning", "Workflow registry", f"{len(warnings)} 处漂移", warnings + ["make workflows"])
+    else:
+        r.add("ok", "Workflow registry", f"{len(workflows)} 个 workflow 与 skills/Makefile/hooks/launchd 一致")
+
+
 def check_nutrition_fields(r: Report) -> None:
     """Compare the public nutrition owner with the adapter without importing YAML here."""
     schema = ROOT / "datasets" / "nutrition" / "schema.yaml"
@@ -285,6 +301,7 @@ def main() -> int:
     check_web(r, as_error=web_as_error)
     check_doc_paths(r, data_available)
     check_flows_freshness(r)
+    check_workflow_registry(r)
     check_nutrition_fields(r)
     r.render()
     return 1 if r.failed else 0

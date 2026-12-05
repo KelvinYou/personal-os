@@ -28,13 +28,44 @@ from lib.flows import (  # noqa: E402
     agents_md_paths,
     compute_input_hash,
     compute_ranks,
+    load_registry,
     parse_makefile,
+    validate,
     read_flow_group,
     scan_script,
     submodule_nodes_and_edges,
 )
 
 DEFAULT_OUT = PROJECT_ROOT / "web" / "public" / "flows.json"
+
+
+def workflow_nodes_and_edges(root: Path) -> tuple[list[dict], list[dict], list]:
+    """One node per config/workflows.toml entry, invoking its make targets
+    (or, for hooks, the scripts the hook runs)."""
+    workflows, problems = load_registry(root)
+    problems += validate(root, workflows)
+    nodes: list[dict] = []
+    edges: list[dict] = []
+    for w in workflows:
+        nodes.append(
+            {
+                "id": f"workflow:{w.id}",
+                "label": w.id,
+                "kind": "workflow",
+                "group": None,
+                "meta": {
+                    "summary": w.summary(),
+                    "trigger": w.trigger,
+                    "area": w.area,
+                    "skill": w.skill,
+                },
+            }
+        )
+        for target in w.make:
+            edges.append({"from": f"workflow:{w.id}", "to": f"make:{target}", "kind": "invokes"})
+        for script in w.scripts:
+            edges.append({"from": f"workflow:{w.id}", "to": f"script:{script}", "kind": "invokes"})
+    return nodes, edges, problems
 
 
 def build_graph(root: Path) -> tuple[dict, list[str]]:
@@ -87,8 +118,10 @@ def build_graph(root: Path) -> tuple[dict, list[str]]:
         if target:
             n["group"] = script_group_by_id.get(target)
 
-    nodes = make_nodes + script_nodes + path_nodes + submodule_nodes
-    edges = make_edges + script_edges + submodule_edges
+    workflow_nodes, workflow_edges, _ = workflow_nodes_and_edges(root)
+
+    nodes = workflow_nodes + make_nodes + script_nodes + path_nodes + submodule_nodes
+    edges = workflow_edges + make_edges + script_edges + submodule_edges
 
     # drop invokes-edges pointing at scripts that don't exist as nodes (e.g.
     # a stale Makefile reference) rather than emitting a dangling edge
@@ -130,6 +163,10 @@ def main(argv: list[str]) -> int:
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(graph, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"[Status: OK] {len(graph['nodes'])} 节点 / {len(graph['edges'])} 边 写入 {args.out.relative_to(PROJECT_ROOT)}")
+    _, _, problems = workflow_nodes_and_edges(PROJECT_ROOT)
+    for p in problems:
+        level = "Critical" if p.level == "error" else "Warning"
+        print(f"[Status: {level}] workflows: {p.message}")
     if unresolved:
         print(f"[Status: Warning] {len(unresolved)} 处路径字面量无法分类（不影响生成，仅供参考）：")
         for line in unresolved[:20]:

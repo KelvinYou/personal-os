@@ -295,6 +295,10 @@ web:
 flows:
 	@$(PYTHON) $(SCRIPTS_DIR)/flow_graph.py
 
+## List every workflow in config/workflows.toml and its drift; 用法: make workflows [AREA=life|dev] [TRIGGER=manual|hook|schedule]
+workflows:
+	@python3 $(SCRIPTS_DIR)/workflows.py $(if $(AREA),--area $(AREA),) $(if $(TRIGGER),--trigger $(TRIGGER),)
+
 ## Launch the local virtual office; demo works without private configuration.
 office:
 	@cd web && npm run dev -- --hostname 127.0.0.1 --port 3000

@@ -27,6 +27,7 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make finance-template` / `make finance-refresh [DRY=1]` — write a fill-in template (balances, rates, debt, trades) to `data/finance/refresh-input.yaml`, then apply it through `scripts/finance_edit.py` in one validated batch and record today's history snapshot
 - `make nutrition-validate` — check `datasets/nutrition` structure (required fields, enums, unique ids, price/food references, RDA coverage)
 - `make flows` — regenerate `web/public/flows.json` for the `/flows` dashboard (Makefile targets + script read/write edges + submodule touchpoints); `make doctor` warns if this drifts out of sync
+- `make workflows` — list every workflow in `config/workflows.toml` (trigger, owning skill, make targets / hook scripts / launchd job) and report drift against `.agents/skills/`, `.claude/skills/` links, the Makefile, `.claude/settings.json` hooks and installed `com.personal-os.*` launchd jobs; filter with `AREA=` / `TRIGGER=`. Add a workflow there whenever you add a skill, hook or scheduled job
 - `make office` / `make office-check` — launch the loopback-only attention radar / check local Codex + Claude Code observation; limits live under `office` in private thresholds
 - `make office-push-test` — send one phone push (ntfy) and print the subscribe URL; config under `office.push` in private thresholds
 - `make agent-wait [DATE=...]` — weekly agent wait on human (review latency) from local transcripts; also §4.6 of `make weekly`

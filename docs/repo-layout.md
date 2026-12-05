@@ -6,7 +6,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 > This block is validated line-by-line via `test -e` by `make doctor` (entries under `data/` are exempt when it isn't checked out).
 > If you change the layout, update this too — `AGENTS.md` sends every agent here for the map, and a wrong path makes an agent read the wrong file outright.
 ```
-/config/                  — public regulatory and pipeline settings (wealth_rules.yaml / idea_pipeline.yaml); personal thresholds live in data/config/
+/config/                  — public regulatory and pipeline settings (wealth_rules.yaml / idea_pipeline.yaml) and the workflow registry (workflows.toml); personal thresholds live in data/config/
 /market/                  — externally observable market facts (interest_rates / fx.yaml, jobs/); public, no personal info
 /data/                    — user's own independent private repo; ignored by the public parent
 /data/config/             — private thresholds.yaml and settings.yaml (timezone); required for personal runs

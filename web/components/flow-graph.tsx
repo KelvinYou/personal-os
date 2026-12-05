@@ -14,6 +14,7 @@ import { IconButton } from "@astryxdesign/core/IconButton";
 import type { FlowEdge, FlowGraph, FlowNode } from "@/lib/flows";
 
 const KIND_LABEL: Record<FlowNode["kind"], string> = {
+  workflow: "workflow",
   "make-target": "make",
   script: "script",
   "data-path": "data",
@@ -21,6 +22,7 @@ const KIND_LABEL: Record<FlowNode["kind"], string> = {
 };
 
 const KIND_SHAPE: Record<FlowNode["kind"], string> = {
+  workflow: "rounded-lg font-semibold",
   "make-target": "rounded-md",
   script: "rounded-md",
   "data-path": "rounded-full",
