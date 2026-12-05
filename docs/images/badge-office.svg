@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="133" height="24" viewBox="0 0 133 24" role="img" aria-label="Office demo uses sample data">
+  <rect width="133" height="24" rx="6" fill="#181A1B"/>
+  <path d="M45 0h82a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H45z" fill="#A74321"/>
+  <g fill="#fff" font-family="Verdana, sans-serif" font-size="11" text-anchor="middle">
+    <text x="22.5" y="16">Office</text><text x="89" y="16">sample data</text>
+  </g>
+</svg>

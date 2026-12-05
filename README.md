@@ -1,8 +1,29 @@
+<img src="docs/images/personal-os-mark.svg" width="80" height="80" alt="Personal-OS logo">
+
 # Personal-OS
 
-A personal management system: structured logs, a logic engine and AI agents drive data-driven self-management.
+[![Python 3.11+](docs/images/badge-python.svg)](SETUP.md)
+[![Web app runs locally](docs/images/badge-web.svg)](#web-app)
+[![Office demo uses sample data](docs/images/badge-office.svg)](#try-the-office-demo)
 
-> Architecture: [ARCHITECTURE.md](ARCHITECTURE.md) | Direction: [docs/VISION.md](docs/VISION.md) | Collaboration rules: [AGENTS.md](AGENTS.md) | Full directory tree: [docs/repo-layout.md](docs/repo-layout.md)
+Turn notes about your day into a structured log, a weekly review, and a schedule that responds to the rules you set. In the local Office, see which Codex and Claude Code sessions need your attention, review finances, and track content work. Your personal records live in a separate private repository.
+
+[Try the demo](#try-the-office-demo) · [Set up Personal-OS](#quick-start) · [Documentation](docs/INDEX.md)
+
+## Try the Office demo
+
+With Node.js and npm installed, run these commands from the repository root. The demo uses sample data and works without a private `data/` checkout.
+
+```bash
+npm --prefix web install
+npm --prefix web run dev
+```
+
+Open [Office demo](http://127.0.0.1:3000/office?mode=demo&scenario=team). The radar shows sample agent sessions by status, and **Look at next** lists entries that need a response or review.
+
+![Office demo with agent sessions grouped on the radar and the Look at next queue on the right](docs/images/web-office.png)
+
+The [Quick Start](#quick-start) sets up the logging and planning workflow with your own data.
 
 ## Core Loop
 
@@ -12,21 +33,11 @@ Brain Dump → /daily-report → logic-engine alerts → /coach-planner → dail
        COROS official MCP (on demand)              /weekly-review
 ```
 
-## Directory Map
+**Example with fictional data**
 
-[docs/repo-layout.md](docs/repo-layout.md) is the only owner of the full directory tree (`make doctor` validates it line by line). This is an entry map only.
-
-| Path | Purpose |
-|------|---------|
-| `.agents/skills/` | Agent skills, see [Claude Code Skills](#claude-code-skills) |
-| `config/` | Public regulatory and pipeline settings; personal thresholds live in `data/config/` |
-| `market/` | Externally observable market facts (rates, FX, jobs); public |
-| `data/` | 🔒 Your own private repo, ignored by this one: logs, config, decisions, finance, profile |
-| `scripts/` | Python automation (rules, evidence validation, weekly aggregation, doctor) |
-| `web/` | Local Next.js app, localhost only, see [Web App](#web-app) |
-| `repos/` | External project submodules |
-| `docs/` | [README](docs/README.md), INDEX routing, VISION (direction), ROADMAP (open work), DECISIONS (settled), knowledge notes |
-| `templates/` · `tests/` | Blank templates / unit tests |
+1. **Record.** Give `/daily-report` this note: “I slept four hours. I have an interval session planned and a proposal to finish.” The skill records the sleep duration in your daily log.
+2. **Check.** If four hours meets your configured `Sleep Critical` condition, the logic engine flags the rule and returns its configured actions.
+3. **Plan.** Ask `/coach-planner` to “Revise today's schedule using the latest log and active rules.” The resulting schedule could move the interval session and keep a shorter work block for the proposal. [Circuit breaker rules](ARCHITECTURE.md#6-circuit-breakers)
 
 ## Quick Start
 
@@ -35,7 +46,7 @@ Brain Dump → /daily-report → logic-engine alerts → /coach-planner → dail
 ```bash
 git clone https://github.com/KelvinYou/personal-os.git
 cd personal-os
-git submodule update --init repos/ai-stock-analysis repos/notes   # as needed
+git submodule update --init repos/ai-stock-analysis   # as needed
 make setup      # create .venv and install dependencies
 make doctor     # environment self-check
 ```
@@ -78,25 +89,41 @@ Logic-engine thresholds live in your private `data/config/thresholds.yaml`; the 
 The four-dimension scoring framework (Output / Health / Mental / Habits) is defined in the weekly-review skill.
 The wealth module currently targets Malaysia and MYR/USD; COROS, Calendar and the stock pipeline are enabled on demand.
 
+## Directory Map
+
+`make doctor` validates the full directory tree. [Repository layout](docs/repo-layout.md)
+
+| Path | Purpose |
+|------|---------|
+| `.agents/skills/` | Agent skills, see [Claude Code Skills](#claude-code-skills) |
+| `config/` | Public regulatory and pipeline settings. Personal thresholds live in `data/config/`. |
+| `market/` | Public market facts, including rates, FX and jobs |
+| `data/` | Your independent private repo for logs, config, decisions, finance and profile |
+| `scripts/` | Python automation for rules, evidence validation, weekly aggregation and environment checks |
+| `web/` | Local Next.js app, see [Web App](#web-app) |
+| `repos/` | External project submodules |
+| `docs/` | [Documentation index](docs/INDEX.md) for direction, roadmap, decisions and knowledge notes |
+| `templates/` · `tests/` | Blank templates and unit tests |
+
+See the [architecture](ARCHITECTURE.md), [project direction](docs/VISION.md), and [agent instructions](AGENTS.md) for more detail.
+
 ## Web App
 
-`web/` is a local-only Next.js app: the Tracked Assets dashboard and the virtual office.
-
-![Virtual office in demo mode](docs/images/web-office.png)
-*`/office` in demo mode: one skill employee per workspace.*
+The local Next.js app opens on the Office radar. Use Finance for tracked assets and liabilities, or select the Finance and Content Lab desks from the Office.
 
 ```bash
-cd web && npm install   # first run only
-make web                # same as cd web && npm run dev
-make office             # loopback-only (127.0.0.1:3000); demo mode needs no private config
+npm --prefix web install # first run only
+make web                 # check web dependencies, then start the local app
+make office              # start the app on 127.0.0.1:3000
 make flows              # regenerate web/public/flows.json for /flows
 ```
 
 | Route | Shows |
 |---|---|
-| `/` | Tracked Assets dashboard |
-| `/finance` | Balance-sheet view and editing |
-| `/office` | Virtual office, plus `/office/team`, `/office/collaboration`, `/office/characters` |
+| `/` · `/office` | Office radar for agent sessions, with Finance and Content Lab desks |
+| `/finance` | Tracked assets, balance sheet and journal |
+| `/office?scene=town` | Classic Office town |
+| `/office/team` · `/office/collaboration` · `/office/characters` | Skill roster, collaboration board and character previews |
 | `/home-design` | Home design preview |
 | `/flows` | Makefile, script and submodule flow graph |
 | `/posts` | Final post carousels and publication copy from the private post collection |
