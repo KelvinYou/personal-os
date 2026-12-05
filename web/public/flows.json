@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T01:02:29.101474+00:00",
-  "input_hash": "0608b94235fec3f900e5aff592c12d660b44bca6b303b11b7cb0226dd1d0ed4f",
+  "generated_at": "2026-12-04T23:59:10.076028+00:00",
+  "input_hash": "ebda3e30f630efa2ee98034c80f10c8891c42adc05c5d989692839c798d37d9a",
   "nodes": [
     {
       "id": "make:setup",
@@ -387,6 +387,22 @@
       "rank": 1
     },
     {
+      "id": "make:finance-template",
+      "label": "finance-template",
+      "kind": "make-target",
+      "meta": {},
+      "group": "wealth",
+      "rank": 0
+    },
+    {
+      "id": "make:finance-refresh",
+      "label": "finance-refresh",
+      "kind": "make-target",
+      "meta": {},
+      "group": "wealth",
+      "rank": 0
+    },
+    {
       "id": "make:web",
       "label": "web",
       "kind": "make-target",
@@ -697,6 +713,14 @@
       "group": "office",
       "meta": {},
       "rank": 2
+    },
+    {
+      "id": "script:finance_refresh.py",
+      "label": "finance_refresh.py",
+      "kind": "script",
+      "group": "wealth",
+      "meta": {},
+      "rank": 1
     },
     {
       "id": "script:finance_research.py",
@@ -2014,6 +2038,16 @@
     {
       "from": "make:wealth",
       "to": "make:doctor",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:finance-template",
+      "to": "script:finance_refresh.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:finance-refresh",
+      "to": "script:finance_refresh.py",
       "kind": "invokes"
     },
     {

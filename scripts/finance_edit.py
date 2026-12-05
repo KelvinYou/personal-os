@@ -25,6 +25,11 @@ Usage:
     python3 scripts/finance_edit.py portfolio-add --market MY --symbol MYEG \\
         --set code=0138 --set shares=100 --set avg_cost=1.20
     python3 scripts/finance_edit.py portfolio-delete --market MY --symbol MYEG
+    python3 scripts/finance_edit.py liability-set --key maybank_credit_card \\
+        --set outstanding=617.79 --set as_of=2026-12-05
+
+For a whole day's refresh, fill the template from `make finance-template` and
+run `make finance-refresh` (scripts/finance_refresh.py batches these calls).
 
 Every successful mutation against the real files (not a test's --path
 override) also upserts today's row in data/finance/history.csv — see
@@ -91,6 +96,19 @@ SAVINGS_FIELDS = {
     "lock_until": "date_or_null",
     "cap": "float_or_null",
     "rate_unverified": bool,
+}
+
+# Debt observations. `outstanding` and `as_of` must move together (the
+# Liability model enforces it), so a balance update always carries its date.
+LIABILITY_FIELDS = {
+    "outstanding": "float_or_null",
+    "as_of": "date_or_null",
+    "statement_due": "float_or_null",
+    "payment_due_date": "date_or_null",
+    "monthly": "float_or_null",
+    "monthly_now": "float_or_null",
+    "monthly_full": "float_or_null",
+    "notes": str,
 }
 
 # (field -> coercion) per market; shares/notes are shared, avg_cost is named
@@ -262,6 +280,29 @@ def savings_delete(account: str, path: Path | None = None) -> None:
         _record_history_if_real(None)
 
 
+def liability_set(key: str, sets: list[str], path: Path | None = None) -> None:
+    is_real = path is None
+    path = path or SAVINGS_PATH
+    fields = _parse_sets(sets, LIABILITY_FIELDS)
+    if not fields:
+        raise EditError("没有可写入的字段")
+
+    doc = YAML_RT.load(path.read_text(encoding="utf-8"))
+    liabilities = doc.get("liabilities") or {}
+    if key not in liabilities:
+        raise EditError(f"savings.yaml 中没有负债 {key!r}")
+
+    entry = liabilities[key]
+    for field, value in fields.items():
+        _set_scalar(entry, field, value)
+    doc["updated"] = today_kl()
+
+    SavingsFile.model_validate(doc)
+    _atomic_write(path, doc)
+    if is_real:
+        _record_history_if_real(None)
+
+
 def portfolio_set(
     market: str, symbol: str, sets: list[str], path: Path | None = None
 ) -> None:
@@ -355,6 +396,10 @@ def main() -> int:
     p_savings_delete = sub.add_parser("savings-delete")
     p_savings_delete.add_argument("--account", required=True)
 
+    p_liability = sub.add_parser("liability-set")
+    p_liability.add_argument("--key", required=True)
+    p_liability.add_argument("--set", dest="sets", action="append", default=[])
+
     p_portfolio = sub.add_parser("portfolio-set")
     p_portfolio.add_argument("--market", required=True, choices=["US", "MY"])
     p_portfolio.add_argument("--symbol", required=True)
@@ -378,6 +423,8 @@ def main() -> int:
             savings_add(args.account, args.sets)
         elif args.command == "savings-delete":
             savings_delete(args.account)
+        elif args.command == "liability-set":
+            liability_set(args.key, args.sets)
         elif args.command == "portfolio-set":
             portfolio_set(args.market, args.symbol, args.sets)
         elif args.command == "portfolio-add":

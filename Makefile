@@ -269,6 +269,14 @@ wealth:
 	fi
 	@$(PYTHON) $(SCRIPTS_DIR)/wealth_check.py $(if $(DATE),--date $(DATE),) $(if $(JSON),--json,)
 
+## Write a fill-in template for a finance refresh to data/finance/refresh-input.yaml
+finance-template:
+	@$(PYTHON) $(SCRIPTS_DIR)/finance_refresh.py template
+
+## Apply the filled refresh template through finance_edit.py; DRY=1 previews
+finance-refresh:
+	@$(PYTHON) $(SCRIPTS_DIR)/finance_refresh.py apply $(if $(DRY),--dry-run,)
+
 ## 启动本地理财仪表盘 (localhost only，不部署)
 web:
 	@$(MAKE) --no-print-directory doctor-web || exit 1
