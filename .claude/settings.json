@@ -20,6 +20,8 @@
       "Task",
       "Skill",
       "NotebookEdit",
+      "Bash(gh *)", 
+      "Bash(git *)",
       "mcp__plugin_claude-mem_mcp-search__work_state_write",
       "WebFetch(domain:kelvinyou.vercel.app)",
       "WebFetch(domain:play.mylepakcity.com)",
@@ -91,57 +93,6 @@
   },
   "enabledPlugins": {
     "superpowers@claude-plugins-official": false
-  },
-  "sandbox": {
-    "enabled": true,
-    "autoAllowBashIfSandboxed": true,
-    "allowUnsandboxedCommands": false,
-    "network": {
-      "allowedDomains": [
-        "github.com",
-        "api.github.com",
-        "codeload.github.com",
-        "*.githubusercontent.com",
-        "registry.npmjs.org",
-        "pypi.org",
-        "files.pythonhosted.org",
-        "finance.yahoo.com",
-        "*.finance.yahoo.com",
-        "fc.yahoo.com",
-        "www.sec.gov",
-        "data.sec.gov",
-        "fred.stlouisfed.org",
-        "api.stlouisfed.org",
-        "oauth2.googleapis.com",
-        "www.googleapis.com",
-        "accounts.google.com",
-        "ntfy.sh",
-        "api.anthropic.com",
-        "kenney.nl"
-      ],
-      "allowLocalBinding": true
-    },
-    "filesystem": {
-      "allowWrite": [
-        "~/.npm",
-        "~/Library/Caches/pip"
-      ]
-    },
-    "excludedCommands": [
-      "make test-browser",
-      "make test-browser *",
-      "npm run test:browser",
-      "npm run test:browser *",
-      "npx playwright *",
-      "make scene-preview",
-      "make scene-preview *",
-      "node ../.agents/skills/verify-web/scripts/drive.mjs *",
-      "make content-run",
-      "make test",
-      "npm test",
-      "npm run test",
-      "npm run --silent test"
-    ]
   },
   "skipDangerousModePermissionPrompt": true
 }
