@@ -1,0 +1,40 @@
+{
+  "rollup_schema_version": 1,
+  "month": "2026-11",
+  "session_count": 1,
+  "unreviewed_count": 1,
+  "unreviewed_files": [
+    "2026-11-11_8bf777d1.md"
+  ],
+  "signals": {},
+  "proposed_agents_md_changes": [],
+  "bug_share_threshold_pct": 50.0,
+  "corrections": {
+    "month": "2026-11",
+    "logged": 4,
+    "unclassified": 0,
+    "repeats": 3,
+    "repeat_entries": [
+      {
+        "date": "2026-11-04",
+        "title": "Office and home UI bypassed the design system's controls",
+        "class": "design-bypass"
+      },
+      {
+        "date": "2026-11-05",
+        "title": "Pinned comments solicit the next post topic",
+        "class": "post-conventions"
+      },
+      {
+        "date": "2026-11-06",
+        "title": "Shared 3D style must be realized in presentation artwork",
+        "class": "design-bypass"
+      }
+    ],
+    "classes": {
+      "design-bypass": 2,
+      "post-conventions": 2
+    },
+    "repeat_rate_pct": 75.0
+  }
+}

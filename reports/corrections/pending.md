@@ -66,3 +66,45 @@ doesn't work; which class in enforcement.md this joins, if any>
 **Enforcement level:** docs — Photo fields vary across services. The application profile records the current asset and the portfolio references it directly.
 
 **Status:** pending
+
+## 2026-12-01 — Leave changes uncommitted unless asked to commit
+
+**Class:** commit-without-request
+
+**What I did:** After optimizing interview-cue, I committed the work as two local commits because the plan I proposed listed "commit the refactor" and the owner replied "直接做interview cue的优化".
+
+**Your correction:** "dont commit first, leave all unpush commits into changes"
+
+**Proposed AGENTS.md change:** Approval to do the work is not approval to commit. Leave changes uncommitted in the working tree until the owner explicitly asks to commit, including in sibling repos such as interview-cue.
+
+**Enforcement level:** docs: whether a request counts as "asked to commit" is a judgment call. A hook that blocks `git commit` would also block commits the owner explicitly asked for.
+
+**Status:** pending
+
+## 2026-12-02 — Continue routine browser verification without interruption
+
+**Class:** routine-verification-confirmation
+
+**What I did:** Paused the exit step of an authorized lofi.town walkthrough to ask before confirming that I wanted to leave the public focus session I had joined for testing.
+
+**Your correction:** "先干嘛就干嘛，不用问我"
+
+**Proposed AGENTS.md change:** During an authorized walkthrough, continue routine reversible verification and cleanup without asking for an extra decision. Retain any confirmation required by the active tool policy.
+
+**Enforcement level:** docs — The distinction between routine navigation and a warning that triggers tool policy depends on the UI and the action.
+
+**Status:** pending
+
+## 2026-12-03 — Lead technical documents with the conclusion
+
+**Class:** docs-bluf
+
+**What I did:** Opened a private technical note with status metadata before the findings and made readers scan the body for what the findings meant for deployment.
+
+**Your correction:** "出docs的规范参考下BLUF的方式"
+
+**Proposed AGENTS.md change:** Apply the existing BLUF guidance to conclusion-bearing documents. Put the conclusion and its practical consequence immediately below the title, then give the verification scope and supporting evidence.
+
+**Enforcement level:** docs — What counts as the conclusion depends on the reader and the evidence. A formatting check cannot reliably enforce that judgment.
+
+**Status:** pending
