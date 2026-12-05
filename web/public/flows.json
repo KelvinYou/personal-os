@@ -1,7 +1,384 @@
 {
-  "generated_at": "2026-12-04T23:59:10.076028+00:00",
-  "input_hash": "ebda3e30f630efa2ee98034c80f10c8891c42adc05c5d989692839c798d37d9a",
+  "generated_at": "2026-12-05T00:05:51.381476+00:00",
+  "input_hash": "72c63d7b5430e60906b735b0dc6a187167b8d15d13177db02474a4f04741b1b1",
   "nodes": [
+    {
+      "id": "workflow:daily-log",
+      "label": "daily-log",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Brain dump to structured daily log, then schema lint · trigger: manual · skill: daily-report",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "daily-report"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:logic-engine",
+      "label": "logic-engine",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Threshold alerts and circuit breakers over recent logs · trigger: manual",
+        "trigger": "manual",
+        "area": "life",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:weekly-review",
+      "label": "weekly-review",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Weekly synthesis report and next-week P0/P1/P2 objectives · trigger: manual · skill: weekly-review",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "weekly-review"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:coach-planner",
+      "label": "coach-planner",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Day / week timetables, calendar and training sync · trigger: manual · skill: coach-planner",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "coach-planner"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:decisions",
+      "label": "decisions",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Capture decisions, list due reviews, calibration score · trigger: manual · skill: decision-log",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "decision-log"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:wealth",
+      "label": "wealth",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Portfolio, savings allocation and finance research · trigger: manual · skill: wealth-manager",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "wealth-manager"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:momentum-shadow",
+      "label": "momentum-shadow",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Monthly momentum shadow run in repos/ai-stock-analysis · trigger: schedule · schedule: monthly, day 1 at 10:07 · launchd: com.personal-os.momentum-shadow",
+        "trigger": "schedule",
+        "area": "life",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:backtest-review",
+      "label": "backtest-review",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Run and adversarially review ai-stock-analysis backtests · trigger: manual · skill: quant-backtest-review",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "quant-backtest-review"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:travel",
+      "label": "travel",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Trip plans: lint, render and check travel sources · trigger: manual · skill: travel-plan",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "travel-plan"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:learning",
+      "label": "learning",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Skill radar and MY/SG hiring-market scan · trigger: manual · skill: learning-agent",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "learning-agent"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:profile",
+      "label": "profile",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "LinkedIn / Jobstreet / resume rewrite against market data · trigger: manual · skill: profile-optimizer",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "profile-optimizer"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:knowledge-base",
+      "label": "knowledge-base",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Knowledge notes: check, index, retrieval eval, graph · trigger: manual",
+        "trigger": "manual",
+        "area": "life",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:startup-ideas",
+      "label": "startup-ideas",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Startup idea validation pipeline · trigger: manual",
+        "trigger": "manual",
+        "area": "life",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:content-lab",
+      "label": "content-lab",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Content Lab queue: ideas drained headlessly into drafts · trigger: manual · skill: content-ideas",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "content-ideas"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:social-post",
+      "label": "social-post",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "XHS / TikTok image-carousel posts with visual QA · trigger: manual · skill: social-post",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "social-post"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:agent-audit",
+      "label": "agent-audit",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Session evals, monthly rollup and skill regression evidence · trigger: manual · skill: skill-creator",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "skill-creator"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:delivery-ledger",
+      "label": "delivery-ledger",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Weekly AI delivery ledger, agent wait time and UI rework rounds · trigger: manual",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:stop-gate",
+      "label": "stop-gate",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Block Stop until changed decks and code pass their checks · trigger: hook · event: Stop",
+        "trigger": "hook",
+        "area": "dev",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:office-signal",
+      "label": "office-signal",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Office attention signal at session start and on notifications · trigger: hook · event: SessionStart, Notification",
+        "trigger": "hook",
+        "area": "dev",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:office",
+      "label": "office",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Local virtual office and its private configuration check · trigger: manual",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:verify-web",
+      "label": "verify-web",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Drive web/ changes in an isolated launch and keep evidence · trigger: manual · skill: verify-web",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "verify-web"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:world-builder",
+      "label": "world-builder",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "3D scene assets, previews and acceptance checks · trigger: manual · skill: world-builder",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "world-builder"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:web-ui",
+      "label": "web-ui",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Build or change web/ UI with Astryx components · trigger: manual · skill: astryx-project",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "astryx-project"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:repo-integration",
+      "label": "repo-integration",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Multi-repo sync, integration checks and safe commits · trigger: manual · skill: repo-orchestrator",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "repo-orchestrator"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:git-commit",
+      "label": "git-commit",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Atomic commits across the repo and its submodules · trigger: manual · skill: git-commit",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "git-commit"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:schema-contract",
+      "label": "schema-contract",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Guard daily-log schema / template parity and migrations · trigger: manual · skill: contract-guardian",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "contract-guardian"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:design-doc",
+      "label": "design-doc",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Implementation plan, design doc or ADR sized to the change · trigger: manual · skill: design-doc",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "design-doc"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:diagrams",
+      "label": "diagrams",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Mermaid diagram correctness and portability · trigger: manual · skill: diagram-flow",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "diagram-flow"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:flows",
+      "label": "flows",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Regenerate the /flows pipeline graph from Makefile, scripts and this registry · trigger: manual",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": null
+      },
+      "rank": 0
+    },
     {
       "id": "make:setup",
       "label": "setup",
@@ -51,6 +428,14 @@
       "rank": 0
     },
     {
+      "id": "make:nutrition-validate",
+      "label": "nutrition-validate",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
+    },
+    {
       "id": "make:test",
       "label": "test",
       "kind": "make-target",
@@ -67,12 +452,28 @@
       "rank": 1
     },
     {
+      "id": "make:diagram",
+      "label": "diagram",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 1
+    },
+    {
+      "id": "make:diagram-check",
+      "label": "diagram-check",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 1
+    },
+    {
       "id": "make:post-chart",
       "label": "post-chart",
       "kind": "make-target",
       "meta": {},
       "group": "content",
-      "rank": 0
+      "rank": 1
     },
     {
       "id": "make:posts-check",
@@ -88,7 +489,7 @@
       "kind": "make-target",
       "meta": {},
       "group": null,
-      "rank": 0
+      "rank": 1
     },
     {
       "id": "make:scene-assets",
@@ -120,7 +521,7 @@
       "kind": "make-target",
       "meta": {},
       "group": null,
-      "rank": 0
+      "rank": 1
     },
     {
       "id": "make:scene-plan",
@@ -133,6 +534,22 @@
     {
       "id": "make:scene-check",
       "label": "scene-check",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 1
+    },
+    {
+      "id": "make:blender-build",
+      "label": "blender-build",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 1
+    },
+    {
+      "id": "make:blender-smoke",
+      "label": "blender-smoke",
       "kind": "make-target",
       "meta": {},
       "group": null,
@@ -192,7 +609,7 @@
       "kind": "make-target",
       "meta": {},
       "group": "travel",
-      "rank": 0
+      "rank": 1
     },
     {
       "id": "make:travel-build-all",
@@ -208,7 +625,7 @@
       "kind": "make-target",
       "meta": {},
       "group": "travel",
-      "rank": 0
+      "rank": 1
     },
     {
       "id": "make:check-mermaid",
@@ -297,6 +714,14 @@
       "meta": {},
       "group": "ideas",
       "rank": 1
+    },
+    {
+      "id": "make:mcp",
+      "label": "mcp",
+      "kind": "make-target",
+      "meta": {},
+      "group": "logic-check",
+      "rank": 0
     },
     {
       "id": "make:check",
@@ -419,6 +844,14 @@
       "rank": 1
     },
     {
+      "id": "make:workflows",
+      "label": "workflows",
+      "kind": "make-target",
+      "meta": {},
+      "group": "flows",
+      "rank": 1
+    },
+    {
       "id": "make:office",
       "label": "office",
       "kind": "make-target",
@@ -456,14 +889,14 @@
       "kind": "make-target",
       "meta": {},
       "group": "office",
-      "rank": 0
+      "rank": 1
     },
     {
       "id": "make:delivery",
       "label": "delivery",
       "kind": "make-target",
       "meta": {},
-      "group": null,
+      "group": "eval",
       "rank": 1
     },
     {
@@ -544,13 +977,45 @@
       "kind": "script",
       "group": "office",
       "meta": {},
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "script:archive.py",
       "label": "archive.py",
       "kind": "script",
       "group": "archive",
+      "meta": {},
+      "rank": 2
+    },
+    {
+      "id": "script:blender/office_back_walls.py",
+      "label": "blender/office_back_walls.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 1
+    },
+    {
+      "id": "script:blender/quality.py",
+      "label": "blender/quality.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
+      "id": "script:blender/smoke.py",
+      "label": "blender/smoke.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 1
+    },
+    {
+      "id": "script:blender_build.py",
+      "label": "blender_build.py",
+      "kind": "script",
+      "group": null,
       "meta": {},
       "rank": 2
     },
@@ -624,13 +1089,21 @@
       "kind": "script",
       "group": "docs-check",
       "meta": {},
-      "rank": 0
+      "rank": 1
     },
     {
       "id": "script:deck_lint.py",
       "label": "deck_lint.py",
       "kind": "script",
       "group": "docs-check",
+      "meta": {},
+      "rank": 2
+    },
+    {
+      "id": "script:delivery_ledger.py",
+      "label": "delivery_ledger.py",
+      "kind": "script",
+      "group": "eval",
       "meta": {},
       "rank": 2
     },
@@ -883,6 +1356,14 @@
       "rank": 0
     },
     {
+      "id": "script:lib/delivery.py",
+      "label": "lib/delivery.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:lib/flows/__init__.py",
       "label": "lib/flows/__init__.py",
       "kind": "script",
@@ -937,6 +1418,14 @@
       "group": null,
       "meta": {},
       "rank": 0
+    },
+    {
+      "id": "script:lib/flows/registry.py",
+      "label": "lib/flows/registry.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 1
     },
     {
       "id": "script:lib/flows/submodules.py",
@@ -1104,7 +1593,7 @@
       "kind": "script",
       "group": null,
       "meta": {},
-      "rank": 1
+      "rank": 0
     },
     {
       "id": "script:lib/nutrition/errors.py",
@@ -1221,6 +1710,14 @@
     {
       "id": "script:lib/office/work.py",
       "label": "lib/office/work.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
+      "id": "script:lib/pos_mcp.py",
+      "label": "lib/pos_mcp.py",
       "kind": "script",
       "group": null,
       "meta": {},
@@ -1448,6 +1945,14 @@
       "kind": "script",
       "group": null,
       "meta": {},
+      "rank": 0
+    },
+    {
+      "id": "script:nutrition_validate.py",
+      "label": "nutrition_validate.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
       "rank": 1
     },
     {
@@ -1499,12 +2004,20 @@
       "rank": 1
     },
     {
+      "id": "script:personal_os_mcp.py",
+      "label": "personal_os_mcp.py",
+      "kind": "script",
+      "group": "logic-check",
+      "meta": {},
+      "rank": 1
+    },
+    {
       "id": "script:post_chart.py",
       "label": "post_chart.py",
       "kind": "script",
       "group": "content",
       "meta": {},
-      "rank": 1
+      "rank": 2
     },
     {
       "id": "script:report_gen.py",
@@ -1595,6 +2108,14 @@
       "rank": 2
     },
     {
+      "id": "script:verify_hook.py",
+      "label": "verify_hook.py",
+      "kind": "script",
+      "group": "docs-check",
+      "meta": {},
+      "rank": 1
+    },
+    {
       "id": "script:wealth_check.py",
       "label": "wealth_check.py",
       "kind": "script",
@@ -1611,12 +2132,27 @@
       "rank": 2
     },
     {
+      "id": "script:workflows.py",
+      "label": "workflows.py",
+      "kind": "script",
+      "group": "flows",
+      "meta": {},
+      "rank": 2
+    },
+    {
       "id": "script:workspace_transfer.py",
       "label": "workspace_transfer.py",
       "kind": "script",
       "group": null,
       "meta": {},
       "rank": 1
+    },
+    {
+      "id": "path:/.agents/skills/",
+      "label": "/.agents/skills/",
+      "kind": "data-path",
+      "meta": {},
+      "rank": 0
     },
     {
       "id": "path:/config/",
@@ -1682,6 +2218,13 @@
       "rank": 0
     },
     {
+      "id": "path:/datasets/nutrition/",
+      "label": "/datasets/nutrition/",
+      "kind": "data-path",
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "path:/docs/repo-layout.md",
       "label": "/docs/repo-layout.md",
       "kind": "data-path",
@@ -1712,13 +2255,6 @@
     {
       "id": "path:/repos/ai-stock-analysis",
       "label": "/repos/ai-stock-analysis",
-      "kind": "data-path",
-      "meta": {},
-      "rank": 0
-    },
-    {
-      "id": "path:/repos/notes",
-      "label": "/repos/notes",
       "kind": "data-path",
       "meta": {},
       "rank": 0
@@ -1781,6 +2317,331 @@
   ],
   "edges": [
     {
+      "from": "workflow:daily-log",
+      "to": "make:today",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:daily-log",
+      "to": "make:daily",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:daily-log",
+      "to": "make:lint",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:logic-engine",
+      "to": "make:check",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:logic-engine",
+      "to": "make:report",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:weekly-review",
+      "to": "make:weekly",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:weekly-review",
+      "to": "make:report",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:coach-planner",
+      "to": "make:sync-calendar",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:coach-planner",
+      "to": "make:sync-protocol",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:coach-planner",
+      "to": "make:coros-health",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:decisions",
+      "to": "make:decision-new",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:decisions",
+      "to": "make:decisions-due",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:decisions",
+      "to": "make:calibration",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:wealth",
+      "to": "make:wealth",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:wealth",
+      "to": "make:finance-push",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:travel",
+      "to": "make:travel-lint",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:travel",
+      "to": "make:travel-build",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:travel",
+      "to": "make:travel-check",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:travel",
+      "to": "make:travel-build-all",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:travel",
+      "to": "make:travel-check-all",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:knowledge-base",
+      "to": "make:kb-check",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:knowledge-base",
+      "to": "make:kb-index",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:knowledge-base",
+      "to": "make:kb-eval",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:knowledge-base",
+      "to": "make:kb-graph",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:startup-ideas",
+      "to": "make:idea-validate",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:startup-ideas",
+      "to": "make:idea-init",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:startup-ideas",
+      "to": "make:idea-evaluate",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:startup-ideas",
+      "to": "make:idea-confirm-test",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:startup-ideas",
+      "to": "make:idea-record-result",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:startup-ideas",
+      "to": "make:idea-add-evidence",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:content-lab",
+      "to": "make:content-run",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:content-lab",
+      "to": "make:posts-check",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:social-post",
+      "to": "make:post-chart",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:social-post",
+      "to": "make:posts-check",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:agent-audit",
+      "to": "make:eval",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:agent-audit",
+      "to": "make:evals",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:agent-audit",
+      "to": "make:eval-rollup",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:agent-audit",
+      "to": "make:skill-evals",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:delivery-ledger",
+      "to": "make:delivery",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:delivery-ledger",
+      "to": "make:agent-wait",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:delivery-ledger",
+      "to": "make:ui-rework",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:stop-gate",
+      "to": "script:deck_hook.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:stop-gate",
+      "to": "script:verify_hook.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:office-signal",
+      "to": "script:office_signal.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:office",
+      "to": "make:office",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:office",
+      "to": "make:office-check",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:office",
+      "to": "make:office-push-test",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:verify-web",
+      "to": "make:web",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:verify-web",
+      "to": "make:test-browser",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:world-builder",
+      "to": "make:scene-assets",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:world-builder",
+      "to": "make:scene-plan",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:world-builder",
+      "to": "make:scene-preview",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:world-builder",
+      "to": "make:scene-check",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:world-builder",
+      "to": "make:scene-stop",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:world-builder",
+      "to": "make:scene-reset",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:world-builder",
+      "to": "make:blender-build",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:repo-integration",
+      "to": "make:doctor",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:repo-integration",
+      "to": "make:test",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:repo-integration",
+      "to": "make:lint",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:repo-integration",
+      "to": "make:report",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:schema-contract",
+      "to": "make:lint",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:schema-contract",
+      "to": "make:migrate",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:diagrams",
+      "to": "make:check-mermaid",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:flows",
+      "to": "make:flows",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:flows",
+      "to": "make:workflows",
+      "kind": "invokes"
+    },
+    {
       "from": "make:report",
       "to": "make:lint",
       "kind": "depends-on"
@@ -1813,6 +2674,11 @@
     {
       "from": "make:doctor-web",
       "to": "script:doctor.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:nutrition-validate",
+      "to": "script:nutrition_validate.py",
       "kind": "invokes"
     },
     {
@@ -1878,6 +2744,21 @@
     {
       "from": "make:scene-check",
       "to": "script:scene_workflow.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:blender-build",
+      "to": "script:blender_build.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:blender-smoke",
+      "to": "script:blender_build.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:blender-smoke",
+      "to": "script:blender/smoke.py",
       "kind": "invokes"
     },
     {
@@ -1981,6 +2862,11 @@
       "kind": "invokes"
     },
     {
+      "from": "make:mcp",
+      "to": "script:personal_os_mcp.py",
+      "kind": "invokes"
+    },
+    {
       "from": "make:check",
       "to": "script:report_gen.py",
       "kind": "invokes"
@@ -2061,6 +2947,11 @@
       "kind": "invokes"
     },
     {
+      "from": "make:workflows",
+      "to": "script:workflows.py",
+      "kind": "invokes"
+    },
+    {
       "from": "make:office-check",
       "to": "script:office_monitor.py",
       "kind": "invokes"
@@ -2078,6 +2969,11 @@
     {
       "from": "make:agent-wait",
       "to": "script:agent_wait.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:delivery",
+      "to": "script:delivery_ledger.py",
       "kind": "invokes"
     },
     {
@@ -2168,6 +3064,16 @@
     {
       "from": "make:help",
       "to": "make:check-mermaid",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:help",
+      "to": "make:diagram",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:help",
+      "to": "make:diagram-check",
       "kind": "invokes"
     },
     {
@@ -2337,6 +3243,11 @@
     },
     {
       "from": "make:help",
+      "to": "make:blender-build",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:help",
       "to": "make:scene-plan",
       "kind": "invokes"
     },
@@ -2426,6 +3337,11 @@
       "kind": "writes"
     },
     {
+      "from": "script:blender/office_back_walls.py",
+      "to": "path:/web/",
+      "kind": "reads"
+    },
+    {
       "from": "script:build_kenney_characters.py",
       "to": "path:/web/",
       "kind": "writes"
@@ -2477,7 +3393,7 @@
     },
     {
       "from": "script:doctor.py",
-      "to": "path:/repos/notes",
+      "to": "path:/datasets/nutrition/",
       "kind": "reads"
     },
     {
@@ -2542,6 +3458,21 @@
     },
     {
       "from": "script:lib/flows/hashing.py",
+      "to": "path:/scripts/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:lib/flows/registry.py",
+      "to": "path:/config/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:lib/flows/registry.py",
+      "to": "path:/.agents/skills/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:lib/flows/registry.py",
       "to": "path:/scripts/",
       "kind": "reads"
     },
@@ -2661,6 +3592,11 @@
       "kind": "reads"
     },
     {
+      "from": "script:verify_hook.py",
+      "to": "path:/web/",
+      "kind": "reads"
+    },
+    {
       "from": "script:weekly_synthesis.py",
       "to": "path:/data/",
       "kind": "reads"
@@ -2683,16 +3619,6 @@
     {
       "from": "submodule:ai-stock-analysis",
       "to": "script:wealth_check.py",
-      "kind": "provides"
-    },
-    {
-      "from": "submodule:notes",
-      "to": "script:nutrition.py",
-      "kind": "provides"
-    },
-    {
-      "from": "submodule:notes",
-      "to": "script:lib/nutrition/__init__.py",
       "kind": "provides"
     }
   ]
