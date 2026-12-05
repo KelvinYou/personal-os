@@ -4,6 +4,7 @@ import path from "node:path";
 import { test } from "vitest";
 import { STANDARD, sceneParams, approach, smoothAngle, joystick, stepBoom, recenterYaw } from "@/lib/scene-standard.mjs";
 import { townPalette, townSky, townSkyAnchors } from "@/lib/office-palette";
+import buildingColors from "@/lib/office-building-colors.json";
 
 const doc = fs.readFileSync(path.resolve(import.meta.dirname, "../../docs/design/3d-scene-standard.md"), "utf8");
 test('documented numbers match the shared module',()=>{
@@ -45,7 +46,7 @@ test('Office town palette in §4 matches web/lib/office-palette.ts both ways',()
  const start=doc.indexOf('### Office town parameters'),end=doc.indexOf('## 5.',start);assert.ok(start>0&&end>start,'§4 Office town section');
  const section=doc.slice(start,end);
  const documented=new Set((section.match(/#[0-9a-f]{6}\b/gi)??[]).map(h=>h.toLowerCase()));
- const coded=new Set([...Object.values(townPalette).flat(),townSky,...townSkyAnchors.map(a=>a.color)].map(h=>h.toLowerCase()));
+ const coded=new Set([...Object.values(townPalette).flat(),...Object.values(buildingColors),townSky,...townSkyAnchors.map(a=>a.color)].map(h=>h.toLowerCase()));
  for(const hex of coded)assert.ok(documented.has(hex),hex+' is in office-palette.ts but not in §4');
  for(const hex of documented)assert.ok(coded.has(hex),hex+' is in §4 but not in office-palette.ts');
  for(const {at,color} of townSkyAnchors)assert.match(section,new RegExp(at+'[^`]*`'+color+'`'),'sky anchor '+at+' → '+color);

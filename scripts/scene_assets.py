@@ -12,6 +12,9 @@ from urllib.parse import unquote, urlparse
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+BUILT = 'blender-build'  # manifest origin for GLBs produced by scripts/blender/ in this repo
+BUILT_LICENSE = 'LicenseRef-owner'
+PIVOT_TOLERANCE = 0.001  # metres; exporter float noise, not a design allowance
 
 
 def glb_document(data):
@@ -105,15 +108,20 @@ def catalog(root=ROOT, verify=True):
     for manifest in sorted(base.glob('*/sources.json')):
         doc = json.loads(manifest.read_text())
         names = {f['file'] for f in doc['files']}
-        notice = (manifest.parent / 'License.txt').read_text()
-        if 'CC0' not in notice:
+        built = doc.get('origin') == BUILT
+        if not built and 'CC0' not in (manifest.parent / 'License.txt').read_text():
             raise ValueError(f'{manifest}: missing CC0 licence notice')
         for record in doc['files']:
             file = within(manifest.parent, record['file'])
             data = file.read_bytes()
             if verify and (len(data) != record['bytes'] or hashlib.sha256(data).hexdigest() != record['sha256']):
                 raise ValueError(f'{file}: provenance mismatch; re-import original verified bytes')
-            if record['license'] != 'CC0-1.0' or not record.get('source_url') or not record.get('verified_at'):
+            if built:
+                script = record.get('build_script', '')
+                if record.get('license') != BUILT_LICENSE or not record.get('generator') or not record.get('verified_at') \
+                        or not script.startswith('scripts/blender/') or not (root / script).is_file():
+                    raise ValueError(f'{file}: built asset needs its repo build script, generator and owner licence')
+            elif record['license'] != 'CC0-1.0' or not record.get('source_url') or not record.get('verified_at'):
                 raise ValueError(f'{file}: incomplete source/licence metadata')
             if file.suffix == '.glb':
                 for dep in dependencies(glb_document(data)):
@@ -184,6 +192,58 @@ def import_model(archive, pack, model, alias, source_url, root=ROOT):
     return asset_path
 
 
+def import_built(glb, pack, model, alias, build_script, root=ROOT):
+    """Register a GLB from `make blender-build`. Provenance is the repo build script, so rebuilds may replace bytes."""
+    if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', pack):
+        raise ValueError('Pack must be a lowercase slug')
+    if not re.fullmatch(r'[\w-]+', model) or alias and not re.fullmatch(r'[A-Za-z][A-Za-z0-9]*', alias):
+        raise ValueError('Use a model basename and a simple asset alias')
+    script = PurePosixPath(build_script)
+    if script.parts[:2] != ('scripts', 'blender') or '..' in script.parts or not (root / script).is_file():
+        raise ValueError('build-script must be an existing file under scripts/blender/')
+    data = Path(glb).read_bytes()
+    doc = glb_document(data)
+    if dependencies(doc):
+        raise ValueError('Built GLB must embed its textures; export with export_format="GLB"')
+    info = model_info(data)
+    # 3d-scene-standard §1: pivot is the centre of the floor footprint (+Y up, ground at y = 0).
+    centre = [(info['min'][a] + info['max'][a]) / 2 for a in (0, 2)]
+    if abs(info['min'][1]) > PIVOT_TOLERANCE or any(abs(c) > PIVOT_TOLERANCE for c in centre):
+        raise ValueError(f'Pivot must be the floor-footprint centre; got min y {info["min"][1]:.3f}, '
+                         f'footprint centre x/z {centre[0]:.3f}/{centre[1]:.3f}. Fix the origin in the build script')
+    generator = doc.get('asset', {}).get('generator', '')
+    if 'Blender' not in generator:
+        raise ValueError(f'GLB was not written by Blender (generator: {generator or "missing"})')
+    destination = root / 'web/public/office-materials' / pack
+    manifest_path = destination / 'sources.json'
+    manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {
+        'author': 'Personal-OS owner', 'pack': pack, 'origin': BUILT, 'files': []}
+    if manifest.get('origin') != BUILT:
+        raise ValueError(f'{pack} holds third-party assets; use a separate pack for built models')
+    registry_path = root / 'web/lib/office-assets.json'
+    registry = json.loads(registry_path.read_text())
+    asset_path = f'{pack}/{model}.glb'
+    if alias and alias in registry and registry[alias] != asset_path:
+        raise ValueError(f'Alias {alias} already refers to {registry[alias]}')
+    from datetime import datetime, timezone
+    file = within(destination, model + '.glb')
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_bytes(data)
+    records = {f['file']: f for f in manifest['files']}
+    records[file.name] = {'file': file.name, 'build_script': str(script), 'generator': generator,
+                          'license': BUILT_LICENSE, 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest(),
+                          'verified_at': datetime.now(timezone.utc).date().isoformat()}
+    manifest['files'] = sorted(records.values(), key=lambda f: f['file'])
+    manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
+    readme = destination / 'README.md'
+    if not readme.exists():
+        readme.write_text(f'# {pack} — models built in Blender\n\nOwner-authored. Each GLB in sources.json names the `scripts/blender/` script that rebuilds it (`make blender-build`), the exporter that wrote it and its verified hash. Rebuild and re-import instead of editing a GLB by hand.\n')
+    if alias:
+        registry[alias] = asset_path
+        registry_path.write_text(json.dumps(registry, indent=2) + '\n')
+    return asset_path
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -195,8 +255,14 @@ def main():
     for flag in ('archive', 'pack', 'model', 'source-url'):
         imp.add_argument('--' + flag, required=True)
     imp.add_argument('--alias')
+    built = sub.add_parser('import-built')
+    for flag in ('glb', 'pack', 'model', 'build-script'):
+        built.add_argument('--' + flag, required=True)
+    built.add_argument('--alias')
     args = parser.parse_args()
     try:
+        if args.command == 'import-built':
+            print(import_built(args.glb, args.pack, args.model, args.alias, args.build_script)); return
         if args.command == 'import':
             print(import_model(args.archive, args.pack, args.model, args.alias, args.source_url)); return
         if args.command == 'archive-list':

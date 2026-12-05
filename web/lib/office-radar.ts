@@ -4,6 +4,7 @@
 import type { AttentionZone, OfficeSession, ToolKind } from "./office-contract";
 import { projectRoom, type OfficeSkill, type RoomWorker } from "./office-room";
 import type { ExecutionSnapshot } from "./office-execution-contract";
+import buildingLayout from "./office-building-layout.json";
 
 export interface RadarWorker extends RoomWorker {
   skill?: OfficeSkill;
@@ -63,7 +64,7 @@ export function waitedFor(value: string | null, now: number): string {
 export type Point = [number, number, number];
 export interface Slot { at: Point; facing: number; scale: number; seated: boolean }
 export interface Pad { zone: AttentionZone; x: number; z: number; width: number; depth: number }
-export const ROOM = { width: 26, depth: 20 } as const;
+export const ROOM = { width: buildingLayout.lab.width, depth: buildingLayout.lab.depth } as const;
 export const pads: Record<AttentionZone, Pad> = {
   done: { zone: "done", x: 0, z: -7.4, width: 23, depth: 3.6 },
   working: { zone: "working", x: 0, z: -1.2, width: 23, depth: 6.6 },

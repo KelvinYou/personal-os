@@ -5,7 +5,7 @@ import tempfile
 import unittest
 import zipfile
 
-from scripts.scene_assets import catalog, import_model, model_info
+from scripts.scene_assets import catalog, import_built, import_model, model_info
 from scripts.scene_workflow import classify, plan, snapshot
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -71,6 +71,73 @@ class AssetTools(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'official'): import_model(self.archive, 'furniture-kit', 'desk', 'desk', 'https://elsewhere.test', self.root)
         with zipfile.ZipFile(self.archive, 'w') as z: z.writestr('Models/desk.glb', glb())
         with self.assertRaises((ValueError, KeyError)): self.import_desk()
+
+
+def built_glb(generator='Khronos glTF Blender I/O v5.3.0', uri=None, low=(-1, 0, -1), high=(1, 2, 1)):
+    doc = {'asset': {'version': '2.0', 'generator': generator}, 'scene': 0, 'scenes': [{'nodes': [0]}],
+           'nodes': [{'mesh': 0}], 'meshes': [{'primitives': [{'attributes': {'POSITION': 0}}]}],
+           'accessors': [{'min': list(low), 'max': list(high), 'count': 3}]}
+    if uri:
+        doc['images'] = [{'uri': uri}]
+    raw = json.dumps(doc).encode(); raw += b' ' * (-len(raw) % 4)
+    return b'glTF' + struct.pack('<III', 2, len(raw) + 20, len(raw)) + b'JSON' + raw
+
+
+class BuiltAssets(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        (self.root / 'web/lib').mkdir(parents=True)
+        (self.root / 'web/lib/office-assets.json').write_text('{}')
+        (self.root / 'scripts/blender').mkdir(parents=True)
+        (self.root / 'scripts/blender/lamp.py').write_text('')
+        self.glb = self.root / 'lamp.glb'; self.glb.write_bytes(built_glb())
+
+    def run_import(self, **overrides):
+        args = {'glb': self.glb, 'pack': 'blender-props', 'model': 'lamp', 'alias': 'lamp',
+                'build_script': 'scripts/blender/lamp.py', 'root': self.root, **overrides}
+        return import_built(**args)
+
+    def test_import_registers_alias_and_passes_catalog(self):
+        self.assertEqual(self.run_import(), 'blender-props/lamp.glb')
+        rows = catalog(self.root)
+        self.assertEqual((rows[0]['aliases'], rows[0]['size']), (['lamp'], [2, 2, 2]))
+        record = json.loads((self.root / 'web/public/office-materials/blender-props/sources.json').read_text())['files'][0]
+        self.assertEqual((record['build_script'], record['license']), ('scripts/blender/lamp.py', 'LicenseRef-owner'))
+
+    def test_rebuild_replaces_bytes_and_updates_hash(self):
+        self.run_import()
+        self.glb.write_bytes(built_glb(generator='Khronos glTF Blender I/O v5.3.1'))
+        self.run_import()
+        self.assertEqual(len(catalog(self.root)), 1)
+
+    def test_deleted_build_script_or_edited_glb_fails_catalog(self):
+        self.run_import()
+        model = self.root / 'web/public/office-materials/blender-props/lamp.glb'
+        model.write_bytes(model.read_bytes() + b'    ')
+        with self.assertRaisesRegex(ValueError, 'provenance mismatch'): catalog(self.root)
+        self.run_import(); (self.root / 'scripts/blender/lamp.py').unlink()
+        with self.assertRaisesRegex(ValueError, 'build script'): catalog(self.root)
+
+    def test_rejects_non_blender_external_textures_and_outside_scripts(self):
+        self.glb.write_bytes(built_glb(generator='other'))
+        with self.assertRaisesRegex(ValueError, 'not written by Blender'): self.run_import()
+        self.glb.write_bytes(built_glb(uri='colormap.png'))
+        with self.assertRaisesRegex(ValueError, 'embed'): self.run_import()
+        self.glb.write_bytes(built_glb())
+        for script in ['scripts/other.py', 'scripts/blender/../other.py', 'scripts/blender/missing.py']:
+            with self.assertRaisesRegex(ValueError, 'build-script'): self.run_import(build_script=script)
+        self.assertFalse((self.root / 'web/public').exists())
+
+    def test_pivot_must_be_floor_footprint_centre(self):
+        for low, high in [([-1, -0.5, -1], [1, 1.5, 1]), ([0, 0, 0], [2, 2, 2])]:
+            self.glb.write_bytes(built_glb(low=low, high=high))
+            with self.assertRaisesRegex(ValueError, 'floor-footprint centre'): self.run_import()
+
+    def test_cannot_mix_into_third_party_pack(self):
+        pack = self.root / 'web/public/office-materials/furniture-kit'; pack.mkdir(parents=True)
+        (pack / 'sources.json').write_text(json.dumps({'author': 'Kenney', 'pack': 'furniture-kit', 'files': []}))
+        with self.assertRaisesRegex(ValueError, 'third-party'): self.run_import(pack='furniture-kit')
 
 
 class ScopeTools(unittest.TestCase):

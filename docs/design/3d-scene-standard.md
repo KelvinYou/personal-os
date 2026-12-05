@@ -8,6 +8,7 @@ This is the one standard for real-time 3D in Personal-OS. The office and the hom
 |---|---|
 | Scene conventions, navigation feel, acceptance | This document |
 | Generating an asset (image-to-3D, providers, retopology, PBR checks) | [AI assisted 3D asset workflow](../knowledge/ai-3d-asset-workflow.md) |
+| Authoring a Blender scene and delivering it to the web | [Reference-driven Blender workflow](blender-scene-workflow.md) |
 | 2D interface around the canvas | [Astryx](https://github.com/meta/astryx) components and tokens ([wiring](../../web/README.md#interface-design)) |
 | Office layout, seats, walls, walkable ground | `web/lib/office-layout.ts` |
 | Character identity and wardrobe | `web/lib/office-character.ts` |
@@ -51,7 +52,7 @@ Point lights are allowed only for visible lamps and never cast shadows. An optio
 ### External assets and provenance
 
 - No remote requests at runtime. Files live in `web/public/<scene>-materials/`, with a `README.md` and a `sources.json` recording source URL, download URL, licence, bytes, SHA-256 and verification date (pattern: `web/public/home-materials/`).
-- Licence: CC0, or a licence recorded in `sources.json` that permits local redistribution.
+- Licence: CC0, or a licence recorded in `sources.json` that permits local redistribution. Owner-built Blender models record `origin: blender-build` and their `scripts/blender/` build script instead of a source URL ([workflow](blender-scene-workflow.md)).
 - Reference images, floor plans, concept art and screenshots stay in ignored `data/runtime/…/design/`, never in `web/public/` or `docs/`.
 
 ## 2. Navigation: movement and controls
@@ -158,23 +159,27 @@ The radar walks a person only when the observed zone or tool changes, at the sta
 
 `/office` is one flat town: `worldScale = 1.37`; views Overview, First person and
 Third person (only kelvin.ai walks; Lab people keep the radar rule that position is
-status). Buildings use the *Office · radar* materials (Modular Space Kit floor and
-walls, Furniture Kit props). The Lab keeps the radar room at the origin (26 × 20);
+status). Buildings use Blender-authored timber and plaster backdrops, colour-coded
+terrace floors, and Furniture Kit props. The Lab keeps the radar room at the origin (26 × 20);
 Finance (18 × 20) sits at `x = 34` across a paved plaza. Content Lab (18 × 20) sits
 at `x = -30`, with four workstations and an avenue connection. Combined town framing
 includes all three buildings; walk/pan ground is centred at `(1, 3)` with extent
 108 × 50. Existing Lab/Finance coordinates and the plaza spawn remain unchanged.
-Each building has only a
-back wall row (4-unit modules, a half module for an odd edge) and no side walls.
-Town palette: sky/background and fog `#dfe8e2`, grass `#9fb27a`, soil `#6f5a45`,
-paving `#e3d8c2`, kerb `#cbbd9e`, trunk `#8a6a4a`, leaves `#71864b` / `#829559` /
-`#5f7a45`, pine `#536d41` / `#4d6a48` / `#5d7a4c`, flowers coral `#ef925b`, yellow
+Each building has a back wall with window bays and an eave. The side and front
+edges remain open to keep desks and characters visible from the overview.
+Town palette: sky/background and fog `#e8e6dc`, grass `#a2b18a`, soil `#79614e`,
+paving `#d4b59a`, kerb `#c3a383`, stone pavers `#ebd6b8` / `#e3c7a9` / `#e9cfb1` / `#dcbda1`,
+trunk `#8a6a4a`, leaves `#6f8857` / `#9aa166` / `#64845f`,
+pine `#536d41` / `#4d6a48` / `#5d7a4c`, flowers coral `#ef925b`, yellow
 `#f2c94c`, white `#f4f1e6`, pink `#d97a9b`, lamp `#464d49` with a `#fff0c8` lantern.
+Pavilions use plaster `#ede1cb`, timber `#795541`, glazing `#88aab4` and roof `#41504d`.
+Content Lab uses terracotta `#b86149` / `#d4aa98`, Lab uses teal `#387c84` / `#aabdc3`,
+and Finance uses olive `#627a50` / `#b8c3a0` for trim and floors.
 Planned time-of-day sky (not rendered yet; [immersive world](office-immersive-world.md)
 phase 3 replaces the single sky/fog colour), local time → sky/fog: 00:00 and 06:00
 `#1c2740`, 07:30 `#cfe3ee`, 12:00 `#a9d2ea`, 19:15 `#e8b996`, 20:15 `#1c2740`,
-interpolated including across midnight. Code owner: `web/lib/office-palette.ts`; every hex
-in this section must match it (`web/tests/scene-standard.test.ts`).
+interpolated including across midnight. Palette owners are `web/lib/office-palette.ts`
+and `web/lib/office-building-colors.json` (`web/tests/scene-standard.test.ts`).
 Render budget: the drawing buffer stays within 3.0 megapixels (provisional until the immersive
 phase 1 baseline); effective DPR is min(device, 1.75, √(budget ÷ CSS pixels)), floor 0.5, so
 fullscreen trades 3D sharpness for bounded GPU work while DOM text stays native

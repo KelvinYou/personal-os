@@ -1,0 +1,5 @@
+{
+  "content": { "x": -30, "z": 0, "width": 18, "depth": 20 },
+  "lab": { "x": 0, "z": 0, "width": 26, "depth": 20, "gateX": 1 },
+  "finance": { "x": 34, "z": 0, "width": 18, "depth": 20 }
+}

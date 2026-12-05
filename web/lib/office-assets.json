@@ -15,5 +15,6 @@
   "table": "furniture-kit/tableRound.glb",
   "laptop": "furniture-kit/laptop.glb",
   "coffee": "furniture-kit/kitchenCoffeeMachine.glb",
-  "bin": "furniture-kit/trashcan.glb"
+  "bin": "furniture-kit/trashcan.glb",
+  "townBackWalls": "blender-office/office-back-walls.glb"
 }

@@ -3,6 +3,7 @@
 // shrubs and flower beds. No doors, no page changes. kelvin.ai can walk anywhere.
 // World units, worldScale 1.37 (scene standard §4). +Z faces the overview camera.
 import { ROOM } from "./office-radar";
+import buildingLayout from "./office-building-layout.json";
 import { createPlayer, officeParams, type WalkWorld } from "./office-navigation";
 import type { FloorBox } from "./scene-floor.mjs";
 
@@ -15,10 +16,10 @@ export type Rect = { x: number; z: number; width: number; depth: number };
 
 export const departments: Record<Department, Area> = {
   // First building: the attention radar, at its original origin so every radar slot stays valid.
-  lab: { id: "lab", title: "Lab", x: 0, z: 0, width: ROOM.width, depth: ROOM.depth },
+  lab: { id: "lab", title: "Lab", ...buildingLayout.lab },
   // Second building: Finance, across a small plaza from the Lab.
-  finance: { id: "finance", title: "Finance", x: 34, z: 0, width: 18, depth: ROOM.depth },
-  content: { id: "content", title: "Content Lab", x: -30, z: 0, width: 18, depth: ROOM.depth },
+  finance: { id: "finance", title: "Finance", ...buildingLayout.finance },
+  content: { id: "content", title: "Content Lab", ...buildingLayout.content },
 };
 export const departmentOrder: Department[] = ["content", "lab", "finance"];
 

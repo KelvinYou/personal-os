@@ -109,6 +109,16 @@ scene-plan:
 scene-check:
 	@python3 scripts/scene_workflow.py check
 
+.PHONY: blender-build blender-smoke
+## Headless Blender build + glTF validation: make blender-build SCRIPT=scripts/blender/x.py OUT=output/blender/x.glb [SCENE_BLENDER=/path/to/Blender]
+blender-build:
+	@test -n "$(SCRIPT)" -a -n "$(OUT)" || (echo "usage: make blender-build SCRIPT=scene.py OUT=out.glb" && exit 2)
+	@python3 scripts/blender_build.py --script "$(SCRIPT)" --out "$(OUT)"
+
+## Prove Blender CLI + GLB export + validation work on this machine
+blender-smoke:
+	@python3 scripts/blender_build.py --script scripts/blender/smoke.py --out output/blender/smoke.glb
+
 ## 生成今天的日志模板 (如果不存在)
 today:
 	@$(PYTHON) $(SCRIPTS_DIR)/local_today.py >/dev/null
@@ -408,6 +418,7 @@ help:
 	@echo "  make finance-push       — push new Finance attention items to the phone (DRY=1 previews)"
 	@echo "  make scene-assets QUERY=desk — search verified local 3D models and dimensions"
 	@echo "  make scene-preview [SCENE=office|characters|home] [WIDTH=390] [DARK=1] — warm 3D capture"
+	@echo "  make blender-build SCRIPT=... OUT=... / blender-smoke — headless Blender build + glTF validation"
 	@echo "  make scene-plan / scene-check — changed-file scope / final required checks"
 	@echo "  make scene-stop / scene-reset — stop owned preview / start a fresh baseline"
 	@echo "  make posts-check        — validate private content-lab records and generated contract drift"

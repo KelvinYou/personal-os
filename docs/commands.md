@@ -21,6 +21,7 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make coros-health` — evaluate normalized official COROS MCP evidence from stdin; no daily-log writes
 - `make check` — run the logic engine against local recorded logs (does not query COROS)
 - `make mcp` — start the read-only Personal-OS MCP server on stdio (`scripts/personal_os_mcp.py`); project `.mcp.json` registers it for Claude Code. Data dir override: `PERSONAL_OS_DATA`
+- `make blender-smoke` / `make blender-build SCRIPT=... OUT=...` — headless Blender build (`--factory-startup`, fails on Python errors) + pinned `gltf-transform validate` for `.glb`/`.gltf`; Blender from `SCENE_BLENDER`, `PATH` or the macOS app bundle ([workflow](design/blender-scene-workflow.md))
 - `make weekly` — aggregate local evidence; `COROS_INPUT=-` adds client-queried official MCP evidence via stdin
 - `make report` — lint + logic check + weekly synthesis; prepares the prompt for an AI-authored report
 - `make wealth` — Tracked Assets: cash/maturities/rates + stock valuation (NAV-priced products still excluded)
