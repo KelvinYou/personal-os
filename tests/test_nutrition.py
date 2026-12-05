@@ -48,10 +48,8 @@ class NutritionAdapterTests(unittest.TestCase):
         self.assertIsNone(f["price"])
 
     def test_real_dataset_loads_if_checked_out(self):
-        """Smoke test against the real submodule dataset, skipped if not
-        checked out (same posture as data/ private-submodule tests)."""
-        if not DEFAULT_DATASET_DIR.exists():
-            self.skipTest("repos/notes not checked out")
+        """Smoke test against the real tracked dataset."""
+        self.assertTrue(DEFAULT_DATASET_DIR.exists(), "datasets/nutrition missing")
         dataset = load_dataset()
         self.assertGreater(len(dataset["foods"]), 0)
         for food_id in dataset["foods"]:

@@ -83,7 +83,7 @@ directory still needs the private-repository attachment described in Phase 2.
 ```bash
 git clone https://github.com/KelvinYou/personal-os.git
 cd personal-os
-git submodule update --init repos/ai-stock-analysis repos/notes # 可选
+git submodule update --init repos/ai-stock-analysis # 可选
 make setup     # 建 .venv + 装 requirements.txt
 make doctor    # 第一次 gate
 ```

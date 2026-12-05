@@ -1,0 +1,469 @@
+# datasets/nutrition/foods/produce.yaml
+# Not in the plan's original 4-file sketch — see ../README.md — "Food categories" note.
+
+- id: broccoli
+  name: 花椰菜 (broccoli)
+  basis: 100g_raw
+  protein_g: 2.8
+  carbs_g: 6.6
+  fat_g: 0.4
+  sugar_g: 1.7
+  fibre_g: 2.6
+  kcal: 34
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "Split out of the old generic vegetables_mixed placeholder for precision."
+  iron_mg: 0.73
+  calcium_mg: 47
+  magnesium_mg: 21
+  zinc_mg: 0.41
+  potassium_mg: 316
+  sodium_mg: 33
+  vitamin_a_ug: 31
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.78
+  vitamin_k_ug: 102
+  vitamin_b1_mg: 0.07
+  vitamin_b2_mg: 0.12
+  vitamin_b6_mg: 0.18
+  folate_ug: 63
+  vitamin_c_mg: 89.2
+  micronutrient_source: "USDA FDC 170379 (Broccoli, raw)"
+  micronutrient_fdc_id: 170379
+
+- id: lettuce
+  name: 生菜 (lettuce)
+  basis: 100g_raw
+  protein_g: 1.4
+  carbs_g: 2.9
+  fat_g: 0.2
+  sugar_g: 0.8
+  fibre_g: 1.3
+  kcal: 15
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "Split out of the old generic vegetables_mixed placeholder for precision."
+  iron_mg: 0.86
+  calcium_mg: 36
+  magnesium_mg: 13
+  zinc_mg: 0.18
+  potassium_mg: 194
+  sodium_mg: 28
+  vitamin_a_ug: 370
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.22
+  vitamin_k_ug: 126
+  vitamin_b1_mg: 0.07
+  vitamin_b2_mg: 0.08
+  vitamin_b6_mg: 0.09
+  folate_ug: 38
+  vitamin_c_mg: 9.2
+  micronutrient_source: "USDA FDC 169249 (Lettuce, green leaf, raw)"
+  micronutrient_fdc_id: 169249
+
+- id: bok_choy
+  name: 小白菜 (bok choy)
+  basis: 100g_raw
+  protein_g: 1.5
+  carbs_g: 2.18
+  fat_g: 0.2
+  sugar_g: 1.18
+  fibre_g: 1.0
+  kcal: 13
+  kcal_computed: false
+  source: "USDA FoodData Central SR Legacy 170390 (raw pak choi)"
+  last_verified: "2026-09-29"
+  notes: "Raw edible weight; cooking changes the weight. No Malaysian retail price has been verified."
+  iron_mg: 0.8
+  calcium_mg: 105
+  magnesium_mg: 19
+  zinc_mg: 0.19
+  potassium_mg: 252
+  sodium_mg: 65
+  vitamin_a_ug: 223
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.09
+  vitamin_k_ug: 45.5
+  vitamin_b1_mg: 0.04
+  vitamin_b2_mg: 0.07
+  vitamin_b6_mg: 0.194
+  vitamin_b12_ug: 0
+  folate_ug: 66
+  vitamin_c_mg: 45
+  omega3_g: 0.055
+  micronutrient_source: "USDA FDC 170390 (Cabbage, chinese (pak-choi), raw); omega-3 is reported ALA only"
+  micronutrient_fdc_id: 170390
+
+- id: carrot_raw
+  name: 胡萝卜 (carrot, raw)
+  basis: 100g_raw
+  protein_g: 0.93
+  carbs_g: 9.58
+  fat_g: 0.24
+  sugar_g: 4.74
+  fibre_g: 2.8
+  kcal: 41
+  kcal_computed: false
+  source: "USDA National Nutrient Database SR28 NDB 11124 (Carrots, raw)"
+  last_verified: "2026-09-29"
+  notes: "Raw edible weight after trimming. Useful for vegetable variety and provitamin-A carotenoids; not a substitute for a protein or starchy-food serving. No comparable Malaysian edible-weight price has been recorded."
+  iron_mg: 0.3
+  calcium_mg: 33
+  magnesium_mg: 12
+  zinc_mg: 0.24
+  potassium_mg: 320
+  sodium_mg: 69
+  vitamin_a_ug: 835
+  vitamin_e_mg: 0.66
+  vitamin_b1_mg: 0.066
+  vitamin_b2_mg: 0.058
+  vitamin_b6_mg: 0.138
+  folate_ug: 19
+  vitamin_c_mg: 5.9
+  micronutrient_source: "USDA SR28 NDB 11124 (Carrots, raw); vitamin A is mcg RAE, mostly provitamin-A carotenoids"
+  micronutrient_fdc_id: 170393
+
+- id: frozen_blueberries
+  name: 冷冻蓝莓 (frozen blueberries)
+  basis: 100g_raw
+  protein_g: 0.7
+  carbs_g: 14
+  fat_g: 0.3
+  sugar_g: 10
+  fibre_g: 2.4
+  kcal: 62
+  kcal_computed: true
+  glycemic_index: 53
+  gi_source: "public GI reference (fresh/frozen blueberries), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 0.18
+  calcium_mg: 8
+  magnesium_mg: 5
+  zinc_mg: 0.07
+  potassium_mg: 54
+  sodium_mg: 1
+  vitamin_a_ug: 2
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.48
+  vitamin_k_ug: 16.4
+  vitamin_b1_mg: 0.03
+  vitamin_b2_mg: 0.04
+  vitamin_b6_mg: 0.06
+  folate_ug: 7
+  vitamin_c_mg: 2.5
+  micronutrient_source: "USDA FDC 173950 (Blueberries, frozen, unsweetened)"
+  micronutrient_fdc_id: 173950
+
+- id: frozen_strawberries
+  name: 冷冻草莓 (frozen strawberries)
+  basis: 100g_raw
+  protein_g: 0.7
+  carbs_g: 7.7
+  fat_g: 0.3
+  sugar_g: 4.9
+  fibre_g: 2.0
+  kcal: 33
+  kcal_computed: true
+  glycemic_index: 40
+  gi_source: "public GI reference (fresh/frozen strawberries), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  iron_mg: 0.75
+  calcium_mg: 16
+  magnesium_mg: 11
+  zinc_mg: 0.13
+  potassium_mg: 148
+  sodium_mg: 2
+  vitamin_a_ug: 2
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.29
+  vitamin_k_ug: 2.2
+  vitamin_b1_mg: 0.02
+  vitamin_b2_mg: 0.04
+  vitamin_b6_mg: 0.03
+  folate_ug: 17
+  vitamin_c_mg: 41.2
+  micronutrient_source: "USDA FDC 168173 (Strawberries, frozen, unsweetened)"
+  micronutrient_fdc_id: 168173
+
+- id: bell_pepper
+  name: 红甜椒 (red bell pepper)
+  basis: 100g_raw
+  protein_g: 1
+  carbs_g: 6
+  fat_g: 0.3
+  sugar_g: 4.2
+  fibre_g: 2.1
+  kcal: 31
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "The legacy bell_pepper ID now means red bell pepper: its USDA micronutrients were always for red, not yellow. The old mixed-colour retail price is only a rough proxy for red; no colour-specific receipt has been checked."
+  iron_mg: 0.43
+  calcium_mg: 7
+  magnesium_mg: 12
+  zinc_mg: 0.25
+  potassium_mg: 211
+  sodium_mg: 4
+  vitamin_a_ug: 157
+  vitamin_d_ug: 0
+  vitamin_e_mg: 1.58
+  vitamin_k_ug: 4.9
+  vitamin_b1_mg: 0.05
+  vitamin_b2_mg: 0.09
+  vitamin_b6_mg: 0.29
+  folate_ug: 46
+  vitamin_c_mg: 128
+  micronutrient_source: "USDA FDC 170108 (Peppers, sweet, red, raw)"
+  micronutrient_fdc_id: 170108
+
+- id: yellow_bell_pepper
+  name: 黄甜椒 (yellow bell pepper)
+  basis: 100g_raw
+  protein_g: 1
+  carbs_g: 6.32
+  fat_g: 0.21
+  sugar_g: 4.3
+  fibre_g: 0.9
+  kcal: 27
+  kcal_computed: false
+  source: "USDA SR28 NDB 11951 (Peppers, sweet, yellow, raw); sugar only: FSANZ AFCD Release 3 F010259 (Capsicum, yellow, fresh, raw)"
+  last_verified: "2026-09-29"
+  notes: "Raw edible weight. USDA SR28 has no total-sugars value for yellow pepper, so sugar uses a different analysed sample from AFCD; carbohydrate methods and samples differ. No Malaysian colour-specific price has been verified."
+  iron_mg: 0.46
+  calcium_mg: 11
+  magnesium_mg: 12
+  zinc_mg: 0.17
+  potassium_mg: 212
+  sodium_mg: 2
+  vitamin_a_ug: 10
+  vitamin_b1_mg: 0.028
+  vitamin_b2_mg: 0.025
+  vitamin_b6_mg: 0.168
+  folate_ug: 26
+  vitamin_c_mg: 183.5
+  micronutrient_source: "USDA National Nutrient Database SR28 NDB 11951 (Peppers, sweet, yellow, raw)"
+  micronutrient_fdc_id: 169383
+
+- id: green_bell_pepper
+  name: 青甜椒 (green bell pepper)
+  basis: 100g_raw
+  protein_g: 0.86
+  carbs_g: 4.64
+  fat_g: 0.17
+  sugar_g: 2.4
+  fibre_g: 1.7
+  kcal: 20
+  kcal_computed: false
+  source: "USDA National Nutrient Database SR28 NDB 11333 (Peppers, sweet, green, raw)"
+  last_verified: "2026-09-29"
+  notes: "Raw edible weight; this is mild green bell pepper, not hot green chilli. No Malaysian colour-specific price has been verified."
+  iron_mg: 0.34
+  calcium_mg: 10
+  magnesium_mg: 10
+  zinc_mg: 0.13
+  potassium_mg: 175
+  sodium_mg: 3
+  vitamin_a_ug: 18
+  vitamin_e_mg: 0.37
+  vitamin_b1_mg: 0.057
+  vitamin_b2_mg: 0.028
+  vitamin_b6_mg: 0.224
+  folate_ug: 10
+  vitamin_c_mg: 80.4
+  micronutrient_source: "USDA National Nutrient Database SR28 NDB 11333 (Peppers, sweet, green, raw)"
+  micronutrient_fdc_id: 170427
+
+- id: banana
+  name: 香蕉 (banana)
+  basis: 100g_raw
+  protein_g: 1.1
+  carbs_g: 23
+  fat_g: 0.3
+  sugar_g: 12
+  fibre_g: 2.6
+  kcal: 96
+  kcal_computed: true
+  glycemic_index: 51
+  gi_source: "public GI reference (banana), not lab-tested on this specific product"
+  unit_weight_g: 120
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "Referenced in user_profile.md pre-workout nutrition (Pre 半勺 whey + 1 香蕉) but had no food record until now."
+  iron_mg: 0.26
+  calcium_mg: 5
+  magnesium_mg: 27
+  zinc_mg: 0.15
+  potassium_mg: 358
+  sodium_mg: 1
+  vitamin_a_ug: 3
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.10
+  vitamin_k_ug: 0.5
+  vitamin_b1_mg: 0.03
+  vitamin_b2_mg: 0.07
+  vitamin_b6_mg: 0.37
+  folate_ug: 20
+  vitamin_c_mg: 8.7
+  micronutrient_source: "USDA FDC 173944 (Bananas, raw)"
+  micronutrient_fdc_id: 173944
+
+- id: papaya
+  name: 木瓜 (papaya)
+  basis: 100g_raw
+  protein_g: 0.47
+  carbs_g: 10.82
+  fat_g: 0.26
+  sugar_g: 7.82
+  fibre_g: 1.7
+  kcal: 43
+  kcal_computed: false
+  source: "USDA FoodData Central SR Legacy 169926 (Papayas, raw)"
+  last_verified: "2026-09-29"
+  notes: "Edible flesh without peel or seeds. No Malaysian retail price has been verified."
+  iron_mg: 0.25
+  calcium_mg: 20
+  magnesium_mg: 21
+  zinc_mg: 0.08
+  potassium_mg: 182
+  sodium_mg: 8
+  vitamin_a_ug: 47
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.3
+  vitamin_k_ug: 2.6
+  vitamin_b1_mg: 0.023
+  vitamin_b2_mg: 0.027
+  vitamin_b6_mg: 0.038
+  vitamin_b12_ug: 0
+  folate_ug: 37
+  vitamin_c_mg: 60.9
+  omega3_g: 0.047
+  micronutrient_source: "USDA FDC 169926 (Papayas, raw); omega-3 is reported ALA only"
+  micronutrient_fdc_id: 169926
+
+- id: guava_raw
+  name: 番石榴 (guava, raw edible flesh)
+  basis: 100g_raw
+  protein_g: 2.55
+  carbs_g: 14.32
+  fat_g: 0.95
+  sugar_g: 8.92
+  fibre_g: 5.4
+  kcal: 68
+  kcal_computed: false
+  source: "USDA National Nutrient Database SR28 NDB 09139 (Guavas, common, raw)"
+  last_verified: "2026-09-29"
+  notes: "USDA edible-portion sample excludes the skin (22% refuse); local seedless guava eaten with skin may differ. Use the edible weight, not whole-fruit purchase weight, for comparisons. Possible fruit-slot alternative to frozen berries if tolerated and cheaper locally; no comparable Malaysian edible-weight price has been verified."
+  iron_mg: 0.26
+  calcium_mg: 18
+  magnesium_mg: 22
+  zinc_mg: 0.23
+  potassium_mg: 417
+  sodium_mg: 2
+  vitamin_a_ug: 31
+  vitamin_e_mg: 0.73
+  vitamin_b1_mg: 0.067
+  vitamin_b2_mg: 0.04
+  vitamin_b6_mg: 0.11
+  folate_ug: 49
+  vitamin_c_mg: 228.3
+  micronutrient_source: "USDA SR28 NDB 09139 (Guavas, common, raw); edible portion excludes skin"
+  micronutrient_fdc_id: 173044
+
+- id: apple
+  name: 苹果 (apple)
+  basis: 100g_raw
+  protein_g: 0.3
+  carbs_g: 14
+  fat_g: 0.2
+  sugar_g: 10
+  fibre_g: 2.4
+  kcal: 52
+  kcal_computed: true
+  glycemic_index: 36
+  gi_source: "public GI reference (raw apple), not lab-tested on this specific product"
+  unit_weight_g: 180
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "Referenced as a daily lunch item in personal-os data/protocol/standard_week.md §6 but had no food record until now — it was the last remaining hand-estimated line in that file's shopping list."
+  iron_mg: 0.12
+  calcium_mg: 6
+  magnesium_mg: 5
+  zinc_mg: 0.04
+  potassium_mg: 107
+  sodium_mg: 1
+  vitamin_a_ug: 3
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.18
+  vitamin_k_ug: 2.2
+  vitamin_b1_mg: 0.02
+  vitamin_b2_mg: 0.03
+  vitamin_b6_mg: 0.04
+  folate_ug: 3
+  vitamin_c_mg: 4.6
+  micronutrient_source: "USDA FDC 171688 (Apples, raw, with skin)"
+  micronutrient_fdc_id: 171688
+
+- id: cherry_tomato
+  name: 小番茄 (cherry tomato)
+  basis: 100g_raw
+  protein_g: 0.9
+  carbs_g: 3.9
+  fat_g: 0.2
+  sugar_g: 2.6
+  fibre_g: 1.2
+  kcal: 18
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  iron_mg: 0.27
+  calcium_mg: 10
+  magnesium_mg: 11
+  zinc_mg: 0.17
+  potassium_mg: 237
+  sodium_mg: 5
+  vitamin_a_ug: 42
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.54
+  vitamin_k_ug: 7.9
+  vitamin_b1_mg: 0.04
+  vitamin_b2_mg: 0.02
+  vitamin_b6_mg: 0.08
+  folate_ug: 15
+  vitamin_c_mg: 13.7
+  micronutrient_source: "USDA FDC 170457 (proxy: Tomatoes, red, ripe, raw, year round average — no cherry-tomato-specific SR Legacy entry exists; cherry tomatoes are typically slightly higher in sugar/vitamin C than standard tomatoes, so this likely undercounts vitamin C a little)"
+  micronutrient_fdc_id: 170457
+
+- id: avocado
+  name: 牛油果 (avocado)
+  basis: 100g_raw
+  protein_g: 2
+  carbs_g: 8.5
+  fat_g: 15
+  sugar_g: 0.7
+  fibre_g: 6.7
+  kcal: 160
+  kcal_computed: true
+  unit_weight_g: 200
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  iron_mg: 0.55
+  calcium_mg: 12
+  magnesium_mg: 29
+  zinc_mg: 0.64
+  potassium_mg: 485
+  sodium_mg: 7
+  vitamin_a_ug: 7
+  vitamin_d_ug: 0
+  vitamin_e_mg: 2.07
+  vitamin_k_ug: 21
+  vitamin_b1_mg: 0.07
+  vitamin_b2_mg: 0.13
+  vitamin_b6_mg: 0.26
+  folate_ug: 81
+  vitamin_c_mg: 10
+  micronutrient_source: "USDA FDC 171705 (Avocados, raw, all commercial varieties)"
+  micronutrient_fdc_id: 171705

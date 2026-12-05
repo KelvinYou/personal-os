@@ -6,9 +6,8 @@ from .errors import NutritionDataError
 
 MACRO_FIELDS = ["protein_g", "carbs_g", "fat_g", "sugar_g", "kcal"]
 
-# Mirrors datasets/nutrition/schema.yaml's food.micronutrient_fields in
-# repos/notes — kept in sync manually (no cross-repo schema import at query
-# time). A field absent from a food record means "not yet researched"; see
+# Mirrors datasets/nutrition/schema.yaml's food.micronutrient_fields —
+# kept in sync manually (`make doctor` checks parity). A field absent from a food record means "not yet researched"; see
 # schema.yaml's blank-vs-zero convention.
 MICRONUTRIENT_FIELDS = [
     "iron_mg",
@@ -34,7 +33,7 @@ MICRONUTRIENT_FIELDS = [
 
 def parse_cost(value: Any) -> float:
     """"~7.20" / 7.2 -> 7.2. The "~" estimate marker lives on is_estimate,
-    not the numeric value — see notes/datasets/nutrition/README.md."""
+    not the numeric value — see datasets/nutrition/README.md."""
     return float(str(value).lstrip("~"))
 
 

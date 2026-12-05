@@ -1,0 +1,148 @@
+# datasets/nutrition/foods/dairy.yaml
+# See ../README.md for source/date/kcal caveats — not yet Phase-1-schema-validated.
+
+- id: greek_yogurt
+  name: Greek Yogurt
+  basis: 100g_raw
+  protein_g: 9
+  carbs_g: 11.6
+  fat_g: 1.5
+  sugar_g: 11.6
+  kcal: 96
+  kcal_computed: true
+  glycemic_index: 11
+  gi_source: "public GI reference (plain yogurt), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 0.04
+  calcium_mg: 115
+  magnesium_mg: 11
+  zinc_mg: 0.60
+  potassium_mg: 141
+  sodium_mg: 34
+  vitamin_a_ug: 90
+  vitamin_e_mg: 0.04
+  vitamin_k_ug: 0.20
+  vitamin_b1_mg: 0.044
+  vitamin_b2_mg: 0.233
+  vitamin_b6_mg: 0.055
+  vitamin_b12_ug: 0.52
+  folate_ug: 12
+  vitamin_c_mg: 0.80
+  omega3_g: 0.007
+  micronutrient_source: "USDA FDC 170903"
+  micronutrient_fdc_id: 170903
+
+- id: whole_milk
+  name: 全脂牛奶 (whole milk)
+  basis: 100ml_raw
+  protein_g: 3.2
+  carbs_g: 4.8
+  fat_g: 3.2
+  sugar_g: 4.8
+  kcal: 61
+  kcal_computed: true
+  glycemic_index: 30
+  gi_source: "public GI reference (whole milk), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  notes: "Source table priced this per 200ml pack unit (RM1.40/200ml); macros normalized to 100ml here for basis consistency."
+  iron_mg: 0.03
+  calcium_mg: 113
+  magnesium_mg: 10
+  zinc_mg: 0.37
+  potassium_mg: 132
+  sodium_mg: 43
+  vitamin_a_ug: 46
+  vitamin_d_ug: 1.30
+  vitamin_e_mg: 0.07
+  vitamin_k_ug: 1.31
+  vitamin_b1_mg: 0.046
+  vitamin_b2_mg: 0.17
+  vitamin_b6_mg: 0.036
+  vitamin_b12_ug: 0.45
+  folate_ug: 5
+  vitamin_c_mg: 0
+  omega3_g: 0.075
+  micronutrient_source: "USDA FDC 171265"
+  micronutrient_fdc_id: 171265
+
+- id: farm_fresh_uht_fresh_milk_1l
+  name: Farm Fresh UHT Fresh Milk 1L (Malaysia)
+  basis: 100ml_raw
+  protein_g: 3.4
+  carbs_g: 4.3
+  fat_g: 3.8
+  sugar_g: 4.3
+  kcal: 65
+  kcal_computed: false
+  calcium_mg: 122
+  sodium_mg: 34.5
+  source: "Farm Fresh Malaysia official shop nutrition facts, https://shop.farmfresh.com.my/products/farm-fresh-uht-fresh-milk-1l-x-1-pack-farm-fresh-choco-malt-powder-800g-1-pack"
+  last_verified: "2026-09-29"
+  notes: "Local brand candidate, not the owner's confirmed carton. Label lists only these nutrients; missing micronutrients are unknown, not zero. Product is full-fat UHT fresh milk, not skim milk."
+  micronutrient_source: "Farm Fresh Malaysia official product nutrition panel (calcium and sodium only)"
+
+- id: skim_milk
+  name: 脱脂牛奶 (skim milk)
+  basis: 100ml_raw
+  protein_g: 3.4
+  carbs_g: 5.0
+  fat_g: 0.1
+  sugar_g: 5.0
+  kcal: 35
+  kcal_computed: true
+  glycemic_index: 32
+  gi_source: "public GI reference (skim milk), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "Generic unfortified skim milk, not a verified Malaysian carton. Micronutrients use USDA SR28 NDB 01151 (FDC 173432), converted from per 100 g to per 100 ml using its 245 g per US cup (~240 ml) measure; roundings are approximate. A calcium- or vitamin-fortified local carton needs its own label record."
+  iron_mg: 0.03
+  calcium_mg: 125
+  magnesium_mg: 11
+  zinc_mg: 0.43
+  potassium_mg: 159
+  sodium_mg: 43
+  vitamin_a_ug: 2
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.01
+  vitamin_k_ug: 0
+  vitamin_b1_mg: 0.046
+  vitamin_b2_mg: 0.186
+  vitamin_b6_mg: 0.038
+  vitamin_b12_ug: 0.51
+  folate_ug: 5
+  vitamin_c_mg: 0
+  micronutrient_source: "USDA SR28 NDB 01151 / FDC 173432 (milk, nonfat, fluid, without added vitamins A and D); per-100g values converted approximately to per 100ml at 245g/US cup"
+  micronutrient_fdc_id: 173432
+
+- id: cheese_slice
+  name: Cheese 片 (cheese slice)
+  basis: 100g_raw
+  protein_g: 18
+  carbs_g: 4
+  fat_g: 25
+  sugar_g: 4
+  kcal: 313
+  kcal_computed: true
+  unit_weight_g: 20
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  notes: "unit_weight_g backed out from the original meal-library.md math (1-2 slices -> ~3.6g protein/slice => 20g/slice), not an independent measurement."
+  iron_mg: 0.49
+  calcium_mg: 866
+  magnesium_mg: 25.1
+  zinc_mg: 2.43
+  potassium_mg: 149
+  sodium_mg: 1660
+  vitamin_a_ug: 300
+  vitamin_d_ug: 7.5
+  vitamin_e_mg: 0.78
+  vitamin_k_ug: 13.6
+  vitamin_b1_mg: 0.015
+  vitamin_b2_mg: 0.248
+  vitamin_b6_mg: 0.058
+  vitamin_b12_ug: 1.46
+  omega3_g: 0.165
+  micronutrient_source: "USDA FDC 170853"
+  micronutrient_fdc_id: 170853

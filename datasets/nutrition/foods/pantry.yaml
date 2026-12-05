@@ -1,0 +1,275 @@
+# datasets/nutrition/foods/pantry.yaml
+# See ../README.md for source/date/kcal caveats — not yet Phase-1-schema-validated.
+# Split out of snacks.yaml: these are condiments/powders/oils used to season or
+# fortify a meal, not eaten as a standalone snack — didn't belong in "Snacks & Nuts".
+
+- id: matcha_powder
+  name: Matcha 粉 (matcha powder)
+  basis: 100g_raw
+  protein_g: 1
+  carbs_g: 1
+  fat_g: 0
+  sugar_g: 0
+  kcal: 8
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+
+- id: cocoa_powder_100
+  name: 可可粉 100% (100% cocoa powder)
+  basis: 100g_raw
+  protein_g: 22.9
+  carbs_g: 10.7
+  fat_g: 11.0
+  sugar_g: 0
+  fibre_g: 34.4
+  kcal: 233
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 13.9
+  calcium_mg: 128
+  magnesium_mg: 499
+  zinc_mg: 6.8
+  potassium_mg: 1523
+  sodium_mg: 21
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.1
+  vitamin_k_ug: 2.4
+  vitamin_b1_mg: 0.078
+  vitamin_b2_mg: 0.24
+  vitamin_b6_mg: 0.117
+  vitamin_b12_ug: 0
+  folate_ug: 32
+  vitamin_c_mg: 0
+  omega3_g: 0.44
+  micronutrient_source: "USDA FDC 169593"
+  micronutrient_fdc_id: 169593
+
+- id: black_sesame_powder
+  name: 黑芝麻粉 (black sesame powder)
+  basis: 100g_raw
+  protein_g: 18
+  carbs_g: 23
+  fat_g: 50
+  sugar_g: 0
+  fibre_g: 11.6
+  kcal: 614
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  notes: "Ca ~975mg, Fe ~14mg per 100g per source table"
+  iron_mg: 14.5
+  calcium_mg: 975
+  magnesium_mg: 351
+  zinc_mg: 7.75
+  potassium_mg: 468
+  sodium_mg: 11
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.25
+  vitamin_k_ug: 0
+  vitamin_b1_mg: 0.79
+  vitamin_b2_mg: 0.25
+  vitamin_b6_mg: 0.79
+  vitamin_b12_ug: 0
+  folate_ug: 97
+  vitamin_c_mg: 0
+  omega3_g: 0.38
+  micronutrient_source: "USDA FDC 170150 (Seeds, sesame seeds, whole, dried — no black-sesame-specific FDC entry exists; used as closest proxy)"
+  micronutrient_fdc_id: 170150
+
+- id: black_sesame_oil
+  name: 黑芝麻油 (black sesame oil)
+  basis: 100ml_raw
+  protein_g: 0
+  carbs_g: 0
+  fat_g: 100
+  sugar_g: 0
+  kcal: 900
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 0
+  calcium_mg: 0
+  magnesium_mg: 0
+  zinc_mg: 0
+  potassium_mg: 0
+  sodium_mg: 0
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 1.40
+  vitamin_k_ug: 13.6
+  vitamin_b1_mg: 0
+  vitamin_b2_mg: 0
+  vitamin_b6_mg: 0
+  vitamin_b12_ug: 0
+  folate_ug: 0
+  vitamin_c_mg: 0
+  omega3_g: 0.30
+  micronutrient_source: "USDA FDC 171016 (Oil, sesame, salad or cooking — generic sesame oil, not black-sesame-specific; used as closest proxy)"
+  micronutrient_fdc_id: 171016
+
+- id: black_sesame_paste
+  name: 黑芝麻酱 (black sesame paste)
+  basis: 100g_raw
+  protein_g: 17
+  carbs_g: 15
+  fat_g: 55
+  sugar_g: 0.5
+  kcal: 597
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "Distinct from black_sesame_powder (drier, ground form) — paste is oil-blended, higher fat density."
+  iron_mg: 7.0
+  calcium_mg: 116
+  magnesium_mg: 357
+  zinc_mg: 6.1
+  potassium_mg: 408
+  sodium_mg: 64
+  vitamin_a_ug: 3
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0
+  vitamin_k_ug: 2
+  vitamin_b1_mg: 0.99
+  vitamin_b2_mg: 0.47
+  vitamin_b6_mg: 0.59
+  vitamin_b12_ug: 0
+  folate_ug: 108
+  vitamin_c_mg: 0
+  omega3_g: 0.25
+  micronutrient_source: "USDA FDC 170189 (Sesame Butter/Tahini — no black-sesame-specific FDC entry exists; used as closest proxy)"
+  micronutrient_fdc_id: 170189
+
+- id: sesame_paste
+  name: 芝麻酱 (sesame paste / tahini)
+  basis: 100g_raw
+  protein_g: 17
+  carbs_g: 21
+  fat_g: 54
+  sugar_g: 0.5
+  fibre_g: 9.3
+  kcal: 595
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  iron_mg: 7.0
+  calcium_mg: 116
+  magnesium_mg: 357
+  zinc_mg: 6.1
+  potassium_mg: 408
+  sodium_mg: 64
+  vitamin_a_ug: 3
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0
+  vitamin_k_ug: 2
+  vitamin_b1_mg: 0.99
+  vitamin_b2_mg: 0.47
+  vitamin_b6_mg: 0.59
+  vitamin_b12_ug: 0
+  folate_ug: 108
+  vitamin_c_mg: 0
+  omega3_g: 0.25
+  micronutrient_source: "USDA FDC 170189 (Sesame Butter/Tahini)"
+  micronutrient_fdc_id: 170189
+
+- id: peanut_butter
+  name: 花生酱 (peanut butter)
+  basis: 100g_raw
+  protein_g: 25
+  carbs_g: 20
+  fat_g: 50
+  sugar_g: 9
+  fibre_g: 6.0
+  kcal: 588
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  iron_mg: 1.75
+  calcium_mg: 49
+  magnesium_mg: 168
+  zinc_mg: 2.5
+  potassium_mg: 558
+  sodium_mg: 17
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 9.09
+  vitamin_k_ug: 0.31
+  vitamin_b1_mg: 0.15
+  vitamin_b2_mg: 0.19
+  vitamin_b6_mg: 0.44
+  vitamin_b12_ug: 0
+  folate_ug: 87
+  vitamin_c_mg: 0
+  omega3_g: 0.03
+  micronutrient_source: "USDA FDC 172470 (Peanut butter, smooth style, without salt)"
+  micronutrient_fdc_id: 172470
+
+- id: honey
+  name: 蜂蜜 (honey)
+  basis: 100g_raw
+  protein_g: 0.3
+  carbs_g: 82.4
+  fat_g: 0
+  sugar_g: 82.1
+  fibre_g: 0.2
+  kcal: 304
+  kcal_computed: true
+  glycemic_index: 61
+  gi_source: "public GI reference (honey), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-09-28"
+  notes: "Replaces banana as the pre-/post-workout and pre-run fast-carb slot in data/protocol/standard_week.md §6 (v3.3) — fresh banana became unreliable to source. Much lower potassium/folate/vitamin C than banana; see changelog v3.3 for the resulting micronutrient trade-off."
+  iron_mg: 0.42
+  calcium_mg: 6
+  magnesium_mg: 2
+  zinc_mg: 0.22
+  potassium_mg: 52
+  sodium_mg: 4
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0
+  vitamin_k_ug: 0
+  vitamin_b1_mg: 0
+  vitamin_b2_mg: 0.038
+  vitamin_b6_mg: 0.024
+  vitamin_b12_ug: 0
+  folate_ug: 2
+  vitamin_c_mg: 0.5
+  omega3_g: 0
+  micronutrient_source: "USDA FDC 169640 (Honey)"
+  micronutrient_fdc_id: 169640
+
+- id: aromatics_mixed
+  name: 洋葱/蒜/姜 (onion / garlic / ginger)
+  basis: 100g_raw
+  protein_g: 1.5
+  carbs_g: 9
+  fat_g: 0.3
+  sugar_g: 4
+  fibre_g: 1.8
+  kcal: 40
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "Blended placeholder for onion/garlic/ginger seasoning aromatics, priced/estimated as one group since typical portions are small and mixed within one dish — split into distinct food ids later if precision matters."
+  iron_mg: 0.2
+  calcium_mg: 23
+  magnesium_mg: 10
+  zinc_mg: 0.17
+  potassium_mg: 146
+  sodium_mg: 4
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.02
+  vitamin_k_ug: 0.4
+  vitamin_b1_mg: 0.05
+  vitamin_b2_mg: 0.03
+  vitamin_b6_mg: 0.12
+  vitamin_b12_ug: 0
+  folate_ug: 19
+  vitamin_c_mg: 7.4
+  micronutrient_source: "USDA FDC 170000 (Onions, raw — used as single-ingredient proxy for the onion/garlic/ginger mix rather than averaging all three; onion is the dominant component by typical portion)"
+  micronutrient_fdc_id: 170000

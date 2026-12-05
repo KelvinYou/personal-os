@@ -5,8 +5,8 @@ class NutritionDataError(Exception):
 
 
 class NutritionSourceMissing(NutritionDataError):
-    """Raised when repos/notes/datasets/nutrition isn't checked out.
+    """Raised when datasets/nutrition is missing.
 
-    notes is a public repo — anyone with `git clone --recursive` gets it, so
-    unlike data/ (owner's private repository) there is no graceful-fallback path here.
+    The dataset is tracked in this repository, so unlike data/ (owner's private
+    directory) there is no graceful-fallback path here.
     """

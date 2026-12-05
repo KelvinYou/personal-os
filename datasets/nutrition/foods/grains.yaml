@@ -1,0 +1,289 @@
+# datasets/nutrition/foods/grains.yaml
+# See ../README.md for source/date/kcal caveats — not yet Phase-1-schema-validated.
+
+- id: wholemeal_bread
+  name: 全麦面包 (wholemeal bread)
+  basis: 100g_raw
+  protein_g: 12
+  carbs_g: 43
+  fat_g: 3.5
+  sugar_g: 5
+  fibre_g: 7.0
+  kcal: 252
+  kcal_computed: true
+  glycemic_index: 74
+  gi_source: "public GI reference (wholemeal/whole wheat bread), not lab-tested on this specific product"
+  unit_weight_g: 20
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  notes: "unit_weight_g backed out from the original meal-library.md math (1 slice -> ~2.4g protein => 20g/slice), not an independent measurement."
+  iron_mg: 2.6
+  calcium_mg: 163
+  magnesium_mg: 76.6
+  zinc_mg: 1.8
+  potassium_mg: 250
+  sodium_mg: 450
+  vitamin_a_ug: 3.0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 2.8
+  vitamin_k_ug: 7.8
+  vitamin_b1_mg: 0.39
+  vitamin_b2_mg: 0.17
+  vitamin_b6_mg: 0.22
+  vitamin_b12_ug: 0
+  folate_ug: 42.0
+  vitamin_c_mg: 0
+  omega3_g: 0.14
+  micronutrient_source: "USDA FDC 172688 (Bread, whole-wheat, commercially prepared)"
+  micronutrient_fdc_id: 172688
+
+- id: brown_rice_cooked
+  name: 糙米 (brown rice, cooked)
+  basis: 100g_cooked
+  protein_g: 2.6
+  carbs_g: 23
+  fat_g: 0.9
+  sugar_g: 0
+  fibre_g: 1.8
+  kcal: 111
+  kcal_computed: true
+  glycemic_index: 50
+  gi_source: "public GI reference (cooked brown rice), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 0.56
+  calcium_mg: 3.0
+  magnesium_mg: 39.0
+  zinc_mg: 0.71
+  potassium_mg: 86
+  sodium_mg: 4.0
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.17
+  vitamin_k_ug: 0.2
+  vitamin_b1_mg: 0.18
+  vitamin_b2_mg: 0.069
+  vitamin_b6_mg: 0.12
+  vitamin_b12_ug: 0
+  folate_ug: 9.0
+  vitamin_c_mg: 0
+  omega3_g: 0.01
+  micronutrient_source: "USDA FDC 169704 (Rice, brown, long-grain, cooked)"
+  micronutrient_fdc_id: 169704
+
+- id: white_rice_cooked
+  name: 白饭 (white rice, cooked)
+  basis: 100g_cooked
+  protein_g: 2.7
+  carbs_g: 28
+  fat_g: 0.3
+  sugar_g: 0
+  fibre_g: 0.4
+  kcal: 126
+  kcal_computed: true
+  glycemic_index: 73
+  gi_source: "public GI reference (cooked white rice), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 0.2
+  calcium_mg: 10
+  magnesium_mg: 12
+  zinc_mg: 0.5
+  potassium_mg: 35
+  sodium_mg: 1
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.04
+  vitamin_k_ug: 0
+  vitamin_b1_mg: 0.02
+  vitamin_b2_mg: 0.01
+  vitamin_b6_mg: 0.09
+  vitamin_b12_ug: 0
+  folate_ug: 3
+  vitamin_c_mg: 0
+  micronutrient_source: "USDA FDC 169757 (Rice, white, long-grain, regular, unenriched, cooked without salt — unenriched variant used since Malaysian retail rice is not typically fortified; thiamin/folate would be several times higher for a fortified/enriched product)"
+  micronutrient_fdc_id: 169757
+
+- id: potato
+  name: 马铃薯 (potato)
+  basis: 100g_raw
+  protein_g: 2
+  carbs_g: 17
+  fat_g: 0.1
+  sugar_g: 0.8
+  fibre_g: 2.2
+  kcal: 77
+  kcal_computed: true
+  glycemic_index: 78
+  gi_source: "public GI reference (boiled potato), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 0.81
+  calcium_mg: 12
+  magnesium_mg: 23
+  zinc_mg: 0.31
+  potassium_mg: 425
+  sodium_mg: 6
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.01
+  vitamin_k_ug: 2
+  vitamin_b1_mg: 0.081
+  vitamin_b2_mg: 0.032
+  vitamin_b6_mg: 0.297
+  vitamin_b12_ug: 0
+  folate_ug: 15
+  vitamin_c_mg: 19.7
+  micronutrient_source: "USDA FDC 170026 (Potatoes, flesh and skin, raw)"
+  micronutrient_fdc_id: 170026
+
+- id: sweet_potato
+  name: 红薯 (sweet potato)
+  basis: 100g_raw
+  protein_g: 1.57
+  carbs_g: 20.12
+  fat_g: 0.05
+  sugar_g: 4.18
+  fibre_g: 3.0
+  kcal: 86
+  kcal_computed: false
+  source: "USDA FoodData Central SR Legacy 168482 (Sweet potato, raw, unprepared)"
+  last_verified: "2026-09-29"
+  notes: "Raw edible weight, without cooking oil. No Malaysian retail price has been verified."
+  iron_mg: 0.61
+  calcium_mg: 30
+  magnesium_mg: 25
+  zinc_mg: 0.3
+  potassium_mg: 337
+  sodium_mg: 55
+  vitamin_a_ug: 709
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.26
+  vitamin_k_ug: 1.8
+  vitamin_b1_mg: 0.078
+  vitamin_b2_mg: 0.061
+  vitamin_b6_mg: 0.209
+  vitamin_b12_ug: 0
+  folate_ug: 11
+  vitamin_c_mg: 2.4
+  omega3_g: 0.001
+  micronutrient_source: "USDA FDC 168482 (Sweet potato, raw, unprepared); omega-3 is reported ALA only"
+  micronutrient_fdc_id: 168482
+
+- id: lentils_cooked
+  name: 熟扁豆 (lentils, cooked)
+  basis: 100g_cooked
+  protein_g: 9.02
+  carbs_g: 20.13
+  fat_g: 0.38
+  sugar_g: 1.8
+  fibre_g: 7.9
+  kcal: 116
+  kcal_computed: false
+  source: "USDA FoodData Central SR Legacy 172421 (Lentils, boiled without salt)"
+  last_verified: "2026-09-29"
+  notes: "Cooked and drained weight; do not compare its 100g basis with dry lentil prices. No Malaysian retail price has been verified."
+  iron_mg: 3.33
+  calcium_mg: 19
+  magnesium_mg: 36
+  zinc_mg: 1.27
+  potassium_mg: 369
+  sodium_mg: 2
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.11
+  vitamin_k_ug: 1.7
+  vitamin_b1_mg: 0.169
+  vitamin_b2_mg: 0.073
+  vitamin_b6_mg: 0.178
+  vitamin_b12_ug: 0
+  folate_ug: 181
+  vitamin_c_mg: 1.5
+  omega3_g: 0.037
+  micronutrient_source: "USDA FDC 172421 (Lentils, mature seeds, cooked, boiled, without salt); omega-3 is reported ALA only"
+  micronutrient_fdc_id: 172421
+
+- id: pasta_dry
+  name: 意面 (pasta, dry)
+  basis: 100g_raw
+  protein_g: 13
+  carbs_g: 75
+  fat_g: 1.5
+  sugar_g: 3
+  fibre_g: 3.2
+  kcal: 371
+  kcal_computed: true
+  glycemic_index: 50
+  gi_source: "public GI reference (cooked durum pasta), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  notes: "Referenced in user_profile.md as a carb rotation option (糙米/意面/杂饭) but had no food record until now. basis is dry/raw weight before cooking (schema has no 100g_dry enum, using 100g_raw) — do not compare directly to brown_rice_cooked/white_rice_cooked which are cooked-basis."
+  iron_mg: 3.3
+  calcium_mg: 21.0
+  magnesium_mg: 52.9
+  zinc_mg: 1.4
+  potassium_mg: 223
+  sodium_mg: 6.0
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.11
+  vitamin_k_ug: 0.11
+  vitamin_b1_mg: 0.89
+  vitamin_b2_mg: 0.40
+  vitamin_b6_mg: 0.14
+  vitamin_b12_ug: 0
+  folate_ug: 391
+  vitamin_c_mg: 0
+  omega3_g: 0.022
+  micronutrient_source: "USDA FDC 169736 (Pasta, dry, enriched)"
+  micronutrient_fdc_id: 169736
+
+- id: rolled_oats
+  name: Rolled Oats
+  basis: 100g_raw
+  protein_g: 13.5
+  carbs_g: 68
+  fat_g: 6.9
+  sugar_g: 1
+  fibre_g: 10.6
+  kcal: 388
+  kcal_computed: true
+  glycemic_index: 55
+  gi_source: "public GI reference (rolled oats/porridge), not lab-tested on this specific product"
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 4.2
+  calcium_mg: 52.0
+  magnesium_mg: 138
+  zinc_mg: 3.6
+  potassium_mg: 362
+  sodium_mg: 6.0
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.42
+  vitamin_k_ug: 2.0
+  vitamin_b1_mg: 0.46
+  vitamin_b2_mg: 0.15
+  vitamin_b6_mg: 0.10
+  vitamin_b12_ug: 0
+  folate_ug: 32.0
+  vitamin_c_mg: 0
+  micronutrient_source: "USDA FDC 173904 (Cereals, oats, regular and quick, not fortified, dry — closest generic match; not rolled-oats-specific)"
+  micronutrient_fdc_id: 173904
+
+- id: quaker_my_rolled_oats
+  name: Quaker Rolled Oats (Malaysia)
+  basis: 100g_raw
+  protein_g: 12.2
+  carbs_g: 58
+  fat_g: 9
+  sugar_g: 1.4
+  fibre_g: 9
+  kcal: 380
+  kcal_computed: false
+  magnesium_mg: 100
+  sodium_mg: 6
+  source: "Quaker Malaysia official Rolled Oats nutrition table, https://www.quaker.com.my/products.php"
+  last_verified: "2026-09-29"
+  notes: "Local brand candidate, not the owner's confirmed oats. The web table's iron lines are inconsistent, so iron and other unlisted micronutrients are left unknown."
+  micronutrient_source: "Quaker Malaysia official Rolled Oats nutrition table (magnesium and sodium only)"

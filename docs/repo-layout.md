@@ -18,6 +18,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /data/office/             — private canonical collaboration tasks, resource claims, and handoff evidence; separate from disposable observation caches
 /data/runtime/ai-office/  — private, disposable Codex observation projection; source records remain in the client's own directory
 /data/reports/            — weekly report archive + weekly delta (only generated when there are exceptions)
+/data/notes/              — personal notes (tech-notes / thinking / health / investing-trading-notes), migrated from the retired notes Docusaurus site; plain Markdown, no site build
 /data/travel/             — private trip plans (city-YYYY-MM.md); language exception: may be written in the traveler's preferred language, since map queries and mini-program names must stay in the local script
 /data/user_profile.md     — global user profile (routine/diet/training preferences)
 /docs/                    — long-form docs; route through INDEX.md; VISION / ROADMAP / DECISIONS remain their named owners
@@ -48,14 +49,15 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /repos/                   — external project submodules, managed centrally + read by skills
 /repos/portfolio-website  — personal website (unified entry point for career-related content)
 /repos/ai-stock-analysis  — stock analysis tool; sole owner of stock price data, ticker research snapshots, and pipeline/backtest analysis docs
-/repos/notes    — public notes submodule; sole owner of the nutrition dataset
+/datasets/nutrition/    — nutrition dataset (foods / prices / schema / rda_reference); sole owner of food macros and prices, structure checked by `make nutrition-validate`
 /.agents/skills/travel-plan/ — trip-plan skill; owns the verification gate that must run BEFORE a plan is drafted (verify-class defects outnumber lint-class 26:17 and no review pass finds them)
 /scripts/travel_lint.py   — travel-plan consistency linter (`make travel-lint`); only checks what needs no external source
 /scripts/lib/travel/      — lint rules; each rule maps to a defect in tests/fixtures/travel_known_defects.yaml
 /scripts/deck_lint.py     — PPTX visual-acceptance lint (`make deck-lint`): cover artwork, dominant element, geometry-derived layout rhythm; rules in scripts/lib/deck.py; scripts/deck_hook.py gates delivery as a Claude Code Stop hook
 /scripts/verify_hook.py   — Claude Code Stop hook: runs Python and/or web checks for code changed this session and blocks newly added skip/only/xfail test markers (docs/dev-sop.md § Agent session discipline)
 /scripts/delivery_ledger.py — AI delivery ledger (`make delivery`, weekly §4.7): outcome metrics from git log + Claude Code token use; parsing in scripts/lib/delivery.py
-/scripts/nutrition.py     — nutrition query adapter (reads repos/notes)
+/scripts/nutrition.py     — nutrition query adapter (reads datasets/nutrition)
+/scripts/nutrition_validate.py — nutrition dataset structure validator (`make nutrition-validate`)
 /scripts/lib/nutrition/   — shared implementation for the nutrition adapter (basis conversion, macro/cost derivation)
 /scripts/flow_graph.py    — derives web/public/flows.json for the `/flows` dashboard (`make flows`); structural parts auto-derived, see lib/flows/
 /scripts/lib/flows/       — Makefile/script/submodule parsing for the flow graph; a `# flow: <group>` header in a script is the only manual input it reads

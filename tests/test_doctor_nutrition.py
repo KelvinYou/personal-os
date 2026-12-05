@@ -12,7 +12,7 @@ import doctor  # noqa: E402
 
 
 class NutritionParityTests(unittest.TestCase):
-    def test_absent_notes_is_expected(self):
+    def test_absent_dataset_is_expected(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(doctor, "ROOT", Path(tmp)):
             report = doctor.Report()
             doctor.check_nutrition_fields(report)
@@ -20,7 +20,7 @@ class NutritionParityTests(unittest.TestCase):
 
     def test_present_drift_is_error(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(doctor, "ROOT", Path(tmp)):
-            schema = Path(tmp) / "repos/notes/datasets/nutrition/schema.yaml"
+            schema = Path(tmp) / "datasets/nutrition/schema.yaml"
             schema.parent.mkdir(parents=True)
             schema.write_text("food:\n  micronutrient_fields: [iron_mg]\n")
             report = doctor.Report()

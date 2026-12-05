@@ -24,6 +24,7 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make report` — lint + logic check + weekly synthesis; prepares the prompt for an AI-authored report
 - `make wealth` — Tracked Assets: cash/maturities/rates + stock valuation (NAV-priced products still excluded)
 - `make finance-template` / `make finance-refresh [DRY=1]` — write a fill-in template (balances, rates, debt, trades) to `data/finance/refresh-input.yaml`, then apply it through `scripts/finance_edit.py` in one validated batch and record today's history snapshot
+- `make nutrition-validate` — check `datasets/nutrition` structure (required fields, enums, unique ids, price/food references, RDA coverage)
 - `make flows` — regenerate `web/public/flows.json` for the `/flows` dashboard (Makefile targets + script read/write edges + submodule touchpoints); `make doctor` warns if this drifts out of sync
 - `make office` / `make office-check` — launch the loopback-only attention radar / check local Codex + Claude Code observation; limits live under `office` in private thresholds
 - `make office-push-test` — send one phone push (ntfy) and print the subscribe URL; config under `office.push` in private thresholds

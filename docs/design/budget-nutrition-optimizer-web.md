@@ -257,4 +257,4 @@ RDA 参照值来自 `rda_reference.yaml`，其文件头已声明为通用成人�
 
 - `docs/analysis/health-app-b2b-monetization-2026-09.md` —— 本设计的立项依据；§7 反转方案与 §10 待验证项是本工具存在的理由
 - `docs/design/nutrition-micronutrient-lookup.md` —— 微量营养素数据的既有设计，本设计复用其数据契约，不修改
-- `repos/notes/datasets/nutrition/schema.yaml` —— 数据契约来源，本设计**不修改**它；如 §11 问题 2 决定换 RNI，须另开变更并走 `contract-guardian`
+- `datasets/nutrition/schema.yaml` —— 数据契约来源，本设计**不修改**它；如 §11 问题 2 决定换 RNI，须另开变更并走 `contract-guardian`

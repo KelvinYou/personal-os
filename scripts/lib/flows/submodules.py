@@ -1,6 +1,6 @@
 """Submodule nodes + the small, hand-kept manifest of cross-repo touchpoints.
 
-repos/ai-stock-analysis, repos/portfolio-website and repos/notes have no
+repos/ai-stock-analysis and repos/portfolio-website have no
 Makefile of their own to parse, so unlike the rest of this package, the edges
 here are not derived — they're the one part of the flow graph that's
 genuinely manual. Kept intentionally tiny: cross-repo data contracts change
@@ -15,7 +15,6 @@ from pathlib import Path
 # that consume something the submodule provides.
 PROVIDES: dict[str, list[str]] = {
     "ai-stock-analysis": ["lib/wealth/yield_layer.py", "wealth_check.py"],
-    "notes": ["nutrition.py", "lib/nutrition/__init__.py"],
 }
 
 

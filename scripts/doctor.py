@@ -250,9 +250,9 @@ def check_flows_freshness(r: Report) -> None:
 
 def check_nutrition_fields(r: Report) -> None:
     """Compare the public nutrition owner with the adapter without importing YAML here."""
-    schema = ROOT / "repos" / "notes" / "datasets" / "nutrition" / "schema.yaml"
+    schema = ROOT / "datasets" / "nutrition" / "schema.yaml"
     if not schema.is_file():
-        r.add("expected", "Nutrition schema", "repos/notes checkout unavailable")
+        r.add("expected", "Nutrition schema", "datasets/nutrition unavailable")
         return
     if not VENV_PY.is_file():
         r.add("error", "Nutrition schema", "Python venv unavailable for YAML parity check")
@@ -270,9 +270,9 @@ def check_nutrition_fields(r: Report) -> None:
         return
     fields = json.loads(probe.stdout)
     if fields["owner"] != fields["adapter"]:
-        r.add("error", "Nutrition schema", "micronutrient fields drifted from repos/notes schema.yaml")
+        r.add("error", "Nutrition schema", "micronutrient fields drifted from datasets/nutrition/schema.yaml")
     else:
-        r.add("ok", "Nutrition schema", "micronutrient fields match repos/notes")
+        r.add("ok", "Nutrition schema", "micronutrient fields match datasets/nutrition")
 
 
 def main() -> int:

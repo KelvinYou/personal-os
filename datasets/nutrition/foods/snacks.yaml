@@ -1,0 +1,195 @@
+# datasets/nutrition/foods/snacks.yaml
+# See ../README.md for source/date/kcal caveats — not yet Phase-1-schema-validated.
+
+- id: dark_chocolate_999
+  name: 99.9% 黑巧克力 (99.9% dark chocolate)
+  basis: 100g_raw
+  protein_g: 14
+  carbs_g: 20
+  fat_g: 43
+  sugar_g: 0.5
+  fibre_g: 16.0
+  kcal: 523
+  kcal_computed: true
+  unit_weight_g: 4
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  notes: "Pack is 138g, ~4g per piece. Micronutrient fields sourced from closest USDA match 'Baking chocolate, unsweetened, squares' (100% cacao) — fiber (16.6g) closely matches this record's 16.0g, but fat/carb differ more (52.3g/28.4g vs this record's 43g/20g); treat as directional, not exact, low confidence."
+  iron_mg: 17.4
+  calcium_mg: 101
+  magnesium_mg: 327
+  zinc_mg: 9.6
+  potassium_mg: 830
+  sodium_mg: 24
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.41
+  vitamin_k_ug: 9.7
+  vitamin_b1_mg: 0.15
+  vitamin_b2_mg: 0.10
+  vitamin_b6_mg: 0.03
+  vitamin_b12_ug: 0
+  folate_ug: 28
+  vitamin_c_mg: 0
+  omega3_g: 0.10
+  micronutrient_source: "USDA FDC 167568"
+  micronutrient_fdc_id: 167568
+
+- id: almonds
+  name: 杏仁 (almonds)
+  basis: 100g_raw
+  protein_g: 21
+  carbs_g: 22
+  fat_g: 49
+  sugar_g: 4
+  fibre_g: 12.5
+  kcal: 613
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 3.71
+  calcium_mg: 269
+  magnesium_mg: 270
+  zinc_mg: 3.12
+  potassium_mg: 733
+  sodium_mg: 1.0
+  vitamin_a_ug: 0
+  vitamin_d_ug: 0
+  vitamin_e_mg: 25.6
+  vitamin_k_ug: 0
+  vitamin_b1_mg: 0.20
+  vitamin_b2_mg: 1.14
+  vitamin_b6_mg: 0.14
+  vitamin_b12_ug: 0
+  folate_ug: 44
+  vitamin_c_mg: 0
+  omega3_g: 0
+  micronutrient_source: "USDA FDC 170567"
+  micronutrient_fdc_id: 170567
+
+- id: walnuts
+  name: 核桃 (walnuts)
+  basis: 100g_raw
+  protein_g: 15
+  carbs_g: 14
+  fat_g: 65
+  sugar_g: 3
+  fibre_g: 6.7
+  kcal: 701
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 2.9
+  calcium_mg: 98
+  magnesium_mg: 158
+  zinc_mg: 3.1
+  potassium_mg: 441
+  sodium_mg: 2
+  vitamin_a_ug: 1
+  vitamin_d_ug: 0
+  vitamin_e_mg: 0.7
+  vitamin_k_ug: 2.7
+  vitamin_b1_mg: 0.34
+  vitamin_b2_mg: 0.15
+  vitamin_b6_mg: 0.54
+  vitamin_b12_ug: 0
+  folate_ug: 98
+  vitamin_c_mg: 1.3
+  omega3_g: 9.1
+  micronutrient_source: "USDA FDC 170187"
+  micronutrient_fdc_id: 170187
+
+- id: chia_seeds
+  name: Chia Seeds
+  basis: 100g_raw
+  protein_g: 16.5
+  carbs_g: 63.8
+  fat_g: 30.7
+  sugar_g: 0
+  fibre_g: 34.4
+  kcal: 598
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-19"
+  iron_mg: 7.7
+  calcium_mg: 631
+  magnesium_mg: 335
+  zinc_mg: 4.6
+  potassium_mg: 407
+  sodium_mg: 16
+  vitamin_e_mg: 0.49
+  vitamin_b1_mg: 0.62
+  vitamin_b2_mg: 0.17
+  vitamin_b12_ug: 0
+  folate_ug: 49
+  vitamin_c_mg: 1.8
+  omega3_g: 17.8
+  micronutrient_source: "USDA FDC 170554"
+  micronutrient_fdc_id: 170554
+  notes: "Vitamin A/D/K and B6 not found on available source page — omitted rather than guessed."
+
+- id: pistachio
+  name: 开心果碎 (pistachio, shelled pieces)
+  basis: 100g_raw
+  protein_g: 20.2
+  carbs_g: 27.2
+  fat_g: 45.3
+  sugar_g: 7.7
+  fibre_g: 10.6
+  kcal: 560
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-09-28"
+  iron_mg: 3.92
+  calcium_mg: 105
+  magnesium_mg: 121
+  zinc_mg: 2.2
+  potassium_mg: 1025
+  sodium_mg: 1
+  vitamin_a_ug: 13
+  vitamin_d_ug: 0
+  vitamin_e_mg: 2.3
+  vitamin_k_ug: 13.2
+  vitamin_b1_mg: 0.87
+  vitamin_b2_mg: 0.16
+  vitamin_b6_mg: 1.70
+  vitamin_b12_ug: 0
+  folate_ug: 51
+  vitamin_c_mg: 5.0
+  omega3_g: 0.07
+  micronutrient_source: "USDA FDC 170184 (Nuts, pistachio nuts, raw)"
+  micronutrient_fdc_id: 170184
+  notes: "Much lower vitamin E than almonds (2.3mg vs 25.6mg/100g) — see data/protocol/standard_week.md §6 changelog v3.3 for why the lunch nut serving keeps almond as the majority share rather than a full swap."
+
+- id: pumpkin_seeds
+  name: 南瓜籽 (pumpkin seeds)
+  basis: 100g_raw
+  protein_g: 30.2
+  carbs_g: 10.7
+  fat_g: 49.1
+  sugar_g: 1.4
+  fibre_g: 6
+  kcal: 559
+  kcal_computed: true
+  source: "personal shopping records (Malaysia), unverified"
+  last_verified: "2026-08-31"
+  iron_mg: 8.82
+  calcium_mg: 46
+  magnesium_mg: 592
+  zinc_mg: 7.81
+  potassium_mg: 809
+  sodium_mg: 7
+  vitamin_a_ug: 1
+  vitamin_d_ug: 0
+  vitamin_e_mg: 2.18
+  vitamin_k_ug: 7.3
+  vitamin_b1_mg: 0.27
+  vitamin_b2_mg: 0.15
+  vitamin_b6_mg: 0.14
+  vitamin_b12_ug: 0
+  folate_ug: 58
+  vitamin_c_mg: 1.9
+  omega3_g: 0.12
+  micronutrient_source: "USDA FDC 170556"
+  micronutrient_fdc_id: 170556
+

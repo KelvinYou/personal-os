@@ -95,8 +95,8 @@ Read the following files to build situational awareness:
 7. **Meal planning** — Read `references/nutrition-source.md` for the read priority order and the
    {{placeholder}} training/rest-day templates, dietary red lines, and supplement dosing that stay private.
    Query individual food macros/prices via `python3 scripts/nutrition.py food <id>` (backed by the
-   `repos/notes` submodule) — do not read the whole dataset. For technique/pairing questions
-   (marinades, overnight oats combos), read the relevant `repos/notes/docs/health/nutrition/*.md`
+   `datasets/nutrition/`) — do not read the whole dataset. For technique/pairing questions
+   (marinades, overnight oats combos), read the relevant `data/notes/health/nutrition/*.md`
    page directly.
 8. **Training timing** — Read `references/training-timing-evidence.md` for circadian/sleep evidence on AM vs PM
    training. Use the decision tree to set workout slots: enforce ≥2h gap between training end and lights-out

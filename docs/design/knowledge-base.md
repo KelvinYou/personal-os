@@ -42,7 +42,7 @@ User / Agent
 
 data/ (private) ── daily logs, profile, finance, travel, decisions
 market/          ── externally observable facts
-repos/notes/     ── public nutrition dataset and notes
+datasets/nutrition/ ── tracked nutrition dataset; personal notes live in data/notes/
 ```
 
 Current limitations are concrete:

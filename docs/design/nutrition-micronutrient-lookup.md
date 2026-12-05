@@ -5,8 +5,8 @@
 
 ## 1. Context
 
-`repos/notes` (public submodule) hosts a nutrition catalog — 44 foods in
-`datasets/nutrition/foods/*.yaml` rendered as a searchable table on the notes site. Today the
+The nutrition catalog — 44 foods in `datasets/nutrition/foods/*.yaml` (moved from the former
+`repos/notes` submodule into this repo) — was rendered as a searchable table on the notes site. Today the
 dataset only carries macros (protein/carbs/fat/sugar/kcal, plus optional fibre/GI) — zero
 vitamins or minerals exist anywhere in it, and the UI only supports "look up a food, read its
 row." There is no path from "I'm low on iron" to "here's what to eat" without manually eyeballing

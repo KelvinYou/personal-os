@@ -2,14 +2,13 @@
 
 Replaces the old `meal-library.md`, which was removed after the public nutrition
 source and adapter reached parity.
-The single owner of public food facts/prices is now `repos/notes` (public submodule);
+The single owner of food facts/prices is now `datasets/nutrition/` (tracked in this repo);
 this file only holds **query rules + private content that can't be extracted**.
 
 > **Update 2026-08-24**: The structured meal templates (`datasets/nutrition/meals/`, and the
 > `meal`/`search` subcommands of `nutrition.py`) have been removed — meal planning no longer
 > assembles fixed food combinations. Instead, pick from "known food ids" + reference technique/
-> pairing notes in the notes repo (marinades, overnight-oats combos, etc., see
-> `repos/notes/docs/health/nutrition/`). `nutrition.py` now has only the `food` subcommand.
+> pairing notes in `data/notes/health/nutrition/` (marinades, overnight-oats combos, etc.). `nutrition.py` now has only the `food` subcommand.
 
 ## Read priority (§10)
 
@@ -17,7 +16,7 @@ this file only holds **query rules + private content that can't be extracted**.
 2. `data/protocol/standard_week.md` — this week's baseline
 3. `scripts/nutrition.py food <id>` — query only the specific food item needed
 4. Only when the user asks for reasoning or specific technique, read the evidence/technique docs in
-   `repos/notes/docs/health/nutrition/`
+   `data/notes/health/nutrition/`
 
 Meal planning **never reads the entire nutrition dataset** — only query the specific item needed.
 
@@ -50,14 +49,14 @@ source_updated: 2026-08-19
 `creatine_monohydrate`, `magnesium_glycinate`.
 
 **Technique/pairing references** (how-to docs, not structured data, human-readable):
-`repos/notes/docs/health/nutrition/chicken-marinades.md` (3 chicken breast marinades),
+`data/notes/health/nutrition/chicken-marinades.md` (3 chicken breast marinades),
 `overnight-oats.md` (overnight oats combos + ratios), `supplements.md` (supplement evidence tiers).
 
 ## Explicit failure modes (no graceful fallback)
 
-- `repos/notes` not checked out → `nutrition.py` hard-errors and prompts
-  `git submodule update --init repos/notes` (notes is a public repo — anyone doing
-  `clone --recursive` can get it; there's no permission-downgrade scenario like `data/`)
+- `datasets/nutrition/` missing → `nutrition.py` hard-errors (the dataset is tracked in
+  this repo; there's no permission-downgrade scenario like `data/`). `make nutrition-validate`
+  checks dataset structure
 - Unknown food id, missing price
 - Never silently fabricate nutrition values, never substitute a personal target for a public fact
 
@@ -143,7 +142,7 @@ hardcode example foods in this file.
 
 ## Supplements (evidence-based only)
 
-Evidence tiers documented in `repos/notes/docs/health/nutrition/supplements.md` (public evidence,
+Evidence tiers documented in `data/notes/health/nutrition/supplements.md` (evidence,
 same citation set as Trommelen/Tagawa). Only dosage/timing is kept here — depends on the private
 profile/protocol and can't be extracted:
 

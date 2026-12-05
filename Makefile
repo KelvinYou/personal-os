@@ -13,7 +13,7 @@ IDEA_ENGINE ?= demo
 IDEA_MODEL ?= sonnet
 IDEA_CONFIG ?= config/idea_pipeline.yaml
 
-.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence help
+.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate help
 
 ## 建立 .venv 并安装依赖 (public repo 即可跑)
 setup:
@@ -46,6 +46,10 @@ clean-web:
 	@find web -maxdepth 1 -name '.next-*' -type d -exec rm -rf {} +
 	@rm -rf web/test-results
 	@echo "[Status: OK] isolated web build caches removed; web/.next kept"
+
+## 校验营养数据集结构 (datasets/nutrition)
+nutrition-validate:
+	@$(PYTHON) $(SCRIPTS_DIR)/nutrition_validate.py
 
 ## 跑 Python 测试 + mermaid 渲染检查 + web typecheck
 test:

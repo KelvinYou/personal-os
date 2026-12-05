@@ -4,6 +4,3 @@
 [submodule "repos/ai-stock-analysis"]
 	path = repos/ai-stock-analysis
 	url = https://github.com/KelvinYou/ai-stock-analysis.git
-[submodule "repos/notes"]
-	path = repos/notes
-	url = https://github.com/KelvinYou/notes.git

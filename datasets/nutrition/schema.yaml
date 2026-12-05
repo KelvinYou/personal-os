@@ -1,0 +1,99 @@
+# datasets/nutrition/schema.yaml
+# Contract for datasets/nutrition/{foods,prices}/*.yaml.
+# Enforced by scripts/validate-nutrition-data.mjs — this file is the source of
+# truth for what "valid" means; the validator must not hardcode a second copy
+# of these rules. See docs/plan-public-knowledge-integration.md §7 (personal-os)
+# for the design rationale.
+#
+# meals/ (structured meal-template records + slot/unit enums, ingredient
+# basis conversion) existed here until 2026-08-24 and was removed — replaced
+# by narrative technique/pairing notes under docs/health/nutrition/ instead of
+# a structured catalog. scripts/nutrition.py's `meal`/`search` subcommands and
+# scripts/lib/nutrition/query.py's ingredient/basis-conversion logic were
+# removed from personal-os in the same change; `food_lookup` is what remains.
+
+basis_enum:
+  - 100g_raw
+  - 100g_cooked
+  - 100ml_raw
+  - 1_serving
+  - 1_piece
+
+food:
+  required: [id, name, basis, source, last_verified]
+  # A food with basis 1_serving/1_piece (supplements) has no macros — dosed by
+  # count/weight, not eaten. Every other basis must carry full macros.
+  macro_required_unless_basis: [1_serving, 1_piece]
+  macro_fields: [protein_g, carbs_g, fat_g, sugar_g, kcal]
+  # Micronutrients (added 2026-09, see docs/design/nutrition-micronutrient-lookup.md
+  # in personal-os): cited to USDA FoodData Central via micronutrient_fdc_id, kept
+  # separate from the existing source/last_verified (which cover the macro fields
+  # above and predate this citation convention).
+  #
+  # Unit convention — pin before entering any value, mixing these up is a silent
+  # ~40x error in FDC's own export:
+  #   vitamin_a_ug = mcg RAE (NOT the IU column FDC also exposes)
+  #   vitamin_d_ug = mcg      (NOT the IU column FDC also exposes)
+  #
+  # Blank vs. zero: an omitted micronutrient field means "not yet researched".
+  # An explicit 0 means "researched, confirmed negligible/absent". Never fill
+  # a blank with 0 as a placeholder.
+  # omega3_g is a descriptive total from each source; some foods report only
+  # ALA and others include EPA/DPA/DHA. Do not compare it with the 1.6g ALA
+  # reference as if it were a single interchangeable nutrient.
+  micronutrient_fields:
+    - iron_mg
+    - calcium_mg
+    - magnesium_mg
+    - zinc_mg
+    - potassium_mg
+    - sodium_mg
+    - iodine_ug
+    - vitamin_a_ug     # mcg RAE — see unit convention note above
+    - vitamin_d_ug     # mcg — see unit convention note above
+    - vitamin_e_mg
+    - vitamin_k_ug
+    - vitamin_b1_mg
+    - vitamin_b2_mg
+    - vitamin_b6_mg
+    - vitamin_b12_ug
+    - folate_ug
+    - vitamin_c_mg
+    - omega3_g
+  optional_fields:
+    - fibre_g
+    - kcal_computed
+    - glycemic_index
+    - gi_source
+    - serving_g       # required when basis is 1_serving
+    - unit_weight_g    # grams per "piece" unit, when it differs from the
+                       # food's own 100g/100ml basis size — e.g. one egg is
+                       # 50g, not 100g. No consumer reads this since the meal
+                       # dataset was removed; kept as a documented physical
+                       # fact in case a future consumer needs it.
+    - notes
+    - aliases
+    - iron_mg
+    - calcium_mg
+    - magnesium_mg
+    - zinc_mg
+    - potassium_mg
+    - sodium_mg
+    - iodine_ug
+    - vitamin_a_ug
+    - vitamin_d_ug
+    - vitamin_e_mg
+    - vitamin_k_ug
+    - vitamin_b1_mg
+    - vitamin_b2_mg
+    - vitamin_b6_mg
+    - vitamin_b12_ug
+    - folate_ug
+    - vitamin_c_mg
+    - omega3_g
+    - micronutrient_source   # e.g. "USDA FDC 170379"
+    - micronutrient_fdc_id   # e.g. 170379 — the FDC record id itself
+
+price:
+  required: [food_id, unit_cost_myr, unit, source, last_verified]
+  optional_fields: [pack_size, pack_price_myr, is_estimate]
