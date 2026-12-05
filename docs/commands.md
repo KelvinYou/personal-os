@@ -34,4 +34,4 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make agent-wait [DATE=...]` — weekly agent wait on human (review latency) from local transcripts; also §4.6 of `make weekly`
 - `make delivery [DATE=...] [WEEKS=4]` — AI delivery ledger: commits, AI-assisted share, reverts, fix-commit share, commit size and Claude Code tokens against the trailing baseline; also §4.7 of `make weekly`
 - `make eval` — convert the most recent Claude Code session into an eval record (`SESSION=recent-3` to select one)
-- `make eval-rollup` — monthly agent-signal rollup; `/meta-coach` reads this, not individual evals
+- `make eval-rollup` — monthly agent-signal rollup; the owner reads this, not individual evals

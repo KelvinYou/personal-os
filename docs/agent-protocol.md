@@ -31,7 +31,7 @@ each signal annotated with "what evidence would falsify it."
 
 - The `judgement` / `agents_md_change` / `notes` fields are **always null at generation time**.
   An auditor that scores itself is equivalent to giving the audited party write access —
-  that's the same pitfall as in `/decision-log`. A human or `/meta-coach` fills these in afterward.
+  that's the same pitfall as in `/decision-log`. The owner fills these in afterward.
 - Regenerating never overwrites already-filled review fields (unless `--force`).
 - A single eval proves nothing; the distribution from `make eval-rollup` is the evidence. If the
   same signal fires in over half the sessions in a month → that's a bug in AGENTS.md, not in that session.
