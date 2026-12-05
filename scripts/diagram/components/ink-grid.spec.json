@@ -1,0 +1,238 @@
+{
+ "canvas": {
+  "w": 1000,
+  "h": 1130
+ },
+ "theme": "ink",
+ "title": {
+  "text": "Argue first",
+  "pill": "then answer",
+  "size": 52
+ },
+ "subtitle": "Four mini-systems, one pipeline.",
+ "subtitleSize": 22,
+ "footer": "ai-stock-analysis · Kelvin You",
+ "panels": [
+  {
+   "title": "Desks",
+   "hue": "blue",
+   "style": "pill",
+   "x": 40,
+   "y": 270,
+   "w": 450,
+   "h": 360
+  },
+  {
+   "title": "Debate",
+   "hue": "pink",
+   "style": "pill",
+   "x": 510,
+   "y": 270,
+   "w": 450,
+   "h": 360
+  },
+  {
+   "title": "Ruling",
+   "hue": "teal",
+   "style": "pill",
+   "x": 40,
+   "y": 700,
+   "w": 450,
+   "h": 360
+  },
+  {
+   "title": "Cap",
+   "hue": "orange",
+   "style": "pill",
+   "x": 510,
+   "y": 700,
+   "w": 450,
+   "h": 360
+  }
+ ],
+ "nodes": [
+  {
+   "id": "d1",
+   "icon": "chart",
+   "x": 140,
+   "y": 350,
+   "labelDy": 78,
+   "label": "Fundamentals",
+   "labelSize": 22,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d2",
+   "icon": "chat",
+   "x": 390,
+   "y": 350,
+   "labelDy": 78,
+   "label": "Sentiment",
+   "labelSize": 22,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d3",
+   "icon": "api",
+   "x": 140,
+   "y": 510,
+   "labelDy": 78,
+   "label": "Technical",
+   "labelSize": 22,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d4",
+   "icon": "globe",
+   "x": 390,
+   "y": 510,
+   "labelDy": 78,
+   "label": "Macro / FX",
+   "labelSize": 22,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "bu",
+   "icon": "chat",
+   "x": 620,
+   "y": 420,
+   "labelDy": 78,
+   "label": "Bull",
+   "labelSize": 22,
+   "step": 2,
+   "phase": 1.5,
+   "sub": [
+    "3 rounds, rebutting"
+   ],
+   "subSize": 18
+  },
+  {
+   "id": "be",
+   "icon": "chat",
+   "x": 850,
+   "y": 420,
+   "labelDy": 78,
+   "label": "Bear",
+   "labelSize": 22,
+   "step": 2,
+   "phase": 1.5,
+   "sub": [
+    "Argues against"
+   ],
+   "subSize": 18
+  },
+  {
+   "id": "m",
+   "icon": "gear",
+   "x": 140,
+   "y": 790,
+   "labelDy": 78,
+   "label": "Manager",
+   "labelSize": 22,
+   "step": 3,
+   "phase": 2.5,
+   "sub": [
+    "Rules on evidence"
+   ],
+   "subSize": 18
+  },
+  {
+   "id": "c",
+   "icon": "doc",
+   "x": 370,
+   "y": 790,
+   "labelDy": 78,
+   "label": "Counterexample",
+   "labelSize": 22,
+   "step": 3,
+   "phase": 3.5,
+   "sub": [
+    "Plus evidence gaps"
+   ],
+   "subSize": 18
+  },
+  {
+   "id": "sy",
+   "icon": "check",
+   "x": 620,
+   "y": 790,
+   "labelDy": 78,
+   "label": "Synthesizer",
+   "labelSize": 22,
+   "step": 4,
+   "phase": 4.5,
+   "sub": [
+    "Writes the briefing"
+   ],
+   "subSize": 18
+  },
+  {
+   "id": "cv",
+   "icon": "chart",
+   "x": 850,
+   "y": 790,
+   "labelDy": 78,
+   "label": "Conviction",
+   "labelSize": 22,
+   "step": 4,
+   "phase": 5.5,
+   "sub": [
+    "Capped by desks"
+   ],
+   "subSize": 18
+  }
+ ],
+ "edges": [
+  {
+   "id": "bu-be",
+   "from": "bu",
+   "to": "be",
+   "hue": "pink",
+   "phase": 1.5
+  },
+  {
+   "id": "m-c",
+   "from": "m",
+   "to": "c",
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "sy-cv",
+   "from": "sy",
+   "to": "cv",
+   "hue": "orange",
+   "phase": 5.5
+  }
+ ],
+ "stickies": [
+  {
+   "x": 60,
+   "y": 930,
+   "w": 410,
+   "h": 110,
+   "title": "Not an average",
+   "titleSize": 22,
+   "hue": "teal",
+   "lines": [
+    "Rules on evidence, not tone."
+   ]
+  },
+  {
+   "x": 530,
+   "y": 930,
+   "w": 410,
+   "h": 110,
+   "title": "Hard ceiling",
+   "titleSize": 22,
+   "hue": "orange",
+   "lines": [
+    "Net-negative desks: conviction 0."
+   ]
+  }
+ ]
+}

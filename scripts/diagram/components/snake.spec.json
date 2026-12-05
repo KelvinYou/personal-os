@@ -1,0 +1,239 @@
+{
+ "canvas": {
+  "w": 1000,
+  "h": 1170
+ },
+ "title": {
+  "text": "Argue first",
+  "pill": "then answer",
+  "size": 52
+ },
+ "subtitle": "Desks that can't see each other, a debate, a ruling, a capped score.",
+ "subtitleSize": 22,
+ "footer": "ai-stock-analysis · Kelvin You",
+ "panels": [
+  {
+   "title": "1 · Desks",
+   "hue": "blue",
+   "x": 40,
+   "y": 215,
+   "w": 920,
+   "h": 300
+  },
+  {
+   "title": "2 · Decide",
+   "hue": "pink",
+   "x": 40,
+   "y": 545,
+   "w": 920,
+   "h": 330
+  }
+ ],
+ "nodes": [
+  {
+   "id": "d1",
+   "icon": "chart",
+   "x": 160,
+   "y": 320,
+   "labelDy": 102,
+   "label": "Fundamentals",
+   "labelSize": 26,
+   "sub": [
+    "Own MCP server"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d2",
+   "icon": "chat",
+   "x": 390,
+   "y": 320,
+   "labelDy": 102,
+   "label": "Sentiment",
+   "labelSize": 26,
+   "sub": [
+    "Own MCP server"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d3",
+   "icon": "api",
+   "x": 620,
+   "y": 320,
+   "labelDy": 102,
+   "label": "Technical",
+   "labelSize": 26,
+   "sub": [
+    "Own MCP server"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d4",
+   "icon": "globe",
+   "x": 850,
+   "y": 320,
+   "labelDy": 102,
+   "label": "Macro / FX",
+   "labelSize": 26,
+   "sub": [
+    "Own MCP server"
+   ],
+   "subSize": 20,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "r1",
+   "icon": "doc",
+   "x": 320,
+   "y": 680,
+   "labelDy": 102,
+   "label": "Reports",
+   "labelSize": 26,
+   "sub": [
+    "4 signals"
+   ],
+   "subSize": 20,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "r2",
+   "icon": "chat",
+   "x": 500,
+   "y": 680,
+   "labelDy": 102,
+   "label": "Bull vs bear",
+   "labelSize": 26,
+   "sub": [
+    "3 rounds"
+   ],
+   "subSize": 20,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "r3",
+   "icon": "gear",
+   "x": 680,
+   "y": 680,
+   "labelDy": 102,
+   "label": "Manager",
+   "labelSize": 26,
+   "sub": [
+    "Rules it"
+   ],
+   "subSize": 20,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "r4",
+   "icon": "check",
+   "x": 860,
+   "y": 680,
+   "labelDy": 102,
+   "label": "Synthesizer",
+   "labelSize": 26,
+   "sub": [
+    "Capped score"
+   ],
+   "subSize": 20,
+   "step": 5,
+   "phase": 4.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "d1-r1",
+   "from": "d1",
+   "to": "r1",
+   "hue": "blue",
+   "phase": 1.5,
+   "path": "M160,490 V504 H320 V612"
+  },
+  {
+   "id": "d2-r1",
+   "from": "d2",
+   "to": "r1",
+   "hue": "blue",
+   "phase": 1.5,
+   "path": "M390,490 V504 H320 V612"
+  },
+  {
+   "id": "d3-r1",
+   "from": "d3",
+   "to": "r1",
+   "hue": "blue",
+   "phase": 1.5,
+   "path": "M620,490 V504 H320 V612"
+  },
+  {
+   "id": "d4-r1",
+   "from": "d4",
+   "to": "r1",
+   "hue": "blue",
+   "phase": 1.5,
+   "path": "M850,490 V504 H320 V612"
+  },
+  {
+   "id": "r1-r2",
+   "from": "r1",
+   "to": "r2",
+   "hue": "pink",
+   "phase": 2.5
+  },
+  {
+   "id": "r2-r3",
+   "from": "r2",
+   "to": "r3",
+   "hue": "pink",
+   "phase": 3.5
+  },
+  {
+   "id": "r3-r4",
+   "from": "r3",
+   "to": "r4",
+   "hue": "pink",
+   "phase": 4.5
+  }
+ ],
+ "stickies": [
+  {
+   "x": 40,
+   "y": 905,
+   "w": 450,
+   "h": 215,
+   "title": "Structural independence",
+   "titleSize": 24,
+   "lines": [
+    "No channel between desks.",
+    "Each sees only its own tools.",
+    "“Told not to look” is weaker."
+   ]
+  },
+  {
+   "x": 510,
+   "y": 905,
+   "w": 450,
+   "h": 215,
+   "title": "Math caps the eloquence",
+   "titleSize": 24,
+   "hue": "orange",
+   "lines": [
+    "Convergence is recomputed",
+    "from the four desk reports.",
+    "Buy vs net-negative desks:",
+    "conviction is zero."
+   ]
+  }
+ ]
+}

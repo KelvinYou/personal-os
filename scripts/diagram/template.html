@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>__TITLE__</title>
+<style>html,body{margin:0;background:__BG__}svg{display:block}</style></head><body>
+<div id="mount"></div>
+<script>window.__TOKENS__=%%TOKENS%%;window.__SPEC__=%%SPEC%%;</script>
+<script>%%KIT%%</script>
+<script>
+const D=Diagram.render(window.__SPEC__,window.__TOKENS__,document.getElementById('mount'));
+window.setT=D.setT;window.DURATION=D.duration;
+if(location.hash==='#play'){let s=null;(function f(ts){s??=ts;D.setT(((ts-s)/1000)%D.duration);requestAnimationFrame(f)})(0)}
+</script></body></html>

@@ -1,0 +1,146 @@
+{
+ "canvas": {
+  "w": 1000,
+  "h": 1100
+ },
+ "title": {
+  "text": "One library",
+  "pill": "many services",
+  "size": 52
+ },
+ "subtitle": "Every service imports the same models and migrations.",
+ "subtitleSize": 22,
+ "footer": "shared schema · Kelvin You",
+ "panels": [
+  {
+   "title": "Shared across services",
+   "hue": "blue",
+   "x": 40,
+   "y": 215,
+   "w": 920,
+   "h": 700
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hub",
+   "icon": "database",
+   "x": 500,
+   "y": 540,
+   "labelDy": 96,
+   "label": "Shared data library",
+   "labelSize": 26,
+   "sub": [
+    "Models, mappers, migrations"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "s1",
+   "icon": "app",
+   "x": 200,
+   "y": 360,
+   "labelDy": 84,
+   "label": "Service A",
+   "labelSize": 24,
+   "sub": [
+    "Compiles against it"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "s2",
+   "icon": "app",
+   "x": 800,
+   "y": 360,
+   "labelDy": 84,
+   "label": "Service B",
+   "labelSize": 24,
+   "sub": [
+    "Compiles against it"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "s3",
+   "icon": "app",
+   "x": 200,
+   "y": 720,
+   "labelDy": 84,
+   "label": "Service C",
+   "labelSize": 24,
+   "sub": [
+    "Compiles against it"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "s4",
+   "icon": "app",
+   "x": 800,
+   "y": 720,
+   "labelDy": 84,
+   "label": "Service D",
+   "labelSize": 24,
+   "sub": [
+    "Compiles against it"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "hub-s1",
+   "from": "hub",
+   "to": "s1",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "hub-s2",
+   "from": "hub",
+   "to": "s2",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "hub-s3",
+   "from": "hub",
+   "to": "s3",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "hub-s4",
+   "from": "hub",
+   "to": "s4",
+   "hue": "blue",
+   "phase": 1.5
+  }
+ ],
+ "stickies": [
+  {
+   "x": 40,
+   "y": 945,
+   "w": 920,
+   "h": 110,
+   "title": "Where it strains",
+   "titleSize": 24,
+   "hue": "orange",
+   "lines": [
+    "Not at coupling but at version pinning: a change is done",
+    "only when the oldest deployed reader has upgraded."
+   ]
+  }
+ ]
+}

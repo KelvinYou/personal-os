@@ -1,0 +1,35 @@
+{
+  "title": { "text": "How dtcpay Wallet", "pill": "Ships" },
+  "subtitle": "Backend ships by image tag. Shared UI ships by pinning the npm package and rebuilding.",
+  "brand": "dtcpay **Wallet** delivery",
+  "footer": "Source and Jenkins builds checked 03 Dec 2026",
+  "panels": [
+    { "id": "src", "title": "Source & build", "hue": "green", "x": 40, "y": 225, "w": 480, "h": 635 },
+    { "id": "be", "title": "Backend deployment", "hue": "blue", "x": 560, "y": 225, "w": 1000, "h": 295 },
+    { "id": "fe", "title": "Frontend package release", "hue": "pink", "x": 560, "y": 565, "w": 1000, "h": 295 },
+    { "id": "rt", "title": "Runtime HTTP", "hue": "teal", "style": "heading", "x": 40, "y": 900, "w": 740, "h": 230,
+      "chain": { "items": [{ "text": "Wallet API", "w": 150 }, { "text": "Open Engine", "w": 160 }, { "text": "Payment / Risk / VA", "w": 230 }], "links": ["ENDPOINT_OPEN_ENGINE", "ENDPOINT_*"] },
+      "note": "Deployment supplies the target URLs." }
+  ],
+  "nodes": [
+    { "id": "git", "icon": "git", "x": 280, "y": 345, "labelDy": 97, "label": "Git repos", "sub": "Service POM / UI manifest", "step": 1 },
+    { "id": "jenkins", "icon": "jenkins", "x": 280, "y": 610, "labelDy": 98, "label": "Jenkins", "sub": "Separate build jobs", "step": 2 },
+    { "id": "registry", "icon": "registry", "x": 700, "y": 350, "labelDy": 105, "label": "Docker Registry", "sub": "POM + first and last 5 SHA chars" },
+    { "id": "rollout", "icon": "rollout", "x": 1400, "y": 350, "labelDy": 105, "label": "Service rollout", "sub": "`java/__deploy_app`" },
+    { "id": "nexus", "icon": "nexus", "x": 700, "y": 690, "labelDy": 105, "label": "Nexus npm", "sub": "Release / snapshot tarball" },
+    { "id": "app", "icon": "app", "x": 1400, "y": 690, "labelDy": 105, "label": "App rebuild", "sub": "Pin package + refresh lockfile" }
+  ],
+  "edges": [
+    { "id": "e0", "from": "git", "to": "jenkins", "phase": 1, "token": "purple" },
+    { "id": "e3", "from": "jenkins", "to": "registry", "step": 3, "hue": "blue" },
+    { "id": "e5", "from": "jenkins", "to": "nexus", "step": 5, "phase": 3, "hue": "pink" },
+    { "id": "e4", "from": "registry", "to": "rollout", "step": 4, "label": "select image tag", "hue": "blue" },
+    { "id": "e6", "from": "nexus", "to": "app", "step": 6, "phase": 4, "label": "pin npm version", "hue": "pink" }
+  ],
+  "stickies": [
+    { "x": 70, "y": 745, "w": 420, "h": 97, "title": "Confirm the rollout", "lines": ["Image publish and rollout are separate.", "Check the environment job."] },
+    { "x": 820, "y": 900, "w": 740, "h": 230, "title": "Package version control", "titleSize": 26, "labelW": 110,
+      "rows": [["Release", "`release/*` → `npm-releases · latest`"], ["Snapshot", "Other branches → `npm-snapshots · snapshot`"]],
+      "lines": ["Apps pinned `0.1.0`. Jenkins also published `0.2.0-SNAPSHOT`."] }
+  ]
+}

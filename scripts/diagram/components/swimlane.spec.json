@@ -1,0 +1,136 @@
+{
+ "title": {
+  "text": "Retry",
+  "pill": "wrong clock",
+  "size": 52
+ },
+ "subtitle": "A retry judged against current state rejects a transfer that already succeeded.",
+ "subtitleSize": 22,
+ "footer": "idempotency · Kelvin You",
+ "lanes": [
+  {
+   "id": "c",
+   "title": "Client",
+   "hue": "blue"
+  },
+  {
+   "id": "s",
+   "title": "Transfer service",
+   "hue": "pink"
+  },
+  {
+   "id": "l",
+   "title": "Ledger",
+   "hue": "teal"
+  }
+ ],
+ "events": [
+  {
+   "id": "c0",
+   "lane": "c",
+   "t": 0,
+   "icon": "user",
+   "label": "Send",
+   "sub": "ref-42, 100"
+  },
+  {
+   "id": "s1",
+   "lane": "s",
+   "t": 1,
+   "icon": "gear",
+   "label": "Settle",
+   "sub": "First attempt"
+  },
+  {
+   "id": "l1",
+   "lane": "l",
+   "t": 1,
+   "icon": "database",
+   "label": "Balance 100 to 0",
+   "sub": "Money moved"
+  },
+  {
+   "id": "c2",
+   "lane": "c",
+   "t": 2,
+   "icon": "phone",
+   "label": "Retry",
+   "sub": "Response was lost"
+  },
+  {
+   "id": "s3",
+   "lane": "s",
+   "t": 3,
+   "icon": "gear",
+   "label": "Judge retry",
+   "sub": "Against current state"
+  },
+  {
+   "id": "l3",
+   "lane": "l",
+   "t": 3,
+   "icon": "database",
+   "label": "Balance = 0",
+   "sub": "Read now"
+  },
+  {
+   "id": "c3",
+   "lane": "c",
+   "t": 3,
+   "icon": "chat",
+   "label": "Rejected",
+   "sub": "Told it failed"
+  }
+ ],
+ "flows": [
+  {
+   "from": "c0",
+   "to": "s1"
+  },
+  {
+   "from": "s1",
+   "to": "l1"
+  },
+  {
+   "from": "s1",
+   "to": "c2"
+  },
+  {
+   "from": "c2",
+   "to": "s3"
+  },
+  {
+   "from": "s3",
+   "to": "l3"
+  },
+  {
+   "from": "s3",
+   "to": "c3"
+  }
+ ],
+ "stickies": [
+  {
+   "x": 40,
+   "w": 450,
+   "title": "Why it fails",
+   "titleSize": 24,
+   "lines": [
+    "The first attempt changed the",
+    "balance, so the retry looks",
+    "ineligible. Money already moved."
+   ]
+  },
+  {
+   "x": 510,
+   "w": 450,
+   "title": "The fix",
+   "titleSize": 24,
+   "hue": "orange",
+   "lines": [
+    "Judge a retry by its submission-",
+    "time inputs: sender, recipient,",
+    "amount, client reference."
+   ]
+  }
+ ]
+}

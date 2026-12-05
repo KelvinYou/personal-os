@@ -26,6 +26,8 @@ The selected QR prop may use pink as an accent while retaining its original stra
 
 For the selected account treatment, use English inside illustrated QR payment props, phone screens, merchant-device screens and security UI panels. Keep the surrounding editorial explanation and annotations Chinese. Apply the same wording to miniature QR cards in phone-camera previews; do not translate only the large foreground object.
 
+Process, architecture and flow pages inside a post use the shared [diagram kit](diagram-visual-guide.md) (spec → `render.mjs`, canvas 1200×1600 or the post's own size) instead of hand-drawn or generated 3D images.
+
 ## Page families
 
 ### Cover

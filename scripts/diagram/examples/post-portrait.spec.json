@@ -1,0 +1,179 @@
+{
+ "theme": "classic",
+ "canvas": {
+  "w": 1200,
+  "h": 1600
+ },
+ "title": {
+  "text": "How it",
+  "pill": "works"
+ },
+ "subtitle": "One sentence that states the takeaway of this diagram.",
+ "brand": "your tag",
+ "footer": "Source and check date",
+ "panels": [
+  {
+   "title": "Stage one",
+   "hue": "green",
+   "x": 40,
+   "y": 270,
+   "w": 1120,
+   "h": 340
+  },
+  {
+   "title": "Stage two",
+   "hue": "blue",
+   "x": 40,
+   "y": 710,
+   "w": 1120,
+   "h": 340
+  },
+  {
+   "title": "Stage three",
+   "hue": "pink",
+   "x": 40,
+   "y": 1150,
+   "w": 1120,
+   "h": 340
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a1",
+   "icon": "user",
+   "x": 227,
+   "y": 395,
+   "labelDy": 102,
+   "label": "Person",
+   "sub": [
+    "Starts the flow"
+   ]
+  },
+  {
+   "id": "a2",
+   "icon": "api",
+   "x": 600,
+   "y": 395,
+   "labelDy": 102,
+   "label": "Request",
+   "sub": [
+    "One short detail"
+   ]
+  },
+  {
+   "id": "a3",
+   "icon": "database",
+   "x": 973,
+   "y": 395,
+   "labelDy": 102,
+   "label": "Storage",
+   "sub": [
+    "One short detail"
+   ]
+  },
+  {
+   "id": "b1",
+   "icon": "cloud",
+   "x": 227,
+   "y": 835,
+   "labelDy": 102,
+   "label": "Service",
+   "sub": [
+    "One short detail"
+   ]
+  },
+  {
+   "id": "b2",
+   "icon": "queue",
+   "x": 600,
+   "y": 835,
+   "labelDy": 102,
+   "label": "Queue",
+   "sub": [
+    "One short detail"
+   ]
+  },
+  {
+   "id": "b3",
+   "icon": "cache",
+   "x": 973,
+   "y": 835,
+   "labelDy": 102,
+   "label": "Cache",
+   "sub": [
+    "One short detail"
+   ]
+  },
+  {
+   "id": "c1",
+   "icon": "phone",
+   "x": 227,
+   "y": 1275,
+   "labelDy": 102,
+   "label": "App",
+   "sub": [
+    "One short detail"
+   ]
+  },
+  {
+   "id": "c2",
+   "icon": "wallet",
+   "x": 600,
+   "y": 1275,
+   "labelDy": 102,
+   "label": "Wallet",
+   "sub": [
+    "One short detail"
+   ]
+  },
+  {
+   "id": "c3",
+   "icon": "check",
+   "x": 973,
+   "y": 1275,
+   "labelDy": 102,
+   "label": "Done",
+   "sub": [
+    "Outcome"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "a1-a2",
+   "from": "a1",
+   "to": "a2",
+   "hue": "green"
+  },
+  {
+   "id": "a2-a3",
+   "from": "a2",
+   "to": "a3",
+   "hue": "green"
+  },
+  {
+   "id": "b1-b2",
+   "from": "b1",
+   "to": "b2",
+   "hue": "blue"
+  },
+  {
+   "id": "b2-b3",
+   "from": "b2",
+   "to": "b3",
+   "hue": "blue"
+  },
+  {
+   "id": "c1-c2",
+   "from": "c1",
+   "to": "c2",
+   "hue": "pink"
+  },
+  {
+   "id": "c2-c3",
+   "from": "c2",
+   "to": "c3",
+   "hue": "pink"
+  }
+ ]
+}

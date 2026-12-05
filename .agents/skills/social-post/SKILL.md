@@ -80,6 +80,10 @@ When the post folder has `sources/research-data.json` (filed from the Finance Re
 - In `verification.md`, cite `sources/research-data.json` plus the sources listed inside it for every figure. Use the public scenario only; `post.md` → Must avoid lists the owner's limits.
 - Chart pages are flat by design, as the style allows for 2D charts. The cover and mechanism pages still carry the 3D artwork, so the set keeps its signature.
 
+### Process and flow pages: rendered diagram pages
+
+Any page that explains a process, pipeline or architecture is rendered, not generated. Copy `scripts/diagram/examples/post-portrait.spec.json` to `data/posts/<id>/diagrams/<NN>-<name>.spec.json`, fill the content, and run `node scripts/diagram/render.mjs <spec> data/posts/<id>/images`. The kit's default classic look applies ([diagram guide](../../../docs/diagram-visual-guide.md)); style changes go in `scripts/diagram/tokens.json`, never in the spec. Use the PNG as the page and the GIF/MP4 as the live version. Post copy and in-image text stay in the post's language split; the footer carries the check date.
+
 ## 5. Visual QA (every page, before showing the owner)
 
 Downscale to 800 px and inspect each page, then the set side by side:

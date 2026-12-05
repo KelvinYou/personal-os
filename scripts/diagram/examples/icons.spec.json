@@ -1,0 +1,28 @@
+{
+  "title": { "text": "Icon", "pill": "Library" },
+  "subtitle": "Every icon the kit ships. Reference by name in a node: { \"icon\": \"wallet\" }.",
+  "panels": [{ "title": "Icons", "hue": "blue", "x": 40, "y": 225, "w": 1520, "h": 900 }],
+  "nodes": [
+    { "id": "a1", "icon": "git", "x": 190, "y": 340, "label": "git" },
+    { "id": "a2", "icon": "terminal", "x": 440, "y": 340, "label": "terminal" },
+    { "id": "a3", "icon": "registry", "x": 690, "y": 340, "label": "registry" },
+    { "id": "a4", "icon": "server", "x": 940, "y": 340, "label": "server" },
+    { "id": "a5", "icon": "package", "x": 1190, "y": 340, "label": "package" },
+    { "id": "a6", "icon": "browser", "x": 1420, "y": 340, "label": "browser" },
+    { "id": "b1", "icon": "user", "x": 190, "y": 590, "label": "user" },
+    { "id": "b2", "icon": "database", "x": 440, "y": 590, "label": "database" },
+    { "id": "b3", "icon": "cloud", "x": 690, "y": 590, "label": "cloud" },
+    { "id": "b4", "icon": "api", "x": 940, "y": 590, "label": "api" },
+    { "id": "b5", "icon": "queue", "x": 1190, "y": 590, "label": "queue" },
+    { "id": "b6", "icon": "cache", "x": 1420, "y": 590, "label": "cache" },
+    { "id": "c1", "icon": "globe", "x": 190, "y": 840, "label": "globe" },
+    { "id": "c2", "icon": "phone", "x": 340, "y": 840, "label": "phone" },
+    { "id": "c3", "icon": "doc", "x": 490, "y": 840, "label": "doc" },
+    { "id": "c4", "icon": "gear", "x": 640, "y": 840, "label": "gear" },
+    { "id": "c5", "icon": "lock", "x": 790, "y": 840, "label": "lock" },
+    { "id": "c6", "icon": "wallet", "x": 960, "y": 840, "label": "wallet" },
+    { "id": "c7", "icon": "chart", "x": 1130, "y": 840, "label": "chart" },
+    { "id": "c8", "icon": "mail", "x": 1290, "y": 840, "label": "mail" },
+    { "id": "c9", "icon": "check", "x": 1440, "y": 840, "label": "check" }
+  ]
+}

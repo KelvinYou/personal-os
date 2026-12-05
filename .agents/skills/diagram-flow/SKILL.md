@@ -192,6 +192,17 @@ Resolve in this order, first hit wins:
 If none resolve, apply the rules by inspection; the checker is an optimisation,
 not a dependency.
 
+## Rendered explainer diagrams (kit)
+
+For a polished still or animated GIF (blog figure, README hero, post page, slide), do not write Mermaid; use the spec-driven kit in `scripts/diagram/`.
+
+1. Pick the component by content shape from `docs/diagram-components.md`; copy its spec from `scripts/diagram/components/` next to the artifact.
+2. Edit content only. Default theme is the colourful `classic` look; `paper`/`ink` were rejected by the owner and are opt-in only. Style changes go in `tokens.json`/`kit.js`, never in a spec.
+3. Render: `node scripts/diagram/render.mjs <spec> <outDir>` (`--still` for PNG only). Read the PNG at full size; fix overlaps, re-render.
+4. Embed: blog figures follow `docs/blog.md` "Figures and review" (1000 px canvas, GIF ≲400 KB, alt + one-line caption). Keep spec and outputs together.
+
+Rules and spec fields: `docs/diagram-visual-guide.md`. Do not copy them here.
+
 ## Step 5 — Review output
 
 Report the target file and its consuming renderer first, then:

@@ -68,6 +68,16 @@ test:
 content-run:
 	@$(PYTHON) scripts/content_pipeline.py
 
+.PHONY: diagram diagram-check
+## Render a flat explainer diagram (PNG/HTML, plus GIF/MP4 when it has steps): make diagram SPEC=path/to/x.spec.json [OUT=dir] [STILL=1]; rules in docs/diagram-visual-guide.md
+diagram:
+	@test -n "$(SPEC)" || (echo "usage: make diagram SPEC=x.spec.json [OUT=dir] [STILL=1]" && exit 2)
+	@node scripts/diagram/render.mjs "$(SPEC)" $(if $(OUT),"$(OUT)",) $(if $(STILL),--still,)
+
+## Render every diagram-kit example as a still (needs Chrome); fails if a render breaks
+diagram-check:
+	@for f in scripts/diagram/examples/*.spec.json scripts/diagram/components/*.spec.json; do node scripts/diagram/render.mjs "$$f" output/diagram-check --still >/dev/null || exit 1; done; echo "[Status: OK] diagram kit renders all examples"
+
 .PHONY: post-chart
 ## Render one exact chart page for a post from research data: make post-chart SPEC=data/posts/<id>/charts/03-x.json OUT=data/posts/<id>/images/03-x.png
 post-chart:
@@ -385,6 +395,8 @@ help:
 	@echo "  make daily DATE=...     — 生成指定日期的日志模板"
 	@echo "  make lint               — 校验所有日志的 frontmatter schema"
 	@echo "  make check-mermaid      — 检查 Mermaid 图"
+	@echo "  make diagram SPEC=...   — render a flat explainer diagram (rules: docs/diagram-visual-guide.md)"
+	@echo "  make diagram-check      — render all diagram-kit examples as a smoke test"
 	@echo "  make kb-check           — 检查知识笔记契约"
 	@echo "  make kb-index           — 生成知识目录"
 	@echo "  make kb-eval            — 运行知识检索评估"

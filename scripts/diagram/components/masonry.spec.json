@@ -1,0 +1,197 @@
+{
+ "canvas": {
+  "w": 1000,
+  "h": 1110
+ },
+ "title": {
+  "text": "Audit the advice",
+  "pill": "not the person",
+  "size": 52
+ },
+ "subtitle": "A cheat sheet for the agent audit loop.",
+ "subtitleSize": 22,
+ "footer": "agent audit loop · Kelvin You",
+ "panels": [
+  {
+   "title": "1 Expectation first",
+   "hue": "green",
+   "x": 40,
+   "y": 245,
+   "w": 420,
+   "h": 300
+  },
+  {
+   "title": "2 Three skills",
+   "hue": "blue",
+   "x": 480,
+   "y": 245,
+   "w": 480,
+   "h": 200
+  },
+  {
+   "title": "3 The loop",
+   "hue": "pink",
+   "x": 40,
+   "y": 605,
+   "w": 920,
+   "h": 290
+  }
+ ],
+ "nodes": [
+  {
+   "id": "k1",
+   "icon": "chart",
+   "x": 570,
+   "y": 350,
+   "labelDy": 76,
+   "label": "Review",
+   "labelSize": 22,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "k2",
+   "icon": "gear",
+   "x": 720,
+   "y": 350,
+   "labelDy": 76,
+   "label": "Planner",
+   "labelSize": 22,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "k3",
+   "icon": "api",
+   "x": 870,
+   "y": 350,
+   "labelDy": 76,
+   "label": "Auditor",
+   "labelSize": 22,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "l1",
+   "icon": "chart",
+   "x": 180,
+   "y": 725,
+   "labelDy": 86,
+   "label": "Weekly review",
+   "labelSize": 24,
+   "step": 2,
+   "phase": 1.5,
+   "sub": [
+    "Diagnosis"
+   ],
+   "subSize": 18
+  },
+  {
+   "id": "l2",
+   "icon": "lock",
+   "x": 410,
+   "y": 725,
+   "labelDy": 86,
+   "label": "Decision log",
+   "labelSize": 24,
+   "step": 3,
+   "phase": 2.5,
+   "sub": [
+    "Expectation first"
+   ],
+   "subSize": 18
+  },
+  {
+   "id": "l3",
+   "icon": "doc",
+   "x": 640,
+   "y": 725,
+   "labelDy": 86,
+   "label": "Daily logs",
+   "labelSize": 24,
+   "step": 4,
+   "phase": 3.5,
+   "sub": [
+    "What happened"
+   ],
+   "subSize": 18
+  },
+  {
+   "id": "l4",
+   "icon": "check",
+   "x": 870,
+   "y": 725,
+   "labelDy": 86,
+   "label": "Review",
+   "labelSize": 24,
+   "step": 5,
+   "phase": 4.5,
+   "sub": [
+    "Expected vs actual"
+   ],
+   "subSize": 18
+  }
+ ],
+ "edges": [
+  {
+   "id": "l1-l2",
+   "from": "l1",
+   "to": "l2",
+   "hue": "pink",
+   "phase": 2.5
+  },
+  {
+   "id": "l2-l3",
+   "from": "l2",
+   "to": "l3",
+   "hue": "pink",
+   "phase": 3.5
+  },
+  {
+   "id": "l3-l4",
+   "from": "l3",
+   "to": "l4",
+   "hue": "pink",
+   "phase": 4.5
+  }
+ ],
+ "stickies": [
+  {
+   "x": 65,
+   "y": 300,
+   "w": 370,
+   "h": 190,
+   "title": "Written before the outcome",
+   "titleSize": 22,
+   "lines": [
+    "Expected outcome",
+    "Review date",
+    "Reviewer cannot edit them",
+    "Calibration compared later"
+   ]
+  },
+  {
+   "x": 480,
+   "y": 465,
+   "w": 480,
+   "h": 110,
+   "title": "Auditor never plans",
+   "titleSize": 22,
+   "hue": "orange",
+   "lines": [
+    "It audits the advice, gives none."
+   ]
+  },
+  {
+   "x": 40,
+   "y": 925,
+   "w": 920,
+   "h": 110,
+   "title": "Why separate",
+   "titleSize": 22,
+   "lines": [
+    "Auditing and planning in one skill would grade its own work."
+   ]
+  }
+ ]
+}

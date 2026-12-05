@@ -53,6 +53,9 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /.agents/skills/travel-plan/ — trip-plan skill; owns the verification gate that must run BEFORE a plan is drafted (verify-class defects outnumber lint-class 26:17 and no review pass finds them)
 /scripts/travel_lint.py   — travel-plan consistency linter (`make travel-lint`); only checks what needs no external source
 /scripts/lib/travel/      — lint rules; each rule maps to a defect in tests/fixtures/travel_known_defects.yaml
+/scripts/diagram/         — flat explainer-diagram kit (tokens.json style source, kit.js icons/layout/animation, render.mjs → PNG/HTML/GIF/MP4, examples/ specs, components/ reusable layouts); rules in docs/diagram-visual-guide.md
+/docs/diagram-components.md — which component to pick for which content shape
+/docs/diagram-visual-guide.md — diagram and live-diagram rules, spec reference and workflow; style values live in scripts/diagram/tokens.json
 /scripts/deck_lint.py     — PPTX visual-acceptance lint (`make deck-lint`): cover artwork, dominant element, geometry-derived layout rhythm; rules in scripts/lib/deck.py; scripts/deck_hook.py gates delivery as a Claude Code Stop hook
 /scripts/verify_hook.py   — Claude Code Stop hook: runs Python and/or web checks for code changed this session and blocks newly added skip/only/xfail test markers (docs/dev-sop.md § Agent session discipline)
 /scripts/personal_os_mcp.py — read-only MCP server (stdio): daily logs, alerts, weekly base score, thresholds, decisions, reports, profile; query logic in scripts/lib/pos_mcp.py, fixtures in tests/fixtures/pos_mcp/

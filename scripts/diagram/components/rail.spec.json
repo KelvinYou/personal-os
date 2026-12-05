@@ -1,0 +1,227 @@
+{
+ "canvas": {
+  "w": 1000,
+  "h": 1295
+ },
+ "title": {
+  "text": "One green test",
+  "pill": "≠ accepted",
+  "size": 52
+ },
+ "subtitle": "Each stage adds something the script alone cannot.",
+ "subtitleSize": 22,
+ "footer": "e2e acceptance · Kelvin You",
+ "panels": [
+  {
+   "title": "Source",
+   "icon": "doc",
+   "hue": "blue",
+   "style": "rail",
+   "x": 40,
+   "y": 215,
+   "w": 920,
+   "h": 160
+  },
+  {
+   "title": "Declare",
+   "icon": "queue",
+   "hue": "purple",
+   "style": "rail",
+   "x": 40,
+   "y": 385,
+   "w": 920,
+   "h": 160
+  },
+  {
+   "title": "Run",
+   "icon": "gear",
+   "hue": "teal",
+   "style": "rail",
+   "x": 40,
+   "y": 555,
+   "w": 920,
+   "h": 160
+  },
+  {
+   "title": "Evidence",
+   "icon": "database",
+   "hue": "orange",
+   "style": "rail",
+   "x": 40,
+   "y": 725,
+   "w": 920,
+   "h": 160
+  },
+  {
+   "title": "Report",
+   "icon": "chart",
+   "hue": "pink",
+   "style": "rail",
+   "x": 40,
+   "y": 895,
+   "w": 920,
+   "h": 160
+  },
+  {
+   "title": "Claim",
+   "icon": "lock",
+   "hue": "green",
+   "style": "rail",
+   "x": 40,
+   "y": 1065,
+   "w": 920,
+   "h": 160
+  }
+ ],
+ "nodes": [
+  {
+   "id": "n1",
+   "icon": "doc",
+   "x": 340,
+   "y": 300,
+   "side": "right",
+   "textDx": 85,
+   "label": "Requirement",
+   "labelSize": 24,
+   "sub": [
+    "PRD, not the code"
+   ],
+   "subSize": 18,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "n2",
+   "icon": "queue",
+   "x": 340,
+   "y": 470,
+   "side": "right",
+   "textDx": 85,
+   "label": "Case list",
+   "labelSize": 24,
+   "sub": [
+    "32 registered cases"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n3",
+   "icon": "lock",
+   "x": 680,
+   "y": 470,
+   "side": "right",
+   "textDx": 85,
+   "label": "Required checks",
+   "labelSize": 24,
+   "sub": [
+    "Outside the script"
+   ],
+   "subSize": 18,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "n4",
+   "icon": "gear",
+   "x": 340,
+   "y": 640,
+   "side": "right",
+   "textDx": 85,
+   "label": "Run",
+   "labelSize": 24,
+   "sub": [
+    "Browser and API"
+   ],
+   "subSize": 18,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "n5",
+   "icon": "database",
+   "x": 340,
+   "y": 810,
+   "side": "right",
+   "textDx": 85,
+   "label": "Evidence",
+   "labelSize": 24,
+   "sub": [
+    "Current attempt only"
+   ],
+   "subSize": 18,
+   "step": 4,
+   "phase": 3.5
+  },
+  {
+   "id": "n6",
+   "icon": "chart",
+   "x": 340,
+   "y": 980,
+   "side": "right",
+   "textDx": 85,
+   "label": "Report",
+   "labelSize": 24,
+   "sub": [
+    "Pass, Blocked, Failed"
+   ],
+   "subSize": 18,
+   "step": 5,
+   "phase": 4.5
+  },
+  {
+   "id": "n7",
+   "icon": "check",
+   "x": 340,
+   "y": 1150,
+   "side": "right",
+   "textDx": 85,
+   "label": "Claim",
+   "labelSize": 24,
+   "sub": [
+    "Blocked until every check ran"
+   ],
+   "subSize": 18,
+   "step": 6,
+   "phase": 5.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "n1-n2",
+   "from": "n1",
+   "to": "n2",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "n2-n4",
+   "from": "n2",
+   "to": "n4",
+   "hue": "purple",
+   "phase": 2.5
+  },
+  {
+   "id": "n4-n5",
+   "from": "n4",
+   "to": "n5",
+   "hue": "teal",
+   "phase": 3.5
+  },
+  {
+   "id": "n5-n6",
+   "from": "n5",
+   "to": "n6",
+   "hue": "orange",
+   "phase": 4.5
+  },
+  {
+   "id": "n6-n7",
+   "from": "n6",
+   "to": "n7",
+   "hue": "pink",
+   "phase": 5.5
+  }
+ ]
+}

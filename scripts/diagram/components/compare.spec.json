@@ -1,0 +1,174 @@
+{
+ "canvas": {
+  "w": 1000,
+  "h": 1060
+ },
+ "title": {
+  "text": "Same run",
+  "pill": "two verdicts",
+  "size": 52
+ },
+ "subtitle": "A green script and an accepted requirement are different claims.",
+ "subtitleSize": 22,
+ "footer": "e2e acceptance · Kelvin You",
+ "panels": [
+  {
+   "title": "One green test",
+   "hue": "pink",
+   "x": 40,
+   "y": 215,
+   "w": 440,
+   "h": 610
+  },
+  {
+   "title": "Acceptance",
+   "hue": "green",
+   "x": 520,
+   "y": 215,
+   "w": 440,
+   "h": 610
+  }
+ ],
+ "nodes": [
+  {
+   "id": "l1",
+   "icon": "gear",
+   "x": 120,
+   "y": 350,
+   "side": "right",
+   "textDx": 85,
+   "label": "Script passes",
+   "labelSize": 26,
+   "sub": [
+    "Dialog opens, API called"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "l2",
+   "icon": "chart",
+   "x": 120,
+   "y": 515,
+   "side": "right",
+   "textDx": 85,
+   "label": "Few assertions",
+   "labelSize": 26,
+   "sub": [
+    "Only what it reached"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "l3",
+   "icon": "check",
+   "x": 120,
+   "y": 680,
+   "side": "right",
+   "textDx": 85,
+   "label": "Looks done",
+   "labelSize": 26,
+   "sub": [
+    "File never opened"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "r1",
+   "icon": "doc",
+   "x": 600,
+   "y": 350,
+   "side": "right",
+   "textDx": 85,
+   "label": "Requirement",
+   "labelSize": 26,
+   "sub": [
+    "PRD, not the code"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "r2",
+   "icon": "lock",
+   "x": 600,
+   "y": 515,
+   "side": "right",
+   "textDx": 85,
+   "label": "Required checks",
+   "labelSize": 26,
+   "sub": [
+    "Declared outside script"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "r3",
+   "icon": "bell",
+   "x": 600,
+   "y": 680,
+   "side": "right",
+   "textDx": 85,
+   "label": "Blocked",
+   "labelSize": 26,
+   "sub": [
+    "Until every check ran"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "l1-l2",
+   "from": "l1",
+   "to": "l2",
+   "hue": "pink",
+   "phase": 1.5
+  },
+  {
+   "id": "l2-l3",
+   "from": "l2",
+   "to": "l3",
+   "hue": "pink",
+   "phase": 2.5
+  },
+  {
+   "id": "r1-r2",
+   "from": "r1",
+   "to": "r2",
+   "hue": "green",
+   "phase": 1.5
+  },
+  {
+   "id": "r2-r3",
+   "from": "r2",
+   "to": "r3",
+   "hue": "green",
+   "phase": 2.5
+  }
+ ],
+ "stickies": [
+  {
+   "x": 40,
+   "y": 855,
+   "w": 920,
+   "h": 150,
+   "title": "Nov 6 export run",
+   "titleSize": 24,
+   "lines": [
+    "32 cases: 23 Pass, 8 Blocked, 1 Failed.",
+    "A fee-dialog smoke check passed; the full case stayed Blocked."
+   ]
+  }
+ ]
+}

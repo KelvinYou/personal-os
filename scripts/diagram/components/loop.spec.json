@@ -1,0 +1,132 @@
+{
+ "canvas": {
+  "w": 1000,
+  "h": 1000
+ },
+ "title": {
+  "text": "Write it down",
+  "pill": "then audit",
+  "size": 52
+ },
+ "subtitle": "Advice is only worth keeping if it can be proved wrong.",
+ "subtitleSize": 22,
+ "footer": "agent audit loop · Kelvin You",
+ "panels": [
+  {
+   "title": "The loop",
+   "hue": "blue",
+   "x": 40,
+   "y": 215,
+   "w": 920,
+   "h": 700
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a",
+   "icon": "chart",
+   "x": 250,
+   "y": 340,
+   "labelDy": 90,
+   "label": "Weekly review",
+   "labelSize": 26,
+   "sub": [
+    "Diagnosis, P0/P1/P2"
+   ],
+   "subSize": 19,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "b",
+   "icon": "lock",
+   "x": 750,
+   "y": 340,
+   "labelDy": 90,
+   "label": "Decision log",
+   "labelSize": 26,
+   "sub": [
+    "Expectation first"
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "c",
+   "icon": "doc",
+   "x": 750,
+   "y": 700,
+   "labelDy": 90,
+   "label": "Daily logs",
+   "labelSize": 26,
+   "sub": [
+    "What happened"
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  },
+  {
+   "id": "d",
+   "icon": "check",
+   "x": 250,
+   "y": 700,
+   "labelDy": 90,
+   "label": "Review + audit",
+   "labelSize": 26,
+   "sub": [
+    "Expected vs actual"
+   ],
+   "subSize": 19,
+   "step": 4,
+   "phase": 3.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "a-b",
+   "from": "a",
+   "to": "b",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "b-c",
+   "from": "b",
+   "to": "c",
+   "hue": "blue",
+   "phase": 2.5
+  },
+  {
+   "id": "c-d",
+   "from": "c",
+   "to": "d",
+   "hue": "blue",
+   "phase": 3.5
+  },
+  {
+   "id": "d-a",
+   "from": "d",
+   "to": "a",
+   "hue": "pink",
+   "phase": 4.5,
+   "path": "M250,637 V480"
+  }
+ ],
+ "stickies": [
+  {
+   "x": 330,
+   "y": 470,
+   "w": 340,
+   "h": 150,
+   "title": "Auditor never plans",
+   "titleSize": 24,
+   "hue": "orange",
+   "lines": [
+    "Meta-coach audits the advice",
+    "and gives none of its own."
+   ]
+  }
+ ]
+}

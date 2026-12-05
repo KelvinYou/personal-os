@@ -1,0 +1,174 @@
+{
+ "canvas": {
+  "w": 1000,
+  "h": 1000
+ },
+ "title": {
+  "text": "Four desks",
+  "pill": "one answer",
+  "size": 52
+ },
+ "subtitle": "Independent readings converge, then arithmetic caps the result.",
+ "subtitleSize": 22,
+ "footer": "ai-stock-analysis · Kelvin You",
+ "panels": [
+  {
+   "title": "Desks",
+   "hue": "blue",
+   "x": 40,
+   "y": 215,
+   "w": 330,
+   "h": 740
+  },
+  {
+   "title": "Decide",
+   "hue": "pink",
+   "x": 400,
+   "y": 215,
+   "w": 560,
+   "h": 740
+  }
+ ],
+ "nodes": [
+  {
+   "id": "d1",
+   "icon": "chart",
+   "x": 150,
+   "y": 300,
+   "labelDy": 80,
+   "label": "Fundamentals",
+   "labelSize": 24,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d2",
+   "icon": "chat",
+   "x": 150,
+   "y": 455,
+   "labelDy": 80,
+   "label": "Sentiment",
+   "labelSize": 24,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d3",
+   "icon": "api",
+   "x": 150,
+   "y": 610,
+   "labelDy": 80,
+   "label": "Technical",
+   "labelSize": 24,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "d4",
+   "icon": "globe",
+   "x": 150,
+   "y": 765,
+   "labelDy": 80,
+   "label": "Macro / FX",
+   "labelSize": 24,
+   "step": 1,
+   "phase": 0.5
+  },
+  {
+   "id": "h",
+   "icon": "chat",
+   "x": 580,
+   "y": 380,
+   "labelDy": 86,
+   "label": "Debate + ruling",
+   "labelSize": 24,
+   "sub": [
+    "Bull vs bear, then",
+    "the manager rules."
+   ],
+   "subSize": 19,
+   "step": 2,
+   "phase": 1.5
+  },
+  {
+   "id": "o",
+   "icon": "check",
+   "x": 840,
+   "y": 380,
+   "labelDy": 86,
+   "label": "Briefing",
+   "labelSize": 24,
+   "sub": [
+    "Signal + conviction,",
+    "capped by desks."
+   ],
+   "subSize": 19,
+   "step": 3,
+   "phase": 2.5
+  }
+ ],
+ "edges": [
+  {
+   "id": "d1-h",
+   "from": "d1",
+   "to": "h",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "d2-h",
+   "from": "d2",
+   "to": "h",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "d3-h",
+   "from": "d3",
+   "to": "h",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "d4-h",
+   "from": "d4",
+   "to": "h",
+   "hue": "blue",
+   "phase": 1.5
+  },
+  {
+   "id": "h-o",
+   "from": "h",
+   "to": "o",
+   "hue": "pink",
+   "phase": 2.5
+  }
+ ],
+ "stickies": [
+  {
+   "x": 420,
+   "y": 590,
+   "w": 520,
+   "h": 170,
+   "title": "Structural independence",
+   "titleSize": 24,
+   "lines": [
+    "No channel between desks.",
+    "Each sees only its own tools."
+   ]
+  },
+  {
+   "x": 420,
+   "y": 780,
+   "w": 520,
+   "h": 150,
+   "title": "Math caps the eloquence",
+   "titleSize": 24,
+   "hue": "orange",
+   "lines": [
+    "Buy while desks lean negative:",
+    "conviction is zero."
+   ]
+  }
+ ]
+}
