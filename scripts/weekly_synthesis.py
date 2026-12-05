@@ -63,6 +63,17 @@ def _agent_wait_section(monday: date, cfg) -> list[str]:
     return markdown(week, cfg.office) + content
 
 
+def _delivery_section(monday: date) -> list[str]:
+    """§4.7 AI delivery ledger; optional, never blocks the weekly report."""
+    import delivery_ledger
+    from lib.clock import user_timezone
+    try:
+        tz = user_timezone()
+    except (OSError, ValueError):
+        return []
+    return delivery_ledger.section(monday, tz)
+
+
 def generate_weekly_synthesis(target_date: date | None = None,
                               coros_snapshot: CorosSnapshot | None = None) -> None:
     cfg = load_thresholds()
@@ -292,6 +303,7 @@ def generate_weekly_synthesis(target_date: date | None = None,
         lines.append("")
 
     lines.extend(_agent_wait_section(monday, cfg))
+    lines.extend(_delivery_section(monday))
 
     lines.append("## 5. 每日日志切片采样 (Daily Slices)")
     lines.append("")
