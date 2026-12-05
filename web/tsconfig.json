@@ -36,10 +36,12 @@
     ".next-browser-3031/types/**/*.ts",
     ".next-browser-3032/types/**/*.ts",
     ".next-browser-3040/types/**/*.ts",
+    ".next-browser-3056/types/**/*.ts",
     ".next-browser-3067/types/**/*.ts",
     ".next-browser-3069/types/**/*.ts",
     ".next-browser-3071/types/**/*.ts",
     ".next-browser-3073/types/**/*.ts",
+    ".next-browser-3075/types/**/*.ts",
     ".next-browser-tests/types/**/*.ts",
     ".next-collaboration-review/types/**/*.ts",
     ".next-diag/types/**/*.ts",
@@ -73,7 +75,7 @@
     ".next-verify-3061/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next-browser-3075/types/**/*.ts"
+    ".next-verify-3064/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"
