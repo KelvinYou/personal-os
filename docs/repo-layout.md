@@ -55,6 +55,8 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /scripts/lib/travel/      — lint rules; each rule maps to a defect in tests/fixtures/travel_known_defects.yaml
 /scripts/deck_lint.py     — PPTX visual-acceptance lint (`make deck-lint`): cover artwork, dominant element, geometry-derived layout rhythm; rules in scripts/lib/deck.py; scripts/deck_hook.py gates delivery as a Claude Code Stop hook
 /scripts/verify_hook.py   — Claude Code Stop hook: runs Python and/or web checks for code changed this session and blocks newly added skip/only/xfail test markers (docs/dev-sop.md § Agent session discipline)
+/scripts/personal_os_mcp.py — read-only MCP server (stdio): daily logs, alerts, weekly base score, thresholds, decisions, reports, profile; query logic in scripts/lib/pos_mcp.py, fixtures in tests/fixtures/pos_mcp/
+/.mcp.json                — project MCP registration for the Personal-OS server
 /scripts/delivery_ledger.py — AI delivery ledger (`make delivery`, weekly §4.7): outcome metrics from git log + Claude Code token use; parsing in scripts/lib/delivery.py
 /scripts/nutrition.py     — nutrition query adapter (reads datasets/nutrition)
 /scripts/nutrition_validate.py — nutrition dataset structure validator (`make nutrition-validate`)

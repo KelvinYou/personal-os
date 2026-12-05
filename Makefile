@@ -215,6 +215,10 @@ idea-add-evidence:
 	@if [ -z "$(IDEA_ID)" ]; then echo "Usage: make idea-add-evidence IDEA_ID=... IDEA_INPUT=path/to/evidence.yaml"; exit 1; fi
 	@$(PYTHON) $(SCRIPTS_DIR)/idea_pipeline.py add-evidence --idea-id $(IDEA_ID) --input $(IDEA_INPUT) --output-dir $(IDEAS_ROOT)
 
+## Start the read-only Personal-OS MCP server (stdio)
+mcp:
+	@$(PYTHON) $(SCRIPTS_DIR)/personal_os_mcp.py
+
 ## 运行逻辑引擎检查 (Logic Engine)
 check:
 	@$(PYTHON) $(SCRIPTS_DIR)/report_gen.py

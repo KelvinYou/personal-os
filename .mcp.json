@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "personal-os": {
+      "command": ".venv/bin/python",
+      "args": ["scripts/personal_os_mcp.py"]
+    }
+  }
+}
