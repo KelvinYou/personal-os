@@ -59,6 +59,24 @@ seriously evaluated; a casual passing question does not trigger this) — any on
 the current assistant session for analyst, debate, and synthesis work; never require or use
 ANTHROPIC_API_KEY or the Anthropic API path for this user's stock pipeline.
 
+## Writing Holdings (`finance_edit.py` only)
+
+Never hand-edit balances, shares or avg_cost in `data/finance/savings.yaml` or
+`data/finance/portfolio.yaml`. Write them through `scripts/finance_edit.py`
+(`savings-set` / `savings-add` / `savings-delete` / `portfolio-set` / `portfolio-add` /
+`portfolio-delete`; see its docstring). It validates against the schema, keeps the inline comments,
+and adds today's row to `data/finance/history.csv`. The `/finance` trend chart reads only
+that history file. A hand edit changes every figure that is calculated live, but the chart stays on
+the last snapshot, so the dashboard looks like it was not updated (this happened on 2026-12-05).
+Debt balances go through `finance_edit.py liability-set`.
+
+**Routine refresh:** when the owner wants to refresh finance data, have them run `make finance-template`
+and fill `data/finance/refresh-input.yaml` (balances, changed rates, debt, trades). Then run
+`make finance-refresh DRY=1` and show them the change log before running `make finance-refresh`.
+It applies the whole batch through `finance_edit.py`, writes nothing if any value fails validation,
+and records the history snapshot once. If the owner gives the numbers in chat, write them into
+the template file and use the same commands.
+
 ## Price Ownership
 
 `portfolio.yaml` records **holding facts only** (`shares`, `avg_cost`). It has no
@@ -183,7 +201,8 @@ When the user reports a new trade (e.g., "I bought 200 SIME at RM2.30"):
 1. Read `data/finance/portfolio.yaml`
 2. Calculate the new average cost if adding to an existing position:
    `new_avg = (old_shares × old_avg + new_shares × new_price) / (old_shares + new_shares)`
-3. Update the YAML file with new shares count and recalculated avg_cost
+3. Write the new shares count and recalculated avg_cost with `finance_edit.py portfolio-set`
+   (see §Writing Holdings), not by hand
 4. Do **not** write a current price — valuation comes from the pipeline (see Price Ownership)
 5. Update the `updated` date to today
 6. Show a confirmation summary with before/after
@@ -205,7 +224,7 @@ When the user asks where to park cash, or provides their savings allocation:
    - **Don't let excess cash sit idle** — cash beyond the emergency fund + near-term goals loses to
      inflation; route it into the index core per the playbook rather than hoarding it
 5. If the user reports a new placement or balance change, update `data/finance/savings.yaml`
-   (the holdings file). Keep `interest_rates.yaml` free of holdings — it is a market catalog:
+   (the holdings file) with `finance_edit.py savings-set` / `savings-add` (see §Writing Holdings). Keep `interest_rates.yaml` free of holdings — it is a market catalog:
    rates, caps, and promo terms only, never "how much I have there".
 
 ### 4. Net Worth Summary
@@ -273,7 +292,12 @@ refresh prices:
 
 1. Run `make wealth` to show current valuation, price source, and price age per position
 2. If pipeline prices are stale, re-run the ai-stock-analysis pipeline for those tickers —
-   do not patch `portfolio.yaml`
+   do not patch `portfolio.yaml`. A price-only refresh needs only Layer 1, run from `repos/ai-stock-analysis`:
+   `STORAGE_BACKEND=local STOCK_DATA_DIR=data .venv/bin/stock-fetch <TICKERS> --market US|MY`
+   (Bursa tickers by numeric code, e.g. `1155`). Without `STORAGE_BACKEND=local`, the
+   repository's configured backend can be the cloud store. The fetch then reports success, but
+   the local `technicals.json` that `make wealth` reads does not change. Check `as_of_date`
+   after the fetch.
 3. If a ticker has no pipeline coverage at all, either add it to the pipeline watchlist
    (preferred) or set `manual_price` + `manual_price_as_of` on that holding
 4. The exchange rate lives in `market/fx.yaml` (no longer in `portfolio.yaml`): after WebSearching,

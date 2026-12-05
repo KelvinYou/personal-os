@@ -1,6 +1,6 @@
 ---
 name: profile-optimizer
-description: "Optimizes the user's LinkedIn / Jobstreet / portfolio content based on real MY/SG hiring data: analyzes skill gaps, rewrites experience bullets, and gives section-ordering and trimming recommendations. Triggers when the user asks 'help me optimize LinkedIn', 'how should I change my profile', 'how should my resume be laid out', 'portfolio ordering', 'check my profile before I apply to this role', 'how should my jobstreet profile read', 'is my headline any good', wants recruiters/HR to notice them more easily, or wants to rewrite their own content against a benchmark profile. Also triggers for 'review my resume like a recruiter / hiring manager', 'screen my resume against this JD', 'will this pass ATS', or 'how does my resume match this job'. Should also trigger even if the user just pastes a chunk of their own profile and wants feedback. Do not confuse with learning-agent — learning-agent fetches JD data and identifies what to learn; profile-optimizer consumes that data to rewrite your profile text and layout."
+description: "Optimizes the user's LinkedIn / Jobstreet / portfolio content based on real MY/SG hiring data: analyzes skill gaps, rewrites experience bullets, and gives section-ordering and trimming recommendations. Triggers when the user asks 'help me optimize LinkedIn', 'how should I change my profile', 'how should my resume be laid out', 'portfolio ordering', 'check my profile before I apply to this role', 'how should my jobstreet profile read', 'is my headline any good', wants recruiters/HR to notice them more easily, or wants to rewrite their own content against a benchmark profile. Also triggers for 'review my resume like a recruiter / hiring manager', 'screen my resume against this JD', 'will this pass ATS', or 'how does my resume match this job'. Should also trigger even if the user just pastes a chunk of their own profile and wants feedback. Also owns Sync mode — keeping the portfolio site, resume PDFs and GitHub profile consistent and deciding which repos to pin or show: trigger on 'sync my portfolio', 'update portfolio and resume', 'what should I pin on GitHub', 'which repos should show on my profile', 'is my GitHub profile in sync', 'archive old repos', or 'fix my GitHub bio / profile README'. Do not confuse with learning-agent — learning-agent fetches JD data and identifies what to learn; profile-optimizer consumes that data to rewrite your profile text and layout."
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -29,6 +29,17 @@ Core value: help a recruiter catch the key signals within the first 6 seconds of
    recruiters, and LLM judges disagree with each other on a large share of resumes (evidence in
    `references/methodology.md` §7). Every lens score must cite the profile line it is based on, and the report must
    never claim a score predicts callbacks. The only outcome signal is the user's own application results.
+
+## Mode selection
+
+| Mode | When | Workflow |
+|------|------|----------|
+| **Optimize** (default) | Rewrite or review profile text for a target role, a JD or ATS | Input collection → Data dependency check → Steps 1–7 below |
+| **Sync** | Keep portfolio + resume + GitHub consistent; decide pins and what the profile shows | `references/sync.md` only |
+
+Sync mode skips the target-direction question and the `trends.json` gate: role relevance comes from the resume
+variants already defined in `resume-profile.ts`. If a sync finds weak claim text, finish the sync first, then offer
+an Optimize run. Sync mode does not rewrite claims or add metrics.
 
 ## Input collection (always the first step)
 
@@ -245,6 +256,8 @@ Report sections (in order):
 
 - ❌ Scraping LinkedIn / Jobstreet benchmark profiles (anti-scraping + ToS risk) → user pastes manually
 - ❌ Publishing directly to LinkedIn / Jobstreet (manual paste back, controlled by the user)
+- ❌ Writing to GitHub (bio, profile README, repo descriptions, archive) without the owner approving the exact
+  before → after batch (Sync mode Tier 2); deleting repos, ever
 - ❌ Fabricating experience / inflating seniority / stuffing in keywords the user has never used
 - ❌ Replacing learning-agent's JD fetching (this skill depends on its output)
 - ❌ Mixed optimization across multiple target roles (one direction per run — if the user applies to multiple, they run this separately for each)
