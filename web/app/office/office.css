@@ -516,3 +516,9 @@
 .office-music-credit { flex-basis: 100%; font-size: 10px; line-height: 1.4; color: var(--color-text-secondary); }
 .office-music-credit a { text-decoration: underline; text-underline-offset: 2px; }
 .office-music-error { flex-basis: 100%; max-width: 220px; font-size: 12px; color: var(--color-text-secondary); }
+
+/* Office home is the world itself: the scene fills the column beside the sidebar. Native/expanded
+   fullscreen still uses the fixed .world-fullscreen frame above; .world-page keeps it in flow. */
+.office-page.radar-page { position: relative; width: 100%; max-width: none; height: 100dvh; margin: 0; }
+.office-world.world-fullscreen.world-page { position: relative; inset: auto; z-index: auto; height: 100%; padding: 0; }
+.world-page-notice { background: linear-gradient(color-mix(in srgb, var(--color-text-warning) 6%, transparent), color-mix(in srgb, var(--color-text-warning) 6%, transparent)), var(--color-background-card); position: absolute; z-index: 10; top: 64px; left: 50%; transform: translateX(-50%); width: min(560px, calc(100% - 24px)); margin: 0; }

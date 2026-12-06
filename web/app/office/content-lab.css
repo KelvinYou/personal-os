@@ -26,12 +26,12 @@
 .content-lab-panel .office-posts-header { display: none; }
 .content-lab-panel .office-posts-body { padding: 0; }
 .content-lab-panel .office-posts-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
-/* One scroller (66px sits flush under the stuck dashboard nav). On the page view the work panel grows and the page scrolls; the scene stays pinned
+/* One scroller (top: 0 now that navigation lives in the side rail). On the page view the work panel grows and the page scrolls; the scene stays pinned
    beside it. Only fullscreen, where the page cannot scroll, gives the panel its own scroll. */
 .content-world:not(.world-fullscreen) .office-workspace { overflow: clip; }
 .content-world:not(.world-fullscreen) .radar-aside { max-height: none; overflow: visible; }
-.content-world:not(.world-fullscreen) .content-lab-aside { top: 66px; }
-@media (min-width: 761px) { .content-world:not(.world-fullscreen) .office-room-panel { position: sticky; top: 66px; align-self: start; } }
+.content-world:not(.world-fullscreen) .content-lab-aside { top: 0; }
+@media (min-width: 761px) { .content-world:not(.world-fullscreen) .office-room-panel { position: sticky; top: 0; align-self: start; } }
 /* The work panel already sits inside the workspace card: no card inside a card. */
 .world-panel-slot .content-lab-panel { border: 0; border-radius: 0; background: transparent; padding: 1.25rem 1rem; }
 .content-world .world-panel-slot { display: block; }

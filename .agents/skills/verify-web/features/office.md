@@ -11,20 +11,19 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
   Silent on entry; remembers volume only. Department
   changes and fullscreen preserve playback; leaving Office stops it. Classic town is frozen.
   Drive: `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --click 'Play music' --click 'Pause music' --label office-music --read-only`.
-- Header "Who needs you right now?" with a source badge (`LIVE · READ-ONLY`, `DEMO · SIMULATED EVENTS`)
-  and the Codex / Claude coverage line.
-- Source bar: Source select (`Live office` / `Demo office`), attention summary
-  ("N need you · N ready for review · N working · N done"), `Alert me` (live only, browser
-  notification + tab-title count), `Classic town`, `Collaboration`, `Refresh`.
-- Departments nav (`Lab · N need you`, `Finance · <notice>`, `Content Lab`): one flat town, three buildings in one
+- Page = the world. Beside the sidebar the Office page is only the 3D town filling the column; there is
+  no visible header, source bar, Lab key, page footer or below-scene content. The h1 ("Who needs you
+  right now?" / "Content Lab" / "Finance") is visually hidden. Demo is URL-only (`?mode=demo`);
+  Classic town (`?scene=town`) and `/office/collaboration` are URL-only; an `Alert me` choice saved
+  earlier still applies. A source or roster error shows as an alert over the scene.
+- HUD departments (`World departments`: `Lab · N need you`, `Finance · <notice>`, `Content Lab`) in the
+  town toolbar, rendered after mount: one flat town, three buildings in one
   canvas; switching never changes page. Projected building names always sit over the scene, with an
   owner-wait count badge (CSS `data-badge`; the button name stays the building name). Workstation buttons
   (`Assets`, `Notices`, `Workbench`, `Research`; `Ideas`, `Pipeline`, `Review`, `Results`) and the Content
   Lab summary board appear only for the selected building; projected buttons and person labels push each
   other up instead of overlapping. Deep links: `?dept=finance&station=assets|notices|analysis`. Old
   `/office/world[?place=finance]` links redirect here.
-- Lab key (Lab only, above the scene): "Each person is one Claude Code or Codex session…" plus the
-  four zones with what each asks of the owner.
 - Radar scene: four zones (Needs you, Ready for review, Working stations, Done shelf), floating
   labels with client (`Claude` / `Codex` / `Demo`), zone time and skill badge; subagent labels show
   their agent type. `Name labels` toggle, camera reset/zoom/focus.
@@ -33,20 +32,22 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
   (fresh ones are buttons that open them). Demo seeds a finished `Explore` delegate on the parent of
   `web-fetch`. Drive:
   `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --wait-for .radar-label --click 'web-fetch: Working for 4m' --click 'Open parent session' --expect-text 'Subagents' --expect-text 'With subagents' --label lab-subagent-tree --read-only`
-- Attention queue (right panel, "LOOK AT NEXT"): needs-you then review, oldest first; a row opens
+- Side panel (`Show panel` / `Hide panel`, closed on entry; selecting a person, department or
+  station opens it; Escape closes it): attention queue, details, Finance detail, Content Lab, timeline
+  and `Office tasks` all live here.
+- Attention queue (panel, "LOOK AT NEXT"): needs-you then review, oldest first; a row opens
   session details with `Back to queue`. Below it, `ELSEWHERE IN TOWN` lists other departments' owner
   decisions (`web/lib/office-attention.ts`): `Content Lab: N posts to review` / `N runs failed` and
-  `Finance: N proposals to review`; a row opens that station. The same labels appear on the Content Lab
-  and Finance department buttons (hidden ≤ 640 px) and the fullscreen HUD. Demo seeds one Finance
+  `Finance: N proposals to review`; a row opens that station. The same labels appear on the HUD
+  department buttons. Demo seeds one Finance
   proposal and no Content Lab wait. Drive:
   `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --click 'Finance: 1 proposal to review' --expect-text 'Research desk' --label town-waits --read-only`
   (expectations run after clicks, so assert `ELSEWHERE IN TOWN` in a separate drive without the click).
 - Day timeline ("TODAY"): one lane per session, `Replay day`, `Back to live`, slider "Replay time".
 - `Office tasks` (live only, collapsed): workbench + task composer.
-- `Fullscreen` (town toolbar): native fullscreen of the world, or a labelled expanded view when the
-  browser declines or lacks it (iPhone). The HUD keeps the department buttons, `Hide panel` /
-  `Show panel` and `Exit fullscreen`. The queue, details, Finance detail, timeline and tasks move into
-  the side panel (a bottom sheet at ≤ 760 px, closed on entry) without remounting. Escape: walking
+- `Fullscreen` (town toolbar): native fullscreen of the world (covering the sidebar), or a labelled
+  expanded view when the browser declines or lacks it (iPhone). Same HUD and panel (a bottom sheet at
+  ≤ 760 px), plus `Exit fullscreen`. Escape: walking
   view → overview, then panel detail, then leave expanded; in native Chromium fullscreen a held Esc
   exits. Suite: `office-immersive`. Drive:
   `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --click 'Fullscreen' --expect-text 'Exit fullscreen' --label fullscreen --read-only`
@@ -59,7 +60,7 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
 
 ## Content Lab journey
 
-Select **Content Lab** in Departments or the in-world HUD. Station ids are unchanged;
+Select **Content Lab** in the HUD departments or click its building. Station ids are unchanged;
 their titles changed in the autonomy revision: `research` = **Ideas** (heading *Ideas board*),
 `production` = **Pipeline**. Ideas lists `stage: idea` records filed by the `content-ideas` skill,
 with **Approve idea** (queues and, when `office.content_pipeline.enabled`, starts the detached
@@ -97,15 +98,15 @@ Keep screenshots private. Synthetic browser suite: `content-lab`.
 
 ## How to get to it (user POV)
 
-Top nav **Office**, or open `/`. Demo without private config: `/office?mode=demo&scenario=team`
-(busy day across all zones). Classic town: `Classic town` button or `/office?scene=town`.
+Sidebar **Office** (Spaces), or open `/`. Demo without private config: `/office?mode=demo&scenario=team`
+(busy day across all zones). Classic town: `/office?scene=town`.
 
 ## Driving it with drive.mjs
 
 ```bash
 cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
   --route "/office?mode=demo&scenario=team" --wait-for canvas --wait-for .radar-label \
-  --expect-text "Who needs you right now" --expect-text "LOOK AT NEXT" --label radar-demo
+  --heading "Who needs you right now?" --click "Show panel" --expect-text "LOOK AT NEXT" --label radar-demo
 cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
   --route "/office?scene=town&mode=demo&scenario=team" --wait-for canvas --wait-for .office-host-label \
   --expect-text "Radar view" --label town-frozen
