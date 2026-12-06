@@ -15,8 +15,8 @@ API endpoint.
 - **HTTPS everywhere**, internal APIs included.
 - **Validate input at the boundary**: type, length and format, before it
   touches logic or the database.
-- **Authentication**: short-lived JWT plus refresh tokens, or OAuth2 for third
-  parties.
+- **Authentication**: short-lived JWT plus refresh tokens (see
+  [JWT in practice](jwt-in-practice.md)), or OAuth2 for third parties.
 - **Authorization on every endpoint**: "may this user do this action on this
   specific resource?", not just "is this user logged in?".
 - **Rate limiting** per user and per IP, against brute force and scraping.

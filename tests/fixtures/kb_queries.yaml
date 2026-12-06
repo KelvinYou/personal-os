@@ -183,3 +183,18 @@
   query: What security checks should a new API endpoint pass before release?
   expected_paths:
     - docs/knowledge/api-endpoint-security.md
+
+- id: jwt-token-storage
+  query: Where should JWT access and refresh tokens be stored?
+  expected_paths:
+    - docs/knowledge/jwt-in-practice.md
+
+- id: react-state-choice
+  query: When should React state use Context versus Zustand?
+  expected_paths:
+    - docs/knowledge/react-state-management.md
+
+- id: typescript-type-or-interface
+  query: Should a TypeScript shape be a type alias or an interface?
+  expected_paths:
+    - docs/knowledge/typescript-type-vs-interface.md
