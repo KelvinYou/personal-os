@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T00:05:51.381476+00:00",
-  "input_hash": "72c63d7b5430e60906b735b0dc6a187167b8d15d13177db02474a4f04741b1b1",
+  "generated_at": "2026-12-06T03:54:59.322762+00:00",
+  "input_hash": "e18ca8587cc2a82a2f0a422b991cf0dd7639d0326840496775a5b7a93b9dd5a0",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -654,6 +654,22 @@
     {
       "id": "make:kb-eval",
       "label": "kb-eval",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 1
+    },
+    {
+      "id": "make:kb-notes",
+      "label": "kb-notes",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 1
+    },
+    {
+      "id": "make:kb-notes-eval",
+      "label": "kb-notes-eval",
       "kind": "make-target",
       "meta": {},
       "group": null,
@@ -2197,6 +2213,13 @@
       "rank": 0
     },
     {
+      "id": "path:/data/notes/",
+      "label": "/data/notes/",
+      "kind": "data-path",
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "path:/data/reports/",
       "label": "/data/reports/",
       "kind": "data-path",
@@ -2293,15 +2316,6 @@
       "kind": "submodule",
       "meta": {
         "summary": "Four analysts research a stock. A bull and a bear challenge the evidence. A research manager rules on the argument, and a synthesizer produces a briefing with conditional price levels."
-      },
-      "rank": 0
-    },
-    {
-      "id": "submodule:notes",
-      "label": "notes",
-      "kind": "submodule",
-      "meta": {
-        "summary": "Public notes built with Docusaurus, plus the structured nutrition dataset consumed by Personal-OS."
       },
       "rank": 0
     },
@@ -2822,6 +2836,16 @@
       "kind": "invokes"
     },
     {
+      "from": "make:kb-notes",
+      "to": "script:kb_index.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:kb-notes-eval",
+      "to": "script:kb_eval.py",
+      "kind": "invokes"
+    },
+    {
       "from": "make:kb-graph",
       "to": "script:kb_graph.py",
       "kind": "invokes"
@@ -3094,6 +3118,16 @@
     {
       "from": "make:help",
       "to": "make:kb-graph",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:help",
+      "to": "make:kb-notes",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:help",
+      "to": "make:kb-notes-eval",
       "kind": "invokes"
     },
     {
@@ -3394,6 +3428,11 @@
     {
       "from": "script:doctor.py",
       "to": "path:/datasets/nutrition/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:doctor.py",
+      "to": "path:/data/notes/",
       "kind": "reads"
     },
     {
