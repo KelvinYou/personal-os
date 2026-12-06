@@ -152,6 +152,8 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
     const linked = departmentFromQuery(params);
     setDepartmentState(linked.department);
     if (linked.department === "content") setContentStation(linked.station); else setStation(linked.station);
+    // A deep link is a selection: it opens the panel that holds what it points at.
+    if (params.has("dept") || params.has("station") || window.location.hash === "#office-tasks") setPanelOpen(true);
     const requested = params.get("scenario");
     if (params.get("mode") === "demo" && ["single", "team", "empty", "error", "partial"].includes(requested ?? "")) setScenario(requested as DemoScenario);
     const query = window.matchMedia("(prefers-reduced-motion: reduce)");

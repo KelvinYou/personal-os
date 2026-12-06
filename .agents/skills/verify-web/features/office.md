@@ -33,7 +33,7 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
   `web-fetch`. Drive:
   `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --wait-for .radar-label --click 'web-fetch: Working for 4m' --click 'Open parent session' --expect-text 'Subagents' --expect-text 'With subagents' --label lab-subagent-tree --read-only`
 - Side panel (`Show panel` / `Hide panel`, closed on entry; selecting a person, department or
-  station opens it; Escape closes it): attention queue, details, Finance detail, Content Lab, timeline
+  station opens it, and so does a deep link with `dept`, `station` or `#office-tasks`; Escape closes it): attention queue, details, Finance detail, Content Lab, timeline
   and `Office tasks` all live here.
 - Attention queue (panel, "LOOK AT NEXT"): needs-you then review, oldest first; a row opens
   session details with `Back to queue`. Below it, `ELSEWHERE IN TOWN` lists other departments' owner
@@ -41,7 +41,7 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
   `Finance: N proposals to review`; a row opens that station. The same labels appear on the HUD
   department buttons. Demo seeds one Finance
   proposal and no Content Lab wait. Drive:
-  `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --click 'Finance: 1 proposal to review' --expect-text 'Research desk' --label town-waits --read-only`
+  `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --click 'Show panel' --click 'Finance: 1 proposal to review' --expect-text 'Research desk' --label town-waits --read-only`
   (expectations run after clicks, so assert `ELSEWHERE IN TOWN` in a separate drive without the click).
 - Day timeline ("TODAY"): one lane per session, `Replay day`, `Back to live`, slider "Replay time".
 - `Office tasks` (live only, collapsed): workbench + task composer.
