@@ -39,10 +39,15 @@ Default to **hybrid** when unsure, and state at the start of your reply which mo
 
 Read context from Personal-OS:
 - `data/user_profile.md` — career background and tech stack
+- `data/notes/thinking/career-development/roadmap.md`, section "Where it stands" — the owner's
+  **confirmed career direction** and the status of each older goal. When it states a direction,
+  rank every skill by how much it moves the owner toward that direction, name the direction in the
+  TL;DR, and drop goals the note marks as dropped. If the direction's confirmation date is more
+  than 6 months old, say so in the report and ask whether it still holds.
 - Recent daily logs (latest 3-5, in reverse chronological order from `data/daily/`) — what projects/tech the user has been working with recently
 - User info in the memory system — known preferences, target pivot direction
 
-If `user_profile` has no explicit "desired pivot direction" and the user didn't specify one in the query, **default to their current career anchor** (e.g. fintech SWE → scan "software engineer" + "backend" + "fintech"), and add a line in the report: "If you're considering a pivot, tell me the specific role and I can rerun this."
+If neither the roadmap note nor `user_profile` gives a direction and the user didn't specify one in the query, **default to their current career anchor** (e.g. fintech SWE → scan "software engineer" + "backend" + "fintech"), and add a line in the report: "If you're considering a pivot, tell me the specific role and I can rerun this."
 
 ### Step 2A: Trend mode workflow
 
