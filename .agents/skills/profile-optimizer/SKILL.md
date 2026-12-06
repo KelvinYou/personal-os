@@ -55,6 +55,10 @@ Before running, you must get from the user:
 
 If the user only gives a profile without a target direction, **stop and ask**, don't guess.
 Even if the user currently works at dtcpay, don't assume their next application targets the same direction.
+When asking, read the "Where it stands" section of `data/notes/thinking/career-development/roadmap.md`
+first: if it states a confirmed career direction, offer it as the first option (quote it and its
+confirmation date) next to "a specific role or JD instead". Never apply it without the user picking it,
+and flag it if the confirmation is more than 6 months old.
 
 **The portfolio website is a special case**: if the user says "portfolio ordering" or "how should I change my
 website", the actual content lives in `repos/portfolio-website` (a separate submodule, the user's own repo,
