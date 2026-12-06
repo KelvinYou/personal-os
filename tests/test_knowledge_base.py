@@ -428,5 +428,19 @@ class RecursiveNoteDiscoveryTests(unittest.TestCase):
         self.assertEqual(flat, [])
 
 
+class PronounStopwordTests(unittest.TestCase):
+    def test_first_person_words_alone_do_not_make_a_match(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "async.md"
+            path.write_text(
+                "---\ntype: explanation\nstatus: draft\nsummary: How I return values from my async file reads\n"
+                "updated: 2026-12-06\n---\n\n# JavaScript async\n\nI return a promise from my file helper.\n",
+                encoding="utf-8",
+            )
+            results = search_notes("How do I file my income tax?", [load_note(path)], limit=3)
+
+        self.assertEqual(results, [])
+
+
 if __name__ == "__main__":
     unittest.main()

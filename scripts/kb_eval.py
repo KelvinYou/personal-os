@@ -248,11 +248,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--min-answer-pass", type=float, default=1.0)
     parser.add_argument("--min-claim-coverage", type=float, default=1.0)
     parser.add_argument("--min-citation-coverage", type=float, default=1.0)
+    parser.add_argument("--recursive", action="store_true", help="walk subfolders; only notes with frontmatter count")
     args = parser.parse_args(argv)
 
     report = evaluate_queries(
         load_queries(args.queries),
-        load_notes(args.directory),
+        load_notes(args.directory, recursive=args.recursive),
         root=ROOT,
         limit=args.limit,
         min_term_coverage=args.min_term_coverage,

@@ -19,7 +19,7 @@ DEFAULT_MIN_TERM_COVERAGE = 0.5
 _TOKEN_RE = re.compile(r"[\w-]+", re.UNICODE)
 _STOPWORDS = frozenset(
     "a an and are as at be by do does for from how in is it of on or that the their this to what "
-    "where which with should can may".split()
+    "where which with should can may i me my mine we us our you your".split()
 )
 _FIELD_WEIGHTS = (
     ("filename", 8),

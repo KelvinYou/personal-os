@@ -13,7 +13,7 @@ IDEA_ENGINE ?= demo
 IDEA_MODEL ?= sonnet
 IDEA_CONFIG ?= config/idea_pipeline.yaml
 
-.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph kb-notes migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate help
+.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph kb-notes kb-notes-eval migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate help
 
 ## 建立 .venv 并安装依赖 (public repo 即可跑)
 setup:
@@ -201,6 +201,11 @@ kb-eval:
 kb-notes:
 	@test -d data/notes || { echo "[Status: Warning] data/notes/ not checked out"; exit 0; }
 	@$(PYTHON) $(SCRIPTS_DIR)/kb_index.py --directory data/notes --recursive $(if $(Q),--query "$(Q)")
+
+## Run the private golden queries in data/notes/_queries.yaml against data/notes/ (no-op without the private repo)
+kb-notes-eval:
+	@test -f data/notes/_queries.yaml || { echo "[Status: Warning] data/notes/_queries.yaml not checked out"; exit 0; }
+	@$(PYTHON) $(SCRIPTS_DIR)/kb_eval.py --directory data/notes --recursive --queries data/notes/_queries.yaml
 
 ## Generate and portability-check the disposable Mermaid knowledge graph
 kb-graph:
@@ -407,6 +412,7 @@ help:
 	@echo "  make kb-eval            — 运行知识检索评估"
 	@echo "  make kb-graph           — 生成知识图视图"
 	@echo "  make kb-notes Q=\"...\" — 检索私有个人笔记 data/notes/"
+	@echo "  make kb-notes-eval      — 私有笔记检索评估"
 	@echo "  make travel-build-all / travel-check-all — Generate/check all travel pages"
 	@echo "  make travel-build/check TRAVEL_DOC=path — Generate/check the main itinerary HTML"
 	@echo "  make travel-lint        — 校验行程文档内部一致性 (TRAVEL_DOC=path 可指定单个文件)"

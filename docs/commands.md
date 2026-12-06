@@ -12,6 +12,7 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make test-browser [SUITES=...]` — real-browser Playwright regressions (`web/tests/browser/*.spec.ts`) on an isolated dev server; not part of `make test`; run it before and after any 3D movement/camera change
 - `make kb-check` / `make kb-index` / `make kb-eval` / `make kb-graph` — knowledge-note contract, compact catalog, retrieval checks, and disposable Mermaid view
 - `make kb-notes Q="question"` — search the private personal notes in `data/notes/` (notes with frontmatter only, `archive/` excluded); without `Q` it prints their catalog
+- `make kb-notes-eval` — run the private golden queries in `data/notes/_queries.yaml` against `data/notes/`; a no-op when the private repo is absent
 - `make today` — generate today's log template
 - `make idea-validate IDEA_INPUT=...` — validate a startup-idea input without model calls
 - `make idea-init IDEA_INPUT=...` — create a private startup-idea record
