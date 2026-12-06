@@ -29,6 +29,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 - Office posts: [private carousel reader and library board](design/office-posts.md), now at `/posts`; content remains under `data/posts/`, accessed only through local private endpoints
 - Time-bound evidence: [`analysis/`](analysis/); check each document's re-verification date before citing it
 - Evergreen, cross-project notes: [`knowledge/`](knowledge/)
+- Personal study notes (tech / thinking / health / investing), migrated from the retired notes site: private `data/notes/`; nutrition data itself stays in `datasets/nutrition/`
 - Solo startup engineering: [database and Git practices from prototype to production](knowledge/solo-startup-database-and-git.md)
 - 3D construction: [fast world workflow](design/3d-world-workflow.md) — local asset catalog/import, warm previews, scoped final checks and the world-builder skill
 - 3D scenes: [scene standard](design/3d-scene-standard.md) (units, colour, lighting, palettes, acceptance) for any runtime 3D change; [AI assisted asset workflow](knowledge/ai-3d-asset-workflow.md) for generating an asset; [Blender workflow](design/blender-scene-workflow.md) for authoring a scene in Blender (`make blender-build`); private scene evidence remains in the project record

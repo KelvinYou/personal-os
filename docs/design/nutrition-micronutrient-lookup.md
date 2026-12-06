@@ -219,7 +219,11 @@ input already built — no second data-shape to keep in sync.
 
 ## 8. Impact & Risks
 
-**Impacted areas:** `repos/notes` Foods catalog page (public, currently live), the
+> **Update 2026-12-06:** the notes Docusaurus site is retired, so the Foods catalog page and its
+> nutrient-first tab no longer exist. The micronutrient data stays in `datasets/nutrition/` and is
+> read through `python3 scripts/nutrition.py food <id>`.
+
+**Impacted areas (at implementation time):** `repos/notes` Foods catalog page (public, live then), the
 generate/validate build scripts, and `personal-os`'s `nutrition.py food` CLI output
 (`food_lookup` + `print_food`, both modified in this rollout).
 

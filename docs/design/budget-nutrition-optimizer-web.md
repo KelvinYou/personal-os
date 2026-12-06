@@ -1,7 +1,9 @@
 # 预算约束营养优化器（Web 验证工具）— 技术设计
 
-**作者:** Kelvin You **状态:** Draft **最后更新:** 2026-09-10
+**作者:** Kelvin You **状态:** Superseded **最后更新:** 2026-12-06
 **评审人:** 待定（自审 + `contract-guardian`）
+
+> **Superseded (2026-12-06).** 两个前提都已失效：① `docs/analysis/health-app-b2b-monetization-2026-09.md` §11 证伪了 B2B 渠道路径；② §6.2 推荐的部署位置 `repos/notes`（Docusaurus）已退役 —— 子模块移除，笔记迁到 `data/notes/`，`FoodsExplorer` 不再存在。数据集现由本仓库 `datasets/nutrition/` 持有。以下正文保留为历史记录，不再执行；若重启，需重新选部署位置。
 
 ---
 
