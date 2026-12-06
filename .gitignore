@@ -39,3 +39,6 @@ docs/knowledge/_graph.md
 /*.pdf
 /*.xlsx
 
+
+# Playwright MCP session artifacts (screenshots, console logs)
+/.playwright-mcp/
