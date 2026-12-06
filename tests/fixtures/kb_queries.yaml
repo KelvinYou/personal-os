@@ -173,3 +173,13 @@
   query: How do I scale agent work without reviewing every output myself?
   expected_paths:
     - docs/knowledge/agent-delegation-verification.md
+
+- id: code-review-order
+  query: In what order should I check a pull request, and how do I label review comments?
+  expected_paths:
+    - docs/knowledge/code-review-priorities.md
+
+- id: api-endpoint-security-checklist
+  query: What security checks should a new API endpoint pass before release?
+  expected_paths:
+    - docs/knowledge/api-endpoint-security.md
