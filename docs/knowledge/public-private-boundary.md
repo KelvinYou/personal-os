@@ -1,8 +1,8 @@
 ---
 type: reference
 status: active
-summary: Public docs describe reusable system contracts while personal facts remain in the owner's independent private data repository.
-updated: 2026-09-22
+summary: Knowledge notes and other public docs describe reusable system contracts and must never copy personal facts such as balances, targets, transactions or profile values, which stay in the private data repository.
+updated: 2026-12-06
 ---
 
 # Public and private boundary
