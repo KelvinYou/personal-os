@@ -36,9 +36,32 @@ class KnowledgeIssue:
     message: str
 
 
-def iter_note_paths(directory: Path) -> tuple[Path, ...]:
-    """Return source notes, excluding README and generated projections."""
+def _has_frontmatter(path: Path) -> bool:
+    with path.open(encoding="utf-8") as handle:
+        return handle.readline().strip() == "---"
 
+
+def iter_note_paths(directory: Path, *, recursive: bool = False) -> tuple[Path, ...]:
+    """Return source notes, excluding README and generated projections.
+
+    ``recursive`` walks subfolders for a nested corpus such as data/notes/.
+    There a note opts in by carrying frontmatter (README.md included, since
+    nested notes are often a folder's README), and ``archive/`` and
+    ``_``-prefixed paths are skipped.
+    """
+
+    if recursive:
+        return tuple(
+            sorted(
+                path
+                for path in directory.rglob("*.md")
+                if not any(
+                    part == "archive" or part.startswith("_")
+                    for part in path.relative_to(directory).parts
+                )
+                and _has_frontmatter(path)
+            )
+        )
     return tuple(
         sorted(
             path

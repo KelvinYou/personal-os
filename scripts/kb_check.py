@@ -16,9 +16,11 @@ from lib.knowledge import KnowledgeIssue, check_note, iter_note_paths  # noqa: E
 KNOWLEDGE_DIR = ROOT / "docs" / "knowledge"
 
 
-def check_directory(directory: Path = KNOWLEDGE_DIR, *, today: date | None = None) -> list[KnowledgeIssue]:
+def check_directory(
+    directory: Path = KNOWLEDGE_DIR, *, today: date | None = None, recursive: bool = False
+) -> list[KnowledgeIssue]:
     issues: list[KnowledgeIssue] = []
-    for path in iter_note_paths(directory):
+    for path in iter_note_paths(directory, recursive=recursive):
         issues.extend(check_note(path, today=today))
     return issues
 
@@ -34,10 +36,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, default=KNOWLEDGE_DIR)
     parser.add_argument("--today", type=date.fromisoformat, default=None, help="override today for reproducible freshness checks")
+    parser.add_argument("--recursive", action="store_true", help="walk subfolders; only notes with frontmatter count")
     args = parser.parse_args(argv)
 
-    paths = iter_note_paths(args.directory)
-    issues = check_directory(args.directory, today=args.today)
+    paths = iter_note_paths(args.directory, recursive=args.recursive)
+    issues = check_directory(args.directory, today=args.today, recursive=args.recursive)
     for issue in issues:
         label = "Error" if issue.severity == "error" else "Warning"
         print(f"[Status: {label}] {_relative(issue.path)}: {issue.message} ({issue.code})")

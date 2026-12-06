@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from lib.knowledge import check_note, load_note  # noqa: E402
+from lib.knowledge import check_note, iter_note_paths, load_note  # noqa: E402
 from kb_eval import evaluate_queries  # noqa: E402
 from kb_graph import render_graph  # noqa: E402
 from kb_index import search_notes  # noqa: E402
@@ -402,6 +402,30 @@ class KnowledgeNoteTests(unittest.TestCase):
         self.assertIn("classDef owner", first)
         self.assertIn("-->", first)
         self.assertNotIn(r"\n", first)
+
+
+class RecursiveNoteDiscoveryTests(unittest.TestCase):
+    def test_recursive_walk_takes_only_frontmatter_notes_outside_archive(self):
+        header = "---\ntype: reference\nstatus: draft\nsummary: s\nupdated: 2026-12-06\n---\n\n# T\n"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            files = {
+                "README.md": "# Index without frontmatter\n",
+                "auth/README.md": header,
+                "auth/jwt/design.md": header,
+                "go/plain.md": "# No frontmatter\n",
+                "archive/old.md": header,
+                "_catalog.md": header,
+            }
+            for name, text in files.items():
+                (root / name).parent.mkdir(parents=True, exist_ok=True)
+                (root / name).write_text(text, encoding="utf-8")
+
+            found = [p.relative_to(root).as_posix() for p in iter_note_paths(root, recursive=True)]
+            flat = [p.relative_to(root).as_posix() for p in iter_note_paths(root)]
+
+        self.assertEqual(found, ["auth/README.md", "auth/jwt/design.md"])
+        self.assertEqual(flat, [])
 
 
 if __name__ == "__main__":

@@ -115,8 +115,8 @@ def search_notes(
     return results[:limit]
 
 
-def load_notes(directory: Path = KNOWLEDGE_DIR) -> tuple[KnowledgeNote, ...]:
-    return tuple(load_note(path) for path in iter_note_paths(directory))
+def load_notes(directory: Path = KNOWLEDGE_DIR, *, recursive: bool = False) -> tuple[KnowledgeNote, ...]:
+    return tuple(load_note(path) for path in iter_note_paths(directory, recursive=recursive))
 
 
 def _relative_path(path: Path, root: Path = ROOT) -> str:
@@ -170,9 +170,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--min-term-coverage", type=float, default=DEFAULT_MIN_TERM_COVERAGE)
     parser.add_argument("--write-catalog", action="store_true")
+    parser.add_argument("--recursive", action="store_true", help="walk subfolders; only notes with frontmatter count")
     args = parser.parse_args(argv)
 
-    notes = load_notes(args.directory)
+    notes = load_notes(args.directory, recursive=args.recursive)
     if args.query:
         print(
             render_search_results(

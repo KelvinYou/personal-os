@@ -13,7 +13,7 @@ IDEA_ENGINE ?= demo
 IDEA_MODEL ?= sonnet
 IDEA_CONFIG ?= config/idea_pipeline.yaml
 
-.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate help
+.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph kb-notes migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate help
 
 ## 建立 .venv 并安装依赖 (public repo 即可跑)
 setup:
@@ -196,6 +196,11 @@ kb-index:
 ## Run the knowledge retrieval golden queries
 kb-eval:
 	@$(PYTHON) $(SCRIPTS_DIR)/kb_eval.py
+
+## Search private personal notes (data/notes/, archive excluded): make kb-notes Q="question"; no Q prints the catalog
+kb-notes:
+	@test -d data/notes || { echo "[Status: Warning] data/notes/ not checked out"; exit 0; }
+	@$(PYTHON) $(SCRIPTS_DIR)/kb_index.py --directory data/notes --recursive $(if $(Q),--query "$(Q)")
 
 ## Generate and portability-check the disposable Mermaid knowledge graph
 kb-graph:
@@ -401,6 +406,7 @@ help:
 	@echo "  make kb-index           — 生成知识目录"
 	@echo "  make kb-eval            — 运行知识检索评估"
 	@echo "  make kb-graph           — 生成知识图视图"
+	@echo "  make kb-notes Q=\"...\" — 检索私有个人笔记 data/notes/"
 	@echo "  make travel-build-all / travel-check-all — Generate/check all travel pages"
 	@echo "  make travel-build/check TRAVEL_DOC=path — Generate/check the main itinerary HTML"
 	@echo "  make travel-lint        — 校验行程文档内部一致性 (TRAVEL_DOC=path 可指定单个文件)"
