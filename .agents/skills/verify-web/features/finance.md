@@ -44,3 +44,8 @@ Tabs: `--route "/finance#stocks"` opens Investments; `--click "Edit accounts"` i
   unless the route hash selects that tab.
 - "History unavailable" / "Journal unavailable" cards are per-section error states from
   `loadActivity()`; the rest of the page can still be correct.
+- Known dev-only noise (2026-12-06): some loads (about 6–30%, any width) log "A tree hydrated but some
+  attributes … didn't match" where only Astryx `useId` values differ (Collapsible `aria-controls`/`id`,
+  Tooltip `aria-describedby`, Tabs `-tab-*`). It began with the sidebar shell; pre-sidebar `848f242`
+  was clean in 33 loads. Each pair stays self-consistent and production React skips the attribute
+  diff, so it is not a failure. Any other hydration diff (text, extra node) is a real finding.
