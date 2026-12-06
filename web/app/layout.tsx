@@ -26,8 +26,10 @@ export default function RootLayout({
       <body className="min-h-screen">
         <Providers>
           <a className="skip-link" href="#main-content">Skip to content</a>
-          <DashboardNav />
-          {children}
+          <div className="os-shell">
+            <DashboardNav />
+            <div className="os-content">{children}</div>
+          </div>
         </Providers>
       </body>
     </html>

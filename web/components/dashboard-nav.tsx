@@ -1,31 +1,101 @@
 "use client";
 
-import { WalletCards, Activity, Workflow, Moon, Sun, FlaskConical, Box, House, Images } from "lucide-react";
-import { IconButton } from "@astryxdesign/core/IconButton";
-import Link from "next/link";
+import { WalletCards, Activity, Workflow, Moon, Sun, FlaskConical, Box, House, Images, type LucideIcon } from "lucide-react";
+import { SideNav, SideNavHeading, SideNavItem, SideNavSection } from "@astryxdesign/core/SideNav";
+import { NavIcon } from "@astryxdesign/core/NavIcon";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useColorMode } from "@/app/providers";
 
+type NavLink = { href: string; label: string; icon: LucideIcon; match: (path: string) => boolean };
+
+/** Grouped by what each space is for; the order inside a group is the order of use. */
+const SECTIONS: { title: string; links: NavLink[] }[] = [
+  { title: "Spaces", links: [
+    { href: "/", label: "Office", icon: Box, match: p => p === "/" || p.startsWith("/office") },
+    { href: "/home-design", label: "Home", icon: House, match: p => p.startsWith("/home-design") },
+  ] },
+  { title: "Money", links: [
+    { href: "/finance", label: "Finance", icon: WalletCards, match: p => p.startsWith("/finance") },
+  ] },
+  { title: "Publishing", links: [
+    { href: "/posts", label: "Posts", icon: Images, match: p => p.startsWith("/posts") },
+  ] },
+  { title: "Agents", links: [
+    { href: "/eval-rollup", label: "Agent signals", icon: Activity, match: p => p.startsWith("/eval-rollup") },
+    { href: "/skill-regressions", label: "Skill evals", icon: FlaskConical, match: p => p.startsWith("/skill-regressions") },
+    { href: "/flows", label: "Flows", icon: Workflow, match: p => p.startsWith("/flows") },
+  ] },
+];
+
+const COLLAPSE_KEY = "os-sidenav-collapsed";
+const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+/** ISO-8601 week number: the cadence every weekly review (W##) runs on. */
+export function isoWeek(date: Date): number {
+  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+  d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+}
+
 export function DashboardNav() {
-  const path = usePathname();
+  const path = usePathname() ?? "/";
   const { mode, toggle } = useColorMode();
-  const [scrolled, setScrolled] = useState(false);
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [today, setToday] = useState<string>();
+
+  // Read the clock and the saved rail state after mount so server and client markup agree.
   useEffect(() => {
-    const updateScroll = () => setScrolled(window.scrollY >= 12);
-    updateScroll();
-    window.addEventListener("scroll", updateScroll, { passive: true });
-    return () => window.removeEventListener("scroll", updateScroll);
+    const now = new Date();
+    setToday(`Week ${isoWeek(now)}, ${WEEKDAYS[now.getDay()]}`);
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(COLLAPSE_KEY); } catch {}
+    setIsCollapsed(saved == null ? matchMedia("(max-width: 760px)").matches : saved === "true");
   }, []);
+
+  const onCollapsedChange = useCallback((next: boolean) => {
+    setIsCollapsed(next);
+    try { localStorage.setItem(COLLAPSE_KEY, String(next)); } catch {}
+  }, []);
+
+  const ThemeIcon = mode === "dark" ? Sun : Moon;
   return (
-    <nav className="dashboard-nav" aria-label="Main navigation" data-scrolled={scrolled}>
-      <Link href="/" className="nav-brand">Personal OS<span>Local workspace</span></Link>
-      <div className="nav-links">
-        {[{ href: "/", label: "Office", icon: Box }, { href: "/finance", label: "Finance", icon: WalletCards }, { href: "/home-design", label: "Home", icon: House }, { href: "/posts", label: "Posts", icon: Images }, { href: "/eval-rollup", label: "Agent signals", icon: Activity }, { href: "/skill-regressions", label: "Skill evals", icon: FlaskConical }, { href: "/flows", label: "Flows", icon: Workflow }].map(item => (
-          <Link key={item.href} href={item.href} aria-current={(path === item.href || (item.href === "/" && path.startsWith("/office"))) ? "page" : undefined}><item.icon size={17} aria-hidden="true" />{item.label}</Link>
+    <aside className="os-rail" data-collapsed={isCollapsed}>
+      <SideNav
+        collapsible={{ isCollapsed, onCollapsedChange, buttonLabel: isCollapsed ? "Expand sidebar" : "Collapse sidebar" }}
+        header={
+          <SideNavHeading
+            heading="Personal OS"
+            headingHref="/"
+            subheading={today}
+            icon={<NavIcon icon={<Box size={16} aria-hidden="true" />} />}
+          />
+        }
+        footer={
+          <SideNavSection title="Appearance" isHeaderHidden>
+            <SideNavItem
+              label={mode === "dark" ? "Light appearance" : "Dark appearance"}
+              icon={<ThemeIcon size={18} aria-hidden="true" />}
+              onClick={toggle}
+            />
+          </SideNavSection>
+        }
+      >
+        {SECTIONS.map(section => (
+          <SideNavSection key={section.title} title={section.title}>
+            {section.links.map(link => (
+              <SideNavItem
+                key={link.href}
+                label={link.label}
+                href={link.href}
+                icon={<link.icon size={18} aria-hidden="true" />}
+                isSelected={link.match(path)}
+              />
+            ))}
+          </SideNavSection>
         ))}
-      </div>
-      <IconButton id="os-theme-toggle" variant="ghost" label={mode === "dark" ? "Switch to light appearance" : "Switch to dark appearance"} icon={mode === "dark" ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />} onClick={toggle} />
-    </nav>
+      </SideNav>
+    </aside>
   );
 }

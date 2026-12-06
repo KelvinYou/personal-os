@@ -30,14 +30,10 @@ body { background: var(--color-background-body); color: var(--color-text-primary
 .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 
 body { background-image: none; }
-.dashboard-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 28px; width: calc(100% - 40px); max-width: 1120px; margin: 12px auto 0; padding: 10px 20px; border: 1px solid var(--color-border); border-radius: 24px; background: var(--color-background-card); }
-/* Expand the backplate while keeping the navigation content aligned and its height stable. */
-.dashboard-nav[data-scrolled=true] { width: 100%; max-width: none; padding-inline: max(40px, calc((100% - 1080px) / 2)); border-radius: 0; border-inline-color: transparent; }
-.nav-brand { display: flex; flex-direction: column; justify-content: center; min-height: 44px; font-size: 14px; font-weight: 650; letter-spacing: -.02em; white-space: nowrap; }
-.nav-brand span { font-size: 10px; letter-spacing: .02em; font-weight: 400; color: var(--color-text-secondary); }
-.nav-links { display: flex; gap: 6px; flex: 1; }
-.nav-links a { display: flex; min-height: 44px; align-items: center; padding: 8px 16px; border-radius: 14px; font-size: 13px; color: var(--color-text-secondary); white-space: nowrap; }
-.nav-links a[aria-current=page] { color: var(--color-text-primary); background: color-mix(in srgb, var(--color-background-card) 75%, transparent); box-shadow: 0 1px 5px #00000006; }
+/* App frame: the Astryx SideNav rail beside the page. Pages keep their own <main>. */
+.os-shell { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 100dvh; }
+.os-rail { position: sticky; top: 0; z-index: 30; height: 100dvh; display: flex; border-inline-end: 1px solid var(--color-border); background: var(--color-background-card); }
+.os-content { min-width: 0; }
 .finance-page { padding-left: 24px; padding-right: 24px; }
 .finance-header { padding: 8px 0 0; }
 .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: .16em; color: var(--color-text-secondary); }
@@ -76,28 +72,23 @@ body { background-image: none; }
 @media (max-width:520px) { .kpi-strip { grid-template-columns: minmax(0,1fr); } .attention-item { flex-wrap: wrap; gap: 4px 14px; } .attention-item > div { order: 3; flex-basis: 100%; } .attention-link { order: 2; margin-top: -12px; margin-left: auto; } .finance-tabpanel { padding: 16px; } .pnl-row, .rate-row { grid-template-columns: minmax(4.5rem,7.5rem) minmax(0,1fr) 4rem; gap: 8px; } }
 .debt-card, .wallet-card { min-width: 0; }
 .content-surface { min-width: 0; box-shadow: none; }
-.finance-page section { scroll-margin-top: 112px; }
+.finance-page section { scroll-margin-top: 24px; }
 .finance-page table th { white-space: nowrap; }
 .finance-page table td { line-height: 1.65; }
 .skip-link { position: fixed; top: -100px; left: 20px; z-index: 50; padding: 14px; border-radius: 12px; background: var(--color-background-card); }
 .skip-link:focus { top: 12px; }
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; } }
 @media (max-width:760px) {
- .dashboard-nav { width: calc(100% - 24px); gap: 8px; padding: 8px 12px; flex-wrap: wrap; border-radius: 20px; }
- .dashboard-nav[data-scrolled=true] { padding-inline: 24px; }
- .nav-brand { flex: 1; }
- .nav-links { flex-basis: 100%; order: 3; gap: 4px; overflow-x: auto; }
- .nav-links a { flex: 1; justify-content: center; padding: 8px 10px; font-size: 12px; }
  .finance-page { padding-left: 16px; padding-right: 16px; }
  .finance-header h1 { font-size: 32px; }
  .coverage-notice { padding: 18px; }
  .content-surface { padding: 18px; }
- .finance-page section { scroll-margin-top: 144px; }
 }
 @media print {
  :root, .dark { --background: 0 0% 100%; --foreground: 0 0% 0%; --card: 0 0% 100%; --muted-foreground: 0 0% 30%; --border: 0 0% 80%; }
  body { background-image: none; }
- .dashboard-nav,.skip-link,.finance-tablist { display:none; }
+ .os-rail,.skip-link,.finance-tablist { display:none; }
+ .os-shell { display:block; }
  .finance-tabpanel[hidden] { display:block !important; }
  .finance-page { max-width:none; padding:0; }
  .content-surface { box-shadow:none; }
@@ -106,5 +97,5 @@ body { background-image: none; }
 }
 
 /* Icons always accompany readable labels. */
-.nav-links a, .finance-page button { display: inline-flex; align-items: center; gap: 0.5rem; }
+.finance-page button { display: inline-flex; align-items: center; gap: 0.5rem; }
 .lucide { flex-shrink: 0; stroke-width: 1.8; }

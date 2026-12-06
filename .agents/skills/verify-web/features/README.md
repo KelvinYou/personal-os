@@ -4,8 +4,10 @@ One file per user-facing feature. Each answers four questions from the owner's p
 what exists (`Sub-features`), how a user reaches it (`How to get to it (user POV)`), the exact
 drive command (`Driving it with drive.mjs`), and what misleads a verifier (`Gotchas`).
 
-The top nav (`Main navigation`) includes Office, Finance, Home, Agent signals,
-Skill evals, Flows. `/` renders the Office page.
+The left sidebar (Astryx SideNav, landmark `Side navigation`) groups Spaces (Office, Home), Money
+(Finance), Publishing (Posts) and Agents (Agent signals, Skill evals, Flows), with the appearance
+toggle in its footer. It collapses to an icon rail (`Collapse sidebar` / `Expand sidebar`, remembered
+in `localStorage` `os-sidenav-collapsed`; collapsed by default at ≤ 760 px). `/` renders the Office page.
 
 | Feature | Route | Data source | Last driven |
 | --- | --- | --- | --- |
