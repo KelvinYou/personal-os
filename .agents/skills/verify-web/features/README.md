@@ -7,7 +7,8 @@ drive command (`Driving it with drive.mjs`), and what misleads a verifier (`Gotc
 The left sidebar (Astryx SideNav, landmark `Side navigation`) groups Spaces (Office, Home), Money
 (Finance), Publishing (Posts) and Agents (Agent signals, Skill evals, Flows), with the appearance
 toggle in its footer. It collapses to an icon rail (`Collapse sidebar` / `Expand sidebar`, remembered
-in `localStorage` `os-sidenav-collapsed`; collapsed by default at ≤ 760 px). `/` renders the Office page.
+in `localStorage` `os-sidenav-collapsed`; collapsed by default at ≤ 760 px). At ≤ 760 px the expanded
+rail is a drawer over the page and closes on navigation. `/` renders the Office page.
 
 | Feature | Route | Data source | Last driven |
 | --- | --- | --- | --- |

@@ -52,7 +52,7 @@ export default async function Page() {
         <FlowGraphView graph={graph} />
       </SectionCard>
 
-      <footer className="border-t pt-6 text-[11px] leading-relaxed text-muted-foreground">
+      <footer className="border-t pt-6 text-[11px] leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">
         本页只渲染 <code>web/public/flows.json</code>；改了 Makefile / 脚本读写路径 /
         提交(<code>{"# flow:"}</code>)标注后跑 <code>make flows</code> 重新生成。
         最左一列的 workflow 节点来自 <code>config/workflows.toml</code>（手工登记，

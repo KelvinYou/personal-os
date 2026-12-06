@@ -54,6 +54,11 @@ export function DashboardNav() {
     setIsCollapsed(saved == null ? matchMedia("(max-width: 760px)").matches : saved === "true");
   }, []);
 
+  // On phones the expanded rail is a drawer over the page: arriving on a page closes it.
+  useEffect(() => {
+    if (matchMedia("(max-width: 760px)").matches) setIsCollapsed(true);
+  }, [path]);
+
   const onCollapsedChange = useCallback((next: boolean) => {
     setIsCollapsed(next);
     try { localStorage.setItem(COLLAPSE_KEY, String(next)); } catch {}
