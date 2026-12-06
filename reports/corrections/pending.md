@@ -108,3 +108,17 @@ doesn't work; which class in enforcement.md this joins, if any>
 **Enforcement level:** docs — What counts as the conclusion depends on the reader and the evidence. A formatting check cannot reliably enforce that judgment.
 
 **Status:** pending
+
+## 2026-12-05 — Merge green PRs to main without asking
+
+**Class:** merge-approval
+
+**What I did:** Opened ai-stock-analysis PR #3 and left it for the owner to review and merge, listing "review and merge" as a next step.
+
+**Your correction:** "just merge to main, dont need to ask me"
+
+**Proposed AGENTS.md change:** When I open a pull request for work the owner requested, merge it into `main` once CI is green. Do not stop to ask for a merge decision. A failing or flaky check still blocks the merge, and the earlier rule against committing without a request still applies to unrequested work.
+
+**Enforcement level:** docs — Whether a PR belongs to requested work is a judgment call; branch protection already keeps red PRs out.
+
+**Status:** pending
