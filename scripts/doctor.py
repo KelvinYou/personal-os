@@ -291,6 +291,28 @@ def check_nutrition_fields(r: Report) -> None:
         r.add("ok", "Nutrition schema", "micronutrient fields match datasets/nutrition")
 
 
+def check_notes_retrieval(r: Report) -> None:
+    """Run the private golden queries so a renamed note can't silently break lookup."""
+    queries = ROOT / "data" / "notes" / "_queries.yaml"
+    if not queries.is_file():
+        r.add("expected", "Notes retrieval", "data/notes/_queries.yaml unavailable")
+        return
+    if not VENV_PY.is_file():
+        r.add("error", "Notes retrieval", "Python venv unavailable for kb_eval", ["make setup"])
+        return
+    probe = subprocess.run(
+        [str(VENV_PY), str(Path(__file__).resolve().parent / "kb_eval.py"),
+         "--directory", str(ROOT / "data" / "notes"), "--recursive", "--queries", str(queries)],
+        cwd=ROOT, capture_output=True, text=True,
+    )
+    lines = (probe.stdout or probe.stderr).strip().splitlines() or ["kb_eval produced no output"]
+    lines[0] = re.sub(r"^\[Status: \w+\]\s*", "", lines[0])
+    if probe.returncode:
+        r.add("warning", "Notes retrieval", lines[0], lines[1:] + ["make kb-notes-eval"])
+    else:
+        r.add("ok", "Notes retrieval", lines[0])
+
+
 def main() -> int:
     web_as_error = "--web" in sys.argv
     r = Report()
@@ -303,6 +325,7 @@ def main() -> int:
     check_flows_freshness(r)
     check_workflow_registry(r)
     check_nutrition_fields(r)
+    check_notes_retrieval(r)
     r.render()
     return 1 if r.failed else 0
 

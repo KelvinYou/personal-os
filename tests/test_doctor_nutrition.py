@@ -28,5 +28,27 @@ class NutritionParityTests(unittest.TestCase):
             self.assertEqual(report.rows[0][0], "error")
 
 
+
+class NotesRetrievalTests(unittest.TestCase):
+    def test_absent_private_queries_are_expected(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(doctor, "ROOT", Path(tmp)):
+            report = doctor.Report()
+            doctor.check_notes_retrieval(report)
+            self.assertEqual(report.rows[0][:2], ("expected", "Notes retrieval"))
+
+    def test_missed_query_is_a_warning(self):
+        header = "---\ntype: concept\nstatus: draft\nsummary: Sourdough starter feeding\nupdated: 2026-12-06\n---\n\n# Sourdough\n"
+        with tempfile.TemporaryDirectory() as tmp, patch.object(doctor, "ROOT", Path(tmp)):
+            notes = Path(tmp) / "data/notes"
+            notes.mkdir(parents=True)
+            (notes / "sourdough.md").write_text(header)
+            (notes / "_queries.yaml").write_text(
+                "- id: miss\n  query: Kubernetes pod scheduling\n  expected_paths:\n    - data/notes/k8s.md\n"
+            )
+            report = doctor.Report()
+            doctor.check_notes_retrieval(report)
+            self.assertEqual(report.rows[0][0], "warning")
+            self.assertIn("make kb-notes-eval", report.rows[0][3])
+
 if __name__ == "__main__":
     unittest.main()
