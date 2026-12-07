@@ -45,7 +45,9 @@ Tabs: `--route "/finance#stocks"` opens Investments; `--click "Edit accounts"` i
 - "History unavailable" / "Journal unavailable" cards are per-section error states from
   `loadActivity()`; the rest of the page can still be correct.
 - Known dev-only noise (2026-12-06): some loads (about 6–30%, any width) log "A tree hydrated but some
-  attributes … didn't match" where only Astryx `useId` values differ (Collapsible `aria-controls`/`id`,
-  Tooltip `aria-describedby`, Tabs `-tab-*`). It began with the sidebar shell; pre-sidebar `848f242`
-  was clean in 33 loads. Each pair stays self-consistent and production React skips the attribute
+  attributes … didn't match" where only `useId` values differ (Astryx Collapsible `aria-controls`/`id`,
+  Tooltip `aria-describedby`, and React `useId` in FinanceTabs `-tab-*`). The server HTML is identical
+  every load; the client sometimes hydrates one tree level shallower, so it is a dev hydration race
+  above the page, not Astryx. It began with the sidebar shell; pre-sidebar `848f242` was clean in 33
+  loads, and a minimal Next + Astryx SideNav repro stayed clean (0/48). Each pair stays self-consistent and production React skips the attribute
   diff, so it is not a failure. Any other hydration diff (text, extra node) is a real finding.
