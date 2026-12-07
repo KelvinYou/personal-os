@@ -1,6 +1,7 @@
 // Expand a swimlane spec into the panels/nodes/edges the kit already renders.
 // spec.lanes: [{id, title, hue}] top to bottom; spec.events: [{id, lane, t, icon, label, sub, bad}];
-// spec.flows: [{from, to, label?}] between events. t is a time column (0..3). Same t = same phase.
+// spec.flows: [{from, to, label?, kind?}] between events. t is a time column (0..3). Same t = same phase.
+// A hop that skips a lane rides the outer gutter (right or left half) instead of crossing the lane between.
 const LANE_H0 = 240, GAP = 40, PORT = 16, TOP = 215, NODE_DY0 = 100, LD = 86;
 export function expandLanes(spec) {
   if (!spec.lanes) return spec;
@@ -21,7 +22,13 @@ export function expandLanes(spec) {
     const a = byId[f.from], b = byId[f.to], la = lane[f.from], lb = lane[f.to];
     const e = { id: `${f.from}-${f.to}`, from: f.from, to: f.to, hue: spec.lanes[la].hue || "blue", phase: b.phase };
     if (f.label) e.label = f.label;
+    if (f.kind) e.kind = f.kind;
     if (la === lb) return e; // same lane: kit routes it straight
+    if (Math.abs(lb - la) > 1) { // skips a lane: ride the outer gutter so the line never crosses the lane between
+      const right = (a.x + b.x) / 2 >= 500, s = right ? 1 : -1, gx = right ? 982 : 18;
+      e.path = `M${a.x + s * 72},${a.y} H${gx} V${b.y} H${b.x + s * 80}`;
+      return e;
+    }
     // Ports: an elbow leaves toward its destination and arrives from the side it came from (right-going:
     // out +PORT, in -PORT), so chained hops stay in disjoint x-ranges and a node's in/out verticals never
     // share a column. Same-column hops stay one straight line. Down elbows ride the lower track of the gap.
@@ -38,6 +45,7 @@ export function expandLanes(spec) {
   const { lanes, events, flows, ...rest } = spec;
   const stickyY = top + spec.lanes.length * (LANE_H + gap) + 10;
   const stickies = (spec.stickies || []).map((s) => ({ y: stickyY, h: 190, ...s }));
-  const h = spec.bare ? top + spec.lanes.length * LANE_H + (spec.lanes.length - 1) * gap + 40 : stickyY + 190 + 50;
+  const lanesEnd = top + spec.lanes.length * LANE_H + (spec.lanes.length - 1) * gap;
+  const h = spec.bare ? lanesEnd + 40 : stickies.length ? stickyY + 190 + 50 : lanesEnd + 70; // no sticky band without stickies
   return { ...rest, canvas: { w: 1000, h, ...(spec.canvas || {}) }, panels, nodes, edges, stickies };
 }

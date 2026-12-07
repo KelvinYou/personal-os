@@ -64,7 +64,7 @@
   },
   {
    "id": "d2",
-   "icon": "chat",
+   "icon": "bell",
    "x": 390,
    "y": 350,
    "labelDy": 78,
@@ -148,7 +148,7 @@
    "labelDy": 78,
    "label": "Counterexample",
    "labelSize": 22,
-   "step": 3,
+   "step": 4,
    "phase": 3.5,
    "sub": [
     "Plus evidence gaps"
@@ -163,7 +163,7 @@
    "labelDy": 78,
    "label": "Synthesizer",
    "labelSize": 22,
-   "step": 4,
+   "step": 5,
    "phase": 4.5,
    "sub": [
     "Writes the briefing"
@@ -172,13 +172,13 @@
   },
   {
    "id": "cv",
-   "icon": "chart",
+   "icon": "lock",
    "x": 850,
    "y": 790,
    "labelDy": 78,
    "label": "Conviction",
    "labelSize": 22,
-   "step": 4,
+   "step": 6,
    "phase": 5.5,
    "sub": [
     "Capped by desks"
@@ -234,5 +234,10 @@
     "Net-negative desks: conviction 0."
    ]
   }
- ]
+ ],
+ "lint": {
+  "allowIconReuse": [
+   "chat"
+  ]
+ }
 }

@@ -68,7 +68,7 @@ test:
 content-run:
 	@$(PYTHON) scripts/content_pipeline.py
 
-.PHONY: diagram diagram-check
+.PHONY: diagram diagram-check diagram-lint
 ## Render a flat explainer diagram (PNG/HTML, plus GIF/MP4 when it has steps): make diagram SPEC=path/to/x.spec.json [OUT=dir] [STILL=1]; rules in docs/diagram-visual-guide.md
 diagram:
 	@test -n "$(SPEC)" || (echo "usage: make diagram SPEC=x.spec.json [OUT=dir] [STILL=1]" && exit 2)
@@ -77,6 +77,11 @@ diagram:
 ## Render every diagram-kit example as a still (needs Chrome); fails if a render breaks
 diagram-check:
 	@for f in scripts/diagram/examples/*.spec.json scripts/diagram/components/*.spec.json; do node scripts/diagram/render.mjs "$$f" output/diagram-check --still >/dev/null || exit 1; done; echo "[Status: OK] diagram kit renders all examples"
+
+## Lint diagrams for meaning and geometry (icon reuse, duplicate badges, lines through panels/nodes, colliding arrowheads, ambiguous labels, missing alt): make diagram-lint [SPEC=x.spec.json]; default = every kit example
+diagram-lint:
+	@fail=0; for f in $(if $(SPEC),$(SPEC),scripts/diagram/examples/*.spec.json scripts/diagram/components/*.spec.json); do node scripts/diagram/render.mjs "$$f" output/diagram-lint --lint >/dev/null || fail=1; done; \
+	if [ $$fail = 0 ]; then echo "[Status: OK] diagram lint clean"; else echo "[Status: Critical] diagram lint found errors (see above)"; exit 1; fi
 
 .PHONY: post-chart
 ## Render one exact chart page for a post from research data: make post-chart SPEC=data/posts/<id>/charts/03-x.json OUT=data/posts/<id>/images/03-x.png
@@ -407,6 +412,7 @@ help:
 	@echo "  make check-mermaid      — 检查 Mermaid 图"
 	@echo "  make diagram SPEC=...   — render a flat explainer diagram (rules: docs/diagram-visual-guide.md)"
 	@echo "  make diagram-check      — render all diagram-kit examples as a smoke test"
+	@echo "  make diagram-lint       — lint diagram meaning and geometry (SPEC=... for one)"
 	@echo "  make kb-check           — 检查知识笔记契约"
 	@echo "  make kb-index           — 生成知识目录"
 	@echo "  make kb-eval            — 运行知识检索评估"

@@ -1,0 +1,115 @@
+{
+ "title": {
+  "text": "Maker-checker",
+  "pill": "states"
+ },
+ "subtitle": "States have no reading order, so no step numbers: entry dot, end bullseye, line style per transition type.",
+ "badges": false,
+ "grid": {
+  "w": 1000,
+  "dy": 300,
+  "y0": 280
+ },
+ "nodes": [
+  {
+   "id": "a",
+   "col": 0,
+   "row": 1,
+   "icon": "alert",
+   "label": "Alerts grouped",
+   "sub": "Case created",
+   "start": "top"
+  },
+  {
+   "id": "m",
+   "col": 1,
+   "row": 1,
+   "icon": "user",
+   "label": "PendingMaker",
+   "sub": "Maker works it"
+  },
+  {
+   "id": "r",
+   "col": 2,
+   "row": 0,
+   "icon": "mail",
+   "label": "PendingRFI",
+   "sub": "Waiting for info"
+  },
+  {
+   "id": "k",
+   "col": 2,
+   "row": 1,
+   "icon": "check",
+   "label": "PendingChecker",
+   "sub": "Checker reviews"
+  },
+  {
+   "id": "x",
+   "col": 3,
+   "row": 1,
+   "icon": "lock",
+   "label": "Closed",
+   "sub": "Terminal",
+   "terminal": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "a",
+   "to": "m"
+  },
+  {
+   "from": "m",
+   "to": "k",
+   "label": "submit"
+  },
+  {
+   "from": "k",
+   "to": "m",
+   "label": "return",
+   "kind": "return",
+   "route": "under"
+  },
+  {
+   "from": "m",
+   "to": "r",
+   "label": "request info",
+   "kind": "async",
+   "route": "vh",
+   "labelDy": -120
+  },
+  {
+   "from": "k",
+   "to": "r",
+   "label": "request info",
+   "kind": "async",
+   "labelAnchor": "end",
+   "labelDx": -28
+  },
+  {
+   "from": "r",
+   "to": "k",
+   "label": "escalate"
+  },
+  {
+   "from": "r",
+   "to": "x",
+   "label": "close",
+   "route": "hv"
+  },
+  {
+   "from": "k",
+   "to": "x",
+   "label": "close"
+  }
+ ],
+ "legend": {
+  "labels": {
+   "main": "Moves forward",
+   "async": "Waits on someone",
+   "return": "Sent back"
+  }
+ },
+ "footer": "Demo spec · diagram kit"
+}

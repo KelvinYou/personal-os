@@ -31,11 +31,15 @@
     mail: { hw: 60, ht: 42, svg: (c) => `<rect class="ol" x="-60" y="-42" width="120" height="84" rx="12" fill="#fff"/><path class="ol" d="M-58,-38 L0,6 L58,-38" fill="${c.cream}"/>` },
     check: { hw: 48, ht: 48, svg: (c) => `<circle class="ol" r="46" fill="${c.mint}"/><path d="M-22,2 L-6,20 L24,-18" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` },
     chat: { hw: 70, ht: 50, svg: (c) => `<path class="ol" d="M-58,-44 H58 a12,12 0 0 1 12,12 V16 a12,12 0 0 1 -12,12 H-8 L-34,50 V28 H-58 a12,12 0 0 1 -12,-12 V-32 a12,12 0 0 1 12,-12z" fill="${c.mint}"/><path d="M-36,-14 H36 M-36,4 H12" stroke="#161616" stroke-width="5" stroke-linecap="round"/>` },
-    bell: { hw: 56, ht: 40, svg: (c) => `<path class="ol" d="M-44,24 a44,44 0 0 1 88,0z" fill="${c.yellow}"/><rect class="ol" x="-56" y="24" width="112" height="16" rx="8" fill="${c.amber}"/><circle class="ol" cx="0" cy="-26" r="8" fill="${c.coral}"/>` },
-    server: { hw: 65, ht: 60, svg: (c) => ICONS.rollout.svg(c) },
-    package: { hw: 70, ht: 48, svg: (c) => ICONS.nexus.svg(c) },
-    browser: { hw: 70, ht: 55, svg: (c) => ICONS.app.svg(c) },
-    terminal: { hw: 70, ht: 55, svg: (c) => ICONS.jenkins.svg(c) },
+    bell: { hw: 50, ht: 50, svg: (c) => `<path class="ol" d="M-42,30 C-34,20 -32,8 -32,-8 a32,32 0 0 1 64,0 C32,8 34,20 42,30 Z" fill="${c.yellow}"/><rect class="ol" x="-50" y="28" width="100" height="14" rx="7" fill="${c.amber}"/><circle class="ol" cx="0" cy="52" r="9" fill="${c.coral}"/><circle class="ol" cx="0" cy="-44" r="7" fill="${c.yellow}"/>` },
+    alert: { hw: 60, ht: 52, svg: (c) => `<path class="ol" d="M0,-52 L60,46 H-60 Z" fill="${c.yellow}"/><path d="M0,-16 V14" stroke="#161616" stroke-width="9" stroke-linecap="round"/><circle cx="0" cy="30" r="6" fill="#161616"/>` },
+    refresh: { hw: 50, ht: 50, svg: (c) => `<circle class="ol" r="48" fill="${c.mint}"/><path d="M-26,-6 A27,27 0 0 1 22,-16 M26,6 A27,27 0 0 1 -22,16" fill="none" stroke="#161616" stroke-width="7" stroke-linecap="round"/><path d="M26,-34 L23,-15 L5,-19 M-26,34 L-23,15 L-5,19" fill="none" stroke="#161616" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` },
+    trash: { hw: 48, ht: 56, svg: (c) => `<path class="ol" d="M-36,-30 H36 L30,52 H-30 Z" fill="${c.sky}"/><rect class="ol" x="-48" y="-44" width="96" height="14" rx="6" fill="${c.indigo}"/><rect class="ol" x="-14" y="-56" width="28" height="12" rx="4" fill="${c.indigo}"/><path d="M-14,-14 V38 M0,-14 V38 M14,-14 V38" stroke="#161616" stroke-width="5" stroke-linecap="round"/>` },
+    code: { hw: 62, ht: 46, svg: (c) => `<rect class="ol" x="-62" y="-46" width="124" height="92" rx="16" fill="${c.lilac}"/><path d="M-22,-18 L-42,0 L-22,18 M22,-18 L42,0 L22,18 M8,-24 L-8,24" fill="none" stroke="#161616" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` },
+    server: { hw: 65, ht: 60, svg: (c) => ICONS.rollout.svg(c), alias: "rollout" },
+    package: { hw: 70, ht: 48, svg: (c) => ICONS.nexus.svg(c), alias: "nexus" },
+    browser: { hw: 70, ht: 55, svg: (c) => ICONS.app.svg(c), alias: "app" },
+    terminal: { hw: 70, ht: 55, svg: (c) => ICONS.jenkins.svg(c), alias: "jenkins" },
   };
 
   const el = (tag, attrs, parent, html) => {
@@ -62,12 +66,34 @@
     const svg = el("svg", { xmlns: NS, id: "s", width: W, height: H, viewBox: `0 0 ${W} ${H}` });
     svg.style.cssText = `display:block;font-family:${T.fonts.sans};fill:${ink}`;
     mount.appendChild(svg);
+    // accessible name and description: captured before bare mode drops the visible title
+    const plain = (s) => String(s).replace(/`|\*\*/g, "");
+    const a11yTitle = spec.alt || (spec.title ? plain(`${spec.title.text} ${spec.title.pill || ""}`.trim()) : "");
+    const ordered = [...(spec.nodes || [])].sort((a, b) => (a.step != null && b.step != null ? String(a.step).localeCompare(String(b.step), "en", { numeric: true }) : 0));
+    const a11yDesc = spec.desc || spec.subtitle || (ordered.length ? "Flow: " + ordered.map((n) => plain(n.label)).join(" → ") : "");
+    if (a11yTitle) el("title", { id: "dg-title" }, svg).textContent = a11yTitle;
+    if (a11yDesc) el("desc", { id: "dg-desc" }, svg).textContent = plain(a11yDesc);
+    if (a11yTitle || a11yDesc) { svg.setAttribute("role", "img"); svg.setAttribute("aria-labelledby", [a11yTitle && "dg-title", a11yDesc && "dg-desc"].filter(Boolean).join(" ")); }
     const style = el("style", {}, svg, `.ol{stroke:${ink};stroke-width:${T.stroke.outline};stroke-linejoin:round;stroke-linecap:round}.arrow{fill:none;stroke:${ink};stroke-width:${T.stroke.arrow};stroke-dasharray:${T.stroke.dash}}`);
     const defs = el("defs", {}, svg);
-    el("marker", { id: "ah", viewBox: "0 0 12 12", refX: 9, refY: 6, markerWidth: 7, markerHeight: 7, orient: "auto" }, defs,
-      `<path d="M1 1 L10 6 L1 11" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+    const marker = (id, col) => el("marker", { id, viewBox: "0 0 12 12", refX: 9, refY: 6, markerWidth: 7, markerHeight: 7, orient: "auto" }, defs,
+      `<path d="M1 1 L10 6 L1 11" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+    marker("ah", ink);
+    // edge kinds: line style carries meaning (tokens.edge.kinds); a coloured kind gets its own arrowhead
+    const EK = T.edge?.kinds || { main: { dash: T.stroke.dash, dashPeriod: T.stroke.dashPeriod } };
+    const kindOf = (e) => e.kind || T.edge?.default || "main";
+    for (const k in EK) if (EK[k].color) marker("ah-" + k, EK[k].color);
+    const styleArrow = (a, k) => {
+      const K = EK[k] || EK.main || {};
+      a.setAttribute("class", `arrow k-${k}${K.color ? " k-colored" : ""}`);
+      a.style.strokeDasharray = K.dash ?? T.stroke.dash;
+      if (K.width) a.style.strokeWidth = K.width;
+      if (K.color) { a.style.setProperty("stroke", K.color, "important"); a.setAttribute("marker-end", `url(#ah-${k})`); } // inline !important: a page-wide dark rule from another inlined figure must not repaint it
+      a.dataset.period = K.dashPeriod ?? (K.dash === "none" ? 0 : T.stroke.dashPeriod);
+      return a;
+    };
     for (const k in ICONS) el("g", { id: "i-" + k }, defs, ICONS[k].svg(c));
-    if (!spec.bare) el("rect", { width: W, height: H, fill: T.canvas.bg }, svg);
+    const bgRect = spec.bare ? null : el("rect", { width: W, height: H, fill: T.canvas.bg }, svg);
 
     const txt = (x, y, s, o = {}, parent = svg) => {
       const t = el("text", { x, y, "font-size": o.size || 20, "font-weight": o.weight || 400, "text-anchor": o.anchor || "start", fill: o.fill || ink, style: `fill:${o.fill || ink}`, ...(o.extra || {}) }, parent);
@@ -99,12 +125,15 @@
     }
     if (spec.subtitle) txt(th.x, th.subY, spec.subtitle, { size: spec.subtitleSize || th.subSize, fill: th0 ? ink : "#2a2a2a" });
     if (spec.brand) txt(W - 40, th.y - 8, spec.brand, { size: th.brandSize, weight: 800, anchor: "end" });
-    if (spec.footer) txt(W - 40, H - 28, spec.footer.toUpperCase(), { size: T.text.footer, weight: 700, anchor: "end", fill: T.muted, extra: { "letter-spacing": 1 } });
+    const headerEls = [...svg.querySelectorAll("text, rect")].filter((e) => e !== bgRect); // title, pill, subtitle, brand: nodes must not cover them
+    const footerEl = spec.footer ? txt(W - 40, H - 28, spec.footer.toUpperCase(), { size: T.text.footer, weight: 700, anchor: "end", fill: T.muted, extra: { "letter-spacing": 1, class: "dg-footer" } }) : null;
 
     // ---- panels ----
     const nodes = Object.fromEntries((spec.nodes || []).map((n) => [n.id, n]));
+    const panelBoxes = [];
     for (const p of spec.panels || []) {
       const h = hue(p.hue);
+      panelBoxes.push({ title: p.title, x: p.x, y: p.y, w: p.w, h: p.h });
       if (L.panel === "rule" && p.style === "rail") { // stage label column: small-caps title (+ icon), dashed separator
         const cx = p.x + (p.railW || 150) / 2;
         if (p.icon) el("g", { transform: `translate(${cx},${p.y + p.h / 2 - 14}) scale(0.5)` }, svg, `<use href="#i-${p.icon}"/>`);
@@ -173,7 +202,7 @@
       }
       return { ...e, d };
     });
-    const arrowEls = edges.map((e) => el("path", { d: e.d, class: "arrow", "marker-end": "url(#ah)", id: "edge-" + e.id }, svg));
+    const arrowEls = edges.map((e) => styleArrow(el("path", { d: e.d, "marker-end": "url(#ah)", id: "edge-" + e.id }, svg), kindOf(e)));
     edges.forEach((e, i) => { // junction dot where one node fans out
       if (out[e.from] > 1 && !e.path && !e._dot) {
         const pt = arrowEls[i].getPointAtLength(34);
@@ -183,28 +212,41 @@
     });
 
     // ---- nodes ----
-    const nodeEls = {};
+    const nodeEls = {}, nodeText = {};
     for (const n of spec.nodes || []) {
       const g = el("g", { "data-x": n.x, "data-y": n.y }, svg, `<use href="#i-${n.icon}"/>`);
       nodeEls[n.id] = g;
-      const ld = geo(n).ld, ss = n.subSize || T.text.detail;
+      const ld = geo(n).ld, ss = n.subSize || T.text.detail, tx = [];
       if (n.side === "right") { // checklist row: text to the right of the icon
-        const tx = n.x + (n.textDx ?? 100);
-        txt(tx, n.y - 2, n.label, { size: n.labelSize || T.text.label, weight: T.text.labelWeight || 800 });
-        [].concat(n.sub || []).forEach((line, i) => txt(tx, n.y + 30 + i * (ss + 8), line, { size: ss }));
+        const x = n.x + (n.textDx ?? 100);
+        tx.push(txt(x, n.y - 2, n.label, { size: n.labelSize || T.text.label, weight: T.text.labelWeight || 800 }));
+        [].concat(n.sub || []).forEach((line, i) => tx.push(txt(x, n.y + 30 + i * (ss + 8), line, { size: ss })));
       } else {
-        txt(n.x, n.y + ld, n.label, { size: n.labelSize || T.text.label, weight: T.text.labelWeight || 800, anchor: "middle" });
-        [].concat(n.sub || []).forEach((line, i) => txt(n.x, n.y + ld + 27 + i * 23, line, { size: ss, anchor: "middle" }));
+        tx.push(txt(n.x, n.y + ld, n.label, { size: n.labelSize || T.text.label, weight: T.text.labelWeight || 800, anchor: "middle" }));
+        [].concat(n.sub || []).forEach((line, i) => tx.push(txt(n.x, n.y + ld + 27 + i * 23, line, { size: ss, anchor: "middle" })));
+      }
+      nodeText[n.id] = tx;
+      const gm = geo(n);
+      if (n.start) { // state-machine entry: filled dot with a solid arrow into the node
+        const top = n.start === "top", sx = top ? n.x : n.x - gm.hw - 70, sy = top ? n.y - gm.ht - 70 : n.y;
+        el("circle", { cx: sx, cy: sy, r: 11, fill: ink, class: "dg-start" }, svg);
+        styleArrow(el("path", { d: top ? `M${sx},${sy + 11} V${n.y - gm.ht - 16}` : `M${sx + 11},${sy} H${n.x - gm.hw - 16}`, "marker-end": "url(#ah)" }, svg), "main");
+      }
+      if (n.terminal) { // final state: bullseye where a step badge would sit
+        const bx = n.x + gm.hw + 6, by = n.y - gm.ht + 5;
+        el("circle", { cx: bx, cy: by, r: 16, fill: T.canvas.bg, stroke: ink, "stroke-width": 4 }, svg);
+        el("circle", { cx: bx, cy: by, r: 8, fill: ink }, svg);
       }
     }
 
     // ---- edge labels ----
+    const labelEls = {};
     edges.forEach((e, i) => {
       if (!e.label) return;
       const L = arrowEls[i].getTotalLength(), p = arrowEls[i].getPointAtLength(L / 2);
-      const col = hue(e.hue || nodes[e.from]?.hue || "blue").text;
-      if (e.labelAt) txt(e.labelAt[0], e.labelAt[1], e.label, { size: T.text.arrowLabel, weight: 700, anchor: e.labelAt[2] || "start", fill: col }); // grid layouts place it beside the first segment
-      else txt(p.x, p.y - 32, e.label, { size: T.text.arrowLabel, weight: 700, anchor: "middle", fill: col });
+      const col = EK[kindOf(e)]?.color || hue(e.hue || nodes[e.from]?.hue || "blue").text;
+      if (e.labelAt) labelEls[i] = txt(e.labelAt[0], e.labelAt[1], e.label, { size: T.text.arrowLabel, weight: 700, anchor: e.labelAt[2] || "start", fill: col }); // grid layouts place it beside the first segment
+      else labelEls[i] = txt(p.x, p.y - 32, e.label, { size: T.text.arrowLabel, weight: 700, anchor: "middle", fill: col });
     });
 
     // ---- stickies ----
@@ -238,18 +280,53 @@
     { let after = arrowEls[arrowEls.length - 1]; if (after) svg.querySelectorAll(".dg-ribbon").forEach((n) => { after.after(n); after = n; }); }
 
     // ---- badges ----
-    const items = [];
-    nodes && (spec.nodes || []).forEach((n) => n.step && items.push({ n: n.step, phase: n.phase ?? n.step, x: n.x - geo(n).hw - 10, y: n.y - geo(n).ht + 5 }));
+    // `badges: false` (state machines, maps): states have no reading order, so numbers would mislead
+    const items = [], showBadges = spec.badges !== false;
+    showBadges && (spec.nodes || []).forEach((n) => n.step && items.push({ n: n.step, phase: n.phase ?? n.step, x: n.x - geo(n).hw - 10, y: n.y - geo(n).ht + 5 }));
     edges.forEach((e, i) => {
-      if (!e.step) return;
+      if (!e.step || !showBadges) return;
       const p = arrowEls[i].getPointAtLength(arrowEls[i].getTotalLength() / 2);
       items.push({ n: e.step, phase: e.phase ?? e.step, x: p.x, y: p.y });
     });
+    // parallel steps (same number, same phase) read as 2a, 2b… in reading order; a repeat across phases is left for lint
+    const byNum = {};
+    items.forEach((b) => (byNum[b.n] ||= []).push(b));
+    for (const k in byNum) {
+      const g = byNum[k];
+      if (g.length < 2 || new Set(g.map((b) => b.phase)).size > 1) continue;
+      g.sort((a, b) => Math.round(a.y / 60) - Math.round(b.y / 60) || a.x - b.x).forEach((b, i) => (b.n = `${k}${"abcdefghij"[i]}`));
+    }
     const badgeEls = items.map((b) => {
       const g = el("g", { transform: `translate(${b.x},${b.y})` }, svg);
-      const inner = el("g", {}, g, `<circle r="${T.badge.r}" fill="${T.badge.fill}" stroke="${ink}" stroke-width="${T.badge.stroke ?? 4}"/><text y="${T.badge.dy ?? 8}" text-anchor="middle" font-size="${T.badge.font ?? T.text.badge}" font-weight="800" fill="${T.badge.text || "#fff"}" style="fill:${T.badge.text || "#fff"}">${b.n}</text>`);
+      const fs = Math.round((T.badge.font ?? T.text.badge) * (String(b.n).length > 1 ? 0.78 : 1)); // "2a" parallel-step labels
+      const inner = el("g", {}, g, `<circle r="${T.badge.r}" fill="${T.badge.fill}" stroke="${ink}" stroke-width="${T.badge.stroke ?? 4}"/><text y="${T.badge.dy ?? 8}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${T.badge.text || "#fff"}" style="fill:${T.badge.text || "#fff"}">${esc(b.n)}</text>`);
       return { ...b, inner };
     });
+
+    // ---- legend: shown whenever line style carries meaning (more than one kind, or any non-default kind) ----
+    const used = [...new Set(edges.map(kindOf))];
+    if (spec.legend !== false && edges.length && (used.length > 1 || used[0] !== (T.edge?.default || "main"))) {
+      const sr = svg.getBoundingClientRect(), box = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity };
+      for (const c of svg.children) {
+        if (c === bgRect || c === footerEl || ["defs", "style", "title", "desc"].includes(c.tagName)) continue;
+        const r = c.getBoundingClientRect(); if (!r.width && !r.height) continue;
+        box.l = Math.min(box.l, r.left - sr.left); box.t = Math.min(box.t, r.top - sr.top); box.r = Math.max(box.r, r.right - sr.left); box.b = Math.max(box.b, r.bottom - sr.top);
+      }
+      const order = Object.keys(EK).filter((k) => used.includes(k)), labels = spec.legend?.labels || {};
+      const lg = el("g", { class: "dg-legend" }, svg);
+      let x = spec.legend?.x ?? Math.max(T.canvas.margin, box.l), y = spec.legend?.y ?? box.b + 44;
+      for (const k of order) {
+        styleArrow(el("path", { d: `M${x},${y} H${x + 54}`, "marker-end": "url(#ah)" }, lg), k);
+        const t = txt(x + 68, y + 7, labels[k] || EK[k].label || k, { size: 19, weight: 700, fill: T.muted }, lg);
+        x += 68 + t.getComputedTextLength() + 40;
+      }
+      const need = y + 30 + (footerEl ? 34 : 0);
+      if (need > H) { // grow the canvas instead of overlapping content
+        svg.setAttribute("height", need); svg.setAttribute("viewBox", `0 0 ${W} ${need}`);
+        if (bgRect) bgRect.setAttribute("height", need);
+        if (footerEl) footerEl.setAttribute("y", need - 28);
+      }
+    }
 
     // ---- timeline: phases ordered by number; edges in a phase travel together ----
     const A = T.anim;
@@ -272,7 +349,7 @@
 
     const setT = (t) => {
       const live = t >= 0;
-      arrowEls.forEach((a) => (a.style.strokeDashoffset = live ? -((t * A.dashSpeed) % T.stroke.dashPeriod) : 0));
+      arrowEls.forEach((a) => { const per = +a.dataset.period; if (per > 0) a.style.strokeDashoffset = live ? -((t * A.dashSpeed) % per) : 0; }); // solid lines do not flow
       tokens.forEach((k) => k.setAttribute("display", "none"));
       const scale = {};
       for (const p of order) {
@@ -294,7 +371,94 @@
     // tokens/badges drawn last so they sit on top
     tokens.forEach((k) => svg.appendChild(k));
     setT(-1);
-    return { svg, setT, duration: order.length ? duration : 0 };
+
+    // ---- lint: semantic and geometric checks on what was actually drawn (make diagram-lint) ----
+    const lint = () => {
+      const LT = T.lint || {}, out = [], cfg = spec.lint || {}, ignore = new Set(cfg.reason ? cfg.ignore || [] : []);
+      const add = (rule, msg, severity = "error") => ignore.has(rule) || out.push({ rule, severity, msg });
+      const sr = svg.getBoundingClientRect();
+      const rect = (e) => { const r = e.getBoundingClientRect(); return { l: r.left - sr.left, t: r.top - sr.top, r: r.right - sr.left, b: r.bottom - sr.top }; };
+      const inBox = (p, b, pad = 0) => p.x > b.l - pad && p.x < b.r + pad && p.y > b.t - pad && p.y < b.b + pad;
+      const hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
+      const name = (n) => n?.label || n?.id;
+      // semantic: one glyph = one kind of thing; badges unique; accessible name
+      if (!a11yTitle) add("a11y-title", "no accessible title: set `title` or `alt` (bare specs need `alt`)");
+      const byIcon = {};
+      for (const n of spec.nodes || []) { const k = ICONS[n.icon]?.alias || n.icon; (byIcon[k] ||= []).push(name(n)); }
+      for (const k in byIcon) if (byIcon[k].length > 1 && !(cfg.allowIconReuse || []).includes(k) && !(LT.reusableIcons || []).includes(k)) add("icon-reuse", `icon "${k}" draws ${byIcon[k].length} different nodes (${byIcon[k].join(", ")}); give each its own glyph or list it in lint.allowIconReuse when they are the same kind of thing`);
+      const seen = {};
+      for (const b of items) { const s = String(b.n); if (seen[s]) add("badge-duplicate", `step badge "${s}" appears twice; number parallel steps 2a/2b or drop badges with "badges": false`); seen[s] = 1; }
+      for (const e of edges) if (!EK[kindOf(e)]) add("edge-kind", `edge ${e.id} has unknown kind "${e.kind}" (one of ${Object.keys(EK).join(", ")})`);
+      // geometry
+      const step = LT.sample || 6;
+      const pts = arrowEls.map((a) => { const L = a.getTotalLength(), r = []; for (let s = 0; s <= L; s += step) { const q = a.getPointAtLength(s); r.push({ x: q.x, y: q.y, s, L }); } return r; }); // DOMPoint x/y are getters: copy them, spreading yields {}
+      const nodeBox = {};
+      for (const n of spec.nodes || []) { const g = geo(n); nodeBox[n.id] = { icon: { l: n.x - g.hw, t: n.y - g.ht, r: n.x + g.hw, b: n.y + g.ht }, text: (nodeText[n.id] || []).map(rect) }; }
+      const panelOf = (n) => panelBoxes.findIndex((p) => n.x > p.x && n.x < p.x + p.w && n.y > p.y && n.y < p.y + p.h);
+      edges.forEach((e, i) => {
+        const a = nodes[e.from], b = nodes[e.to], own = [panelOf(a), panelOf(b)], ins = LT.panelInset ?? 12;
+        panelBoxes.forEach((p, j) => {
+          if (own.includes(j)) return;
+          const n = pts[i].filter((q) => inBox(q, { l: p.x + ins, t: p.y + ins, r: p.x + p.w - ins, b: p.y + p.h - ins })).length * step;
+          if (n > (LT.throughMin ?? 24)) add("edge-through-panel", `edge ${name(a)} → ${name(b)} runs ${n}px through panel "${p.title}"; route it around (lanes do this for multi-lane hops) or move a node`);
+        });
+        for (const n of spec.nodes || []) {
+          if (n.id === e.from || n.id === e.to) continue;
+          const B = nodeBox[n.id];
+          if (pts[i].some((q) => inBox(q, B.icon, 4) || B.text.some((t) => inBox(q, t, 2)))) add("edge-through-node", `edge ${name(a)} → ${name(b)} crosses node "${name(n)}"`);
+        }
+      });
+      for (let i = 0; i < edges.length; i++) for (let j = i + 1; j < edges.length; j++) {
+        const A = pts[i], B = pts[j], ea = A[A.length - 1], eb = B[B.length - 1];
+        const gap = Math.hypot(ea.x - eb.x, ea.y - eb.y), bus = edges[i].to === edges[j].to && gap <= (LT.overlapTol ?? 5); // a merge into one arrowhead is a deliberate bus
+        if (bus) continue;
+        if (gap < (LT.arrowheadGap ?? 22)) add("arrowheads-collide", `arrowheads of ${edges[i].id} and ${edges[j].id} land ${Math.round(Math.hypot(ea.x - eb.x, ea.y - eb.y))}px apart; give them separate ports`);
+        const tol = LT.overlapTol ?? 5, away = (q) => q.s > 30 && q.s < q.L - 30;
+        const shared = A.filter((q) => away(q) && B.some((r) => away(r) && Math.hypot(q.x - r.x, q.y - r.y) < tol)).length * step;
+        if (shared >= (LT.overlapMin ?? 40)) add("edges-overlap", `edges ${edges[i].id} and ${edges[j].id} share ${shared}px of line; a reader cannot tell them apart`);
+      }
+      const dist = (b, P) => Math.min(...P.map((q) => Math.hypot(Math.max(b.l - q.x, 0, q.x - b.r), Math.max(b.t - q.y, 0, q.y - b.b)))); // gap from the label box to the line
+      const texts = [];
+      for (const id in nodeText) nodeText[id].forEach((t) => texts.push({ who: `node "${name(nodes[id])}"`, box: rect(t) }));
+      for (const id in nodeBox) texts.push({ who: `icon "${name(nodes[id])}"`, box: nodeBox[id].icon });
+      for (const i in labelEls) {
+        const lb = rect(labelEls[i]), mine = dist(lb, pts[i]), lab = `"${edges[i].label}"`;
+        if (mine > (LT.labelMaxDist ?? 70)) add("label-far", `label ${lab} sits ${Math.round(mine)}px from its own line`);
+        pts.forEach((P, j) => { if (+j !== +i && dist(lb, P) < mine + 6 && dist(lb, P) < (LT.labelMaxDist ?? 40)) add("label-ambiguous", `label ${lab} is as close to edge ${edges[j].id} as to its own (${edges[i].id})`); }); // equal distance reads as ambiguous too
+        for (const t of texts) if (hit(lb, t.box)) add("label-collision", `label ${lab} overlaps ${t.who}`);
+        for (const j in labelEls) if (+j > +i && hit(lb, rect(labelEls[j]))) add("label-collision", `labels ${lab} and "${edges[j].label}" overlap`);
+      }
+      // everything drawn must stay on the canvas (a long title pill is the usual offender)
+      const cw = +svg.getAttribute("width"), ch = +svg.getAttribute("height");
+      if (!spec.crop) for (const c of svg.querySelectorAll("text, rect, polygon, use")) { // crop trims to the content, so its canvas is not a boundary
+        if (c === bgRect || c.closest("defs")) continue;
+        const r = rect(c);
+        if (r.r - r.l > 0 && (r.l < -1 || r.t < -1 || r.r > cw + 1 || r.b > ch + 1)) { add("off-canvas", `${c.textContent.trim() ? `"${c.textContent.trim().slice(0, 40)}"` : `a ${c.tagName} shape`} is drawn outside the ${cw}×${ch} canvas; shorten it or set title.size`); }
+      }
+      // nodes must not cover the header or each other
+      const ids = Object.keys(nodeBox), boxesOf = (id) => [nodeBox[id].icon, ...nodeBox[id].text];
+      for (const id of ids) {
+        for (const h of headerEls) if (boxesOf(id).some((b) => hit(b, rect(h)))) { add("node-overlaps-header", `node "${name(nodes[id])}" covers the title or subtitle; move the content down (grid: raise grid.y0)`); break; }
+      }
+      for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) if (boxesOf(ids[i]).some((a) => boxesOf(ids[j]).some((b) => hit(a, b)))) add("node-overlap", `nodes "${name(nodes[ids[i]])}" and "${name(nodes[ids[j]])}" overlap`);
+      // a line drawn through label text makes both unreadable
+      for (const i in labelEls) {
+        const lb = rect(labelEls[i]), core = { l: lb.l + 2, t: lb.t + 3, r: lb.r - 2, b: lb.b - 3 };
+        pts.forEach((P, j) => { if (P.some((q) => inBox(q, core))) add("line-through-label", `edge ${edges[j].id} is drawn through label "${edges[i].label}"`); });
+      }
+      // space: a panel whose content covers little of its area wastes the reader's scan (advisory)
+      panelBoxes.forEach((p, j) => {
+        const inside = (spec.nodes || []).filter((n) => panelOf(n) === j);
+        if (!inside.length) return;
+        const bs = inside.flatMap((n) => [nodeBox[n.id].icon, ...nodeBox[n.id].text]);
+        const u = { l: Math.min(...bs.map((b) => b.l)), t: Math.min(...bs.map((b) => b.t)), r: Math.max(...bs.map((b) => b.r)), b: Math.max(...bs.map((b) => b.b)) };
+        const cover = ((u.r - u.l) * (u.b - u.t)) / (p.w * p.h);
+        if (cover < (LT.emptyPanel ?? 0.3)) add("empty-panel", `panel "${p.title}" content covers ${Math.round(cover * 100)}% of its area; shrink it or merge panels`, "warn");
+      });
+      if ((cfg.ignore || []).length && !cfg.reason) add("lint-config", "lint.ignore needs a lint.reason; ignore list was not applied");
+      return out;
+    };
+    return { svg, setT, duration: order.length ? duration : 0, lint };
   }
 
   window.Diagram = { render, ICONS: Object.keys(ICONS) };

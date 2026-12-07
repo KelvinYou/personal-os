@@ -1,0 +1,89 @@
+{
+ "title": {
+  "text": "Eviction",
+  "pill": "looks like logout",
+  "size": 52
+ },
+ "subtitle": "An evicted entry rebuilds a mapping that invalidation reads as a new login.",
+ "lanes": [
+  {
+   "id": "u",
+   "title": "User",
+   "hue": "blue"
+  },
+  {
+   "id": "c",
+   "title": "Session cache",
+   "hue": "pink"
+  },
+  {
+   "id": "i",
+   "title": "Invalidation",
+   "hue": "green"
+  }
+ ],
+ "events": [
+  {
+   "id": "req",
+   "lane": "u",
+   "t": 0,
+   "icon": "user",
+   "label": "Request",
+   "sub": "One valid session"
+  },
+  {
+   "id": "ev",
+   "lane": "c",
+   "t": 1,
+   "icon": "trash",
+   "label": "Entry evicted",
+   "sub": "Memory pressure"
+  },
+  {
+   "id": "rc",
+   "lane": "c",
+   "t": 2,
+   "icon": "refresh",
+   "label": "Recompute",
+   "sub": "Mapping rebuilt"
+  },
+  {
+   "id": "inv",
+   "lane": "i",
+   "t": 3,
+   "icon": "bell",
+   "label": "Sees new login",
+   "sub": "Cannot tell causes apart"
+  },
+  {
+   "id": "out",
+   "lane": "u",
+   "t": 4,
+   "icon": "lock",
+   "label": "Logged out",
+   "sub": "No second login"
+  }
+ ],
+ "flows": [
+  {
+   "from": "req",
+   "to": "ev"
+  },
+  {
+   "from": "ev",
+   "to": "rc"
+  },
+  {
+   "from": "rc",
+   "to": "inv",
+   "kind": "async"
+  },
+  {
+   "from": "inv",
+   "to": "out",
+   "kind": "failure"
+  }
+ ],
+ "footer": "Demo spec · diagram kit",
+ "subtitleSize": 22
+}

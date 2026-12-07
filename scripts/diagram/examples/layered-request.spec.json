@@ -1,0 +1,25 @@
+{
+ "title": { "text": "One request", "pill": "two layers" },
+ "subtitle": "Numbered badges follow the request only; the shared contract is a dependency, not a step.",
+ "canvas": { "w": 1060, "h": 1240 },
+ "panels": [ { "title": "Frontend", "hue": "blue", "x": 30, "y": 200, "w": 1000, "h": 330 }, { "title": "Backend", "hue": "green", "x": 30, "y": 830, "w": 1000, "h": 330 } ],
+ "nodes": [
+  { "id": "s", "icon": "app", "x": 130, "y": 330, "label": "Screen", "sub": "Feature screen", "step": 1 },
+  { "id": "h", "icon": "code", "x": 380, "y": 330, "label": "Hook", "sub": "Query or mutation", "step": 2 },
+  { "id": "f", "icon": "nexus", "x": 620, "y": 330, "label": "API facade", "sub": "Per feature", "step": 3 },
+  { "id": "c", "icon": "globe", "x": 880, "y": 330, "label": "Client", "sub": "Generated transport", "step": 4 },
+  { "id": "k", "icon": "doc", "x": 620, "y": 690, "label": "Shared contract", "sub": "Types and rules" },
+  { "id": "r", "icon": "api", "x": 880, "y": 960, "label": "Route", "sub": "Validates input", "step": 5 },
+  { "id": "u", "icon": "gear", "x": 620, "y": 960, "label": "Use case", "sub": "Business rules", "step": 6 },
+  { "id": "p", "icon": "registry", "x": 380, "y": 960, "label": "Repository", "sub": "Data access", "step": 7 },
+  { "id": "d", "icon": "database", "x": 130, "y": 960, "label": "PostgreSQL", "sub": "Storage", "step": 8 }
+ ],
+ "edges": [
+  { "id": "sh", "from": "s", "to": "h", "phase": 1.5 }, { "id": "hf", "from": "h", "to": "f", "phase": 2.5 }, { "id": "fc", "from": "f", "to": "c", "phase": 3.5 },
+  { "id": "cr", "from": "c", "to": "r", "path": "M880,480 V890", "label": "HTTP", "labelAt": [896, 690, "start"], "phase": 4.5 },
+  { "id": "kf", "from": "k", "to": "f", "kind": "depends", "path": "M620,624 V478", "label": "types", "labelAt": [636, 560, "start"] },
+  { "id": "ku", "from": "k", "to": "u", "kind": "depends", "path": "M620,842 V896", "label": "rules", "labelAt": [636, 878, "start"] },
+  { "id": "ru", "from": "r", "to": "u", "phase": 5.5 }, { "id": "up", "from": "u", "to": "p", "phase": 6.5 }, { "id": "pd", "from": "p", "to": "d", "phase": 7.5 }
+ ],
+ "footer": "Demo spec · diagram kit"
+}

@@ -14,4 +14,4 @@ Pick the component by the **shape of the content**, copy its spec from [`scripts
 | Several small systems at once (dark sheet) | `ink-grid.spec.json` | 2×2 panels (dark sheet, opt-in `"theme":"ink"`); speech-bubble icons lose detail on dark, prefer other icons |
 | Checklist, icon grid, side note | `masonry.spec.json` | Ribbon panels, stickies for notes |
 
-Rules of thumb: one accent colour carries the single point of the diagram; steps/phases on nodes turn it into a GIF (keep ≲400 KB for the blog); a one-line caption and alt text go in the post, not the image. `make diagram-check` renders every component.
+Rules of thumb: one accent colour carries the single point of the diagram; steps/phases on nodes turn it into a GIF (keep ≲400 KB for the blog); a one-line caption and alt text go in the post, not the image. `make diagram-check` renders every component; `make diagram-lint` checks their meaning and geometry.

@@ -1,6 +1,7 @@
 """Guards the diagram kit contract: tokens are complete and every example spec only uses defined icons/hues."""
 import json
 import re
+import unittest
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parents[1] / "scripts" / "diagram"
@@ -49,13 +50,45 @@ def test_lane_specs_use_defined_icons_hues_and_flows():
             assert flow["from"] in ids and flow["to"] in ids, f"{path.name}: flow {flow} has unknown endpoint"
 
 
+def test_edge_kinds_loop_seamlessly_and_have_legend_labels():
+    kinds = TOKENS["edge"]["kinds"]
+    assert TOKENS["edge"]["default"] in kinds
+    assert {"main", "async", "return", "failure", "depends"} <= kinds.keys()
+    step = TOKENS["anim"]["dashSpeed"] * 0.5
+    for name, kind in kinds.items():
+        assert kind.get("label"), name
+        period = kind["dashPeriod"]
+        if kind["dash"] == "none":
+            assert period == 0, name
+        else:
+            assert period == sum(float(x) for x in kind["dash"].split()), name
+            assert step % period == 0, f"{name}: dash period {period} breaks the seamless loop"
+
+
+def test_example_specs_use_known_edge_kinds():
+    kinds = TOKENS["edge"]["kinds"].keys()
+    for path in [*(KIT / "examples").glob("*.spec.json"), *(KIT / "components").glob("*.spec.json")]:
+        spec = json.loads(path.read_text(encoding="utf-8"))
+        for edge in [*spec.get("edges", []), *spec.get("flows", [])]:
+            assert edge.get("kind", "main") in kinds, f"{path.name}: unknown edge kind {edge.get('kind')}"
+        if spec.get("lint", {}).get("ignore"):
+            assert spec["lint"].get("reason"), f"{path.name}: lint.ignore needs a reason"
+
+
+def test_every_icon_has_a_documented_meaning():
+    guide = (KIT.parents[1] / "docs" / "diagram-visual-guide.md").read_text(encoding="utf-8")
+    table = guide.split("## Icon meanings", 1)[1].split("\n## ", 1)[0]
+    missing = [icon for icon in ICONS if f"`{icon}`" not in table]
+    assert not missing, f"icons without a meaning row: {missing}"
+
+
 def test_icon_library_is_not_empty():
     assert len(ICONS) >= 20
 
 
 def test_makefile_exposes_diagram_targets():
     makefile = (KIT.parents[1] / "Makefile").read_text(encoding="utf-8")
-    assert "\ndiagram:" in makefile and "\ndiagram-check:" in makefile
+    assert "\ndiagram:" in makefile and "\ndiagram-check:" in makefile and "\ndiagram-lint:" in makefile
 
 
 def test_post_specs_only_use_defined_icons():
@@ -63,3 +96,13 @@ def test_post_specs_only_use_defined_icons():
         spec = json.loads(path.read_text(encoding="utf-8"))
         for node in spec.get("nodes", []):
             assert node["icon"] in ICONS, f"{path}: unknown icon {node['icon']}"
+
+
+class DiagramKitContractTest(unittest.TestCase):
+    """`make test` runs unittest discovery, which skips bare functions; expose each test_* function as a method."""
+
+
+for _name, _fn in list(globals().items()):
+    if _name.startswith("test_") and callable(_fn):
+        setattr(DiagramKitContractTest, _name, staticmethod(_fn))
+del _name, _fn  # a leftover reference to the class would be collected twice

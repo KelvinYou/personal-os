@@ -142,5 +142,10 @@
     "only when the oldest deployed reader has upgraded."
    ]
   }
- ]
+ ],
+ "lint": {
+  "allowIconReuse": [
+   "app"
+  ]
+ }
 }

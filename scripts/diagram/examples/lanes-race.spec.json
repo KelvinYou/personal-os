@@ -61,7 +61,7 @@
    "id": "s3",
    "lane": "s",
    "t": 3,
-   "icon": "gear",
+   "icon": "decision",
    "label": "Judge retry",
    "sub": "Against current state"
   },
@@ -132,5 +132,10 @@
     "amount, client reference."
    ]
   }
- ]
+ ],
+ "lint": {
+  "allowIconReuse": [
+   "database"
+  ]
+ }
 }

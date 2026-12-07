@@ -6,6 +6,6 @@
 <script>%%KIT%%</script>
 <script>
 const D=Diagram.render(window.__SPEC__,window.__TOKENS__,document.getElementById('mount'));
-window.setT=D.setT;window.DURATION=D.duration;
+window.setT=D.setT;window.DURATION=D.duration;window.LINT=D.lint;
 if(location.hash==='#play'){let s=null;(function f(ts){s??=ts;D.setT(((ts-s)/1000)%D.duration);requestAnimationFrame(f)})(0)}
 </script></body></html>

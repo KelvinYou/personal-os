@@ -22,12 +22,12 @@ const outPath = path.resolve(args[1] || htmlPath.replace(/\.html$/, ".animated.s
 const rgb = (h) => `rgb(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(", ")})`; // outerHTML re-serialises inline styles as rgb()
 const mix = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const [x, y] = [p(a), p(b)];
   return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
-function themeRules() {
+function themeRules(scope) { // scope = this figure's own class, so its rules never reach another inlined figure
   const ink = tokens.ink, inkDark = "#ECECE8", out = [];
   const rule = (sel, body) => out.push([sel, body]);
   rule("", `fill:${inkDark}!important`); // root fill
   rule("[fill=\"" + ink + "\" i],[style*=\"fill: " + rgb(ink) + "\"]", `fill:${inkDark}!important`);
-  rule("[stroke=\"" + ink + "\" i],.ol,.arrow", `stroke:${inkDark}!important`);
+  rule("[stroke=\"" + ink + "\" i],.ol,.arrow:not(.k-colored)", `stroke:${inkDark}!important`); // coloured edge kinds keep their colour
   rule("text[fill=\"#555555\" i]", "fill:#A8A8A2!important");
   rule(".dg-shadow", "fill:#000!important;opacity:.38!important");
   for (const h of Object.values(tokens.hues)) {
@@ -37,17 +37,19 @@ function themeRules() {
     rule(`text[fill="${h.text}" i],text[style*="fill: ${rgb(h.text)}"]`, `fill:${mix(h.text, "#ffffff", 0.5)}!important`);
   }
   const root = (pre) => out.map(([sel, body]) => `${sel ? `${pre} ${sel.split(",").join(`,${pre} `)}` : pre}{${body}}`).join("");
-  return `.dark .dg-svg{fill:${inkDark}!important}` + root(".dark .dg-svg").replace(`.dark .dg-svg{fill:${inkDark}!important}`, "")
-    + `@media (prefers-color-scheme:dark){svg.dg-svg:root{fill:${inkDark}!important}${root("svg.dg-svg:root").replace(`svg.dg-svg:root{fill:${inkDark}!important}`, "")}}`
-    + "@media (prefers-reduced-motion:reduce){.dg-svg *{animation:none!important}}";
+  const dark = `.dark .${scope}`, own = `svg.${scope}:root`;
+  return `${dark}{fill:${inkDark}!important}` + root(dark).replace(`${dark}{fill:${inkDark}!important}`, "")
+    + `@media (prefers-color-scheme:dark){${own}{fill:${inkDark}!important}${root(own).replace(`${own}{fill:${inkDark}!important}`, "")}}`
+    + `@media (prefers-reduced-motion:reduce){.${scope} *{animation:none!important}}`;
 }
 // make the SVG embeddable inline: unique ids, responsive, transparent, themed
 function finish(svg) {
   const P = `dg-${uid}-`;
-  svg = svg.replace(/ id="s"/, ` class="dg-svg" role="img"`).replace(/ width="(\d+)" height="(\d+)"/, " width=\"$1\" height=\"$2\"")
-    .replace(/id="ah"/g, `id="${P}ah"`).replace(/url\(#ah\)/g, `url(#${P}ah)`).replace(/id="edge-/g, `id="${P}edge-`).replace(/id="i-/g, `id="${P}i-`).replace(/href="#i-/g, `href="#${P}i-`);
+  svg = svg.replace(/ id="s"/, ` class="dg-svg ${P}root"`).replace(/^<svg(?![^>]*\brole=)/, `<svg role="img"`).replace(/ width="(\d+)" height="(\d+)"/, " width=\"$1\" height=\"$2\"")
+    .replace(/id="ah(-\w+)?"/g, (_, k = "") => `id="${P}ah${k}"`).replace(/url\(#ah(-\w+)?\)/g, (_, k = "") => `url(#${P}ah${k})`)
+    .replace(/id="dg-(title|desc)"/g, `id="${P}$1"`).replace(/aria-labelledby="([^"]*)"/, (_, ids) => `aria-labelledby="${ids.replace(/dg-/g, P)}"`).replace(/id="edge-/g, `id="${P}edge-`).replace(/id="i-/g, `id="${P}i-`).replace(/href="#i-/g, `href="#${P}i-`);
   svg = svg.replace(/(<svg[^>]*?) width="(\d+)" height="(\d+)"([^>]*>)/, "$1$4").replace(/display:block;/, "display:block;max-width:100%;height:auto;");
-  return svg.replace("</style>", `${themeRules()}</style>`);
+  return svg.replace("</style>", `${themeRules(`${P}root`)}</style>`);
 }
 
 const browser = await chromium.launch({ channel: process.env.CHROME_PATH ? undefined : "chrome", executablePath: process.env.CHROME_PATH });
@@ -70,7 +72,7 @@ try {
         samples.get(el).push({ p: i / n, tr: el.getAttribute("transform") || "", hidden: el.getAttribute("display") === "none" });
       });
     }
-    const css = [`@keyframes dg-${uid}-dash{to{stroke-dashoffset:${-period}}}`];
+    const css = [];
     let id = 0;
     const animated = [];
     for (const [el, arr] of samples) {
@@ -85,12 +87,14 @@ try {
       css.push(`@keyframes ${name}{${frames}}.${name}{animation:${name} ${D}s linear infinite;${hasHide ? "opacity:0;" : ""}}`);
       animated.push(el);
     }
-    // live dash flow on arrows (period/speed seconds per cycle divides D)
-    const cycle = period / A.dashSpeed;
+    // live dash flow on dashed arrows; each edge kind has its own dash period (period/speed seconds per cycle divides D)
+    const periods = new Set();
     svg.querySelectorAll("path").forEach((p) => {
-      if (p.style.strokeDashoffset !== "") { p.style.strokeDashoffset = ""; p.classList.add(`dg-${uid}-flow`); }
+      if (p.style.strokeDashoffset === "") return;
+      const per = +(p.dataset.period || period); p.style.strokeDashoffset = "";
+      if (per > 0) { p.classList.add(`dg-${uid}-flow${per}`); periods.add(per); }
     });
-    css.push(`.dg-${uid}-flow{animation:dg-${uid}-dash ${cycle}s linear infinite}`);
+    for (const per of periods) css.push(`@keyframes dg-${uid}-dash${per}{to{stroke-dashoffset:${-per}}}.dg-${uid}-flow${per}{animation:dg-${uid}-dash${per} ${per / A.dashSpeed}s linear infinite}`);
     window.setT(-1);
     if (window.__SPEC__.crop) { // free-form layouts: trim the empty header/sticky bands the bare mode leaves behind
       const b = svg.getBBox(), m = 28;

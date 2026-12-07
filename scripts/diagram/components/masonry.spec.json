@@ -193,5 +193,10 @@
     "Auditing and planning in one skill would grade its own work."
    ]
   }
- ]
+ ],
+ "lint": {
+  "allowIconReuse": [
+   "chart"
+  ]
+ }
 }
