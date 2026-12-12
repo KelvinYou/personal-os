@@ -19,8 +19,8 @@ import yaml
 
 from .content_lab import IMAGE, POST_ID, LabRecord, bounded_read, commit, read_item, record_lock
 
-# Format contract from docs/social-post-visual-guide.md and the social-post skill (6–9 pages, 3:4).
-MIN_PAGES, MAX_PAGES = 6, 9
+# Format contract from docs/social-post-visual-guide.md and the social-post skill (5–9 pages, 3:4).
+MIN_PAGES, MAX_PAGES = 5, 9
 RATIO, RATIO_TOLERANCE = 3 / 4, 0.01
 REASON_LIMIT = 4000
 
@@ -69,7 +69,7 @@ def package_checks(post: Path, root: Path, record: LabRecord) -> list[str]:
     if len(gate) != 5:
         failures.append(f"experiment.gate: {len(gate)} of 5 questions recorded")
     if gate.get(1) != "pass":
-        failures.append("experiment.gate: question 1 (monthly reader contact) did not pass")
+        failures.append("experiment.gate: question 1 (story grounded in a checkable source) did not pass")
     if not record.experiment.demand_evidence:
         failures.append("experiment.demand_evidence: no observed demand recorded")
     if record.readiness.factual != "passed":

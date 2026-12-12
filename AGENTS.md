@@ -36,7 +36,7 @@ A personal management system that drives data-driven self-management through str
 Read the matching section of [`docs/agent-protocol.md`](docs/agent-protocol.md#collaboration-notes) first:
 - Visual artifacts (PPT, post, explanatory graphics) → artifact rule
 - Image generation → ask style (cartoon 3D / abstract editorial), save under `data/reference/photo-editing/`
-- Social posts → Malaysian Chinese colloquial wording; pinned comment asks the next topic
+- Social posts → Malaysian Chinese colloquial wording; pinned comment asks one concrete question readers can answer
 - Outward-facing text (blog / LinkedIn / README prose / commit body) → `data/reference/voice-guide.md`
 - Questions for a decision-maker, review findings, status updates → BLUF decision-questions rule
 - Weekly agent audits and mistake-class fixes → Audit and Learn from Corrected Outputs sections

@@ -338,3 +338,21 @@ has not been merged into AGENTS.md.
 **Status at capture:** pending
 
 **Outcome (2026-11-16):** merged — owner approved in bulk. Extended the exceptions of AGENTS.md § "Give Three Next Steps When Wrapping Up".
+
+## 2026-12-11 — Social posts: evidence-first, per-platform signals, answerable pinned comment
+
+**Class:** social-post-rules
+
+**What I did:** Started drafting the first kelvinyou.dev post with the 2026-11-08 `social-post` rules (fixed AI 3D template, monthly-contact gate, saves as the success measure, next-topic A/B pinned comment).
+
+**Your correction:** "先online做deep research我目前的social post skill给的output实际没有" → after the research report, "全改" (apply the new rules to every account).
+
+**Applied directly (owner-approved):** `.agents/skills/social-post/SKILL.md`, `docs/social-post-visual-guide.md`, `docs/agent-protocol.md` pinned-comment rule, `scripts/lib/content_pipeline.py` gate message and 5–9 page range. Evidence: `reports/Social post skill effectiveness.md`.
+
+**Proposed AGENTS.md change:** Read-Before line → "Social posts → Malaysian Chinese colloquial wording; pinned comment asks one concrete question readers can answer".
+
+**Enforcement level:** docs — the pinned comment's quality is a judgment call; `content_pipeline.py` already enforces the hard gate and page range.
+
+**Status at capture:** pending
+
+**Outcome (2026-12-11):** merged — owner approved ("1 2 都做"). Updated the Read-Before line in AGENTS.md; `lab.yaml` now records one publication per platform.
