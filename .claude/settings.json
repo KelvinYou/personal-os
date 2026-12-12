@@ -22,6 +22,7 @@
       "NotebookEdit",
       "Bash(gh *)", 
       "Bash(git *)",
+      "mcp__playwright",
       "mcp__plugin_claude-mem_mcp-search__work_state_write",
       "WebFetch(domain:kelvinyou.vercel.app)",
       "WebFetch(domain:play.mylepakcity.com)",
