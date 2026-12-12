@@ -1,29 +1,57 @@
 {
-  "version": 1,
   "skills": {
+    "copy-editing": {
+      "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb",
+      "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "dbs-title-cover-intro": {
+      "commit": "785aea3691f542a3f70869f3b588111bd4d1e3d2",
+      "computedHash": "9ab14da04578f2b1e8c3b73597bc2af24663ca191afac04d75a6ef3fd0bb1b39",
+      "skillPath": "skills/dbs-title-cover-intro/SKILL.md",
+      "source": "dontbesilent2025/dbskill",
+      "sourceType": "github"
+    },
     "design-doc": {
-      "source": "KelvinYou/agent-toolkit",
-      "sourceType": "github",
+      "computedHash": "d80b9fa1482cbc7fb2ec7246b9899171cd708f4301a46eded8b61bde63ff533c",
       "skillPath": "skills/design-doc/SKILL.md",
-      "computedHash": "2f362591cdf54ca56cad25c062ca04ea930dcb41b34a97c31419d21b4f3c29d8"
+      "source": "KelvinYou/agent-toolkit",
+      "sourceType": "github"
     },
     "diagram-flow": {
-      "source": "KelvinYou/agent-toolkit",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/diagram-flow/SKILL.md",
-      "computedHash": "6397988075740e8b09f81fc65f2607caae6bd4798d325a0811309112625e17ff"
+      "source": "KelvinYou/agent-toolkit",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
     },
     "git-commit": {
-      "source": "KelvinYou/agent-toolkit",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/git-commit/SKILL.md",
-      "computedHash": "508d16b0d09edea6b3d8d5350608d3bb0db33b5a8f5d5bcc896aa7fe742d6162"
+      "source": "KelvinYou/agent-toolkit",
+      "sourceType": "github"
+    },
+    "post-grader": {
+      "commit": "c89ce124c32571e0011061659efc2fafd7a8e024",
+      "computedHash": "37ea2c6d74a1eedf5ca5f22204df3e00a94aaf8aad0775ce009abc27ae56b9e4",
+      "skillPath": "skills/post-grader/SKILL.md",
+      "source": "blotato/contentskills",
+      "sourceType": "github"
     },
     "skill-creator": {
-      "source": "anthropics/skills",
-      "sourceType": "github",
+      "computedHash": "",
       "skillPath": "skills/skill-creator/SKILL.md",
-      "computedHash": "5ea13a6d9f0d4bb694405d79acd00cadec0d21bb138c4dd10fcf3c500cb835c2"
+      "source": "anthropics/skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

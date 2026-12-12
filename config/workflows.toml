@@ -138,6 +138,36 @@ trigger = "manual"
 skill = "social-post"
 make = ["post-chart", "posts-check"]
 
+# Third-party copy skills that social-post calls (installed with `npx skills add`).
+
+[[workflow]]
+id = "post-titles"
+title = "XHS / short-video titles, cover text and video opening (social-post step 2)"
+area = "life"
+trigger = "manual"
+skill = "dbs-title-cover-intro"
+
+[[workflow]]
+id = "post-copy-edit"
+title = "AI-tell removal and tightening of post captions (social-post copy pass)"
+area = "life"
+trigger = "manual"
+skill = "copy-editing"
+
+[[workflow]]
+id = "post-grade"
+title = "Hook-weighted pre-publication score for post copy (social-post copy pass)"
+area = "life"
+trigger = "manual"
+skill = "post-grader"
+
+[[workflow]]
+id = "frontend-design"
+title = "Distinctive visual direction for new web pages and UI"
+area = "dev"
+trigger = "manual"
+skill = "frontend-design"
+
 # --- Agent audit loop ----------------------------------------------------
 
 [[workflow]]
