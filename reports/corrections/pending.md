@@ -122,3 +122,24 @@ doesn't work; which class in enforcement.md this joins, if any>
 **Enforcement level:** docs — Whether a PR belongs to requested work is a judgment call; branch protection already keeps red PRs out.
 
 **Status:** pending
+
+## 2026-12-11 — Post-mortem and fix after every non-ideal bot result
+
+**Class:** automation-postmortem-loop
+
+**What I did:** Ran the Lepak City quest bot through several stalls (car pinned on a pole, an order that didn't register) and a crime star / RM 50 loss, and only reported them at the end instead of fixing each cause as it happened.
+
+**Your correction:** "先看看目前踩了什么坑，记录起来让下次不再犯。记录完继续，每次不理想都需要复盘后修复保证下次不会犯"
+
+**Proposed AGENTS.md change:** none — scoped to `~/Documents/dev/lepak-bot/PITFALLS.md`, whose process enforces it there.
+
+**Enforcement level:** test — `run.mjs` diffs money/stars/HP on every action and prints `⚠ INCIDENT`; a hook can't see game state.
+
+**Status:** pending
+
+
+## 2026-12-12 — Apply personal Git identity to every repository
+
+- Behavior: I initially restricted the personal email guard to the main repository.
+- Owner correction: "All repositories here must be restricted to ykekelvin0220@gmail.com."
+- Proposed instruction: For this workspace, configure and verify both author and committer email as `ykekelvin0220@gmail.com` in the main repository, every initialized submodule, and the private data repository before creating commits; preserve company-wide Git settings.

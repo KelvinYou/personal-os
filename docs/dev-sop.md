@@ -112,9 +112,7 @@ report; each rule names its evidence level there.
 - **One task per session.** `/clear` between unrelated tasks. After two failed
   corrections on the same point, `/clear` and rewrite the prompt instead of
   correcting a third time.
-- **Slice small.** Aim for diffs of tens of lines per commit: agent PRs of 1–10
-  lines succeed far more often than 100+ line ones, and merge conflicts climb
-  past ~25 changed lines. Keep refactors and behavior changes in separate commits.
+- **Keep refactors and behavior changes in separate commits.**
 - **"Done" is evidence, not a claim.** Report the command that ran and its
   output; for UI, the `verify-web` evidence folder. The Stop hook
   `scripts/verify_hook.py` enforces this for code: it runs the Python suite
@@ -124,12 +122,10 @@ report; each rule names its evidence level there.
 - **Review against the spec, not for style.** Ask the reviewer (`code-review`
   skill or a fresh-context subagent) for gaps that affect correctness against
   the design doc; then read the full diff yourself before committing.
-- **Parallel lane, not a fleet.** One writer per module. At most two or three
-  background agents, each in its own git worktree with its own dev-server port
-  (`TEST_PORT` for Playwright), only on work that is cheap to review: tests for
-  existing code, dependency bumps, lint cleanup, research spikes. No autonomous
-  loops on existing product code. Start worktrees with `claude -w` (or run
-  `git worktree add` yourself): the Bash sandbox keeps `.git/worktrees` read-only.
+- **One writer per module.** Parallel agents that write code each get their own
+  git worktree and dev-server port (`TEST_PORT` for Playwright). Start worktrees
+  with `claude -w` (or run `git worktree add` yourself): the Bash sandbox keeps
+  `.git/worktrees` read-only.
 - **Sandbox, not prompts.** Bash runs in the Claude Code sandbox (owner-local
   `.claude/settings.local.json`): network limited to an allowlist, writes limited
   to the workspace, secrets paths unreadable. When a command hits a sandbox

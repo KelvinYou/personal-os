@@ -12,7 +12,7 @@ repository. The default path is:
 
 1. Read the [agent read order](../INDEX.md#agent-read-order).
 2. Search titles, summaries, headings, and body text.
-3. Expand at most three candidates.
+3. Expand only the candidates that match the question.
 4. Read the matched heading or smallest complete note.
 5. Return the source path, status, and freshness when available.
 
