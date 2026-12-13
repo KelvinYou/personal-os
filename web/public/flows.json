@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T03:54:59.322762+00:00",
-  "input_hash": "e18ca8587cc2a82a2f0a422b991cf0dd7639d0326840496775a5b7a93b9dd5a0",
+  "generated_at": "2026-12-13T02:28:47.995078+00:00",
+  "input_hash": "945d265e90376fa823be573b9b39dd38c13256d87303ed7687d22add8cbdd4cb",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -194,6 +194,58 @@
         "trigger": "manual",
         "area": "life",
         "skill": "social-post"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:post-titles",
+      "label": "post-titles",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "XHS / short-video titles, cover text and video opening (social-post step 2) · trigger: manual · skill: dbs-title-cover-intro",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "dbs-title-cover-intro"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:post-copy-edit",
+      "label": "post-copy-edit",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "AI-tell removal and tightening of post captions (social-post copy pass) · trigger: manual · skill: copy-editing",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "copy-editing"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:post-grade",
+      "label": "post-grade",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Hook-weighted pre-publication score for post copy (social-post copy pass) · trigger: manual · skill: post-grader",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "post-grader"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:frontend-design",
+      "label": "frontend-design",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Distinctive visual direction for new web pages and UI · trigger: manual · skill: frontend-design",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "frontend-design"
       },
       "rank": 0
     },
@@ -462,6 +514,14 @@
     {
       "id": "make:diagram-check",
       "label": "diagram-check",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 1
+    },
+    {
+      "id": "make:diagram-lint",
+      "label": "diagram-lint",
       "kind": "make-target",
       "meta": {},
       "group": null,
@@ -1012,6 +1072,14 @@
       "rank": 1
     },
     {
+      "id": "script:blender/office_cutaway_blockout.py",
+      "label": "blender/office_cutaway_blockout.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:blender/quality.py",
       "label": "blender/quality.py",
       "kind": "script",
@@ -1122,6 +1190,14 @@
       "group": "eval",
       "meta": {},
       "rank": 2
+    },
+    {
+      "id": "script:diagram/extract-svg.py",
+      "label": "diagram/extract-svg.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
     },
     {
       "id": "script:doctor.py",
@@ -2311,6 +2387,15 @@
       "rank": 0
     },
     {
+      "id": "submodule:.claude",
+      "label": ".claude",
+      "kind": "submodule",
+      "meta": {
+        "summary": "(not checked out)"
+      },
+      "rank": 0
+    },
+    {
       "id": "submodule:ai-stock-analysis",
       "label": "ai-stock-analysis",
       "kind": "submodule",
@@ -3098,6 +3183,11 @@
     {
       "from": "make:help",
       "to": "make:diagram-check",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:help",
+      "to": "make:diagram-lint",
       "kind": "invokes"
     },
     {
