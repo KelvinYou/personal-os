@@ -162,7 +162,7 @@ Tests: `make test` runs Python tests, web typecheck and Vitest. `make test-brows
 | `/git-commit` · `/diagram-flow` | Safe atomic commits across submodules / Mermaid and pipeline diagrams |
 | `/skill-creator` | Create, optimize and eval skills (upstream open-source skill, not maintained here) |
 
-`/git-commit` and `/diagram-flow` are also published as a plugin in [agent-toolkit](https://github.com/KelvinYou/agent-toolkit):
+Generic versions of `/git-commit`, `/diagram-flow`, `/design-doc`, `/contract-guardian` and `/repo-orchestrator` (plus `session-eval`, `kb-search`, `deck-lint` and the verify/deck Stop hooks) are published as a plugin in [agent-toolkit](https://github.com/KelvinYou/agent-toolkit); the copies here keep Personal-OS-specific rules:
 
 ```
 /plugin marketplace add KelvinYou/agent-toolkit

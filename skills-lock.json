@@ -1,5 +1,11 @@
 {
   "skills": {
+    "contract-guardian": {
+      "computedHash": "",
+      "skillPath": "skills/contract-guardian/SKILL.md",
+      "source": "KelvinYou/agent-toolkit",
+      "sourceType": "github"
+    },
     "copy-editing": {
       "commit": "0e8a5183e8c9837db26a5645cdb536912c548ceb",
       "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b",
@@ -44,6 +50,12 @@
       "computedHash": "37ea2c6d74a1eedf5ca5f22204df3e00a94aaf8aad0775ce009abc27ae56b9e4",
       "skillPath": "skills/post-grader/SKILL.md",
       "source": "blotato/contentskills",
+      "sourceType": "github"
+    },
+    "repo-orchestrator": {
+      "computedHash": "",
+      "skillPath": "skills/repo-orchestrator/SKILL.md",
+      "source": "KelvinYou/agent-toolkit",
       "sourceType": "github"
     },
     "skill-creator": {
