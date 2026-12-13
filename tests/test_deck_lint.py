@@ -200,6 +200,21 @@ class DeckLintTest(unittest.TestCase):
         new = build(self.tmp / "new.pptx", [art_slide(0.75, 0.25)])
         self.assertEqual(deck_hook.changed_decks(self.tmp, 2000), [new])
 
+    def test_hook_skips_committed_unmodified_deck_with_fresh_mtime(self):
+        # A clone, checkout or restore rewrites mtimes without changing content
+        # (2026-12-12: the archived dtc-e2e reference decks blocked an unrelated session).
+        import subprocess
+        git = lambda *a: subprocess.run(["git", "-C", str(self.tmp), *a], check=True,
+                                        capture_output=True)
+        git("init", "-q")
+        clean = build(self.tmp / "clean.pptx", [art_slide(0.75, 0.25)])
+        edited = build(self.tmp / "edited.pptx", [art_slide(0.75, 0.25)])
+        git("add", ".")
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "init")
+        build(edited, [art_slide(0.25, 0.75)])
+        untracked = build(self.tmp / "untracked.pptx", [art_slide(0.75, 0.25)])
+        self.assertEqual(deck_hook.changed_decks(self.tmp, 0), [edited, untracked])
+
     def test_global_mode_scans_session_project_but_skips_personal_os(self):
         env = os.environ.pop("CLAUDE_PROJECT_DIR", None)
         try:

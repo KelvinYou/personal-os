@@ -3,7 +3,8 @@
 """Claude Code Stop hook: no deck is delivered while `make deck-lint` fails.
 
 Reads the hook JSON on stdin. Lints every .pptx in the repo modified since this
-session's transcript was created. Project hook (.claude/settings.json) scans
+session's transcript was created, except decks git tracks with content unchanged
+from HEAD (a clone or checkout refreshes mtimes). Project hook (.claude/settings.json) scans
 personal-os; `--global` (~/.claude/settings.json) scans the session's project
 instead, skipping personal-os so the two never double-report. Thresholds always
 come from personal-os data/config/thresholds.yaml. On findings, returns {"decision": "block"} so
@@ -15,6 +16,7 @@ from __future__ import annotations
 
 import json
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -40,9 +42,27 @@ def changed_decks(root: Path, since: float) -> list[Path]:
         for name in filenames:
             if name.endswith(".pptx") and not name.startswith("~$"):
                 p = Path(dirpath) / name
-                if p.stat().st_mtime >= since:
+                if p.stat().st_mtime >= since and not committed_unmodified(p):
                     out.append(p)
     return sorted(out)
+
+
+def committed_unmodified(p: Path) -> bool:
+    """True when git tracks the deck and its content matches HEAD. A clone, checkout
+    or restore refreshes mtimes without changing content, so mtime alone misfires."""
+    try:
+        r = subprocess.run(["git", "-C", str(p.parent), "status", "--porcelain",
+                            "--ignored", "--", p.name],
+                           capture_output=True, text=True, timeout=5, check=False)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return r.returncode == 0 and r.stdout.strip() == "" and _tracked(p)
+
+
+def _tracked(p: Path) -> bool:
+    r = subprocess.run(["git", "-C", str(p.parent), "ls-files", "--error-unmatch", "--", p.name],
+                       capture_output=True, timeout=5, check=False)
+    return r.returncode == 0
 
 
 def session_start(transcript: str | None) -> float | None:
