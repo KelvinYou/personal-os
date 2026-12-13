@@ -20,31 +20,11 @@
       "Task",
       "Skill",
       "NotebookEdit",
-      "Bash(gh *)", 
-      "Bash(git *)",
       "mcp__playwright",
       "mcp__plugin_claude-mem_mcp-search__work_state_write",
-      "WebFetch(domain:kelvinyou.vercel.app)",
-      "WebFetch(domain:play.mylepakcity.com)",
-      "WebFetch(domain:mylepakcity.com)",
-      "WebFetch(domain:ab.chatgpt.com)",
-      "WebFetch(domain:www.free-stock-music.com)",
-      "WebFetch(domain:incompetech.com)",
-      "WebFetch(domain:pixabay.com)",
-      "WebFetch(domain:api.data.gov.my)",
-      "WebFetch(domain:developer.data.gov.my)",
-      "WebFetch(domain:huggingface.co)",
-      "WebFetch(domain:http-intake.logs.us5.datadoghq.com)",
-      "WebFetch(domain:downloads.claude.ai)",
-      "WebFetch(domain:api.mtrec.name.my)",
-      "mcp__plugin_claude-mem_mcp-search__search",
-      "WebFetch(domain:openapi-malaysia-transport.s3.ap-southeast-1.amazonaws.com)"
+      "mcp__plugin_claude-mem_mcp-search__search"
     ],
-    "defaultMode": "bypassPermissions",
-    "additionalDirectories": [
-      "/Users/kelvin/Documents/coding/next-stop",
-      "/Users/kelvin/Documents/coding/interview-cue"
-    ]
+    "defaultMode": "bypassPermissions"
   },
   "hooks": {
     "Stop": [
