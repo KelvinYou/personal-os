@@ -7,11 +7,11 @@ import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } f
 import { ToggleButton } from "@astryxdesign/core/ToggleButton";
 import { DataState } from "@/components/shared/data-state";
 import { Select } from "@/components/shared/select";
-import type { LabCollection } from "@/lib/content-lab.gen";
+import type { LabCollection, Platform } from "@/lib/content-lab.gen";
 import type { LabWriteCommand } from "@/lib/content-lab-write.gen";
 import { ContentResultsForm, ContentEditorialReview } from "./content-lab-forms";
 import { ContentIdeasBoard, ContentPipelineBoard } from "./content-lab-queue";
-import { contentBrief, median, sevenDayResults } from "@/lib/content-lab";
+import { contentBrief, median, platformLabel, primarySignal, sevenDayResults } from "@/lib/content-lab";
 import { contentStations, type ContentStation } from "@/lib/office-departments";
 import { PostsLibrary, usePostCollection } from "./posts-library";
 
@@ -49,7 +49,7 @@ export type ContentData = ReturnType<typeof useContentLab>;
 export function ContentAside({ station, onStation, data, wide, onWide, sceneOpen, onScene }: { station: ContentStation; onStation: (s: ContentStation) => void; data: ContentData; wide: boolean; onWide: () => void; sceneOpen: boolean; onScene: () => void }) {
   const { collection, loading, error } = data;
   return <div className="content-lab-aside">
-    <div className="content-lab-bar"><div><p className="office-eyebrow">CONTENT / XHS</p><h2>Content workspace</h2></div><Button label={wide ? "Compact workspace" : "Expand workspace"} className="content-width-toggle" variant="secondary" size="sm" onClick={onWide}>{wide ? "Compact workspace" : "Expand workspace"}</Button><Button label={sceneOpen ? "Hide scene" : "Show scene"} className="content-scene-toggle" variant="secondary" size="sm" onClick={onScene}>{sceneOpen ? "Hide scene" : "Show scene"}</Button></div>
+    <div className="content-lab-bar"><div><p className="office-eyebrow">CONTENT</p><h2>Content workspace</h2></div><Button label={wide ? "Compact workspace" : "Expand workspace"} className="content-width-toggle" variant="secondary" size="sm" onClick={onWide}>{wide ? "Compact workspace" : "Expand workspace"}</Button><Button label={sceneOpen ? "Hide scene" : "Show scene"} className="content-scene-toggle" variant="secondary" size="sm" onClick={onScene}>{sceneOpen ? "Hide scene" : "Show scene"}</Button></div>
     <nav aria-label="Content Lab workstations" className="content-lab-nav">{contentStations.map(s => <ToggleButton key={s.id} label={s.title} isPressed={station === s.id} onPressedChange={() => onStation(s.id)}>{s.title}</ToggleButton>)}</nav>
     <p>{loading ? "Reading content records…" : error ? "Content records unavailable" : `${collection.items.filter(i => i.record?.stage === "idea").length} ideas · ${collection.items.filter(i => i.record && ["queued", "running"].includes(i.record.pipeline.status)).length} in production · ${collection.items.filter(i => i.record?.stage === "review").length} to review · ${collection.items.filter(i => i.record?.stage === "ready").length} ready`}</p>
     <Collapsible className="content-lab-help" trigger="How the lab runs and standalone Posts" defaultIsOpen={false}><p>You brainstorm and review. Approved ideas run through a headless Claude Code agent (online research, Codex images, automated checks) and arrive in Review. Publishing stays manual.</p><Button href="/posts" label="Open standalone Posts" variant="secondary">Open standalone Posts</Button></Collapsible>
@@ -57,12 +57,13 @@ export function ContentAside({ station, onStation, data, wide, onWide, sceneOpen
 }
 
 export function ContentLabPanel({ station, data, demo, active, onPrepare }: { station: ContentStation; data: ContentData; demo: boolean; active: boolean; onPrepare: (text: string) => void }) {
-  const [traffic, setTraffic] = useState("organic");
+  const [traffic, setTraffic] = useState("organic"), [platform, setPlatform] = useState<Platform>("xhs");
   const posts = usePostCollection(active && !demo);
   const { collection, loading, error } = data;
-  const rows = sevenDayResults(collection).filter(r => r.measurement.traffic === traffic);
-  const knownViews = rows.flatMap(r => r.measurement.views === null ? [] : [r.measurement.views]);
-  const knownSaves = rows.flatMap(r => r.measurement.saves === null ? [] : [r.measurement.saves]);
+  const rows = sevenDayResults(collection).filter(r => r.measurement.traffic === traffic && r.platform === platform);
+  const signal = primarySignal[platform], signalLabel = signal === "shares" ? (platform === "instagram" ? "sends" : "shares") : platform === "threads" ? "replies" : "comments";
+  const known = (pick: (r: typeof rows[number]) => number | null) => rows.flatMap(r => { const n = pick(r); return n === null ? [] : [n]; });
+  const knownViews = known(r => r.measurement.views), knownSignal = known(r => r.measurement[signal]);
   const metric = (n: number | null) => n === null ? "Unknown" : n.toLocaleString("en-MY");
   const titles = { research: "Ideas board", production: "Pipeline", review: "Review wall", results: "Results board" };
   return <section id="content-workstation" className="content-lab-panel" hidden={!active} aria-label="Content Lab workspace">
@@ -80,12 +81,13 @@ export function ContentLabPanel({ station, data, demo, active, onPrepare }: { st
     </>}
     {station === "results" && <>
       {!demo && <ContentResultsForm items={collection.items} posts={posts.collection.posts} onSave={data.save} />}
-      <p>One measurement per post at 168–192 hours after recorded publication. Compare the same traffic coverage. Missing counts remain unknown.</p>
+      <p>One measurement per post and platform at 168–192 hours after that platform's publication. Compare one platform and the same traffic coverage. Missing counts remain unknown.</p>
+      <Select className="content-lab-field" label="Platform" value={platform} onValueChange={value => setPlatform(value as Platform)} options={(Object.keys(platformLabel) as Platform[]).map(value => ({ value, label: platformLabel[value] }))} />
       <Select className="content-lab-field" label="Traffic coverage" value={traffic} onValueChange={setTraffic} options={["organic", "paid", "mixed", "unknown"].map(value => ({ value, label: value }))} />
-      <p className="num">Comparable sample: {rows.length} posts · Median views: {metric(median(knownViews))} ({knownViews.length} observed) · Median saves: {metric(median(knownSaves))} ({knownSaves.length} observed)</p>
+      <p className="num">Comparable sample: {rows.length} posts · Median views: {metric(median(knownViews))} ({knownViews.length} observed) · Median {signalLabel} (primary signal): {metric(median(knownSignal))} ({knownSignal.length} observed)</p>
       {rows.length < 3 && <p>Incomplete comparison: fewer than three comparable posts. Keep collecting evidence before judging the series.</p>}
-      {!!rows.length && <div className="content-lab-table" role="region" aria-label="Seven-day content results" tabIndex={0}><Table><TableHeader><TableRow isHeaderRow>{["Post / evidence", "Age (hours)", "Views", "Saves", "Shares", "Follows"].map(h => <TableHeaderCell key={h} scope="col">{h}</TableHeaderCell>)}</TableRow></TableHeader><TableBody>{rows.map(r => <TableRow key={r.postId}><TableCell>{r.postId}<small>{r.measurement.source} · {r.measurement.observed_at}</small></TableCell><TableCell className="num">{r.ageHours.toFixed(1)}</TableCell>{[r.measurement.views, r.measurement.saves, r.measurement.shares, r.measurement.follows].map((n, i) => <TableCell key={i} className="num">{metric(n)}</TableCell>)}</TableRow>)}</TableBody></Table></div>}
-      <Collapsible className="content-lab-disclosure" trigger="All recorded publication and measurement evidence" defaultIsOpen={false}>{collection.items.map(item => <article key={item.post_id} className="content-lab-record"><h3>{item.post_id}</h3><p>Published: {item.record?.publication?.published_at ?? "Unknown"} · Measurements: {item.record?.measurements.length ?? "Unknown"}</p>{item.record?.measurements.map(m => <p key={m.observed_at}>{m.observed_at} · {m.traffic} · Views {metric(m.views)} · Saves {metric(m.saves)} · {m.source}</p>)}<p>Production: {item.record?.production.minutes ?? "Unknown"} minutes · Cost: {item.record?.production.cost ?? "Unknown"} {item.record?.production.currency ?? ""}</p></article>)}</Collapsible>
+      {!!rows.length && <div className="content-lab-table" role="region" aria-label="Seven-day content results" tabIndex={0}><Table><TableHeader><TableRow isHeaderRow>{["Post / evidence", "Age (hours)", "Views", "Comments", "Shares", "Saves", "Non-follower reach", "Follows"].map(h => <TableHeaderCell key={h} scope="col">{h}</TableHeaderCell>)}</TableRow></TableHeader><TableBody>{rows.map(r => <TableRow key={`${r.postId}-${r.platform}`}><TableCell>{r.postId}<small>{r.measurement.source} · {r.measurement.observed_at}</small></TableCell><TableCell className="num">{r.ageHours.toFixed(1)}</TableCell>{[r.measurement.views, r.measurement.comments, r.measurement.shares, r.measurement.saves, r.measurement.non_follower_reach, r.measurement.follows].map((n, i) => <TableCell key={i} className="num">{metric(n)}</TableCell>)}</TableRow>)}</TableBody></Table></div>}
+      <Collapsible className="content-lab-disclosure" trigger="All recorded publication and measurement evidence" defaultIsOpen={false}>{collection.items.map(item => <article key={item.post_id} className="content-lab-record"><h3>{item.post_id}</h3><p>Published: {item.record?.publications.length ? item.record.publications.map(p => `${platformLabel[p.platform]} ${p.published_at}`).join(" · ") : "Unknown"} · Measurements: {item.record?.measurements.length ?? "Unknown"}</p>{item.record?.measurements.map(m => <p key={`${m.platform}-${m.observed_at}`}>{platformLabel[m.platform]} · {m.observed_at} · {m.traffic} · Views {metric(m.views)} · Saves {metric(m.saves)} · {m.source}</p>)}<p>Production: {item.record?.production.minutes ?? "Unknown"} minutes · Cost: {item.record?.production.cost ?? "Unknown"} {item.record?.production.currency ?? ""}</p></article>)}</Collapsible>
       <p>Only reported platform data is recorded here. Saving a record never publishes a post.</p>
       {!demo && <Button label="Prepare results review" variant="secondary" onClick={() => onPrepare(contentBrief("results", "Review recorded results and propose the next experiment", "The configured account audience", "Use existing lab.yaml evidence only", "local"))}>Prepare results review</Button>}
     </>}

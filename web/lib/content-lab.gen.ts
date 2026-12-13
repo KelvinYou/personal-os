@@ -41,9 +41,46 @@ export type Factual = "unknown" | "passed" | "failed";
 export type Visual = "unknown" | "passed" | "failed";
 export type OwnerReview = "pending" | "accepted" | "changes_requested";
 export type ReviewedAt = string | null;
-export type Platform = "xhs";
+/**
+ * @maxItems 10
+ */
+export type Publications =
+  | []
+  | [Publication]
+  | [Publication, Publication]
+  | [Publication, Publication, Publication]
+  | [Publication, Publication, Publication, Publication]
+  | [Publication, Publication, Publication, Publication, Publication]
+  | [Publication, Publication, Publication, Publication, Publication, Publication]
+  | [Publication, Publication, Publication, Publication, Publication, Publication, Publication]
+  | [Publication, Publication, Publication, Publication, Publication, Publication, Publication, Publication]
+  | [
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication
+    ]
+  | [
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication,
+      Publication
+    ];
+export type Platform = "xhs" | "instagram" | "threads" | "tiktok";
 export type PublishedAt = string;
 export type Url = string;
+export type Platform1 = "xhs" | "instagram" | "threads" | "tiktok";
 export type ObservedAt1 = string;
 export type Source = string;
 export type Traffic = "organic" | "paid" | "mixed" | "unknown";
@@ -53,6 +90,7 @@ export type Saves = number | null;
 export type Comments = number | null;
 export type Shares = number | null;
 export type Follows = number | null;
+export type NonFollowerReach = number | null;
 /**
  * @maxItems 1000
  */
@@ -97,7 +135,7 @@ export interface LabRecord {
   experiment: Experiment;
   task_ids: TaskIds;
   readiness: Readiness;
-  publication: Publication | null;
+  publications: Publications;
   measurements: Measurements;
   production: Production;
   pipeline: Pipeline;
@@ -131,6 +169,7 @@ export interface Publication {
   url: Url;
 }
 export interface Measurement {
+  platform: Platform1;
   observed_at: ObservedAt1;
   source: Source;
   traffic: Traffic;
@@ -140,6 +179,7 @@ export interface Measurement {
   comments: Comments;
   shares: Shares;
   follows: Follows;
+  non_follower_reach: NonFollowerReach;
 }
 export interface Production {
   minutes: Minutes;

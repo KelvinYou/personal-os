@@ -64,13 +64,30 @@ class Readiness(Model):
     reviewed_at: AwareDatetime | None = None
 
 
+Platform = Literal["xhs", "instagram", "threads", "tiktok"]
+# A post's own public URL on each platform; profile or search links are not publication evidence.
+PLATFORM_URL = {
+    "xhs": re.compile(r"^https://(?:www\.)?(?:xiaohongshu\.com|xhslink\.com)/\S+$"),
+    "instagram": re.compile(r"^https://(?:www\.)?instagram\.com/(?:[A-Za-z0-9._]+/)?(?:p|reel)/[A-Za-z0-9_-]+/?\S*$"),
+    "threads": re.compile(r"^https://(?:www\.)?threads\.(?:net|com)/@[A-Za-z0-9._]+/post/[A-Za-z0-9_-]+/?\S*$"),
+    "tiktok": re.compile(r"^https://(?:www\.)?tiktok\.com/@[A-Za-z0-9._]+/(?:video|photo)/\d+/?\S*$"),
+}
+
+
 class Publication(Model):
-    platform: Literal["xhs"]
+    platform: Platform
     published_at: AwareDatetime
-    url: str = Field(pattern=r"^https://(?:www\.)?(?:xiaohongshu\.com|xhslink\.com)/\S+$", max_length=2000)
+    url: str = Field(max_length=2000)
+
+    @model_validator(mode="after")
+    def platform_url(self):
+        if not PLATFORM_URL[self.platform].match(self.url):
+            raise ValueError(f"publication.url: not a {self.platform} post URL")
+        return self
 
 
 class Measurement(Model):
+    platform: Platform
     observed_at: AwareDatetime
     source: Text
     traffic: Literal["organic", "paid", "mixed", "unknown"] = "unknown"
@@ -78,8 +95,11 @@ class Measurement(Model):
     likes: Count | None = None
     saves: Count | None = None
     comments: Count | None = None
+    # Instagram reports DM sends as shares; Threads reposts and quotes count here too.
     shares: Count | None = None
     follows: Count | None = None
+    # Accounts reached that do not follow the account (Instagram insights); null where unreported.
+    non_follower_reach: Count | None = None
 
 
 class Production(Model):
@@ -127,22 +147,45 @@ class LabRecord(Model):
     experiment: Experiment = Field(default_factory=Experiment)
     task_ids: list[Annotated[str, Field(pattern=r"^[a-zA-Z0-9_-]{1,100}$")]] = Field(default_factory=list, max_length=100)
     readiness: Readiness = Field(default_factory=Readiness)
-    publication: Publication | None = None
+    publications: list[Publication] = Field(default_factory=list, max_length=10)
     measurements: list[Measurement] = Field(default_factory=list, max_length=1000)
     production: Production = Field(default_factory=Production)
     pipeline: Pipeline = Field(default_factory=Pipeline)
+
+    @model_validator(mode="before")
+    @classmethod
+    def legacy_publication(cls, data):
+        """Read records written before multi-platform support: one XHS `publication`, unlabelled measurements."""
+        if not isinstance(data, dict) or "publication" not in data:
+            return data
+        data = dict(data)
+        legacy = data.pop("publication")
+        if "publications" in data:
+            raise ValueError("publication: use publications only")
+        data["publications"] = [legacy] if legacy else []
+        platform = legacy.get("platform") if isinstance(legacy, dict) else None
+        data["measurements"] = [{"platform": platform, **m} if isinstance(m, dict) and "platform" not in m and platform else m
+                                for m in data.get("measurements") or []]
+        return data
+
+    def publication_for(self, platform: str) -> Publication | None:
+        return next((p for p in self.publications if p.platform == platform), None)
 
     @model_validator(mode="after")
     def coherent(self):
         if self.stage == "ready" and (self.readiness.factual != "passed" or self.readiness.visual != "passed" or self.readiness.owner_review != "accepted"):
             raise ValueError("readiness: ready requires factual/visual passes and owner acceptance")
-        if self.stage == "published" and self.publication is None:
-            raise ValueError("publication: published requires an explicit publication record")
-        if self.measurements and self.publication is None:
-            raise ValueError("measurements: publication evidence is required")
-        if self.publication and any(m.observed_at < self.publication.published_at for m in self.measurements):
-            raise ValueError("measurements.observed_at: cannot precede publication")
-        if len({m.observed_at for m in self.measurements}) != len(self.measurements):
+        if len({p.platform for p in self.publications}) != len(self.publications):
+            raise ValueError("publications: one publication per platform")
+        if self.stage == "published" and not self.publications:
+            raise ValueError("publications: published requires an explicit publication record")
+        for m in self.measurements:
+            publication = self.publication_for(m.platform)
+            if publication is None:
+                raise ValueError(f"measurements: no {m.platform} publication evidence")
+            if m.observed_at < publication.published_at:
+                raise ValueError("measurements.observed_at: cannot precede publication")
+        if len({(m.platform, m.observed_at) for m in self.measurements}) != len(self.measurements):
             raise ValueError("measurements.observed_at: duplicate observation")
         return self
 
@@ -165,6 +208,12 @@ class ResultsCommand(Model):
     expected_revision: str | None = Field(pattern=r"^[a-f0-9]{64}$")
     publication: Publication
     measurement: Measurement
+
+    @model_validator(mode="after")
+    def same_platform(self):
+        if self.measurement.platform != self.publication.platform:
+            raise ValueError("measurement.platform: must match publication.platform")
+        return self
 
 
 class ReviewCommand(Model):
@@ -307,9 +356,10 @@ def _transition(record: LabRecord, command, now: datetime) -> dict | None:
     pipeline = values["pipeline"]
     queue = lambda: pipeline.update(status="queued", requested_at=now)
     if isinstance(command, ResultsCommand):
-        if record.publication == command.publication and command.measurement in record.measurements:
+        if record.publication_for(command.publication.platform) == command.publication and command.measurement in record.measurements:
             return None
-        values.update(publication=command.publication, measurements=[*record.measurements, command.measurement], stage="published")
+        others = [p.model_dump() for p in record.publications if p.platform != command.publication.platform]
+        values.update(publications=[*others, command.publication.model_dump()], measurements=[*record.measurements, command.measurement], stage="published")
     elif isinstance(command, ReviewCommand):
         note = command.note.strip()
         last = record.pipeline.feedback[-1].note if record.pipeline.feedback else None
@@ -322,7 +372,7 @@ def _transition(record: LabRecord, command, now: datetime) -> dict | None:
             values["stage"] = "production"
             queue()
         else:
-            values["stage"] = "published" if record.publication else ("ready" if command.decision == "accepted" and record.readiness.factual == record.readiness.visual == "passed" else "review")
+            values["stage"] = "published" if record.publications else ("ready" if command.decision == "accepted" and record.readiness.factual == record.readiness.visual == "passed" else "review")
     elif command.action == "approve_idea":
         if record.stage == "research" and record.pipeline.status == "queued":
             return None

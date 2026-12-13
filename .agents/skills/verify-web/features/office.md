@@ -71,10 +71,14 @@ Review shows cover cards through PostsLibrary. Enlarge image opens a separate
 fit-to-screen dialog; Escape returns focus to its trigger. **Approve content** saves
 owner review; **Request changes** (with a note) re-queues the pipeline, no task is sent; **Archive** stops it.
 Never approve, request changes or archive on live data during verification: each is a real owner decision. Results reads optional Python-validated `lab.yaml` records and offers
-Record published post results for already-published links and observed counts.
+Record published post results for already-published links and observed counts. The form's **Platform**
+select (XHS / Instagram / Threads / TikTok) picks which publication the link and counts belong to; the link
+label follows it (`Published Instagram link`), Instagram shares read `Shares (sends)`, Threads comments read
+`Comments (replies)`, and `Non-follower reach` is a count. One publication per platform per post.
 Never enter invented metrics into live data during verification. Synthetic tests
 cover saves, reload and conflict retention. Zero, unknown and unavailable remain distinct. The explicit comparison
-window is 168–192 hours after publication, grouped by traffic coverage. Fewer
+window is 168–192 hours after that platform's publication, filtered by the board's **Platform** select and traffic
+coverage; the median line names the platform's primary signal (`Median replies (primary signal)` on Threads). Fewer
 than three comparable posts remains an incomplete comparison.
 
 ```bash

@@ -208,16 +208,13 @@
         "readiness": {
           "$ref": "#/$defs/Readiness"
         },
-        "publication": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Publication"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
+        "publications": {
+          "items": {
+            "$ref": "#/$defs/Publication"
+          },
+          "maxItems": 10,
+          "title": "Publications",
+          "type": "array"
         },
         "measurements": {
           "items": {
@@ -240,7 +237,7 @@
         "experiment",
         "task_ids",
         "readiness",
-        "publication",
+        "publications",
         "measurements",
         "production",
         "pipeline"
@@ -251,6 +248,16 @@
     "Measurement": {
       "additionalProperties": false,
       "properties": {
+        "platform": {
+          "enum": [
+            "xhs",
+            "instagram",
+            "threads",
+            "tiktok"
+          ],
+          "title": "Platform",
+          "type": "string"
+        },
         "observed_at": {
           "format": "date-time",
           "title": "Observed At",
@@ -356,9 +363,24 @@
           ],
           "default": null,
           "title": "Follows"
+        },
+        "non_follower_reach": {
+          "anyOf": [
+            {
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Non Follower Reach"
         }
       },
       "required": [
+        "platform",
         "observed_at",
         "source",
         "traffic",
@@ -367,7 +389,8 @@
         "saves",
         "comments",
         "shares",
-        "follows"
+        "follows",
+        "non_follower_reach"
       ],
       "title": "Measurement",
       "type": "object"
@@ -534,7 +557,12 @@
       "additionalProperties": false,
       "properties": {
         "platform": {
-          "const": "xhs",
+          "enum": [
+            "xhs",
+            "instagram",
+            "threads",
+            "tiktok"
+          ],
           "title": "Platform",
           "type": "string"
         },
@@ -545,7 +573,6 @@
         },
         "url": {
           "maxLength": 2000,
-          "pattern": "^https://(?:www\\.)?(?:xiaohongshu\\.com|xhslink\\.com)/\\S+$",
           "title": "Url",
           "type": "string"
         }

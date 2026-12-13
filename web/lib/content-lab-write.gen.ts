@@ -10,9 +10,10 @@ export type LabWriteCommand = ResultsCommand | ReviewCommand | WorkCommand;
 export type Action = "record_results";
 export type PostId = string;
 export type ExpectedRevision = string | null;
-export type Platform = "xhs";
+export type Platform = "xhs" | "instagram" | "threads" | "tiktok";
 export type PublishedAt = string;
 export type Url = string;
+export type Platform1 = "xhs" | "instagram" | "threads" | "tiktok";
 export type ObservedAt = string;
 export type Source = string;
 export type Traffic = "organic" | "paid" | "mixed" | "unknown";
@@ -22,6 +23,7 @@ export type Saves = number | null;
 export type Comments = number | null;
 export type Shares = number | null;
 export type Follows = number | null;
+export type NonFollowerReach = number | null;
 export type Action1 = "review_content";
 export type PostId1 = string;
 export type ExpectedRevision1 = string | null;
@@ -44,6 +46,7 @@ export interface Publication {
   url: Url;
 }
 export interface Measurement {
+  platform: Platform1;
   observed_at: ObservedAt;
   source: Source;
   traffic: Traffic;
@@ -53,6 +56,7 @@ export interface Measurement {
   comments: Comments;
   shares: Shares;
   follows: Follows;
+  non_follower_reach: NonFollowerReach;
 }
 export interface ReviewCommand {
   action: Action1;

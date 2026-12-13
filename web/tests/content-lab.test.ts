@@ -48,11 +48,15 @@ test("the Python-backed demo endpoint is guarded, private and synthetic", async 
 });
 
 test("seven-day results select a single matching-age observation and retain unknown metrics", () => {
-  const m = { observed_at: "2026-01-08T00:00:00Z", source: "Synthetic capture", traffic: "organic" as const, views: 0, saves: null, likes: null, comments: null, shares: null, follows: null };
-  const record: LabRecord = { schema_version: 1, stage: "published", experiment: { hypothesis: "", changed_variable: "", gate: [], demand_evidence: [] }, task_ids: [], readiness: { factual: "unknown", visual: "unknown", owner_review: "pending", reviewed_at: null }, publication: { platform: "xhs", published_at: "2026-01-01T00:00:00Z", url: "https://www.xiaohongshu.com/explore/sample" }, measurements: [{ ...m, observed_at: "2026-01-02T00:00:00Z", views: 500 }, m, { ...m, observed_at: "2026-01-08T01:00:00Z", views: 10 }], production: { minutes: null, cost: null, currency: null }, pipeline: { status: "idle", requested_at: null, feedback: [], runs: [] } };
+  const m = { platform: "xhs" as const, observed_at: "2026-01-08T00:00:00Z", source: "Synthetic capture", traffic: "organic" as const, views: 0, saves: null, likes: null, comments: null, shares: null, follows: null, non_follower_reach: null };
+  const record: LabRecord = { schema_version: 1, stage: "published", experiment: { hypothesis: "", changed_variable: "", gate: [], demand_evidence: [] }, task_ids: [], readiness: { factual: "unknown", visual: "unknown", owner_review: "pending", reviewed_at: null }, publications: [{ platform: "xhs", published_at: "2026-01-01T00:00:00Z", url: "https://www.xiaohongshu.com/explore/sample" }, { platform: "instagram", published_at: "2026-01-02T00:00:00Z", url: "https://www.instagram.com/p/Sample/" }], measurements: [{ ...m, observed_at: "2026-01-02T00:00:00Z", views: 500 }, m, { ...m, observed_at: "2026-01-08T01:00:00Z", views: 10 }, { ...m, platform: "instagram", observed_at: "2026-01-09T00:00:00Z", shares: 4 }], production: { minutes: null, cost: null, currency: null }, pipeline: { status: "idle", requested_at: null, feedback: [], runs: [] } };
   const rows = sevenDayResults({ schema_version: 1, items: [{ post_id: "sample-2026-01-01", record, revision: null }], partial: false });
-  assert.equal(rows.length, 1);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].platform, "xhs");
   assert.equal(rows[0].measurement.views, 0);
+  assert.equal(rows[1].platform, "instagram");
+  assert.equal(rows[1].measurement.shares, 4);
+  assert.equal(rows[1].ageHours, 168);
   assert.equal(rows[0].measurement.saves, null);
   assert.equal(rows[0].ageHours, 168);
 });

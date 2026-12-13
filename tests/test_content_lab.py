@@ -6,7 +6,7 @@ import sys
 import yaml
 from pathlib import Path
 
-from scripts.lib.content_lab import LabRecord, read_collection, validate_post
+from scripts.lib.content_lab import LabRecord, read_collection, read_item, validate_post
 
 
 class ContentLabTests(unittest.TestCase):
@@ -40,7 +40,7 @@ class ContentLabTests(unittest.TestCase):
             (post / "post.md").write_text("# Sample")
             command = {"action": "record_results", "post_id": post.name, "expected_revision": None,
                        "publication": {"platform": "xhs", "published_at": "2026-01-02T00:00:00Z", "url": "https://www.xiaohongshu.com/explore/sample"},
-                       "measurement": {"observed_at": "2026-01-01T00:00:00Z", "source": "Synthetic evidence", "views": 1}}
+                       "measurement": {"platform": "xhs", "observed_at": "2026-01-01T00:00:00Z", "source": "Synthetic evidence", "views": 1}}
             with self.assertRaises(ValueError):
                 apply_command(root, command)
             self.assertFalse((post / "lab.yaml").exists())
@@ -60,7 +60,7 @@ class ContentLabTests(unittest.TestCase):
             (post / "post.md").write_text("# Synthetic post\n")
             command = {"action": "record_results", "post_id": post.name, "expected_revision": None,
                        "publication": {"platform": "xhs", "published_at": "2026-01-01T00:00:00Z", "url": "https://www.xiaohongshu.com/explore/sample"},
-                       "measurement": {"observed_at": "2026-01-08T00:00:00Z", "source": "Synthetic dashboard capture", "traffic": "organic", "views": 0}}
+                       "measurement": {"platform": "xhs", "observed_at": "2026-01-08T00:00:00Z", "source": "Synthetic dashboard capture", "traffic": "organic", "views": 0}}
             first = apply_command(root, command)
             self.assertEqual(first.record.measurements[0].views, 0)
             self.assertIsNone(first.record.measurements[0].saves)
@@ -81,6 +81,40 @@ class ContentLabTests(unittest.TestCase):
                 LabRecord.model_validate({"publication": publication, "measurements": [{**measurement, **change}]})
         with self.assertRaisesRegex(ValueError, "readiness"):
             LabRecord.model_validate({"stage": "ready"})
+
+    def test_publications_are_per_platform_and_measurements_need_their_platform(self):
+        from scripts.lib.content_lab import apply_command, ResultsCommand
+        xhs = {"platform": "xhs", "published_at": "2026-01-01T00:00:00Z", "url": "https://www.xiaohongshu.com/explore/sample"}
+        ig = {"platform": "instagram", "published_at": "2026-01-02T00:00:00Z", "url": "https://www.instagram.com/p/Sample_1/"}
+        threads = {"platform": "threads", "published_at": "2026-01-02T00:00:00Z", "url": "https://www.threads.com/@sample.dev/post/Sample1"}
+        m = {"observed_at": "2026-01-09T00:00:00Z", "source": "Synthetic insights", "views": 3}
+        record = LabRecord.model_validate({"stage": "published", "publications": [xhs, ig, threads],
+                                           "measurements": [{**m, "platform": "instagram", "shares": 1, "non_follower_reach": 2}, {**m, "platform": "threads"}]})
+        self.assertEqual(record.publication_for("instagram").url, ig["url"])
+        self.assertEqual(record.measurements[0].non_follower_reach, 2)
+        for bad in [{"publications": [xhs, xhs]}, {"publications": [xhs], "measurements": [{**m, "platform": "threads"}]},
+                    {"publications": [ig], "measurements": [{**m, "platform": "instagram", "observed_at": "2026-01-01T12:00:00Z"}]},
+                    {"publications": [{**ig, "url": "https://www.instagram.com/sample.dev/"}]},
+                    {"publications": [{**threads, "url": "https://www.xiaohongshu.com/explore/sample"}]}]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                LabRecord.model_validate(bad)
+        with self.assertRaisesRegex(ValueError, "match"):
+            ResultsCommand.model_validate({"action": "record_results", "post_id": "sample-2026-01-01", "expected_revision": None, "publication": ig, "measurement": {**m, "platform": "xhs"}})
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            post = root / "sample-2026-01-01"
+            post.mkdir()
+            (post / "post.md").write_text("# Synthetic post\n")
+            (post / "lab.yaml").write_text(yaml.safe_dump({"schema_version": 1, "stage": "published", "publication": xhs,
+                                                           "measurements": [{**m, "observed_at": "2026-01-08T00:00:00Z"}]}))
+            legacy = validate_post(post, root)
+            self.assertEqual([p.platform for p in legacy.publications], ["xhs"])
+            self.assertEqual(legacy.measurements[0].platform, "xhs")
+            revision = read_item(post, root).revision
+            item = apply_command(root, {"action": "record_results", "post_id": post.name, "expected_revision": revision,
+                                        "publication": ig, "measurement": {**m, "platform": "instagram"}})
+            self.assertEqual(sorted(p.platform for p in item.record.publications), ["instagram", "xhs"])
+            self.assertNotIn("publication:", (post / "lab.yaml").read_text())
 
     def test_symlink_escape_and_bad_images_are_rejected_and_cli_names_field(self):
         root_dir = Path(__file__).resolve().parents[1]
