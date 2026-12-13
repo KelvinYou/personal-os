@@ -45,6 +45,6 @@ Blender's glTF exporter translates supported material node patterns. A custom sh
 
 ## Quiet Library example
 
-Start from the approved portrait reference. Review two stills before detailed modelling, the rainy entry with both flanking bays visible and the interior overview with the high vault, walnut book wall, and pools of warm desk light. Use the same room and three seat anchors for the interactive 3D and 2.5D comparison. Compare the same focus and seating journey at desktop and phone widths. Record physical Android results when the XHS in-app test is available. [Flexible focus plan](quiet-library-flexible-focus.md)
+Start from the approved portrait reference. Review two stills before detailed modelling, the rainy entry with both flanking bays visible and the interior overview with the high vault, walnut book wall, and pools of warm desk light. Use the same room and three seat anchors for the interactive 3D and 2.5D comparison. Compare the same focus and seating journey at desktop and phone widths. Record physical Android results when the XHS in-app test is available. Flexible focus plan: `~/Documents/dev/quiet-library/docs/design/quiet-library-flexible-focus.md`
 
 The tutorial that prompted this workflow demonstrates CLI and live MCP control around 3:30, then reference-first and preview-first iteration around 8:15. These observations are based on the visible video frames. [Control methods](https://youtu.be/ATwBqOV5CyY?t=205) · [Preview workflow](https://youtu.be/ATwBqOV5CyY?t=495)
