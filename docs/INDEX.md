@@ -4,7 +4,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 
 ## Start here
 
-- Agent protocol: [`agent-protocol.md`](agent-protocol.md) — writing, artifacts, images, posts, wrap-up, audits and the correction queue; `AGENTS.md` keeps only the always-on rules
+- Agent protocol: [`agent-protocol.md`](agent-protocol.md) — repository conventions (logs, schema, `web/`, 3D, integrations), writing, artifacts, images, posts, audits and the correction queue; `AGENTS.md` keeps only the always-on rules
 - Directory map: [`repo-layout.md`](repo-layout.md) — validated by `make doctor`; commands in [`commands.md`](commands.md)
 - System direction: [`VISION.md`](VISION.md); owner preferences live in `data/reference/personal-direction.md` when provided
 - Architecture and invariants: [`../ARCHITECTURE.md`](../ARCHITECTURE.md)

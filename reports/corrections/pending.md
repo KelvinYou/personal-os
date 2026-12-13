@@ -143,3 +143,17 @@ doesn't work; which class in enforcement.md this joins, if any>
 - Behavior: I initially restricted the personal email guard to the main repository.
 - Owner correction: "All repositories here must be restricted to ykekelvin0220@gmail.com."
 - Proposed instruction: For this workspace, configure and verify both author and committer email as `ykekelvin0220@gmail.com` in the main repository, every initialized submodule, and the private data repository before creating commits; preserve company-wide Git settings.
+
+## 2026-12-12 — Portfolio videos show only the desktop layout
+
+**Class:** video-footage-consistency
+
+**What I did:** In the v5 cinematic Reel for the portfolio AI chat post, mixed desktop captures with the mobile chat capture and 9:16 plan/design cards, so some screens looked like phones.
+
+**Your correction:** "全部example应该只用desktop版本的，为啥融入进来了mobile版本的"
+
+**Proposed AGENTS.md change:** none. Add to the `social-post` skill's video section: "When a video shows the owner's site or app, every example uses one layout (desktop by default); re-lay out any graphic scene to match, and do not mix in mobile captures."
+
+**Enforcement level:** docs. Layout choice is visible only in the frames, so the step-5 visual QA checklist is where it gets caught.
+
+**Status:** pending

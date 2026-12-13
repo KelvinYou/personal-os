@@ -2,10 +2,22 @@
 
 Owner of the detailed collaboration conventions for all harnesses (Claude Code / Codex / …). `AGENTS.md` keeps the always-on rules and points here for each task-specific section.
 
+## Repository Conventions
+- Daily log filename format: `YYYY-MM-DD.md`
+- YAML frontmatter must validate against `scripts/lib/schema.py`; the field list must stay in parity with the template (optional fields may be left blank)
+- All thresholds are read from the owner's `data/config/thresholds.yaml` — no hardcoded magic numbers in scripts
+- Scripts use Python 3, dependencies in `requirements.txt` (`make setup` installs into `.venv/`)
+- All output must conform to the CommonMark standard
+- `web/` UI uses [Astryx](https://github.com/meta/astryx) (`@astryxdesign/core/<Name>` components, `var(--color-*)` tokens); there is no local design system — don't add token files, custom primitives or design lint ([wiring](../web/README.md#interface-design))
+- Before saying a `web/` change works, drive it with `.agents/skills/verify-web/` (isolated launch → doctor → journey → evidence → cleanup) and cite the evidence folder; when a route, control or entry point changes, update its `features/` file in the same change
+- Before creating or changing any 3D scene, asset, camera or movement control (`/office`, `/home-design`, or new), read [`design/3d-scene-standard.md`](design/3d-scene-standard.md); office and home follow the same standard, and only §4 per-scene parameters may differ
+- Before extending a custom external-service integration, check whether an official connector or MCP meets the required capabilities. Verify coverage and affected consumers before retiring the existing integration.
+- Done means checked: `make test` (Python + web typecheck + Vitest, ~30 s) passes; the Stop hook `scripts/verify_hook.py` enforces it for code changed this session. Session rules: [Agent session discipline](dev-sop.md#agent-session-discipline).
+
 ## Collaboration Notes
-- When generating a schedule, always reference the routine/diet preferences in `data/user_profile.md`
-- The scoring framework uses four weighted dimensions (Output 40 / Health 30 / Mental 20 / Habits 10)
+- Scheduling and scoring rules live in the `coach-planner` skill
 - Log style: engineer's-eye view, marked with `[Status: OK/Warning/Critical]`
+- When a request concerns weekend design, travel framing, public writing, or personal knowledge direction, read the owner's `data/reference/personal-direction.md` if present; otherwise ask when needed
 - All content — logs, reports, and skills alike — is written in English. Sole exception: `data/travel/` (see [repo-layout.md](repo-layout.md)) — trip plans may use the traveler's preferred language, because map search queries, mini-program names and restaurant names have to stay in the local script to be usable on the ground
 - Before creating or editing authored visual artifacts (PPT, post, explanatory graphics), read `docs/artifact-design-guide.md` and private `data/reference/artifact-style.md` when present, then the medium adapter (`docs/presentation-guide.md` or `docs/social-post-visual-guide.md`) and applicable artifact skill. Load `data/posts/brand.md` and account identity images only for posts unless explicitly requested for another medium. Blog structural rules do not govern slides or carousels; artifact language follows the user's brief.
 - Process, architecture or flow diagrams rendered as images (still or GIF/MP4 loop) for a post, slide or explainer: write a spec and render it with `scripts/diagram/render.mjs` per [`docs/diagram-visual-guide.md`](diagram-visual-guide.md). Change style in `scripts/diagram/tokens.json` / `kit.js`, never per diagram. Mermaid inside Markdown docs stays Mermaid.
@@ -15,14 +27,6 @@ Owner of the detailed collaboration conventions for all harnesses (Claude Code /
 - For image generation requests, follow `data/reference/photo-editing/STYLE-PREFERENCES.md` if present (it owns style choice and when to ask). Save all generated variants and revisions under `data/reference/photo-editing/<YYYY-MM-DD>-<subject>/`, preserve source inputs, and link the saved outputs when delivering.
 - Write every social post's title, caption, pinned comment and in-image text in moderate Malaysian Chinese colloquial wording (e.g. scan, e-wallet, lah/leh used sparingly). Slang must not alter verified facts or disclaimers.
 - Every social post's `publish.txt` pinned comment asks one concrete question readers can answer from their own experience, tied to the post (revised 2026-12-11 from the next-topic A/B rule; replies and comments are the signals Threads and XHS distribute on). A next-topic A/B choice is allowed when it is that question; do not substitute a generic opinion poll or an unrelated engagement question. Keep the pinned-comment draft in `post.md` aligned.
-
-## Give Three Next Steps When Wrapping Up
-After answering a request, proactively offer 3 optional next steps — don't ask "anything else you need?":
-- **The first one must be something I wouldn't have thought of but would find useful** — an opportunity visible from this context, not a restatement of what I just said.
-- The 2nd and 3rd are natural follow-ups (what command to run, which file to change).
-- One line each, with a concrete command or path. If you can't figure it out, don't guess.
-
-Exceptions — skip this when: I'm issuing rapid consecutive instructions (meaning I already have a sequence in mind, and inserting suggestions would interrupt); this turn is itself me answering your question; or the conversation is exploratory or research-only, or I've said I'm not ready to act. Offer next steps there only when asked or when a concrete action is pending.
 
 ## Audit the Agent Itself After a Session Ends
 `make eval` converts a transcript into a record under `reports/evals/`: facts + mechanical
