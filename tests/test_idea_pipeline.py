@@ -125,6 +125,37 @@ class IdeaContextTests(unittest.TestCase):
             ),
         )
 
+    def test_public_research_enriches_the_run_without_sending_private_context_to_search(self):
+        input_ = self._input()
+        now = datetime(2026, 9, 11, 2, tzinfo=timezone.utc)
+        original = validate_context(input_, now=now)
+        demo = DemoModelClient()
+
+        class ResearchClient:
+            async def complete(inner, **call):
+                if call["stage"] == "public-research":
+                    self.assertEqual(call["input_payload"], {
+                        "question": "Public pricing examples", "as_of": "2026-09-11",
+                    })
+                    item = input_.evidence[0].model_copy(update={
+                        "evidence_id": "research-example",
+                        "locator": "https://example.com/research",
+                    })
+                    reply = ScriptedModelClient({"public-research": {"evidence": [item.model_dump(mode="json")]}})
+                    return await reply.complete(**call)
+                if call["stage"] == "baseline":
+                    ids = {item["evidence_id"] for item in call["input_payload"]["context"]["evidence"]}
+                    self.assertIn("research-example", ids)
+                return await demo.complete(**call)
+
+        artifact = asyncio.run(IdeaPipeline(ResearchClient(), mode="single", now=now).run(
+            original, public_research_question="Public pricing examples",
+        ))
+        self.assertEqual(artifact.run_status.value, "COMPLETE")
+        self.assertEqual(artifact.run_id, original.run_id)
+        self.assertNotEqual(artifact.input_snapshot_id, original.input_snapshot_id)
+        self.assertEqual(len(input_.evidence), 1)
+
     def test_preflight_assigns_run_identity_and_stable_input_snapshot(self):
         first = validate_context(self._input(), now=datetime(2026, 9, 11, 2, 0, tzinfo=timezone.utc))
         second = validate_context(self._input(), now=datetime(2026, 9, 11, 3, 0, tzinfo=timezone.utc))

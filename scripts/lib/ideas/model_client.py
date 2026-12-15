@@ -258,15 +258,17 @@ class ClaudeAgentSDKClient:
 
         started = time.monotonic()
         prompt = json.dumps(input_payload, ensure_ascii=False, sort_keys=True)
+        tools = ["WebSearch", "WebFetch"] if stage == "public-research" else []
         options = ClaudeAgentOptions(
             model=self.model,
             system_prompt=system_prompt,
-            tools=[],
+            tools=tools,
+            allowed_tools=tools,
             permission_mode="dontAsk",
             strict_mcp_config=True,
             setting_sources=[],
             output_format={"type": "json_schema", "schema": output_schema},
-            max_turns=5,
+            max_turns=None if tools else 5,
         )
         final_message = None
         async for message in query(prompt=prompt, options=options):

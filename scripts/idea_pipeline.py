@@ -123,6 +123,8 @@ def _ensure_input(store: IdeaStore, input_: EvaluationInput) -> EvaluationInput:
 
 
 def _evaluate(args: argparse.Namespace) -> int:
+    if args.public_research_question and args.engine == "demo":
+        raise ContextValidationError("public research requires the Claude or scripted engine")
     input_ = _load_input(Path(args.input))
     store = _store(args)
     config = load_idea_config(Path(args.config) if args.config else None)
@@ -141,7 +143,7 @@ def _evaluate(args: argparse.Namespace) -> int:
                 else config.max_top_rows
             ),
             config_schema_version=config.schema_version,
-        ).run(input_)
+        ).run(input_, public_research_question=args.public_research_question)
     )
     path = store.root / artifact.idea_id / "runs" / f"{artifact.run_id}.md"
     label = "OK" if artifact.run_status.value == "COMPLETE" else "Warning"
@@ -259,6 +261,7 @@ def _parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--evaluated-at", default=None)
     evaluate.add_argument("--max-top-rows", type=int, default=None)
     evaluate.add_argument("--config", default=None)
+    evaluate.add_argument("--public-research-question", help="Public, non-confidential question to research before evaluation")
     common(evaluate)
 
     confirm = sub.add_parser("confirm-test", help="append a user confirmation event")

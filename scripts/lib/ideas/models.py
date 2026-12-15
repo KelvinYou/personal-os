@@ -188,6 +188,17 @@ class Consent(StrictModel):
     expires_at: datetime | None = None
 
 
+class PublicResearch(StrictModel):
+    evidence: list[EvidenceItem]
+
+    @model_validator(mode="after")
+    def public_sources_only(self) -> PublicResearch:
+        for item in self.evidence:
+            if not item.locator.startswith("https://") or item.model_processing is not ModelProcessing.ALLOWED:
+                raise ValueError("public research requires an HTTPS source and model-allowed evidence")
+        return self
+
+
 class RunBudget(StrictModel):
     max_model_calls: int = Field(ge=1)
     max_debate_rounds: int = Field(ge=0)
