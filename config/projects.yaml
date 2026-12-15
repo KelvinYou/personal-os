@@ -16,6 +16,7 @@ projects:
   - {name: portfolio-website, path: repos/portfolio-website, kind: own, status: active, submodule: true, stack: [nextjs], notes: personal website; unified entry point for career-related content}
   - {name: interview-cue, path: ../interview-cue, kind: own, status: active, stack: [python], notes: interview helper; shared via share.sh tunnel, not Vercel}
   - {name: next-stop, path: ../next-stop, kind: own, status: active, stack: [nextjs], notes: JomTren (remote jomtren.git); own 3D assets}
+  - {name: popup-card, path: ../popup-card, kind: own, status: active, stack: [vite, threejs, supabase], notes: 3D paper pop-up card sent as a link; live at popup-card-six.vercel.app; own Supabase project (PLAN.md)}
   - {name: recon-assistant, path: ../recon-assistant, kind: own, status: active, stack: [python], notes: recon assistant with evals}
   - {name: agent-toolkit, path: ../agent-toolkit, kind: own, status: dormant, stack: [skills], notes: shared agent skills and CLI}
   - {name: hydration-tracking, path: ../hydration-tracking, kind: own, status: dormant, stack: [nextjs], notes: hydration tracker}
