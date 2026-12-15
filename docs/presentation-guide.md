@@ -1,5 +1,7 @@
 # Presentation Format Guide
 
+These examples show one presentation workflow. Select type sizes, artwork, page structure, and exports for the brief. Deck lint is available as a voluntary check for decks using these conventions.
+
 - [Status: OK]
 - Updated: 2026-11-08
 - Scope: PPT / slide format and delivery; shared appearance is owned by [the artifact design guide](artifact-design-guide.md) and its private style reference.

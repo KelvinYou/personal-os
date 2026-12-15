@@ -1,5 +1,7 @@
 # Artifact Design Guide
 
+Use these examples when they suit the brief. Choose language, layout, style, and delivery format based on the task and audience.
+
 - [Status: OK]
 - Updated: 2026-11-06
 - Scope: shared visual and delivery conventions for presentations, social posts and other explanatory artifacts.

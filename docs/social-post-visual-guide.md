@@ -1,5 +1,7 @@
 # Social Post Visual Guide
 
+This guide records one reusable social-post style. The brief and intended audience determine whether to use it.
+
 - [Status: Warning]
 - Updated: 2026-12-11
 - Stage: house style set 2026-12-11 (owner decision: Codex-drawn pages in the portfolio's cinematic look), on top of [the platform research](../reports/Social%20post%20skill%20effectiveness.md); this document owns post-specific composition and platform adaptation. Each private post folder owns asset review and publication status.

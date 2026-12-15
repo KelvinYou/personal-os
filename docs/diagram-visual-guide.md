@@ -1,12 +1,14 @@
 # Explainer Diagram and Live Diagram Guide
 
+Use this guide when choosing the bundled explainer kit. Other diagram formats and visual styles may suit other tasks.
+
 - [Status: OK]
 - Updated: 2026-12-06
 - Scope: every process, architecture or flow diagram, still or animated (GIF/MP4), in posts, slides, docs and READMEs.
 - Single source of truth: **style values live in [`scripts/diagram/tokens.json`](../scripts/diagram/tokens.json)** (colours, sizes, fonts, timing); **drawing code lives in [`scripts/diagram/kit.js`](../scripts/diagram/kit.js)** (icons, panels, arrows, badges, animation). To change the look, edit those two files and re-render; do not restyle individual diagrams by hand. This guide holds the rules and the workflow only, so it does not duplicate any number.
 - Shares the [artifact design guide](artifact-design-guide.md). For diagrams this guide overrides the matte-3D artwork rule in the private artifact style (owner decision 2026-12-03: flat 2D diagrams). The default look is the colourful flat "classic" look (owner decision 2026-12-04: the minimalist `paper`/`ink` themes were tried and rejected as ugly; they stay in `tokens.json` as opt-in only, never the default). Do not imitate third-party diagram brands.
 
-## Workflow (always use this for diagrams)
+## Bundled kit workflow
 
 0. Pick a component from [diagram components](diagram-components.md) by content shape (flow, snake, funnel, loop, swimlane, rail, compare, hub, grid), copy it, and edit. Otherwise pick a starting spec: landscape → `examples/dtcpay-wallet-delivery.spec.json` (animated) or the `-overview` spec; **portrait post (1200×1600) → [`examples/post-portrait.spec.json`](../scripts/diagram/examples/post-portrait.spec.json)**, a generic three-stage template. Worked examples of the meaning rules: `examples/state-machine.spec.json` (no badges, entry/end markers, three edge kinds), `examples/cache-eviction.spec.json` (swimlane with async and failure edges, gutter routing) and `examples/layered-request.spec.json` (badges on the request only, `depends` edges for a shared contract).
 1. Write a spec: copy [`scripts/diagram/examples/dtcpay-wallet-delivery.spec.json`](../scripts/diagram/examples/dtcpay-wallet-delivery.spec.json) next to the artifact (post folder, asset folder) and edit the content.
