@@ -1,0 +1,22 @@
+# Project registry: every project the owner develops or tracks, wherever it lives.
+# New projects are developed as siblings (path: ../<name>), NOT inside this repo.
+# personal-os is the control plane (skills, workflow, design, preferences); it only registers them.
+#
+# Fields
+#   path       repo root, relative to the personal-os root (../x sibling, or repos/x submodule)
+#   kind       own | upstream (third-party clone kept for reference; never edit)
+#   status     incubating | active | dormant | archived   (declared by the owner, not computed)
+#   submodule  true only when also recorded in .gitmodules (promoted to repos/)
+#   stack      free-form tags
+#   notes      one line; what it is for
+# Lifecycle: incubating -> active -> (dormant | archived). Promote to repos/ only when skills must read it long-term.
+# Validated by `make projects` (scripts/projects.py); read by the repo-orchestrator skill.
+projects:
+  - {name: ai-stock-analysis, path: repos/ai-stock-analysis, kind: own, status: active, submodule: true, stack: [python, nextjs], notes: stock pipeline; sole owner of price data and backtests}
+  - {name: interview-cue, path: ../interview-cue, kind: own, status: active, stack: [python], notes: interview helper; shared via share.sh tunnel, not Vercel}
+  - {name: next-stop, path: ../next-stop, kind: own, status: active, stack: [nextjs], notes: JomTren (remote jomtren.git); own 3D assets}
+  - {name: recon-assistant, path: ../recon-assistant, kind: own, status: active, stack: [python], notes: recon assistant with evals}
+  - {name: agent-toolkit, path: ../agent-toolkit, kind: own, status: dormant, stack: [skills], notes: shared agent skills and CLI}
+  - {name: hydration-tracking, path: ../hydration-tracking, kind: own, status: dormant, stack: [nextjs], notes: hydration tracker}
+  - {name: cclearning, path: ../cclearning, kind: own, status: dormant, stack: [nextjs], notes: learning app}
+  - {name: KelvinYou, path: ../KelvinYou, kind: own, status: dormant, stack: [github-profile], notes: GitHub profile README}

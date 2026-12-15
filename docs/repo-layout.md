@@ -7,6 +7,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 > If you change the layout, update this too — `AGENTS.md` sends every agent here for the map, and a wrong path makes an agent read the wrong file outright.
 ```
 /config/                  — public regulatory and pipeline settings (wealth_rules.yaml / idea_pipeline.yaml) and the workflow registry (workflows.toml); personal thresholds live in data/config/
+/config/projects.yaml     — project registry: siblings (../x) and repos/ submodules with kind/status; new projects start as siblings, validated by `make projects`
 /market/                  — externally observable market facts (interest_rates / fx.yaml, jobs/); public, no personal info
 /data/                    — user's own independent private repo; ignored by the public parent
 /data/config/             — private thresholds.yaml and settings.yaml (timezone); required for personal runs
@@ -47,7 +48,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /tests/                   — unit tests + fixtures (never read real private data)
 /web/                     — local wealth dashboard (Next.js, localhost only)
 /.agents/skills/          — AI agent skills (weekly-review / wealth-manager / ...)
-/repos/                   — external project submodules, managed centrally + read by skills
+/repos/                   — external project submodules, managed centrally + read by skills (registered in config/projects.yaml; incubating projects live at ../x instead)
 /repos/portfolio-website  — personal website (unified entry point for career-related content)
 /repos/ai-stock-analysis  — stock analysis tool; sole owner of stock price data, ticker research snapshots, and pipeline/backtest analysis docs
 /datasets/nutrition/    — nutrition dataset (foods / prices / schema / rda_reference); sole owner of food macros and prices, structure checked by `make nutrition-validate`

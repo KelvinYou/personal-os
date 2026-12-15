@@ -101,6 +101,15 @@ silently resolve to the parent repo. A full snapshot does not attach a private
 repo or satisfy features that require one. Do not initialize or publish it as
 part of the transfer.
 
+### 0. Project registry (sibling projects)
+
+`config/projects.yaml` registers every project the owner develops or tracks.
+New projects are developed as siblings (`../<name>`), not inside this repo;
+only projects whose files skills must read long-term are promoted to `repos/`
+submodules. Run `make projects` (read-only) for each project's branch, worktree
+state and last commit, plus registry validation. A sibling is outside the parent
+gitlink graph: report its state, never bump or commit it from here.
+
 ### 1. Discover the repository graph
 
 Run the smallest set of read-only checks needed to establish the state:

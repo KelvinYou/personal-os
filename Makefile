@@ -12,7 +12,7 @@ IDEA_ENGINE ?= demo
 IDEA_MODEL ?= sonnet
 IDEA_CONFIG ?= config/idea_pipeline.yaml
 
-.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph kb-notes kb-notes-eval migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate help
+.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph kb-notes kb-notes-eval migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate projects help
 
 ## 建立 .venv 并安装依赖 (public repo 即可跑)
 setup:
@@ -49,6 +49,10 @@ clean-web:
 ## 校验营养数据集结构 (datasets/nutrition)
 nutrition-validate:
 	@$(PYTHON) $(SCRIPTS_DIR)/nutrition_validate.py
+
+## 校验项目注册表并列出各项目 git 状态 (config/projects.yaml); STATUS= / KIND= 过滤
+projects:
+	@$(PYTHON) $(SCRIPTS_DIR)/projects.py $(if $(STATUS),--status $(STATUS)) $(if $(KIND),--kind $(KIND))
 
 ## 跑 Python 测试 + mermaid 渲染检查 + web typecheck
 test:
