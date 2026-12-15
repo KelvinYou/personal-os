@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T06:16:13.540474+00:00",
-  "input_hash": "d0ca9229386140a34f9d773192c71b28ced137e55a3f7f32461a1c1d4d06f599",
+  "generated_at": "2026-12-15T21:29:41.344220+00:00",
+  "input_hash": "3a0befe214318ff5a2dbf635701e35db0931512ecd3da0935b4daa7c80a99e0d",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -511,6 +511,14 @@
       "kind": "make-target",
       "meta": {},
       "group": null,
+      "rank": 0
+    },
+    {
+      "id": "make:projects",
+      "label": "projects",
+      "kind": "make-target",
+      "meta": {},
+      "group": "projects",
       "rank": 0
     },
     {
@@ -1794,6 +1802,14 @@
       "rank": 0
     },
     {
+      "id": "script:lib/office/plan.py",
+      "label": "lib/office/plan.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:lib/office/push.py",
       "label": "lib/office/push.py",
       "kind": "script",
@@ -2170,6 +2186,14 @@
       "rank": 2
     },
     {
+      "id": "script:projects.py",
+      "label": "projects.py",
+      "kind": "script",
+      "group": "projects",
+      "meta": {},
+      "rank": 1
+    },
+    {
       "id": "script:report_gen.py",
       "label": "report_gen.py",
       "kind": "script",
@@ -2466,15 +2490,6 @@
       "label": "/web/",
       "kind": "data-path",
       "meta": {},
-      "rank": 0
-    },
-    {
-      "id": "submodule:.claude",
-      "label": ".claude",
-      "kind": "submodule",
-      "meta": {
-        "summary": "(not checked out)"
-      },
       "rank": 0
     },
     {
@@ -2850,6 +2865,11 @@
     {
       "from": "make:nutrition-validate",
       "to": "script:nutrition_validate.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:projects",
+      "to": "script:projects.py",
       "kind": "invokes"
     },
     {
