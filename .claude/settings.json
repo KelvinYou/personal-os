@@ -22,7 +22,8 @@
       "NotebookEdit",
       "mcp__playwright",
       "mcp__plugin_claude-mem_mcp-search__work_state_write",
-      "mcp__plugin_claude-mem_mcp-search__search"
+      "mcp__plugin_claude-mem_mcp-search__search",
+      "mcp__claude_ai_Supabase"
     ],
     "defaultMode": "bypassPermissions"
   },
