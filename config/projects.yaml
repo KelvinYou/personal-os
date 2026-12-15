@@ -13,6 +13,7 @@
 # Validated by `make projects` (scripts/projects.py); read by the repo-orchestrator skill.
 projects:
   - {name: ai-stock-analysis, path: repos/ai-stock-analysis, kind: own, status: active, submodule: true, stack: [python, nextjs], notes: stock pipeline; sole owner of price data and backtests}
+  - {name: portfolio-website, path: repos/portfolio-website, kind: own, status: active, submodule: true, stack: [nextjs], notes: personal website; unified entry point for career-related content}
   - {name: interview-cue, path: ../interview-cue, kind: own, status: active, stack: [python], notes: interview helper; shared via share.sh tunnel, not Vercel}
   - {name: next-stop, path: ../next-stop, kind: own, status: active, stack: [nextjs], notes: JomTren (remote jomtren.git); own 3D assets}
   - {name: recon-assistant, path: ../recon-assistant, kind: own, status: active, stack: [python], notes: recon assistant with evals}
