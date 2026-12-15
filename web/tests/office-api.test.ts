@@ -6,11 +6,11 @@ import { test, vi } from "vitest";
 
 const web = path.resolve(import.meta.dirname, "..");
 const fixture: unknown = JSON.parse(fs.readFileSync(path.join(web, "../tests/fixtures/office/snapshot.json"), "utf8"));
-const state = { reads: 0, fail: false };
+const state = { reads: 0, fail: false, scope: "" };
 vi.resetModules();
 vi.doMock("@/lib/office", () => ({
-  loadOfficeSnapshot: async () => {
-    state.reads++;
+  loadOfficeSnapshot: async (scope = "workspace") => {
+    state.reads++; state.scope = scope;
     if (state.fail) throw new Error("PRIVATE_PATH_AND_CONTENT");
     return fixture;
   },
@@ -40,4 +40,11 @@ test("source failure is explicit and never exposes local diagnostics or a fake e
     assert.doesNotMatch(value, /PRIVATE_PATH_AND_CONTENT/);
     assert.match(value, /source_unavailable/);
   } finally { state.fail = false; }
+});
+
+test("only scope=all widens the read; anything else keeps the workspace view", async () => {
+  const at = (query: string) => route.GET(new Request(`http://localhost:3000/api/office/state${query}`, { headers: { host: "localhost:3000" } }));
+  await at("?scope=all"); assert.equal(state.scope, "all");
+  await at("?scope=/etc"); assert.equal(state.scope, "workspace");
+  await at(""); assert.equal(state.scope, "workspace");
 });

@@ -274,14 +274,15 @@ class PoorSleepStreakRule(unittest.TestCase):
 
 
 class BreakerRendering(unittest.TestCase):
-    def test_auto_and_advisory_get_different_tags(self):
+    def test_threshold_rendering_omits_legacy_action_metadata(self):
         cfg = load_thresholds()
         rendered = breaker_alerts(
             evaluate({"energy_level": 1, "single_transaction": 99.0}, cfg.circuit_breakers)
         )
         joined = "\n".join(rendered)
-        self.assertIn("[BREAKER] Energy Collapse", joined)
-        self.assertIn("[ADVISORY] Spending Surge", joined)
+        self.assertIn("[Threshold] Energy Collapse", joined)
+        self.assertIn("[Threshold] Spending Surge", joined)
+        self.assertNotIn("→", joined)
 
     def test_no_trip_renders_nothing(self):
         self.assertEqual(breaker_alerts([]), [])

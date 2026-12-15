@@ -4,7 +4,6 @@
 PYTHON := .venv/bin/python3
 DAILY_DIR := data/daily
 SCRIPTS_DIR := scripts
-TEMPLATES_DIR := templates
 TODAY = $(shell $(PYTHON) $(SCRIPTS_DIR)/local_today.py)
 IDEAS_ROOT ?= data/ideas
 IDEA_INPUT ?= templates/startup-idea-input.yaml
@@ -62,6 +61,11 @@ test:
 	else \
 		echo "[Status: Warning] 跳过 web typecheck — web/node_modules 缺失 (cd web && npm i)"; \
 	fi
+
+.PHONY: test-fast
+## 快速内循环：只跑 Python 单测。用法: make test-fast [T="wealth office"]（无 make: .venv/bin/python3 scripts/test_fast.py wealth）
+test-fast:
+	@$(PYTHON) $(SCRIPTS_DIR)/test_fast.py $(T)
 
 .PHONY: content-run
 ## Drain the Content Lab queue now (headless claude -p; office.content_pipeline in private thresholds)
@@ -124,36 +128,23 @@ scene-plan:
 scene-check:
 	@python3 scripts/scene_workflow.py check
 
-.PHONY: blender-build blender-smoke
-## Headless Blender build + glTF validation: make blender-build SCRIPT=scripts/blender/x.py OUT=output/blender/x.glb [SCENE_BLENDER=/path/to/Blender]
-blender-build:
-	@test -n "$(SCRIPT)" -a -n "$(OUT)" || (echo "usage: make blender-build SCRIPT=scene.py OUT=out.glb" && exit 2)
-	@python3 scripts/blender_build.py --script "$(SCRIPT)" --out "$(OUT)"
+.PHONY: sculta-build sculta-smoke
+## Headless Sculta build + glTF validation: make sculta-build SCRIPT=scripts/sculta/x.sculta OUT=output/sculta/x.glb [RENDER=output/sculta/x.png] [SCENE_SCULTA=/path/to/sculta]
+sculta-build:
+	@test -n "$(SCRIPT)" -a -n "$(OUT)" || (echo "usage: make sculta-build SCRIPT=scene.sculta OUT=out.glb [RENDER=out.png]" && exit 2)
+	@python3 scripts/sculta_build.py --script "$(SCRIPT)" --out "$(OUT)" $(if $(RENDER),--render "$(RENDER)",)
 
-## Prove Blender CLI + GLB export + validation work on this machine
-blender-smoke:
-	@python3 scripts/blender_build.py --script scripts/blender/smoke.py --out output/blender/smoke.glb
+## Prove Sculta + GLB export + validation work on this machine
+sculta-smoke:
+	@python3 scripts/sculta_build.py --script scripts/sculta/smoke.sculta --out output/sculta/smoke.glb
 
-## 生成今天的日志模板 (如果不存在)
+## Create today's observation row in the daily CSV
 today:
-	@$(PYTHON) $(SCRIPTS_DIR)/local_today.py >/dev/null
-	@if [ -f $(DAILY_DIR)/$(TODAY).md ]; then \
-		echo "[Status: OK] $(TODAY).md already exists."; \
-	else \
-		sed "s/{{DATE}}/$(TODAY)/g" $(TEMPLATES_DIR)/daily.md > $(DAILY_DIR)/$(TODAY).md; \
-		echo "[Status: OK] Created $(DAILY_DIR)/$(TODAY).md"; \
-	fi
+	@$(PYTHON) $(SCRIPTS_DIR)/daily_observation.py
 
-## 生成指定日期的日志 (补写历史)
-## 用法: make daily DATE=YYYY-MM-DD
+## Create an observation row for the specified date
 daily:
-	@if [ -z "$(DATE)" ]; then echo "用法: make daily DATE=YYYY-MM-DD"; exit 1; fi
-	@if [ -f $(DAILY_DIR)/$(DATE).md ]; then \
-		echo "[Status: OK] $(DATE).md already exists."; \
-	else \
-		sed "s/{{DATE}}/$(DATE)/g" $(TEMPLATES_DIR)/daily.md > $(DAILY_DIR)/$(DATE).md; \
-		echo "[Status: OK] Created $(DAILY_DIR)/$(DATE).md"; \
-	fi
+	@$(PYTHON) $(SCRIPTS_DIR)/daily_observation.py "$(DATE)"
 
 ## 校验所有日志的 frontmatter schema
 lint:
@@ -301,7 +292,7 @@ decisions-due:
 ## 用法: make decision-new SLUG=cancel-gym
 decision-new:
 	@if [ -z "$(SLUG)" ]; then echo "用法: make decision-new SLUG=<slug>"; exit 1; fi
-	@$(PYTHON) $(SCRIPTS_DIR)/decision_new.py --slug $(SLUG)
+	@$(PYTHON) $(SCRIPTS_DIR)/decision_new.py --slug $(SLUG) $(if $(REVIEW_DATE),--review-date $(REVIEW_DATE),)
 
 ## Tracked Assets 监控: 现金/到期/利率 + 股票估值 (NAV 计价产品仍不含)
 ## 用法: make wealth 或 make wealth DATE=2026-09-01 (预演到期)
@@ -391,11 +382,8 @@ eval-rollup:
 skill-evals:
 	@python3 $(SCRIPTS_DIR)/skill_regressions.py $(if $(JSON),--json,)
 
-## 完整流程: lint + 检查 + 聚合
-report: lint check weekly
-	@echo ""
-	@echo "[Done] Lint + logic check + weekly synthesis complete."
-	@echo "[Next] Paste weekly_report_prompt.md to Claude for final analysis."
+## Prepare weekly observations for synthesis
+report: weekly
 
 ## 显示帮助
 help:
@@ -406,8 +394,8 @@ help:
 	@echo "  make doctor             — 环境自检 (error / expected / warning)"
 	@echo "  make doctor-web         — web 前置条件检查"
 	@echo "  make test               — Python 测试 + web typecheck"
-	@echo "  make today              — 生成今天的日志模板"
-	@echo "  make daily DATE=...     — 生成指定日期的日志模板"
+	@echo "  make today              — Create today’s observation row"
+	@echo "  make daily DATE=...     — Create a dated observation row"
 	@echo "  make lint               — 校验所有日志的 frontmatter schema"
 	@echo "  make check-mermaid      — 检查 Mermaid 图"
 	@echo "  make diagram SPEC=...   — render a flat explainer diagram (rules: docs/diagram-visual-guide.md)"
@@ -448,7 +436,7 @@ help:
 	@echo "  make finance-push       — push new Finance attention items to the phone (DRY=1 previews)"
 	@echo "  make scene-assets QUERY=desk — search verified local 3D models and dimensions"
 	@echo "  make scene-preview [SCENE=office|characters|home] [WIDTH=390] [DARK=1] — warm 3D capture"
-	@echo "  make blender-build SCRIPT=... OUT=... / blender-smoke — headless Blender build + glTF validation"
+	@echo "  make sculta-build SCRIPT=... OUT=... / sculta-smoke — headless Sculta build + glTF validation"
 	@echo "  make scene-plan / scene-check — changed-file scope / final required checks"
 	@echo "  make scene-stop / scene-reset — stop owned preview / start a fresh baseline"
 	@echo "  make posts-check        — validate private content-lab records and generated contract drift"

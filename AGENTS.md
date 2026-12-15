@@ -2,10 +2,9 @@
 
 > Always loaded by every harness. `CLAUDE.md` symlinks here; add nothing there. Detail lives in [`docs/INDEX.md`](docs/INDEX.md).
 
-Personal self-management system: daily logs → logic-engine alerts → weekly synthesis → next-week scheduling.
+Use the owner’s relevant observations and current research to answer the task. Choose the sources, reasoning, and format that fit the question.
 
 ## Always
-- Write everything in English (exception: `data/travel/`). Output is CommonMark.
 - Never hardcode thresholds: read `data/config/thresholds.yaml`.
 - Targeted doc edits keep existing tables, sections and layout.
 - Done means `make test` passes ([session discipline](docs/dev-sop.md#agent-session-discipline)).

@@ -127,17 +127,14 @@ class RunnerTests(unittest.TestCase):
         r = read_item(post, self.root).record
         self.assertEqual((r.stage, r.readiness.owner_review, r.readiness.reviewed_at), ("review", "pending", reviewed))
 
-    def test_missing_or_wrong_output_fails_with_named_checks(self):
+    def test_unconventional_image_package_can_reach_owner_review(self):
         post = self.queue()
         def agent(post_id, prompt, log):
             complete_package(self.root / post_id, pages=4, size=(1058, 1487)); return True, "done"
         self.run_all(agent)
         r = read_item(post, self.root).record
-        self.assertEqual(r.pipeline.status, "failed")
-        self.assertIn("images: 4 pages", r.pipeline.runs[-1].reason)
-        self.assertIn("3:4", r.pipeline.runs[-1].reason)
-        self.assertNotEqual(r.stage, "ready")
-        self.assertEqual(self.pushes, ["content_failed"])
+        self.assertEqual((r.stage, r.pipeline.status), ("review", "idle"))
+        self.assertEqual(self.pushes, ["content_review"])
 
     def test_agent_that_breaks_lab_yaml_is_recovered_as_failed(self):
         post = self.queue()

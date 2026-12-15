@@ -4,7 +4,7 @@ description: >
   Drive the local Personal-OS web app (web/, Next.js) the way the owner does and capture evidence:
   isolated launch, doctor, one journey per feature, screenshots + evidence.json, cleanup. Use before
   saying a web/ change works, when the owner reports "page X looks broken / is stuck", or to prove a
-  route renders with real private data. Covers Office, Finance, Home, Agent signals, Skill evals,
+  route renders with real private data. Covers Office, Agent board, Finance, Home, Agent signals, Skill evals,
   Flows and Design;
   the feature map in features/ lists how to reach and drive each one. Not a replacement for
   `make test-browser` (fixed regression suites); this is for ad-hoc proof of the change in hand.

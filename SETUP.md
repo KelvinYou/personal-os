@@ -119,7 +119,7 @@ make setup-private DATA_REPO=git@github.com:you/my-personal-os-data.git
 私仓内应保留 `config/settings.yaml`、`config/thresholds.yaml`、
 `user_profile.md` 和 `daily/`。首次 clone 后会复制两个配置示例；它们的
 `owner_configured: false` 会阻止个人命令运行。逐项核对后改为 `true`。
-`templates/daily.md` 是日志模板，`scripts/lib/schema.py` 是 frontmatter schema。
+Daily observations live in `data/daily/observations.csv`.
 
 ## Phase 3 — 个性化（agent 在这里逐条问你）
 
@@ -153,7 +153,7 @@ success. No COROS password is required in `.env`.
 ```bash
 make doctor        # 期望：无 error
 make test          # Python 单测 + mermaid 渲染检查 + web typecheck
-make today         # 生成今天的日志模板
+make today         # Create today’s observation row
 make check         # 逻辑引擎（有日志才有意义）
 ```
 

@@ -73,7 +73,7 @@ class AssetTools(unittest.TestCase):
         with self.assertRaises((ValueError, KeyError)): self.import_desk()
 
 
-def built_glb(generator='Khronos glTF Blender I/O v5.3.0', uri=None, low=(-1, 0, -1), high=(1, 2, 1)):
+def built_glb(generator='sculta-core 0.4.7', uri=None, low=(-1, 0, -1), high=(1, 2, 1)):
     doc = {'asset': {'version': '2.0', 'generator': generator}, 'scene': 0, 'scenes': [{'nodes': [0]}],
            'nodes': [{'mesh': 0}], 'meshes': [{'primitives': [{'attributes': {'POSITION': 0}}]}],
            'accessors': [{'min': list(low), 'max': list(high), 'count': 3}]}
@@ -89,43 +89,43 @@ class BuiltAssets(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / 'web/lib').mkdir(parents=True)
         (self.root / 'web/lib/office-assets.json').write_text('{}')
-        (self.root / 'scripts/blender').mkdir(parents=True)
-        (self.root / 'scripts/blender/lamp.py').write_text('')
+        (self.root / 'scripts/sculta').mkdir(parents=True)
+        (self.root / 'scripts/sculta/lamp.sculta').write_text('')
         self.glb = self.root / 'lamp.glb'; self.glb.write_bytes(built_glb())
 
     def run_import(self, **overrides):
-        args = {'glb': self.glb, 'pack': 'blender-props', 'model': 'lamp', 'alias': 'lamp',
-                'build_script': 'scripts/blender/lamp.py', 'root': self.root, **overrides}
+        args = {'glb': self.glb, 'pack': 'sculta-props', 'model': 'lamp', 'alias': 'lamp',
+                'build_script': 'scripts/sculta/lamp.sculta', 'root': self.root, **overrides}
         return import_built(**args)
 
     def test_import_registers_alias_and_passes_catalog(self):
-        self.assertEqual(self.run_import(), 'blender-props/lamp.glb')
+        self.assertEqual(self.run_import(), 'sculta-props/lamp.glb')
         rows = catalog(self.root)
         self.assertEqual((rows[0]['aliases'], rows[0]['size']), (['lamp'], [2, 2, 2]))
-        record = json.loads((self.root / 'web/public/office-materials/blender-props/sources.json').read_text())['files'][0]
-        self.assertEqual((record['build_script'], record['license']), ('scripts/blender/lamp.py', 'LicenseRef-owner'))
+        record = json.loads((self.root / 'web/public/office-materials/sculta-props/sources.json').read_text())['files'][0]
+        self.assertEqual((record['build_script'], record['license']), ('scripts/sculta/lamp.sculta', 'LicenseRef-owner'))
 
     def test_rebuild_replaces_bytes_and_updates_hash(self):
         self.run_import()
-        self.glb.write_bytes(built_glb(generator='Khronos glTF Blender I/O v5.3.1'))
+        self.glb.write_bytes(built_glb(generator='sculta-core 0.4.8'))
         self.run_import()
         self.assertEqual(len(catalog(self.root)), 1)
 
     def test_deleted_build_script_or_edited_glb_fails_catalog(self):
         self.run_import()
-        model = self.root / 'web/public/office-materials/blender-props/lamp.glb'
+        model = self.root / 'web/public/office-materials/sculta-props/lamp.glb'
         model.write_bytes(model.read_bytes() + b'    ')
         with self.assertRaisesRegex(ValueError, 'provenance mismatch'): catalog(self.root)
-        self.run_import(); (self.root / 'scripts/blender/lamp.py').unlink()
+        self.run_import(); (self.root / 'scripts/sculta/lamp.sculta').unlink()
         with self.assertRaisesRegex(ValueError, 'build script'): catalog(self.root)
 
-    def test_rejects_non_blender_external_textures_and_outside_scripts(self):
+    def test_rejects_non_sculta_external_textures_and_outside_scripts(self):
         self.glb.write_bytes(built_glb(generator='other'))
-        with self.assertRaisesRegex(ValueError, 'not written by Blender'): self.run_import()
+        with self.assertRaisesRegex(ValueError, 'not written by Sculta'): self.run_import()
         self.glb.write_bytes(built_glb(uri='colormap.png'))
         with self.assertRaisesRegex(ValueError, 'embed'): self.run_import()
         self.glb.write_bytes(built_glb())
-        for script in ['scripts/other.py', 'scripts/blender/../other.py', 'scripts/blender/missing.py']:
+        for script in ['scripts/other.sculta', 'scripts/sculta/../other.sculta', 'scripts/sculta/missing.sculta', 'scripts/blender/lamp.py']:
             with self.assertRaisesRegex(ValueError, 'build-script'): self.run_import(build_script=script)
         self.assertFalse((self.root / 'web/public').exists())
 
@@ -138,6 +138,19 @@ class BuiltAssets(unittest.TestCase):
         pack = self.root / 'web/public/office-materials/furniture-kit'; pack.mkdir(parents=True)
         (pack / 'sources.json').write_text(json.dumps({'author': 'Kenney', 'pack': 'furniture-kit', 'files': []}))
         with self.assertRaisesRegex(ValueError, 'third-party'): self.run_import(pack='furniture-kit')
+
+    def test_frozen_legacy_pack_needs_source_commit_and_hash(self):
+        import hashlib
+        pack = self.root / 'web/public/office-materials/blender-office'; pack.mkdir(parents=True)
+        data = built_glb(generator='Khronos glTF Blender I/O v5.3.43'); (pack / 'walls.glb').write_bytes(data)
+        record = {'file': 'walls.glb', 'source_commit': 'f1e4fc2', 'generator': 'Khronos glTF Blender I/O v5.3.43',
+                  'license': 'LicenseRef-owner', 'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        manifest = {'pack': 'blender-office', 'origin': 'blender-legacy', 'files': [record]}
+        (pack / 'sources.json').write_text(json.dumps(manifest))
+        self.assertEqual(catalog(self.root)[0]['path'], 'blender-office/walls.glb')
+        del record['source_commit']; (pack / 'sources.json').write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, 'source commit'): catalog(self.root)
+        with self.assertRaisesRegex(ValueError, 'third-party'): self.run_import(pack='blender-office')
 
 
 class ScopeTools(unittest.TestCase):

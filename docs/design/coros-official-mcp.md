@@ -1,6 +1,6 @@
 # Official COROS MCP — Integration Design
 
-**Status:** Implemented; local Codex OAuth verified; live data acceptance pending a refreshed session
+**Status:** Live OAuth and scheduled CSV import verified on 2026-12-14
 **Updated:** 2026-10-02 · **Tier:** Design-Lite (client integration and Python consumers)
 
 ## 1. Context
@@ -21,8 +21,14 @@ personal preferences, thresholds and deterministic calculations, not OAuth.
 | Manual context | private daily logs and profile | merge, daily-report, weekly-review, coach-planner | Manual fields preserved; historical files never rewritten |
 | Historical health | existing daily/fitness files | local-only CLI and archive recovery | Legacy schema and provenance remain readable |
 
-No scheduler, new training plan, credential store or routine device-data copy is
-introduced. `sync_coros.py` is a fail-closed migration stub; `patch_coros.py` is
+The local LaunchAgent runs `scripts/coros_csv.py` every day at 09:00 Mac time.
+Codex app-server handles OAuth and read queries. Seven overlapping days refresh
+the private fitness CSVs. Each date has one row per metric table and one row per
+workout in activities.csv. The importer checks returned workout IDs and replaces
+complete daily activity lists, preserving existing lists when fewer workouts arrive.
+The daily reader uses CSV for fitness when present and Markdown for manual fields.
+Raw responses are kept by retrieval date with the HRV time series omitted.
+The original on-demand workflow below still applies to ephemeral reviews. `sync_coros.py` is a fail-closed migration stub; `patch_coros.py` is
 retained only for explicit recovery of historical staging files.
 
 ## 3. Connection

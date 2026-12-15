@@ -8,7 +8,7 @@ reversibility:            # easy | costly | irreversible
 decision_type:            # proactive | reactive | default
                           # proactive = 主动发起; reactive = 被迫应对; default = 选择不变
 expected_outcome:         # 1 句话，必须可证伪
-review_date:              # 触发回顾的日期（默认 +30d）
+review_date:              # Optional review date
 status:                   # open | reviewed | pushed | expired
 # 以下字段到 review_date 时手填
 actual_outcome:           # null 直到 review

@@ -83,12 +83,6 @@ def main() -> None:
     print("\n  Decision type distribution:")
     for dt, count in type_counts.most_common():
         print(f"    {dt:14s}: {count}")
-    proactive = type_counts.get("proactive", 0)
-    total = len(all_decisions)
-    pct = (proactive / total * 100) if total else 0
-    if pct < 30:
-        print(f"  ⚠️  Proactive decisions at {pct:.0f}% (target ≥ 30%)")
-
     # Stakes distribution
     stakes_counts = Counter(d.get("stakes", "unknown") for d in all_decisions)
     print("\n  Stakes distribution:")
@@ -97,7 +91,7 @@ def main() -> None:
 
     # Brier score (only if confidence data exists)
     with_confidence = [d for d in reviewed if d.get("confidence") is not None]
-    if len(with_confidence) >= 5:
+    if with_confidence:
         print("\n  Brier Score Analysis (confidence vs outcome):")
         brier_sum = 0.0
         for d in with_confidence:
@@ -116,14 +110,6 @@ def main() -> None:
             brier = brier_sum / n
             print(f"    Brier score: {brier:.3f}  (0 = perfect, 0.25 = random)")
             print(f"    Samples: {n}")
-            if brier < 0.1:
-                print("    ✅ Well-calibrated")
-            elif brier < 0.2:
-                print("    ⚠️  Moderate calibration — room for improvement")
-            else:
-                print("    ❌ Poor calibration — confidence doesn't match outcomes")
-    elif with_confidence:
-        print(f"\n  Confidence data on {len(with_confidence)} decisions (need ≥ 5 for Brier score)")
     else:
         print("\n  No confidence data yet. Fill actual_outcome / calibration_delta in data/decisions/*.md to enable Brier score.")
 

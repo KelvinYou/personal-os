@@ -2,6 +2,9 @@
 
 [Status: OK] Phase 1 implemented · 2026-11-09
 
+
+Private `kind: research` briefs support any finance question in the same desk and review ledger. The model-specific details below apply to `kind: rent_vs_buy`. See the [research record contract](../../.agents/skills/wealth-manager/references/research-proposals.md).
+
 ## 1. Outcome
 
 The owner wants a Finance manager who does the research and hands over a proposal to

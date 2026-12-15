@@ -9,23 +9,26 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make clean-web` — delete isolated Next.js build caches (`web/.next-*`, ~200 MB each) and `web/test-results`; Playwright and one-off `NEXT_DIST_DIR` builds never remove their own
 - `make help` — discover the full command list, including knowledge, Mermaid, and web checks
 - `make test` — Python tests + web typecheck + web unit tests (Vitest, `web/tests/*.test.ts`)
+- `make test-fast [T="wealth office"]` — inner loop: Python unit tests only, optionally just `tests/test_*<name>*.py`; `-k <pattern>` filters test names. Without make: `.venv/bin/python3 scripts/test_fast.py wealth -k ladder`. Not a done gate: finish with `make test`
 - `make test-browser [SUITES=...]` — real-browser Playwright regressions (`web/tests/browser/*.spec.ts`) on an isolated dev server; not part of `make test`; run it before and after any 3D movement/camera change
 - `make kb-check` / `make kb-index` / `make kb-eval` / `make kb-graph` — knowledge-note contract, compact catalog, retrieval checks, and disposable Mermaid view
 - `make kb-notes Q="question"` — search the private personal notes in `data/notes/` (notes with frontmatter only, `archive/` excluded); without `Q` it prints their catalog
 - `make kb-notes-eval` — run the private golden queries in `data/notes/_queries.yaml` against `data/notes/`; a no-op when the private repo is absent
-- `make today` — generate today's log template
+- `make today` — create today's row in the daily observations CSV
 - `make idea-validate IDEA_INPUT=...` — validate a startup-idea input without model calls
 - `make idea-init IDEA_INPUT=...` — create a private startup-idea record
 - `make idea-evaluate IDEA_INPUT=... [IDEA_MODE=multi]` — run the startup-idea pipeline
+- `.venv/bin/python scripts/idea_pipeline.py evaluate --engine claude --input FILE --public-research-question QUESTION` — optionally gather public evidence first. Supply a non-confidential question. The research call uses the run budget and the evidence becomes part of that run snapshot.
 - `make idea-confirm-test IDEA_ID=... IDEA_RUN_ID=... IDEA_TEST_ID=...` — confirm one test contract
 - `make idea-record-result IDEA_ID=... IDEA_RUN_ID=... IDEA_TEST_ID=...` — append a user-owned test result
 - `make idea-add-evidence IDEA_ID=... IDEA_INPUT=...` — append evidence to an idea record
+- `.venv/bin/python scripts/coros_csv.py` — refresh seven days via Codex COROS OAuth. The local LaunchAgent `com.personal-os.coros-csv` runs this at 09:00 Mac local time. Check `~/Library/Logs/com.personal-os.coros-csv.log` and the adjacent `.err` file.
 - `make coros-health` — evaluate normalized official COROS MCP evidence from stdin; no daily-log writes
 - `make check` — run the logic engine against local recorded logs (does not query COROS)
 - `make mcp` — start the read-only Personal-OS MCP server on stdio (`scripts/personal_os_mcp.py`); project `.mcp.json` registers it for Claude Code. Data dir override: `PERSONAL_OS_DATA`
-- `make blender-smoke` / `make blender-build SCRIPT=... OUT=...` — headless Blender build (`--factory-startup`, fails on Python errors) + pinned `gltf-transform validate` for `.glb`/`.gltf`; Blender from `SCENE_BLENDER`, `PATH` or the macOS app bundle ([workflow](design/blender-scene-workflow.md))
-- `make weekly` — aggregate local evidence; `COROS_INPUT=-` adds client-queried official MCP evidence via stdin
-- `make report` — lint + logic check + weekly synthesis; prepares the prompt for an AI-authored report
+- `make sculta-smoke` / `make sculta-build SCRIPT=... OUT=... [RENDER=x.png]` — headless Sculta build (`eval --strict --scene`, fails on rolled-back Booleans) + pinned `gltf-transform validate` for `.glb`/`.gltf`; Sculta from `SCENE_SCULTA`, `sculta` on `PATH`, or pinned `npx sculta-3d` ([workflow](design/sculta-scene-workflow.md))
+- `make weekly` — aggregate local evidence for AI analysis; `COROS_INPUT=-` adds client-queried official MCP evidence via stdin
+- `make report` — prepare the weekly observations for AI analysis
 - `make wealth` — Tracked Assets: cash/maturities/rates + stock valuation (NAV-priced products still excluded)
 - `make finance-template` / `make finance-refresh [DRY=1]` — write a fill-in template (balances, rates, debt, trades) to `data/finance/refresh-input.yaml`, then apply it through `scripts/finance_edit.py` in one validated batch and record today's history snapshot
 - `make nutrition-validate` — check `datasets/nutrition` structure (required fields, enums, unique ids, price/food references, RDA coverage)

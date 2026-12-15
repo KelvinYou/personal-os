@@ -71,7 +71,7 @@ def caffeine_alert(log, late_cutoff: str) -> str | None:
         return None
     return (
         f"[Warning] {log.date.isoformat()}: Caffeine cutoff {cutoff} "
-        f"exceeds {late_cutoff}. Sleep impact likely."
+        f"is later than the configured reference time {late_cutoff}."
     )
 
 
@@ -102,8 +102,7 @@ def poor_sleep_streak_alerts(logs, poor_streak: int, sleep_cfg=None) -> list[str
             count += 1
             if count >= poor_streak:
                 alerts.append(
-                    f"[Critical] {log.date}: {count} consecutive Poor sleep days. "
-                    f"REST STRONGLY ADVISED."
+                    f"[Observation] {log.date}: {count} consecutive days meeting the configured poor-sleep criteria."
                 )
         else:
             count = 0
@@ -111,15 +110,11 @@ def poor_sleep_streak_alerts(logs, poor_streak: int, sleep_cfg=None) -> list[str
 
 
 def breaker_alerts(tripped) -> list[str]:
-    """Rule 3 —— 熔断器渲染。advisory 的 actions 是 prose，换 tag，别伪装成硬约束。"""
-    out: list[str] = []
-    for tb in tripped:
-        tag = "BREAKER" if tb.enforcement == "auto" else "ADVISORY"
-        actions_str = " / ".join(tb.actions)
-        out.append(
-            f"[{tag}] {tb.name}: {tb.metric}={tb.actual} {tb.operator} {tb.threshold} → {actions_str}"
-        )
-    return out
+    """Render measurements that crossed configured thresholds."""
+    return [
+        f"[Threshold] {tb.name}: {tb.metric}={tb.actual} {tb.operator} {tb.threshold}"
+        for tb in tripped
+    ]
 
 
 def adherence_drift_alerts(logs: list, drift_days: int) -> list[str]:
@@ -142,8 +137,7 @@ def adherence_drift_alerts(logs: list, drift_days: int) -> list[str]:
             streak += 1
             if streak == drift_days:
                 alerts.append(
-                    f"[Warning] {start} → {log.date}: {streak} consecutive adherence drift days. "
-                    f"Timetable 与 reality 系统性偏离，下次 coach-planner 排期需调整。"
+                    f"[Warning] {start} → {log.date}: {streak} consecutive adherence drift days."
                 )
         else:
             streak = 0

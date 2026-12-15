@@ -129,6 +129,27 @@ class ProposalTest(unittest.TestCase):
 
 
 class CliTest(unittest.TestCase):
+    def test_generic_brief_can_be_validated_reviewed_and_revised(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "reserves.yaml"
+            brief = {
+                "schema_version": 1, "kind": "research", "id": "reserves",
+                "title": "Reserve options", "question": "How should cash be held?",
+                "prepared_on": "2026-11-09", "findings": "Compare terms and access.",
+                "sources": [{"label": "Synthetic", "url": "https://example.com", "verified_at": "2026-11-09"}],
+            }
+            source.write_text(yaml.safe_dump(brief))
+            revision = run("validate", str(source))["fingerprint"]
+            view = run("read", "--research-dir", tmp)["proposals"][0]
+            self.assertIsNone(view["result"])
+            self.assertEqual(view["fingerprint"], revision)
+            review = json.dumps({"op": "review", "id": "reserves", "decision": "accepted", "note": "", "written_for": revision})
+            self.assertEqual(run("apply", "--research-dir", tmp, stdin=review)["proposals"][0]["status"], "accepted")
+            brief["findings"] = "Updated terms."
+            source.write_text(yaml.safe_dump(brief))
+            self.assertEqual(run("read", "--research-dir", tmp)["proposals"][0]["status"], "ready_for_review")
+            self.assertEqual(run("apply", "--research-dir", tmp, stdin=review)["error"]["code"], "proposal_changed")
+
     def test_demo_reads_whatifs_and_refuses_reviews(self):
         snap = run("read", "--demo")
         self.assertEqual(snap["source"], "demo")

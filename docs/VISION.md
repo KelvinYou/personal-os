@@ -1,130 +1,41 @@
 # Personal-OS — 产品方向与架构愿景
 
-## 核心定位
+## Purpose
 
-**一套以工程师思维构建的个人控制系统**——不是简单的习惯追踪器，而是具备状态感知、梯度降级、闭环反馈的自我管理操作系统。
+Personal-OS combines the owner's private observations and preferences with
+relevant research to make decisions about work, health, and personal projects.
 
-An owner may keep personal direction for weekend design, travel reflection, public writing,
-and AI-assisted understanding in the private `data/reference/personal-direction.md`.
-The public [routing note](personal-direction.md) does not define anyone's preferences.
+## Design
 
-## 设计哲学
+- Preserve original observations, sources, and dates.
+- Use deterministic tools for calculations and validation.
+- Let the agent select evidence, research methods, and recommendations for the question.
+- Report uncertainty and missing evidence explicitly.
 
-1. **Config-Driven** — 所有阈值外部化，零硬编码魔法数字
-2. **Graceful Degradation** — 4 级运行模式（OK → Warning → Critical → Breaker），不是 on/off
-3. **Closed-Loop Feedback** — 每日记录 → 逻辑引擎告警 → 周度综合分析 → 下周排期
-4. **AI-Native** — 系统从第一天就为 Agent 协作设计，不是事后加 AI
-5. **Honesty Over Vanity** — 记录真实数据，接受低分，做根因分析
-
-## 系统控制流
+## Information flow
 
 ```mermaid
----
-title: Personal-OS Control Tower
----
-stateDiagram-v2
-    direction TB
-
-    state "📥 Daily Input Layer" as input {
-        [*] --> BrainDump: 自然语言碎碎念
-        BrainDump --> DailyReport: daily-report skill
-        DailyReport --> YAML: 28-field frontmatter
-        DailyReport --> Narrative: 工程师日志
-    }
-
-    state "⚙️ Logic Engine (report_gen.py)" as engine {
-        state eval <<choice>>
-        YAML --> eval
-        eval --> OK: all metrics green
-        eval --> Warning: threshold breach
-        eval --> Critical: multi-metric failure
-        eval --> BREAKER: cascade detected
-
-        state "🟢 OK" as OK {
-            state "Deep Work within target" as dw_ok
-            state "Energy within target" as en_ok
-            state "Sleep Debt within limit" as sd_ok
-            state "Spend within limit" as sp_ok
-        }
-
-        state "🟡 Warning" as Warning {
-            state "Deep Work below target" as dw_w
-            state "Energy warning" as en_w
-            state "Caffeine after cutoff" as cf_w
-            state "Poor Sleep ×1" as sl_w
-        }
-
-        state "🔴 Critical" as Critical {
-            state "Energy critical" as en_c
-            state "Sleep critical" as sl_c
-            state "Sleep Debt critical" as sd_c
-            state "Mental Load critical" as ml_c
-        }
-
-        state "⛔ BREAKER (configured rules)" as BREAKER {
-            state "Sleep Critical → Deload" as B1
-            state "Sleep Debt → Restrict Training" as B2
-            state "Energy Collapse → Reduce workload" as B3
-            state "Mental Overload → Single-task" as B4
-            state "Poor Sleep Streak → Recovery" as B5
-        }
-    }
-
-    state "📊 Weekly Review (Report Agent)" as weekly {
-        state "4D Scoring" as scoring {
-            state "Output 40pt<br/>Deep Work hours + quality" as S1
-            state "Health 30pt<br/>Sleep + Energy + Exercise" as S2
-            state "Mental 20pt<br/>Resilience + Breaker wisdom" as S3
-            state "Habits 10pt<br/>Spend + Micro-habits" as S4
-        }
-        state "Trend Compare<br/>WoW delta" as trend
-        state "P0/P1/P2 Objectives<br/>+ Constraints" as objectives
-        scoring --> trend
-        trend --> objectives
-    }
-
-    state "🎯 Coach-Planner (Schedule Agent)" as coach {
-        state "Read Objectives<br/>from Report" as read_obj
-        state "Assess Current State<br/>Logs + Breakers" as assess
-        state "Next-day Schedule" as sched
-        state "Next-week Timetable" as timetable
-        state "Decision Support" as decision
-        read_obj --> assess
-        assess --> sched: 日度排期
-        assess --> timetable: 周度排期
-        assess --> decision: 实时教练
-    }
-
-    input --> engine
-    OK --> weekly: 正常积累
-    Warning --> coach: 当日调整
-    Critical --> coach: 紧急降级
-    BREAKER --> coach: 强制干预
-    weekly --> coach: P0/P1/P2 + 约束
+flowchart TD
+    Observations[Private observations]
+    Context[Preferences and prior decisions]
+    Research[Current research]
+    Calculations[Metrics and calculations]
+    Review[AI synthesis and planning]
+    Output[Answer or requested artifact]
+    Observations --> Calculations
+    Observations --> Review
+    Calculations --> Review
+    Context --> Review
+    Research --> Review
+    Review --> Output
 ```
 
-## 四级运行模式
+## Responsibilities
 
-| 模式 | 触发条件 | 系统响应 |
-|------|----------|----------|
-| **🟢 OK** | 所有指标绿灯 | 正常积累，数据汇入周度分析 |
-| **🟡 Warning** | 单指标越线 | coach-planner 当日微调排期 |
-| **🔴 Critical** | 多指标同时恶化 | 紧急降级：削减 Deep Work、强制休息 |
-| **⛔ Breaker** | 级联故障检测 | 强制干预：Deload / Single-task / System Offline |
-
-## Agent 职责分离
-
-| Agent | 方向 | 输入 | 输出 |
-|-------|------|------|------|
-| **weekly-review** | 向后看 | 7天日志 + 上周报告 | 诊断报告 + 4D评分 + P0/P1/P2目标 + 执行约束 |
-| **coach-planner** | 向前看 | 日志 + 报告目标 + 熔断状态 | 当日/当周/下周时间表 + 决策支持 |
-
-**数据流**：weekly-review 只产出诊断，coach-planner 只产出行动。两者通过 P0/P1/P2 目标接口解耦。
-
-## 双时间轴决策
-
-- **日度（实时）**：brain dump → logic engine → coach-planner → 当天时间表
-- **周度（回顾+规划）**：7天聚合 → weekly-review(评分+目标) → coach-planner(下周排期)
+| Agent | Inputs | Output |
+| --- | --- | --- |
+| Weekly review | Observations, history, external evidence | Interpretation and any warranted next steps |
+| Coach planner | Current situation, commitments, preferences, research | Advice or the requested plan |
 
 ## 未来演进方向
 

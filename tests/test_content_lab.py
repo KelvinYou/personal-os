@@ -10,7 +10,7 @@ from scripts.lib.content_lab import LabRecord, read_collection, read_item, valid
 
 
 class ContentLabTests(unittest.TestCase):
-    def test_review_does_not_claim_unchecked_facts_are_ready_and_stale_edits_do_not_win(self):
+    def test_owner_can_accept_without_optional_checks_and_stale_edits_do_not_win(self):
         from scripts.lib.content_lab import apply_command, ContentWriteError
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -19,7 +19,9 @@ class ContentLabTests(unittest.TestCase):
             (post / "post.md").write_text("# Synthetic\n")
             reviewed = apply_command(root, {"action": "review_content", "post_id": post.name, "expected_revision": None, "decision": "accepted"})
             self.assertEqual(reviewed.record.readiness.owner_review, "accepted")
-            self.assertEqual(reviewed.record.stage, "review")
+            self.assertEqual(reviewed.record.stage, "ready")
+            self.assertEqual(reviewed.record.readiness.factual, "unknown")
+            self.assertEqual(reviewed.record.readiness.visual, "unknown")
             # A client changes the source after the browser loaded its revision.
             record = reviewed.record.model_dump(mode="json")
             record["experiment"]["hypothesis"] = "A new client edit"
@@ -126,8 +128,7 @@ class ContentLabTests(unittest.TestCase):
             (post / "publish.txt").write_text("Sample copy")
             (post / "lab.yaml").write_text(yaml.safe_dump({"stage": "ready", "readiness": {"factual": "passed", "visual": "passed", "owner_review": "accepted"}}))
             result = subprocess.run([sys.executable, str(root_dir / "scripts/content_lab.py"), "--root", str(root)], capture_output=True, text=True)
-            self.assertEqual(result.returncode, 1)
-            self.assertRegex(result.stdout, "sample-2026-01-01.*images")
+            self.assertEqual(result.returncode, 0, result.stdout)
             (post / "images").mkdir()
             (post / "images/01-cover.png").write_bytes(b"not a PNG")
             with self.assertRaisesRegex(ValueError, "images"):
@@ -163,7 +164,7 @@ class ContentLabTests(unittest.TestCase):
             self.assertIsNone(records["legacy-2026-01-01"])
             self.assertEqual(records["research-2026-01-01"].readiness.factual, "unknown")
 
-    def test_ready_with_missing_images_is_rejected_with_the_post_and_field(self):
+    def test_owner_accepted_text_post_can_be_ready_without_images(self):
         with tempfile.TemporaryDirectory() as tmp:
             post = Path(tmp) / "sample-2026-01-01"
             post.mkdir()
@@ -176,5 +177,4 @@ readiness:
   visual: passed
   owner_review: accepted
 """)
-            with self.assertRaisesRegex(ValueError, "sample-2026-01-01.*images"):
-                validate_post(post, Path(tmp))
+            self.assertEqual(validate_post(post, Path(tmp)).stage, "ready")

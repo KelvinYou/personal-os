@@ -6,7 +6,7 @@
 [![Web app runs locally](docs/images/badge-web.svg)](#web-app)
 [![Office demo uses sample data](docs/images/badge-office.svg)](#try-the-office-demo)
 
-Turn notes about your day into a structured log, a weekly review, and a schedule that responds to the rules you set. In the local Office, see which Codex and Claude Code sessions need your attention, review finances, and track content work. Your personal records live in a separate private repository.
+Save notes about your day as observations next to your COROS fitness data, then let agents turn that evidence and current research into weekly reviews and plans. In the local Office and Agent board, see which Codex and Claude Code sessions need your attention and what each finished session cost, review finances, and track content work. Your personal records live in a separate private repository.
 
 [Try the demo](#try-the-office-demo) · [Set up Personal-OS](#quick-start) · [Documentation](docs/INDEX.md)
 
@@ -28,16 +28,17 @@ The [Quick Start](#quick-start) sets up the logging and planning workflow with y
 ## Core Loop
 
 ```
-Brain Dump → /daily-report → logic-engine alerts → /coach-planner → daily schedule
-                ↑                                        ↑
-       COROS official MCP (on demand)              /weekly-review
+Brain Dump → /daily-report → data/daily/observations.csv ─┐
+COROS (daily refresh + MCP on demand) → data/fitness/*.csv ┤
+                                                           ↓
+                        /weekly-review · /coach-planner (evidence + research) → review / plan
 ```
 
 **Example with fictional data**
 
-1. **Record.** Give `/daily-report` this note: “I slept four hours. I have an interval session planned and a proposal to finish.” The skill records the sleep duration in your daily log.
-2. **Check.** If four hours meets your configured `Sleep Critical` condition, the logic engine flags the rule and returns its configured actions.
-3. **Plan.** Ask `/coach-planner` to “Revise today's schedule using the latest log and active rules.” The resulting schedule could move the interval session and keep a shorter work block for the proposal. [Circuit breaker rules](ARCHITECTURE.md#6-circuit-breakers)
+1. **Record.** Give `/daily-report` this note: “I slept four hours. I have an interval session planned and a proposal to finish.” The skill appends the note to your daily observations CSV.
+2. **Check.** `make check` compares recorded measurements with your configured thresholds. A crossing is context for the agent, not an automatic action. [Threshold comparisons](ARCHITECTURE.md#6-circuit-breakers)
+3. **Plan.** Ask `/coach-planner` to “Revise today's schedule using the latest observations.” It reads the night's sleep and readiness data, checks current research, and could move the interval session and keep a shorter work block for the proposal. The plan stays a draft until you confirm it.
 
 ## Quick Start
 
@@ -63,11 +64,11 @@ Common commands (purpose only; the full list is in [docs/commands.md](docs/comma
 
 | Command | Purpose |
 |---------|---------|
-| `make today` | Generate today's log template |
+| `make today` | Create today's row in the daily observations CSV |
 | `make coros-health` | Evaluate official MCP evidence from stdin; no daily-log writes |
 | `make sync-calendar WEEK=YYYY-w##` | Explicitly sync Google Calendar for the given week |
-| `make check` | Run logic-engine alerts on local logs |
-| `make weekly` / `make report` | Weekly aggregation / lint + logic check + synthesis, then prepare the prompt for an AI-written report |
+| `make check` | Compare local observations with your thresholds |
+| `make weekly` / `make report` | Weekly observations and context for AI synthesis |
 | `make wealth` | Tracked Assets: cash, maturities, rates and stock valuation |
 | `make web` | Local web app |
 | `make test` / `make lint` | Unit tests + web typecheck / log lint |
@@ -84,9 +85,11 @@ COROS uses the official OAuth MCP connector in your AI client. Follow
 and [the integration contract](docs/design/coros-official-mcp.md). No COROS password
 or internal Python client is required. `make check` and plain `make weekly` inspect
 local recorded evidence only; skills pass live MCP evidence to Python on demand.
+`scripts/coros_csv.py` refreshes the last seven days into `data/fitness/` (optionally
+from a local LaunchAgent each morning, see [docs/commands.md](docs/commands.md)).
 
-Logic-engine thresholds live in your private `data/config/thresholds.yaml`; the public example is `templates/thresholds.example.yaml`.
-The four-dimension scoring framework (Output / Health / Mental / Habits) is defined in the weekly-review skill.
+Thresholds live in your private `data/config/thresholds.yaml`; the public example is `templates/thresholds.example.yaml`.
+Weekly reviews combine observations and relevant research. The earlier scoring rubric remains available through the explicit MCP score tool.
 The wealth module currently targets Malaysia and MYR/USD; COROS, Calendar and the stock pipeline are enabled on demand.
 
 ## Directory Map
@@ -109,7 +112,7 @@ See the [architecture](ARCHITECTURE.md), [project direction](docs/VISION.md), an
 
 ## Web App
 
-The local Next.js app opens on the Office radar. Use Finance for tracked assets and liabilities, or select the Finance and Content Lab desks from the Office.
+The local Next.js app opens on the Office radar. Use the Agent board for today's sessions, Finance for tracked assets and liabilities, or select the Finance and Content Lab desks from the Office.
 
 ```bash
 npm --prefix web install # first run only
@@ -121,11 +124,12 @@ make flows              # regenerate web/public/flows.json for /flows
 | Route | Shows |
 |---|---|
 | `/` · `/office` | Office radar for agent sessions, with Finance and Content Lab desks |
+| `/board` | Agent board: who needs you now, today's session timeline, finished sessions with cost and an AI value score |
 | `/finance` | Tracked assets, balance sheet and journal |
 | `/office?scene=town` | Classic Office town |
 | `/office/team` · `/office/collaboration` · `/office/characters` | Skill roster, collaboration board and character previews |
 | `/home-design` | Home design preview |
-| `/flows` | Makefile, script and submodule flow graph |
+| `/flows` | Workflow map (trigger → workflow → make → data) plus the full Makefile, script and submodule graph |
 | `/posts` | Final post carousels and publication copy from the private post collection |
 | `/skill-regressions` | Skill regression evidence |
 | `/eval-rollup` | Monthly agent-signal rollup |
@@ -144,7 +148,7 @@ Tests: `make test` runs Python tests, web typecheck and Vitest. `make test-brows
 
 | Command | Purpose |
 |---------|---------|
-| `/daily-report` | Turn a brain dump into a structured daily log |
+| `/daily-report` | Save a brain dump in the daily observations CSV |
 | `/weekly-review` | Weekly synthesis and next-week objectives |
 | `/coach-planner` | Coach-style scheduling and real-time decision support |
 | `/wealth-manager` | Portfolio analysis, buy-the-dip timing, net-asset summary |
@@ -155,6 +159,7 @@ Tests: `make test` runs Python tests, web typecheck and Vitest. `make test-brows
 | `/quant-backtest-review` | Adversarial review of ai-stock-analysis backtests and signal code |
 | `/repo-orchestrator` | Multi-repo coordination: submodule sync, integration checks, pre-commit gate |
 | `/social-post` | Plan, generate and review XHS image-carousel posts |
+| `/xhs-curate-post` | Research XHS on the phone, curate into an IG carousel + Reel, stage it for Share |
 | `/travel-plan` | Trip plans with a verification gate before drafting |
 | `/design-doc` | Size the right planning doc (plan, design doc, ADR) for a change |
 | `/verify-web` | Drive the local web app and capture evidence before calling a change done |

@@ -17,13 +17,14 @@ import { SectionCard } from "@/components/shared/section-card";
 import { Select } from "@/components/shared/select";
 import { Stat } from "@/components/shared/stat";
 import { editableInputs, parsePostIdea, parseResearchSnapshot, parseWhatif, type EditableKey } from "@/lib/finance-research-contract";
-import type { ProposalView, ResearchSnapshot } from "@/lib/finance-research.gen";
+import type { ProposalView, ResearchBriefView, ResearchSnapshot } from "@/lib/finance-research.gen";
 import type { RentVsBuyResult, YearRow } from "@/lib/finance-research-whatif.gen";
 
 const rm = (value: number) => `RM${Math.round(value).toLocaleString("en-MY")}`;
 const pctOf = (value: number, digits = 1) => `${(value * 100).toFixed(digits)}%`;
 const Amount = ({ value, signed = false }: { value: number; signed?: boolean }) => <Private>{signed && value > 0 ? "+" : ""}{signed && value < 0 ? "−" : ""}{rm(signed ? Math.abs(value) : value)}</Private>;
 const leader = (gap: number) => gap >= 0 ? "Buying ahead" : "Renting ahead";
+type ResearchItem = ResearchSnapshot["proposals"][number];
 const statusLabel: Record<ProposalView["status"], string> = { ready_for_review: "Waiting for your review", accepted: "Accepted", revise: "Revision requested", declined: "Declined" };
 const errors: Record<string, string> = {
   proposal_changed: "The proposal changed after this page loaded. Reload, then review the current version.",
@@ -58,7 +59,7 @@ function useResearch(demo: boolean) {
 }
 
 /** `onProposals` lets the office town keep its waiting count current after a review here. */
-export function ResearchBoard({ demo, onProposals }: { demo: boolean; onProposals?: (proposals: ProposalView[]) => void }) {
+export function ResearchBoard({ demo, onProposals }: { demo: boolean; onProposals?: (proposals: ResearchItem[]) => void }) {
   const { snapshot, error, reload, setSnapshot, post } = useResearch(demo);
   const [selected, setSelected] = useState("");
   useEffect(() => { if (snapshot) onProposals?.(snapshot.proposals); }, [snapshot, onProposals]);
@@ -67,14 +68,35 @@ export function ResearchBoard({ demo, onProposals }: { demo: boolean; onProposal
   const views = snapshot.proposals;
   const view = views.find(v => v.proposal.id === selected) ?? views[0];
   return <div className="research-board">
-    {snapshot.rules_stale && <p className="text-sm text-warning">Market rules were last verified {snapshot.rules_verified_at}. Stamp duty, fees and RPGT may have changed: ask the Finance manager to refresh them before deciding.</p>}
+    {view?.result && snapshot.rules_stale && <p className="text-sm text-warning">Market rules were last verified {snapshot.rules_verified_at}. Stamp duty, fees and RPGT may have changed: ask the Finance manager to refresh them before deciding.</p>}
     {snapshot.invalid_files.length > 0 && <p className="text-sm text-warning">Not shown because they failed validation: {snapshot.invalid_files.join(", ")}.</p>}
     {!view ? <DataState state="empty" title="No research proposals yet" description={snapshot.source === "missing" ? "Private finance records are not attached, so there is nowhere to keep proposals." : "Ask the Finance manager a question, for example: “/wealth-manager research: buy a KL condo vs rent a room and invest, 0–20 years”."} />
       : <>
         {views.length > 1 && <Select aria-label="Research proposal" value={view.proposal.id} onValueChange={setSelected} options={views.map(v => ({ value: v.proposal.id, label: `${v.proposal.title} · ${statusLabel[v.status]}` }))} />}
-        <Proposal key={`${view.proposal.id}-${view.result.inputs_fingerprint}`} view={view} demo={demo} post={post} onReviewed={setSnapshot} />
+        {view.result === null
+          ? <Brief key={`${view.proposal.id}-${view.fingerprint}`} view={view} demo={demo} post={post} onReviewed={setSnapshot} />
+          : <Proposal key={`${view.proposal.id}-${view.result.inputs_fingerprint}`} view={view} demo={demo} post={post} onReviewed={setSnapshot} />}
       </>}
   </div>;
+}
+
+function Brief({ view, demo, post, onReviewed }: { view: ResearchBriefView; demo: boolean; post: (body: Record<string, unknown>) => Promise<unknown>; onReviewed: (s: ResearchSnapshot) => void }) {
+  const brief = view.proposal;
+  const { hidden } = usePrivacy();
+  return <SectionCard icon={BookOpenCheck} title={brief.title} description={`Prepared on ${brief.prepared_on}`}>
+    <p className="text-xs font-medium text-muted-foreground">{statusLabel[view.status]}{view.stale ? " · Needs refresh" : ""}</p>
+    {demo || !hidden ? <>
+      <p className="mt-2 font-medium [overflow-wrap:anywhere]">{brief.question}</p>
+      <p className="mt-3 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]">{brief.findings}</p>
+      {brief.sources.length > 0 && <ul className="mt-4 space-y-1 text-sm">
+        {brief.sources.map(source => <li key={`${source.url}-${source.label}`}>
+          <a className="underline [overflow-wrap:anywhere]" href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
+          <span className="text-muted-foreground"> · {source.verified_at}</span>
+        </li>)}
+      </ul>}
+    </> : <p className="mt-2 text-sm text-muted-foreground">Show amounts to read this private brief.</p>}
+    <ReviewForm view={view} demo={demo} post={post} onReviewed={onReviewed} />
+  </SectionCard>;
 }
 
 function Proposal({ view, demo, post, onReviewed }: { view: ProposalView; demo: boolean; post: (body: Record<string, unknown>) => Promise<unknown>; onReviewed: (s: ResearchSnapshot) => void }) {
@@ -256,7 +278,7 @@ function PublicPost({ view, demo, post }: { view: ProposalView; demo: boolean; p
   </SectionCard>;
 }
 
-function ReviewForm({ view, demo, post, onReviewed }: { view: ProposalView; demo: boolean; post: (body: Record<string, unknown>) => Promise<unknown>; onReviewed: (s: ResearchSnapshot) => void }) {
+function ReviewForm({ view, demo, post, onReviewed }: { view: ResearchItem; demo: boolean; post: (body: Record<string, unknown>) => Promise<unknown>; onReviewed: (s: ResearchSnapshot) => void }) {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -264,7 +286,8 @@ function ReviewForm({ view, demo, post, onReviewed }: { view: ProposalView; demo
   async function decide(decision: "accepted" | "revise" | "declined") {
     if (decision === "revise" && !note.trim()) { setMessage("Write what the Finance manager should change."); return; }
     setBusy(true); setMessage("");
-    try { onReviewed(parseResearchSnapshot(await post({ op: "review", id: view.proposal.id, decision, note: note.trim(), written_for: view.result.inputs_fingerprint }))); setNote(""); }
+    const revision = view.result === null ? view.fingerprint : view.result.inputs_fingerprint;
+    try { onReviewed(parseResearchSnapshot(await post({ op: "review", id: view.proposal.id, decision, note: note.trim(), written_for: revision }))); setNote(""); }
     catch (cause) { setMessage(cause instanceof Error ? cause.message : "Review not saved."); }
     finally { setBusy(false); }
   }

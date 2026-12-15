@@ -72,7 +72,7 @@ function PavilionFloor({ department }: { department: Department }) {
   </group>;
 }
 
-function BlenderBackWalls({ scene }: { scene: Group }) {
+function TownBackWalls({ scene }: { scene: Group }) {
   const walls = useMemo(() => {
     const object = scene.clone();
     const origin = object.getObjectByName("OfficeWorldOrigin");
@@ -103,7 +103,7 @@ export function KenneyTownShell() {
   const { lab, finance } = departments;
   return <group name="kenney-modular-town">
     {departmentOrder.map(id => <PavilionFloor key={id} department={id} />)}
-    <BlenderBackWalls scene={backWalls.scene} />
+    <TownBackWalls scene={backWalls.scene} />
     <KenneyAsset kind="plant" at={[lab.x - lab.width / 2 + .7, 0, lab.z - lab.depth / 2 + 1.6]} scale={2.8} />
     <KenneyAsset kind="plant" at={[finance.x + finance.width / 2 - .7, 0, finance.z - finance.depth / 2 + 1.6]} scale={2.8} />
     <KenneyAsset kind="bin" at={[lab.x + lab.width / 2 - 1.3, 0, 8.8]} scale={2.5} />

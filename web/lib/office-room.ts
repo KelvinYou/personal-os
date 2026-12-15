@@ -1,4 +1,4 @@
-import type { AttentionZone, OfficeSession, OfficeState } from "./office-contract";
+import { TITLE_MAX_CHARS, type AttentionZone, type OfficeSession, type OfficeState } from "./office-contract";
 import type { ExecutionAgent, ExecutionSnapshot } from "./office-execution-contract";
 
 // A view model, not a change to the strict Python observation v1 contract.
@@ -12,12 +12,20 @@ export interface RoomWorker extends Omit<OfficeSession, "evidence"> {
 // Office-owned runtime agents report status, not transcript phases. This fixed
 // mapping is the only zone rule outside Python (office-attention-radar.md §4).
 export const ownedZone: Record<OfficeState, AttentionZone> = { waiting: "needs_you", error: "needs_you", working: "working", idle: "review", completed: "review", unknown: "done" };
+const taskTitle = (text: unknown) => {
+  if (typeof text !== "string") return null;
+  const line = text.split(/\r?\n/).map(part => part.trim()).find(Boolean);
+  if (!line) return null;
+  const chars = [...line];
+  return chars.length <= TITLE_MAX_CHARS ? line : chars.slice(0, TITLE_MAX_CHARS - 1).join("").trimEnd() + "…";
+};
 export function projectRoom(observed: OfficeSession[], execution: ExecutionSnapshot | null, connected: boolean, scope: "task" | "all"): RoomWorker[] {
   const workers = new Map<string, RoomWorker>();
   if (execution?.task) for (const agent of execution.agents) {
     const state: OfficeState = !connected && ["working", "waiting"].includes(agent.status) ? "unknown" : agent.status === "interrupted" ? "idle" : agent.status;
     workers.set(agent.thread_id, {
-      session_id: agent.thread_id, parent_session_id: agent.parent_id, runtime: "codex", role_ids: [agent.role],
+      // The coordinator carries the owner's own instruction as its title; workers show their assignment instead.
+      session_id: agent.thread_id, parent_session_id: agent.parent_id, title: agent.parent_id ? null : taskTitle(execution.task.instruction), launched_by: null, runtime: "codex", role_ids: [agent.role],
       state, evidence: "owned_runtime", started_at: execution.task.started_at, last_event_at: agent.updated_at,
       activity_label: `${agent.role === "coordinator" ? "Coordinator" : agent.assignment} · ${state === "unknown" ? "Connection unavailable" : agent.status}`,
       last_tool_outcome: null, coverage: "observed", events: [], artifact_refs: [], agent,

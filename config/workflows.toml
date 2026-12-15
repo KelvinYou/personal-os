@@ -32,14 +32,14 @@ make = ["today", "daily", "lint"]
 
 [[workflow]]
 id = "logic-engine"
-title = "Threshold alerts and circuit breakers over recent logs"
+title = "Threshold observations over recent logs"
 area = "life"
 trigger = "manual"
 make = ["check", "report"]
 
 [[workflow]]
 id = "weekly-review"
-title = "Weekly synthesis report and next-week P0/P1/P2 objectives"
+title = "Weekly evidence and synthesis"
 area = "life"
 trigger = "manual"
 skill = "weekly-review"
@@ -138,6 +138,13 @@ trigger = "manual"
 skill = "social-post"
 make = ["post-chart", "posts-check"]
 
+[[workflow]]
+id = "xhs-curate-post"
+title = "XHS research on the phone -> curated IG carousel + Reel, staged for the owner to Share"
+area = "life"
+trigger = "manual"
+skill = "xhs-curate-post"
+
 # Third-party copy skills that social-post calls (installed with `npx skills add`).
 
 [[workflow]]
@@ -224,7 +231,7 @@ title = "3D scene assets, previews and acceptance checks"
 area = "dev"
 trigger = "manual"
 skill = "world-builder"
-make = ["scene-assets", "scene-plan", "scene-preview", "scene-check", "scene-stop", "scene-reset", "blender-build"]
+make = ["scene-assets", "scene-plan", "scene-preview", "scene-check", "scene-stop", "scene-reset", "sculta-build"]
 
 [[workflow]]
 id = "web-ui"
@@ -250,7 +257,7 @@ skill = "git-commit"
 
 [[workflow]]
 id = "schema-contract"
-title = "Guard daily-log schema / template parity and migrations"
+title = "Validate daily observations and support historical migrations"
 area = "dev"
 trigger = "manual"
 skill = "contract-guardian"
@@ -277,3 +284,11 @@ title = "Regenerate the /flows pipeline graph from Makefile, scripts and this re
 area = "dev"
 trigger = "manual"
 make = ["flows", "workflows"]
+
+[[workflow]]
+id = "coros-csv"
+title = "Refresh the last seven days of COROS fitness CSVs"
+area = "life"
+trigger = "schedule"
+launchd = "com.personal-os.coros-csv"
+schedule = "daily at 09:00 local time"

@@ -87,11 +87,11 @@ class Adherence(BaseModel):
 
 
 class DailyLog(BaseModel):
-    """Frontmatter of a data/daily/YYYY-MM-DD.md file."""
+    """Combined manual observations and fitness data for a date."""
 
     model_config = ConfigDict(extra="forbid")
 
-    date: date  # derived from filename, not stored in frontmatter
+    date: date
     energy_level: int | None = Field(default=None, ge=1, le=10)
     deep_work_hours: float | None = None
     coros_synced: bool | None = None  # legacy recorded provenance; ephemeral MCP inputs do not rewrite logs
@@ -222,20 +222,13 @@ class BreakerCondition(BaseModel):
 
 
 class Breaker(BaseModel):
-    """一条熔断规则。
-
-    ``enforcement`` 区分两类混在同一个 list 里的东西：
-      - ``auto``     —— actions 是对时间表的硬约束（禁跑 / 降重 / DW 上限 / 断电时间），
-                        coach-planner 排期时必须机械套用，不留判断余地。
-      - ``advisory`` —— actions 是给 agent 读的 prose，engine 无法验证也无法执行。
-                        照常评估并输出，但下游必须标注为「建议」而非「强制」。
-    """
+    """A threshold rule. Legacy action metadata remains readable for existing configs."""
     model_config = ConfigDict(extra="allow")
     name: str
     description: str | None = None
     condition: BreakerCondition
     actions: list[str] = Field(default_factory=list)
-    enforcement: Literal["auto", "advisory"] = "auto"
+    enforcement: Literal["auto", "advisory"] = "advisory"
 
 
 class ScoringFormula(BaseModel):
@@ -321,6 +314,22 @@ class OfficeContentPipelineCfg(BaseModel):
     model: str | None = Field(default=None, pattern=r"^[a-z0-9.\-\[\]]{1,64}$")
 
 
+class OfficeJudgeCfg(BaseModel):
+    """AI value score for finished sessions on the agent board (docs/design/office-attention-radar.md §3.4).
+
+    The owner chose an automatic judge over self-rating on 2026-12-14. Off by default: enabling sends a
+    trimmed digest of each finished session to a headless `claude -p` call with no tools.
+    """
+    model_config = ConfigDict(extra="forbid")
+    enabled: bool = False
+    model: str = Field(default="claude-haiku-5-5", pattern=r"^[a-z0-9.\-\[\]]{1,64}$")
+    max_per_run: int = Field(default=6, ge=1, le=50)
+    digest_chars: int = Field(default=12000, ge=2000, le=100000)
+    timeout_seconds: int = Field(default=120, ge=20, le=900)
+    max_budget_usd: float = Field(default=0.10, gt=0, le=5)
+    rejudge_after_seconds: int = Field(default=3600, ge=300, le=86400)
+
+
 class OfficePriceCfg(BaseModel):
     """List price of one model in USD per million tokens (docs/design/office-attention-radar.md §3.1)."""
     model_config = ConfigDict(extra="forbid")
@@ -338,6 +347,8 @@ class OfficeCfg(BaseModel):
     stale_after_seconds: int = Field(ge=10, le=86400)
     history_days: int = Field(ge=1, le=30)
     max_sessions: int = Field(ge=1, le=128)
+    # /board reads every repo under home, so it gets its own, larger cap.
+    board_max_sessions: int = Field(default=96, ge=1, le=256)
     max_candidates: int = Field(ge=1, le=2048)
     max_read_bytes: int = Field(ge=4096, le=16777216)
     max_record_bytes: int = Field(ge=4096, le=4194304)
@@ -356,6 +367,7 @@ class OfficeCfg(BaseModel):
     execution: OfficeExecutionCfg | None = None
     push: OfficePushCfg | None = None
     content_pipeline: OfficeContentPipelineCfg | None = None
+    judge: OfficeJudgeCfg | None = None
 
 
 class PresentationCfg(BaseModel):
@@ -375,6 +387,18 @@ class PresentationCfg(BaseModel):
     rhythm_min_content_slides: int = Field(ge=2, le=50)     # share rule applies from this deck size
 
 
+class SocialPostsCfg(BaseModel):
+    """Platform limits for the caption lint in scripts/phone_post.py (xhs-curate-post skill)."""
+    model_config = ConfigDict(extra="forbid")
+    ig_caption_max_chars: int = Field(ge=1)
+    ig_hashtags_max: int = Field(ge=0)        # Instagram caps hashtags at 5 since 2025-12
+    ig_carousel_max_images: int = Field(ge=1)
+    threads_max_chars: int = Field(ge=1)
+    threads_max_images: int = Field(ge=1)
+    x_weighted_max: int = Field(ge=1)         # CJK and emoji count 2
+    x_images_per_post: int = Field(ge=1)
+
+
 class Thresholds(BaseModel):
     model_config = ConfigDict(extra="forbid")
     owner_configured: Literal[True]
@@ -390,6 +414,7 @@ class Thresholds(BaseModel):
     scoring: Scoring
     office: OfficeCfg | None = None
     presentation: PresentationCfg | None = None
+    social_posts: SocialPostsCfg | None = None
 
 
 def parse_date_from_filename(path: Path) -> date:

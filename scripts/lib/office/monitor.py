@@ -1,7 +1,9 @@
 """Incremental adapters for observed Codex rollouts and Claude Code transcripts.
 
-Neither format is a stable runtime API. Never copy prompts, code, tool
-arguments/results, titles, local paths or reasoning to the cache or response.
+Neither format is a stable runtime API. Free text that reaches the cache or
+response: the session title (§3.2), a short detail per step and the agent's own
+plan (lib/office/plan.py, §3.5), each cleaned, capped and with absolute paths
+shortened. Owner prompts, tool results and reasoning are never copied.
 The clients own the source records; we persist only cursors and a bounded,
 rebuildable projection in private data/runtime/ai-office.
 Attention zones, replay segments and waits: lib/office/attention.py.
@@ -14,15 +16,19 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import uuid
 
-from lib.office import claude, signals
+from lib.office import claude, plan, signals
 from lib.office.attention import expand_segments, iso, timestamp, zone
 from lib.office.claude import Event
+from lib.office.sources import repo_name
 from lib.schema import OfficeCfg
 
-SCHEMA_VERSION = 3
-CACHE_VERSION = 3
+SCHEMA_VERSION = 5
+CACHE_VERSION = 10
+TITLE_MAX_CHARS = 120
+SCRIPTED_TITLE = "Scripted Codex run"
 STATES = {"working", "waiting", "idle", "completed", "error", "unknown"}
 SAFE_ACTIVITIES = {
     "session": "Session discovered", "started": "Working on a turn",
@@ -42,7 +48,95 @@ COUNTERS = ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h")
 
 SUBAGENT_KEYS = ("session_id", "agent_type", "model", "state", "attention", "started_at", "last_event_at", "usage", "cost_usd")
 
-__all__ = ["Monitor", "activity", "iso", "timestamp", "SCHEMA_VERSION"]
+__all__ = ["Monitor", "board_monitor", "activity", "iso", "timestamp", "SCHEMA_VERSION"]
+
+
+def clean_title(value: object) -> str | None:
+    """A display-safe session title: one line, no control characters, capped; None when empty."""
+    if not isinstance(value, str): return None
+    text = " ".join("".join(ch if ch.isprintable() else " " for ch in value).split())
+    if not text: return None
+    return text if len(text) <= TITLE_MAX_CHARS else text[:TITLE_MAX_CHARS - 1].rstrip() + "…"
+
+
+def claude_title(result: dict, record: dict) -> None:
+    """A `/rename` custom title outranks the generated ai-title; the latest of each kind wins."""
+    kind = record.get("type")
+    if kind == "custom-title": title, custom = clean_title(record.get("customTitle")), True
+    elif kind == "ai-title": title, custom = clean_title(record.get("aiTitle")), False
+    else: return
+    if title and (custom or not result.get("title_custom")):
+        result["title"], result["title_custom"] = title, custom
+
+
+def codex_titles(index: Path, wanted: set[str], max_bytes: int) -> dict[str, str]:
+    """Codex thread names from ~/.codex/session_index.jsonl (latest line per id wins). Missing or unreadable index: no titles."""
+    if not wanted or not index.is_file() or index.is_symlink(): return {}
+    try:
+        with index.open("rb") as stream:
+            size = stream.seek(0, os.SEEK_END)
+            stream.seek(max(0, size - max_bytes))
+            lines = stream.read(max_bytes).splitlines()
+    except OSError: return {}
+    if size > max_bytes: lines = lines[1:]  # first line may be cut mid-record
+    found: dict[str, str] = {}
+    for raw in lines:
+        try: record = json.loads(raw)
+        except (ValueError, UnicodeError): continue
+        if not isinstance(record, dict): continue
+        ident = session_id(record.get("id"))
+        title = clean_title(record.get("thread_name"))
+        if ident in wanted and title: found[ident] = title
+    return found
+
+
+MAX_LAUNCHES = 40
+LAUNCH_SLACK_SECONDS = 5
+_PATH = re.compile(r"(?<![\w.~])/(?:[\w.@+-]+/)*[\w.@+-]+")
+
+
+def folder_key(path: str) -> str:
+    """Folders are compared by digest so the cache never holds a local path."""
+    return hashlib.sha256(path.rstrip("/").encode()).hexdigest()[:24]
+
+
+def launched_dirs(runtime: str, record: dict) -> list[str]:
+    """Folder digests named by a shell call that runs `codex exec`; empty for any other record."""
+    commands: list[str] = []
+    if runtime == "claude":
+        content = (record.get("message") or {}).get("content") if record.get("type") == "assistant" else None
+        for block in content if isinstance(content, list) else []:
+            if isinstance(block, dict) and block.get("type") == "tool_use" and isinstance(block.get("input"), dict):
+                command = block["input"].get("command")
+                if isinstance(command, str): commands.append(command)
+    elif record.get("type") == "response_item":
+        payload = record.get("payload")
+        if isinstance(payload, dict) and payload.get("type") in {"function_call", "custom_tool_call", "local_shell_call"}:
+            value = payload.get("input") or payload.get("arguments") or payload.get("action")
+            commands.append(value if isinstance(value, str) else json.dumps(value))
+    keys = {folder_key(path) for command in commands if "codex exec" in command for path in _PATH.findall(command)}
+    return sorted(keys)
+
+
+def note_launch(result: dict, runtime: str, raw: bytes, record: dict) -> None:
+    if b"codex exec" not in raw: return
+    dirs = launched_dirs(runtime, record)
+    at = timestamp(record.get("timestamp"))
+    if dirs and at:
+        result["launches"] = (result.get("launches", []) + [{"at": iso(at), "dirs": dirs}])[-MAX_LAUNCHES:]
+
+
+def launchers(entries: list[dict]) -> dict[str, str]:
+    """Scripted Codex run id → the session whose latest `codex exec` call before its start named its folder."""
+    calls = [(timestamp(launch["at"]), set(launch["dirs"]), entry["id"]) for entry in entries for launch in entry.get("launches", [])]
+    found: dict[str, str] = {}
+    for entry in entries:
+        start = timestamp(entry.get("started_at"))
+        if not entry.get("scripted") or not entry.get("cwd_key") or not start: continue
+        limit = start + timedelta(seconds=LAUNCH_SLACK_SECONDS)
+        matches = [(at, ident) for at, dirs, ident in calls if at and at <= limit and entry["cwd_key"] in dirs and ident != entry["id"]]
+        if matches: found[entry["id"]] = max(matches)[1]
+    return found
 
 
 def session_id(value: object) -> str | None:
@@ -102,7 +196,12 @@ def codex_events(record: dict) -> list[Event]:
     label, state, outcome = parsed
     payload = record["payload"]
     call = payload.get("call_id") if isinstance(payload.get("call_id"), str) else None
-    return [Event(label, state, outcome, tool=LABEL_TOOLS.get(label), opens=call if label == "waiting" else None, closes=call if label == "tool_done" else None)]
+    detail = None
+    if payload.get("type") in {"function_call", "custom_tool_call"} and isinstance(payload.get("name"), str):
+        detail = plan.tool_detail(payload["name"], payload.get("arguments") if payload.get("type") == "function_call" else payload.get("input"))
+    elif label == "message": detail = plan.codex_message_detail(payload)
+    elif payload.get("type") == "item_completed" and label == "command" and isinstance(payload.get("item"), dict): detail = plan.clean(payload["item"].get("command"))
+    return [Event(label, state, outcome, tool=LABEL_TOOLS.get(label), opens=call if label == "waiting" else None, closes=call if label == "tool_done" else None, detail=detail)]
 
 
 def codex_usage(record: dict) -> tuple[str | None, dict[str, int] | None]:
@@ -222,7 +321,10 @@ class Monitor:
             if not Path(cwd).resolve().is_relative_to(self.workspace): return None
         except (OSError, ValueError): return None
         date = timestamp(record.get("timestamp")) or timestamp(payload.get("timestamp"))
-        return {"id": ident, "started_at": iso(date) if date else None, "parent": None, "agent_type": None}
+        # `codex exec` runs never get a thread name; a fixed label keeps them apart from untitled chats.
+        scripted = payload.get("source") == "exec"
+        return {"id": ident, "started_at": iso(date) if date else None, "parent": None, "agent_type": None, "scripted": scripted,
+                "cwd_key": folder_key(cwd) if scripted else None, "repo": repo_name(cwd)}
 
     def _apply(self, result: dict, event: Event, date: datetime, start: int, identity: str) -> None:
         state = event.state
@@ -252,7 +354,8 @@ class Monitor:
             segments.append({"at": iso(date), "phase": phase, "tool": result["tool"]})
             del segments[:-self.cfg.max_segments]
         event_id = hashlib.sha256(f"{identity}:{start}:{iso(date)}:{event.label}".encode()).hexdigest()[:24]
-        result["events"] = (result["events"] + [{"id": event_id, "at": iso(date), "kind": event.label, "label": SAFE_ACTIVITIES[event.label]}])[-self.cfg.recent_events:]
+        result["events"] = (result["events"] + [{"id": event_id, "at": iso(date), "kind": event.label, "label": SAFE_ACTIVITIES[event.label], "detail": event.detail}])[-self.cfg.recent_events:]
+        if event.detail and event.label not in {"tool_done", "tool_error"}: result["detail"] = event.detail
 
     @staticmethod
     def _usage(runtime: str, result: dict, record: dict) -> None:
@@ -263,6 +366,26 @@ class Monitor:
         model, total = codex_usage(record)
         if model: result["model"] = model
         if total: result["usage"] = {result["model"] or "unknown": total}
+
+    def _scan_skipped(self, runtime: str, result: dict, stream, start: int, end: int) -> None:
+        """Usage and title from [start, end) without touching lifecycle state. Oversized records are passed over."""
+        stream.seek(start)
+        if result.get("skipping"):
+            stream.readline()  # finish the partial record a previous read stopped inside
+        while stream.tell() < end:
+            raw = stream.readline(self.cfg.max_record_bytes + 1)
+            if not raw: break
+            if not raw.endswith(b"\n"):
+                while raw and not raw.endswith(b"\n"): raw = stream.readline(self.cfg.max_record_bytes + 1)
+                continue
+            if b'"usage"' not in raw and b'title"' not in raw and b'"token_count"' not in raw and b'"turn_context"' not in raw and b"codex exec" not in raw and not any(m in raw for m in plan.PLAN_MARKS): continue
+            try: record = json.loads(raw)
+            except (ValueError, UnicodeError): continue
+            if not isinstance(record, dict): continue
+            self._usage(runtime, result, record)
+            if runtime == "claude": claude_title(result, record)
+            note_launch(result, runtime, raw, record)
+            plan.note(result, runtime, raw, record, record.get("timestamp") if isinstance(record.get("timestamp"), str) else None)
 
     def _read(self, runtime: str, path: Path, prior: dict | None, parent: str | None = None) -> dict | None:
         if not isinstance(prior, dict): prior = None
@@ -286,13 +409,16 @@ class Monitor:
             result = {"identity": identity, "prefix": prefix, "prefix_bytes": prefix_bytes, "offset": 0, "id": meta["id"], "parent": meta["parent"], "runtime": runtime,
                       "started_at": meta["started_at"], "last_event_at": None, "state": "unknown", "activity": "session", "events": [], "coverage_gap": False,
                       "last_tool_outcome": None, "waiting_call": None, "pending_calls": [], "tool": None, "skill": None, "segments": [], "phase_since": None,
-                      "agent_type": meta["agent_type"], "model": None, "usage": {}, "usage_msg": None}
+                      "agent_type": meta["agent_type"], "model": None, "usage": {}, "usage_msg": None, "title": None, "title_custom": False, "scripted": meta.get("scripted", False),
+                      "cwd_key": meta.get("cwd_key"), "launches": [], "repo": meta.get("repo"), "plan": None, "detail": None}
         parse = codex_events if runtime == "codex" else claude.events
         offset = result["offset"]
         if stat.st_size == offset: return result
         with path.open("rb") as stream:
             skip_first = result.pop("skipping", False)
             if stat.st_size - offset > self.cfg.max_read_bytes:
+                # State reads only the tail, but cost and title need every record: scan the skipped head for those alone.
+                self._scan_skipped(runtime, result, stream, offset, stat.st_size - self.cfg.max_read_bytes)
                 offset = stat.st_size - self.cfg.max_read_bytes
                 skip_first = True
                 result["coverage_gap"] = True
@@ -331,6 +457,9 @@ class Monitor:
                 if not isinstance(record, dict):
                     result["coverage_gap"] = True; continue
                 self._usage(runtime, result, record)
+                if runtime == "claude": claude_title(result, record)
+                note_launch(result, runtime, raw, record)
+                plan.note(result, runtime, raw, record, record.get("timestamp") if isinstance(record.get("timestamp"), str) else None)
                 found = parse(record)
                 if not found: continue
                 date = timestamp(record.get("timestamp"))
@@ -377,7 +506,7 @@ class Monitor:
         found.sort(key=lambda item: (item[0], item[2]), reverse=True)
         return [(runtime, key, p, parent) for _, runtime, key, p, parent in found], coverage
 
-    def _session(self, entry: dict, now: datetime, warnings: set, found: dict[str, dict] | None = None) -> dict:
+    def _session(self, entry: dict, now: datetime, warnings: set, found: dict[str, dict] | None = None, titles: dict[str, str] | None = None, callers: dict[str, str] | None = None) -> dict:
         last = timestamp(entry["last_event_at"])
         state = entry["state"]
         phase = phase_of(state, entry["pending_calls"])
@@ -399,12 +528,14 @@ class Monitor:
         if attention == "needs_you": label = PROMPT_LABEL if prompted else ATTENTION_LABELS[phase]
         elif state == "unknown": label = "No recent observation"
         else: label = SAFE_ACTIVITIES[entry["activity"]]
-        return {"session_id": entry["id"], "parent_session_id": entry["parent"], "runtime": entry["runtime"], "role_ids": [entry["skill"]] if entry["skill"] else [],
+        title = entry.get("title") or (titles or {}).get(entry["id"]) or (SCRIPTED_TITLE if entry.get("scripted") else None)
+        return {"session_id": entry["id"], "parent_session_id": entry["parent"], "title": title, "repo": entry.get("repo"), "launched_by": (callers or {}).get(entry["id"]), "runtime": entry["runtime"], "role_ids": [entry["skill"]] if entry["skill"] else [],
                 "state": state, "evidence": "local_transcript", "started_at": entry["started_at"], "last_event_at": entry["last_event_at"], "activity_label": label,
                 "last_tool_outcome": entry["last_tool_outcome"], "coverage": "partial" if entry["coverage_gap"] else "observed", "events": entry["events"], "artifact_refs": [],
                 "attention": attention, "attention_since": iso(since) if since else None, "tool": entry["tool"] if attention == "working" else None,
                 "segments": expand_segments(segments, now, self.cfg, exact), "model": entry["model"], "agent_type": entry["agent_type"],
-                "usage": usage_totals(entry["usage"]), "cost_usd": usage_cost(entry["usage"], self.cfg.prices), "subagents": []}
+                "usage": usage_totals(entry["usage"]), "cost_usd": usage_cost(entry["usage"], self.cfg.prices), "subagents": [],
+                "detail": entry.get("detail") if attention in {"working", "needs_you"} else None, "plan": plan.public(entry.get("plan"))}
 
     def _snapshot_locked(self, now: datetime) -> dict:
         target = self.cache_dir / "projection.json"
@@ -417,6 +548,7 @@ class Monitor:
                 if not isinstance(cache, dict): cache = {}
         except (FileNotFoundError, ValueError): pass
         files = {}; warnings: set = set(); seen_ids = set(); hidden: set = set()
+        self.paths: dict[str, tuple[str, Path]] = {}  # session id -> source, for the board judge
         candidates, coverage = self._candidates(now, warnings)
         # Subagents older than the review window stay out of the room but still feed their parent's tree.
         fresh = (now - timedelta(seconds=self.cfg.review_window_seconds)).timestamp()
@@ -431,10 +563,13 @@ class Monitor:
                         warnings.add("duplicate_session"); continue
                     seen_ids.add(entry["id"])
                     files[key] = entry
+                    self.paths[entry["id"]] = (runtime, path)
                     if tree_only: hidden.add(key)
             except (OSError, ValueError, TypeError, KeyError): warnings.add("record_unavailable")
         found = self._signals()
-        built = {key: self._session(entry, now, warnings if key not in hidden else set(), found) for key, entry in files.items()}
+        titles = codex_titles(self.source.parent / "session_index.jsonl", {e["id"] for e in files.values() if e["runtime"] == "codex"}, self.cfg.max_read_bytes)
+        callers = launchers(list(files.values()))
+        built = {key: self._session(entry, now, warnings if key not in hidden else set(), found, titles, callers) for key, entry in files.items()}
         sessions = [session for key, session in built.items() if key not in hidden]
         by_id = {session["session_id"]: session for session in sessions}
         for session in sorted(built.values(), key=lambda s: (s["started_at"] or "", s["session_id"])):
@@ -468,3 +603,10 @@ class Monitor:
                     out.append(entry)
             except (OSError, ValueError, TypeError, KeyError): continue
         return out
+
+
+def board_monitor(source: Path, cache_dir: Path, cfg: OfficeCfg, claude_source: Path | None) -> Monitor:
+    """The /board view: every repo under home with its own projection and session cap; hook signals stay shared."""
+    from lib.office.sources import all_repos
+    wide = cfg.model_copy(update={"max_sessions": cfg.board_max_sessions})
+    return Monitor(source, all_repos(), cache_dir / "all", wide, claude_source, signals_dir=cache_dir)

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import argparse
 import sys
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -16,13 +16,12 @@ from lib.clock import today_kl  # noqa: E402
 TEMPLATE_PATH = PROJECT_ROOT / "templates" / "decision.md"
 DECISIONS_DIR = PROJECT_ROOT / "data" / "decisions"
 
-DEFAULT_REVIEW_DAYS = 30
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Create a new decision journal entry")
     parser.add_argument("--slug", required=True, help="Short slug for the decision (e.g. cancel-gym)")
     parser.add_argument("--date", default=None, help="Decision date (YYYY-MM-DD, default today)")
+    parser.add_argument("--review-date", type=date.fromisoformat, help="Optional review date (YYYY-MM-DD)")
     args = parser.parse_args()
 
     decided = date.fromisoformat(args.date) if args.date else today_kl()
@@ -37,7 +36,7 @@ def main() -> None:
     DECISIONS_DIR.mkdir(parents=True, exist_ok=True)
 
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
-    review_date = decided + timedelta(days=DEFAULT_REVIEW_DAYS)
+    review_date = args.review_date.isoformat() if args.review_date else ""
 
     content = template.replace("{{TITLE}}", args.slug.replace("-", " "))
     content = content.replace("{{CONTEXT}}", "")
@@ -46,7 +45,7 @@ def main() -> None:
     replacements = {
         "id:": f"id: {decision_id}",
         "date_decided:": f"date_decided: {decided.isoformat()}",
-        "review_date:": f"review_date: {review_date.isoformat()}",
+        "review_date:": f"review_date: {review_date}".rstrip(),
         "status:": "status: open",
     }
     for old, new in replacements.items():
@@ -60,7 +59,8 @@ def main() -> None:
 
     out_path.write_text(content, encoding="utf-8")
     print(f"[OK] Created {out_path.relative_to(PROJECT_ROOT)}")
-    print(f"     Review date: {review_date.isoformat()}")
+    if review_date:
+        print(f"     Review date: {review_date}")
 
 
 if __name__ == "__main__":

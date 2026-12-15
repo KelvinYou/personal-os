@@ -1,6 +1,6 @@
 "use client";
 
-import { WalletCards, Activity, Workflow, Moon, Sun, FlaskConical, Box, House, Images, type LucideIcon } from "lucide-react";
+import { WalletCards, Activity, Workflow, Moon, Sun, FlaskConical, Box, House, Images, SquareKanban, type LucideIcon } from "lucide-react";
 import { SideNav, SideNavHeading, SideNavItem, SideNavSection } from "@astryxdesign/core/SideNav";
 import { NavIcon } from "@astryxdesign/core/NavIcon";
 import { usePathname } from "next/navigation";
@@ -13,6 +13,7 @@ type NavLink = { href: string; label: string; icon: LucideIcon; match: (path: st
 const SECTIONS: { title: string; links: NavLink[] }[] = [
   { title: "Spaces", links: [
     { href: "/", label: "Office", icon: Box, match: p => p === "/" || p.startsWith("/office") },
+    { href: "/board", label: "Agent board", icon: SquareKanban, match: p => p.startsWith("/board") },
     { href: "/home-design", label: "Home", icon: House, match: p => p.startsWith("/home-design") },
   ] },
   { title: "Money", links: [

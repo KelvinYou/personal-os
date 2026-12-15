@@ -28,10 +28,10 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 - Office posts: [private carousel reader and library board](design/office-posts.md), now at `/posts`; content remains under `data/posts/`, accessed only through local private endpoints
 - Time-bound evidence: [`analysis/`](analysis/); check each document's re-verification date before citing it
 - Evergreen, cross-project notes: [`knowledge/`](knowledge/)
-- Personal study notes (tech / thinking / health), migrated from the retired notes site: private `data/notes/`; nutrition data itself stays in `datasets/nutrition/`. Before answering a tech, learning or health-habit question from memory, run `make kb-notes Q="<question>"`, read the top hit and cite its path; the owner's own notes beat a generic answer
+- Personal study notes (tech / thinking / health), migrated from the retired notes site: private `data/notes/`; nutrition data itself stays in `datasets/nutrition/`. Use `make kb-notes Q="<question>"` to retrieve relevant owner notes and consider them alongside current evidence
 - Solo startup engineering: [database and Git practices from prototype to production](knowledge/solo-startup-database-and-git.md)
 - 3D construction: [fast world workflow](design/3d-world-workflow.md) — local asset catalog/import, warm previews, scoped final checks and the world-builder skill
-- 3D scenes: [scene standard](design/3d-scene-standard.md) (units, colour, lighting, palettes, acceptance) for any runtime 3D change; [AI assisted asset workflow](knowledge/ai-3d-asset-workflow.md) for generating an asset; [Blender workflow](design/blender-scene-workflow.md) for authoring a scene in Blender (`make blender-build`); private scene evidence remains in the project record
+- 3D scenes: [scene standard](design/3d-scene-standard.md) (units, colour, lighting, palettes, acceptance) for any runtime 3D change; [AI assisted asset workflow](knowledge/ai-3d-asset-workflow.md) for generating an asset; [Sculta workflow](design/sculta-scene-workflow.md) for authoring a scene in Sculta (`make sculta-build`); private scene evidence remains in the project record
 - Video editing reference: [`workflow and creative acceptance`](knowledge/video-editing-workflow.md), then [`HDR to SDR and export checks`](knowledge/hdr-to-sdr-video.md); personal cases belong under `data/reference/video-editing/`
 - Authored artifacts: [shared design and delivery](artifact-design-guide.md), with private `data/reference/artifact-style.md` for selected appearance; [presentation format](presentation-guide.md) for PPT. Post identity is not inherited by other media. Process/architecture diagrams and live GIF/MP4 loops: [diagram visual guide](diagram-visual-guide.md); layout picker: [diagram components](diagram-components.md).
 - Social post graphics: [visual guide](social-post-visual-guide.md) for XHS, Instagram, Threads and TikTok identity, platform layouts, page types, restraint rules and review criteria; workflow in the `social-post` skill; inherits shared artifact design; private copy and examples remain under `data/posts/`
@@ -67,7 +67,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 2. Search the owner's directory by title, summary, or heading.
 3. Read only the relevant heading or the smallest complete note.
 4. Return the source path, document status, and freshness/re-verification date when present.
-5. If no authoritative source exists, say that the knowledge is missing and propose research; do not infer a new contract from a nearby document.
+5. Research missing external facts when needed and distinguish them from repository contracts.
 
 ## Knowledge-note contract
 

@@ -10,16 +10,17 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /market/                  — externally observable market facts (interest_rates / fx.yaml, jobs/); public, no personal info
 /data/                    — user's own independent private repo; ignored by the public parent
 /data/config/             — private thresholds.yaml and settings.yaml (timezone); required for personal runs
-/data/daily/              — daily engineer logs (YYYY-MM-DD.md); 90-day hot window, older entries folded by make archive
+/data/daily/observations.csv — private daily observations and free-form notes
+/data/fitness/            — sleep, readiness, training and activity CSVs, retained official COROS responses
 /data/archive/            — cold-data archive (YYYY-Qn.md weekly summaries + body.csv full body-composition series)
-/data/protocol/           — standing protocol; standard_week.md is the single human-readable schedule, not re-shuffled weekly; standard_week.yaml is only a Calendar-anchors projection
+/data/protocol/           — recorded routines and the recurring Calendar projection
 /data/finance/            — financial holdings (savings / portfolio / policy.yaml)
 /data/ideas/              — private startup-idea briefs, evidence, immutable runs, and append-only test events
 /data/office/             — private canonical collaboration tasks, resource claims, and handoff evidence; separate from disposable observation caches
 /data/runtime/ai-office/  — private, disposable Codex observation projection; source records remain in the client's own directory
-/data/reports/            — weekly report archive + weekly delta (only generated when there are exceptions)
+/data/reports/            — saved reviews, plans, and explicitly requested Calendar projections
 /data/notes/              — personal notes (tech-notes / thinking / health / investing-trading-notes), migrated from the retired notes Docusaurus site; plain Markdown, no site build
-/data/travel/             — private trip plans (city-YYYY-MM.md); language exception: may be written in the traveler's preferred language, since map queries and mini-program names must stay in the local script
+/data/travel/             — private trip plans (city-YYYY-MM.md)
 /data/user_profile.md     — global user profile (routine/diet/training preferences)
 /docs/                    — long-form docs; route through INDEX.md; VISION / ROADMAP / DECISIONS remain their named owners
 /docs/INDEX.md            — durable-doc routing, source-of-truth matrix, and agent read order
@@ -59,7 +60,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /scripts/deck_lint.py     — PPTX visual-acceptance lint (`make deck-lint`): cover artwork, dominant element, geometry-derived layout rhythm; rules in scripts/lib/deck.py; scripts/deck_hook.py gates delivery as a Claude Code Stop hook
 /scripts/verify_hook.py   — Claude Code Stop hook: runs Python and/or web checks for code changed this session and blocks newly added skip/only/xfail test markers (docs/dev-sop.md § Agent session discipline)
 /scripts/personal_os_mcp.py — read-only MCP server (stdio): daily logs, alerts, weekly base score, thresholds, decisions, reports, profile; query logic in scripts/lib/pos_mcp.py, fixtures in tests/fixtures/pos_mcp/
-/scripts/blender_build.py — headless Blender runner + glTF validation (`make blender-build`); scene build scripts live in scripts/blender/, outputs in ignored output/blender/; `scripts/scene_assets.py import-built` ships an approved GLB into web/public/office-materials/ with its build script as provenance
+/scripts/sculta_build.py — headless Sculta runner + glTF validation (`make sculta-build`); scene build scripts live in scripts/sculta/ (`.sculta`), outputs in ignored output/sculta/; `scripts/scene_assets.py import-built` ships an approved GLB into web/public/office-materials/ with its build script as provenance
 /.mcp.json                — project MCP registration for the Personal-OS server
 /scripts/delivery_ledger.py — AI delivery ledger (`make delivery`, weekly §4.7): outcome metrics from git log + Claude Code token use; parsing in scripts/lib/delivery.py
 /scripts/nutrition.py     — nutrition query adapter (reads datasets/nutrition)

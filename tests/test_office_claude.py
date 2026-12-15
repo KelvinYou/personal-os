@@ -170,8 +170,72 @@ class ClaudeObservationTests(ClaudeFixture):
     def test_no_private_content_reaches_output_or_cache(self):
         p = self.transcript(); self.add(p, self.prompt(0), self.tool(1, "Bash", "c-1"), self.result(2, "c-1"), self.end(3))
         output = json.dumps(self.monitor.snapshot(NOW + timedelta(seconds=4))); cache = (self.cache / "projection.json").read_text()
-        for value in SECRETS + [str(self.workspace), str(self.projects)]:
+        # Shown free text (radar §3.2, §3.5): title, step details (tool target, first line of a message). Prompts and tool output stay out.
+        for value in ["SECRET_PROMPT", "SECRET_OUTPUT", str(self.workspace), str(self.projects)]:
             self.assertNotIn(value, output); self.assertNotIn(value, cache)
+        details = [event["detail"] for event in json.loads(output)["sessions"][0]["events"]]
+        self.assertIn("SECRET_INPUT", details); self.assertIn("SECRET_TEXT", details)
+
+    def plan_call(self, seconds, call, name, payload):
+        return {"type": "assistant", "cwd": self.cwd, "timestamp": at(seconds), "message": {"role": "assistant", "stop_reason": "tool_use", "content": [{"type": "tool_use", "id": call, "name": name, "input": payload}]}}
+
+    def test_step_detail_shortens_absolute_paths_and_follows_the_current_step(self):
+        p = self.transcript()
+        self.add(p, self.prompt(0), self.plan_call(1, "e-1", "Edit", {"file_path": f"{self.workspace}/web/lib/agent-board.ts", "old_string": "SECRET_INPUT"}))
+        snap = self.monitor.snapshot(NOW + timedelta(seconds=2))
+        session = snap["sessions"][0]
+        self.assertEqual(session["detail"], "lib/agent-board.ts")
+        self.assertNotIn(str(self.workspace), json.dumps(snap))
+        self.add(p, self.plan_call(3, "b-1", "Bash", {"command": f"cd {self.workspace}/web && npx tsc", "description": "Type-check web"}))
+        self.assertEqual(self.session(4)["detail"], "Type-check web")
+
+    def test_plans_from_todo_write_task_tools_and_claude_mem_lists(self):
+        p = self.transcript(); self.add(p, self.prompt(0), self.plan_call(1, "t-1", "TodoWrite", {"todos": [
+            {"content": "Read", "status": "completed", "activeForm": "Reading"}, {"content": "Build", "status": "in_progress", "activeForm": "Building"}, {"content": "Test", "status": "pending"}]}))
+        plan = self.session(2)["plan"]
+        self.assertEqual([(s["text"], s["status"]) for s in plan["steps"]], [("Read", "done"), ("Building", "doing"), ("Test", "pending")])
+        tool = "mcp__plugin_claude-mem_mcp-search__work_state_write"
+        self.add(p, self.plan_call(3, "w-1", tool, {"list": "board-viz", "fields": {"task": "contract", "status": "done"}}),
+                 self.plan_call(4, "w-2", tool, {"list": "board-viz", "fields": json.dumps({"task": "ui", "status": "doing"})}),
+                 self.plan_call(5, "w-3", tool, {"list": "board-viz", "fields": {"task": "contract", "status": "done"}}))
+        plan = self.session(6)["plan"]
+        self.assertEqual(plan["title"], "board-viz")
+        self.assertEqual([(s["text"], s["status"]) for s in plan["steps"]], [("contract", "done"), ("ui", "doing")])
+        self.add(p, self.plan_call(7, "w-4", tool, {"list": "board-viz", "fields": {"status": "done", "summary": "shipped"}}))
+        self.assertTrue(self.session(8)["plan"]["closed"])
+        self.add(p, self.plan_call(9, "k-1", "TaskCreate", {"subject": "First"}), self.plan_call(10, "k-2", "TaskCreate", {"subject": "Second"}),
+                 self.plan_call(11, "k-3", "TaskUpdate", {"taskId": "1", "status": "completed"}))
+        self.assertEqual([(s["text"], s["status"]) for s in self.session(12)["plan"]["steps"]], [("First", "done"), ("Second", "pending")])
+
+    def test_title_is_the_latest_ai_title_and_a_custom_title_wins(self):
+        p = self.transcript(); self.add(p, self.prompt(0))
+        self.assertEqual(self.session(1)["title"], "SECRET_TITLE")
+        self.add(p, {"type": "ai-title", "aiTitle": "Newer\ntitle\x07  here", "sessionId": MAIN})
+        self.assertEqual(self.session(2)["title"], "Newer title here")
+        self.add(p, {"type": "custom-title", "customTitle": "Renamed", "sessionId": MAIN},
+                 {"type": "ai-title", "aiTitle": "Generated later", "sessionId": MAIN})
+        self.assertEqual(self.session(3)["title"], "Renamed")
+
+    def test_title_is_capped_and_subagents_have_none(self):
+        p = self.transcript(); self.add(p, {"type": "ai-title", "aiTitle": "x" * 500, "sessionId": MAIN}, self.prompt(0))
+        title = self.session(1)["title"]
+        self.assertEqual(len(title), 120); self.assertTrue(title.endswith("…"))
+        child = self.transcript(MAIN, subagent="abc123")
+        child.write_text(""); self.add(child, self.prompt(2))
+        snap = self.monitor.snapshot(NOW + timedelta(seconds=3))
+        self.assertIsNone(next(s for s in snap["sessions"] if s["session_id"] == f"{MAIN}:abc123")["title"])
+
+    def test_usage_before_the_read_window_still_counts(self):
+        def reply(seconds, ident, output):
+            return {"type": "assistant", "cwd": self.cwd, "timestamp": at(seconds), "message": {"id": ident, "role": "assistant", "model": "claude-opus-5-5", "stop_reason": "end_turn",
+                    "content": [{"type": "text", "text": "SECRET_TEXT"}], "usage": {"input_tokens": 1, "output_tokens": output}}}
+        p = self.transcript(); self.add(p, self.prompt(0), reply(1, "msg-early", 1000))
+        padding = [self.prompt(2 + n, text="p" * 200_000) for n in range(CFG.max_read_bytes // 200_000 + 2)]
+        self.add(p, *padding, reply(40, "msg-late", 10))
+        session = self.session(41)
+        self.assertEqual(session["coverage"], "partial")
+        self.assertEqual(session["usage"]["output"], 1010)
+        self.assertEqual(session["title"], "SECRET_TITLE")
 
     def test_giant_tool_result_closes_the_call_without_a_coverage_gap(self):
         p = self.transcript(); self.add(p, self.prompt(0), self.tool(1, "Read", "big-1"), self.result(2, "big-1", output="x" * (CFG.max_record_bytes + 10)))

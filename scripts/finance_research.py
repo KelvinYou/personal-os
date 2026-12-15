@@ -22,7 +22,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib.clock import now_kl
 from lib.wealth.research_post import file_post_idea
-from lib.wealth.research import POSTS_DIR, RESEARCH_DIR, Proposal, ResearchError, append_review, load_rules, project, read_snapshot, whatif
+from lib.wealth.research import POSTS_DIR, RESEARCH_DIR, Proposal, ProposalView, ResearchBrief, ResearchError, append_review, load_rules, project, read_snapshot, whatif
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO_DIR = ROOT / "tests" / "fixtures" / "finance_research"
@@ -41,7 +41,12 @@ def main() -> int:
         if args.operation == "validate":
             if not args.file:
                 raise ResearchError("file_required")
-            proposal = Proposal.model_validate(yaml.safe_load(args.file.read_text(encoding="utf-8")))
+            raw = yaml.safe_load(args.file.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and raw.get("kind") == "research":
+                brief = ResearchBrief.model_validate(raw)
+                print(json.dumps({"ok": True, "id": brief.id, "fingerprint": brief.fingerprint()}))
+                return 0
+            proposal = Proposal.model_validate(raw)
             result = project(proposal.inputs, rules)
             base = result.scenarios[result.base_index]
             print(json.dumps({"ok": True, "id": proposal.id, "inputs_fingerprint": result.inputs_fingerprint,
@@ -63,6 +68,8 @@ def main() -> int:
         if command.get("op") == "whatif" and set(command) <= {"op", "id", "inputs"} and isinstance(command.get("inputs"), dict):
             if target is None:
                 raise ResearchError("proposal_not_found", 404)
+            if not isinstance(target, ProposalView):
+                raise ResearchError("whatif_unavailable", 409)
             print(whatif(target.proposal, command["inputs"], rules).model_dump_json())
             return 0
         if command.get("op") == "review" and set(command) <= {"op", "id", "decision", "note", "written_for"}:
@@ -76,6 +83,8 @@ def main() -> int:
                 raise ResearchError("review_needs_private_data", 409)
             if target is None:
                 raise ResearchError("proposal_not_found", 404)
+            if not isinstance(target, ProposalView):
+                raise ResearchError("post_brief_missing", 409)
             post_id = file_post_idea(target, rules, today)
             print(json.dumps({"ok": True, "post_id": post_id}))
             return 0

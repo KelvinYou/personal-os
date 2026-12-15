@@ -12,19 +12,10 @@ export type SchemaVersion1 = 1;
 export type Stage = "idea" | "research" | "production" | "review" | "ready" | "published" | "archived";
 export type Hypothesis = string;
 export type ChangedVariable = string;
-/**
- * @maxItems 5
- */
-export type Gate =
-  | []
-  | [GateResult]
-  | [GateResult, GateResult]
-  | [GateResult, GateResult, GateResult]
-  | [GateResult, GateResult, GateResult, GateResult]
-  | [GateResult, GateResult, GateResult, GateResult, GateResult];
 export type Question = number;
 export type Result = "pass" | "fail" | "unknown";
 export type Note = string;
+export type Gate = GateResult[];
 export type Reference = string;
 export type ObservedAt = string;
 export type Observation = string;

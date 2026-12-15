@@ -527,6 +527,130 @@
       "title": "RentVsBuyResult",
       "type": "object"
     },
+    "ResearchBrief": {
+      "additionalProperties": false,
+      "description": "A private, sourced answer to any finance research question.",
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "title": "Schema Version",
+          "type": "integer"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,79}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "const": "research",
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "question": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Question",
+          "type": "string"
+        },
+        "prepared_on": {
+          "format": "date",
+          "title": "Prepared On",
+          "type": "string"
+        },
+        "review_by": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review By"
+        },
+        "findings": {
+          "minLength": 1,
+          "title": "Findings",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "$ref": "#/$defs/Source"
+          },
+          "title": "Sources",
+          "type": "array"
+        }
+      },
+      "required": [
+        "schema_version",
+        "id",
+        "kind",
+        "title",
+        "question",
+        "prepared_on",
+        "review_by",
+        "findings",
+        "sources"
+      ],
+      "title": "ResearchBrief",
+      "type": "object"
+    },
+    "ResearchBriefView": {
+      "additionalProperties": false,
+      "properties": {
+        "proposal": {
+          "$ref": "#/$defs/ResearchBrief"
+        },
+        "result": {
+          "default": null,
+          "title": "Result",
+          "type": "null"
+        },
+        "fingerprint": {
+          "title": "Fingerprint",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ready_for_review",
+            "accepted",
+            "revise",
+            "declined"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/$defs/Review"
+          },
+          "title": "Reviews",
+          "type": "array"
+        },
+        "stale": {
+          "title": "Stale",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "proposal",
+        "result",
+        "fingerprint",
+        "status",
+        "reviews",
+        "stale"
+      ],
+      "title": "ResearchBriefView",
+      "type": "object"
+    },
     "Review": {
       "additionalProperties": false,
       "properties": {
@@ -809,7 +933,14 @@
     },
     "proposals": {
       "items": {
-        "$ref": "#/$defs/ProposalView"
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ProposalView"
+          },
+          {
+            "$ref": "#/$defs/ResearchBriefView"
+          }
+        ]
       },
       "title": "Proposals",
       "type": "array"

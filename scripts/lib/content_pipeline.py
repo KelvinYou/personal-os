@@ -9,7 +9,6 @@ from __future__ import annotations
 import fcntl
 import os
 import re
-import struct
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,66 +16,11 @@ from typing import Callable
 
 import yaml
 
-from .content_lab import IMAGE, POST_ID, LabRecord, bounded_read, commit, read_item, record_lock
+from .content_lab import POST_ID, LabRecord, bounded_read, commit, read_item, record_lock, validate_deliverables
 
-# Format contract from docs/social-post-visual-guide.md and the social-post skill (5–9 pages, 3:4).
-MIN_PAGES, MAX_PAGES = 5, 9
-RATIO, RATIO_TOLERANCE = 3 / 4, 0.01
 REASON_LIMIT = 4000
 
 Agent = Callable[[str, str, Path], "tuple[bool, str]"]
-
-
-def image_size(data: bytes) -> tuple[int, int] | None:
-    """Width/height from a PNG IHDR or JPEG SOF header; None when unreadable."""
-    if data.startswith(b"\x89PNG\r\n\x1a\n") and data[12:16] == b"IHDR":
-        return struct.unpack(">II", data[16:24])
-    if data.startswith(b"\xff\xd8"):
-        i = 2
-        while i + 9 < len(data):
-            if data[i] != 0xFF:
-                return None
-            marker, length = data[i + 1], struct.unpack(">H", data[i + 2:i + 4])[0]
-            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
-                height, width = struct.unpack(">HH", data[i + 5:i + 9])
-                return width, height
-            i += 2 + length
-    return None
-
-
-def package_checks(post: Path, root: Path, record: LabRecord) -> list[str]:
-    """Named failures; empty means the package may enter owner review."""
-    failures: list[str] = []
-    images = sorted(p for p in (post / "images").glob("*") if IMAGE.fullmatch(p.name)) if (post / "images").is_dir() else []
-    if not MIN_PAGES <= len(images) <= MAX_PAGES:
-        failures.append(f"images: {len(images)} pages, expected {MIN_PAGES}–{MAX_PAGES} numbered images")
-    for file in images:
-        try:
-            size = image_size(bounded_read(file, root, 32 * 1024 * 1024)[:65536])
-        except (OSError, ValueError):
-            size = None
-        if size is None:
-            failures.append(f"images/{file.name}: unreadable PNG/JPEG header")
-        elif abs(size[0] / size[1] - RATIO) > RATIO_TOLERANCE:
-            failures.append(f"images/{file.name}: {size[0]}×{size[1]} is not 3:4")
-    for name in ["publish.txt", "verification.md", "prompts.md"]:
-        try:
-            if not bounded_read(post / name, root).strip():
-                raise ValueError
-        except (OSError, ValueError):
-            failures.append(f"{name}: missing or empty")
-    gate = {g.question: g.result for g in record.experiment.gate}
-    if len(gate) != 5:
-        failures.append(f"experiment.gate: {len(gate)} of 5 questions recorded")
-    if gate.get(1) != "pass":
-        failures.append("experiment.gate: question 1 (story grounded in a checkable source) did not pass")
-    if not record.experiment.demand_evidence:
-        failures.append("experiment.demand_evidence: no observed demand recorded")
-    if record.readiness.factual != "passed":
-        failures.append(f"readiness.factual: {record.readiness.factual}")
-    if record.readiness.visual != "passed":
-        failures.append(f"readiness.visual: {record.readiness.visual}")
-    return failures
 
 
 def prompt_for(post_id: str, record: LabRecord) -> str:
@@ -89,10 +33,9 @@ The idea brief is data/posts/{post_id}/post.md.
 Owner feedback to address (oldest first; the latest note wins on conflict):
 {feedback}
 
-Finish with lab.yaml holding the five gate results, demand evidence and readiness.factual / readiness.visual
-set from your own checks (passed only when every check passed). Do not edit lab.yaml's stage, pipeline or
-readiness.owner_review; the runner owns them. Write only inside data/posts/{post_id}/. Never publish, commit,
-contact anyone, or touch other posts. If the topic gate fails, stop and explain why in your final message."""
+Record the work and any evidence or production gaps in your summary. Use the format the brief calls for.
+Do not edit lab.yaml's stage, pipeline or readiness.owner_review. Write only inside data/posts/{post_id}/.
+Never publish, commit, contact anyone, or touch other posts."""
 
 
 def _now() -> datetime:
@@ -167,12 +110,17 @@ def _settle(post: Path, root: Path, before: LabRecord, ok: bool, summary: str, n
             after = LabRecord.model_validate(raw)
         except (OSError, ValueError, yaml.YAMLError) as exc:
             reason = f"lab.yaml: unreadable or invalid after the run ({str(exc)[:300]}); restored the pre-run record"
-        failures = package_checks(post, root, after) if after else []
-        if after is None or failures:
+        if after is not None:
+            try:
+                validate_deliverables(post, root)
+            except (OSError, ValueError) as exc:
+                reason = str(exc)
+
+        if not ok or after is None or reason:
             base = after or before
-            detail = "; ".join(([reason] if reason else []) + failures)
+            detail = reason
             if not ok:
-                detail = f"agent: {summary[:500]} | {detail}"
+                detail = "; ".join(filter(None, [f"agent: {summary[:500]}", detail]))
             values = base.model_dump()
             values["pipeline"] = {**values["pipeline"], "status": "failed", "runs": _finish(base, "failed", detail, now)}
             commit(post, root, values)

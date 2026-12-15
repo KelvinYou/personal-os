@@ -72,12 +72,13 @@ export class OfficePosts {
     const base = this.base();
     try {
       const ids = readdirSync(base).filter(validId).sort((a, b) => b.slice(-10).localeCompare(a.slice(-10)) || a.localeCompare(b));
-      let partial = ids.length > POST_LIMIT;
+      const skipped: string[] = [];
       const posts = ids.slice(0, POST_LIMIT).flatMap(id => {
         try { const folder = this.folder(id), notes = this.text(folder, "post.md")!; return [this.summary(id, notes, this.images(folder, id), this.text(folder, "publish.txt", true))]; }
-        catch { partial = true; return []; }
+        catch { skipped.push(id); return []; }
       });
-      return { posts, partial };
+      const partial = ids.length > POST_LIMIT || skipped.length > 0;
+      return skipped.length ? { posts, partial, skipped } : { posts, partial };
     } catch { throw new PostError("posts_unavailable"); }
   }
   get(id: string): PostDetail {

@@ -39,7 +39,7 @@ def list_daily_logs(start: str | None = None, end: str | None = None, limit: int
 
 @mcp.tool(annotations=_RO)
 def list_alerts() -> dict:
-    """Evaluate circuit breakers on the latest metrics; returns tripped alerts with actions."""
+    """Compare the latest recorded metrics with configured thresholds."""
     return _os().list_alerts()
 
 
@@ -97,8 +97,8 @@ def weekly_review(week_of: str = "") -> str:
     """Kick off a weekly review using this server's tools."""
     target = f" for the week of {week_of}" if week_of else " for this week"
     return (
-        f"Run my weekly review{target}. Call weekly_score, list_alerts and list_daily_logs, "
-        "then summarise wins, risks and 3 priorities. English only; use [Status: OK/Warning/Critical]."
+        f"Review my week{target}. Use the relevant observations, context and current research. "
+        "Explain the evidence, meaningful changes and any warranted next steps."
     )
 
 

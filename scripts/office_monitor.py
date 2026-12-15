@@ -8,13 +8,15 @@ import json
 import sys
 
 from lib.config import ROOT, load_thresholds
-from lib.office.monitor import Monitor
+from lib.office.monitor import Monitor, board_monitor
 from lib.office.sources import claude_projects, codex_sessions
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Machine-readable snapshot")
+    parser.add_argument("--scope", choices=("workspace", "all"), default="workspace",
+                        help="workspace: this repo only (3D office). all: every repo under home (agent board)")
     args = parser.parse_args()
     try:
         cfg = load_thresholds().office
@@ -22,7 +24,9 @@ def main() -> int:
         data = ROOT / "data"
         cache = data / "runtime" / "ai-office"
         if not data.is_dir() or not cache.resolve().is_relative_to(data.resolve()): raise ValueError("private_storage_unavailable")
-        result = Monitor(codex_sessions(), ROOT, cache, cfg, claude_projects()).snapshot()
+        if args.scope == "all": monitor = board_monitor(codex_sessions(), cache, cfg, claude_projects())
+        else: monitor = Monitor(codex_sessions(), ROOT, cache, cfg, claude_projects())
+        result = monitor.snapshot()
         if args.json:
             print(json.dumps(result, separators=(",", ":")))
         else:

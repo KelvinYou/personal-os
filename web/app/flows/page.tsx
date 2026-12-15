@@ -1,4 +1,5 @@
-import { FlowGraphView } from "@/components/flow-graph";
+import { FlowExplorer } from "@/components/flow-explorer";
+import { buildFlowMap } from "@/lib/flow-map";
 import { SectionCard } from "@/components/shared/section-card";
 import { Banner } from "@astryxdesign/core/Banner";
 import { loadFlowGraph } from "@/lib/flows";
@@ -26,11 +27,7 @@ export default async function Page() {
     );
   }
 
-  const kindCounts = graph.nodes.reduce<Record<string, number>>((acc, n) => {
-    acc[n.kind] = (acc[n.kind] ?? 0) + 1;
-    return acc;
-  }, {});
-
+  const map = buildFlowMap(graph);
   return (
     <main id="main-content" className="container max-w-6xl space-y-8 py-10 md:py-14">
       <header>
@@ -46,10 +43,10 @@ export default async function Page() {
       </header>
 
       <SectionCard
-        title="Pipeline graph"
-        description={`${kindCounts["workflow"] ?? 0} workflows · ${kindCounts["make-target"] ?? 0} make targets · ${kindCounts["script"] ?? 0} scripts · ${kindCounts["data-path"] ?? 0} data paths · ${kindCounts["submodule"] ?? 0} submodules — 点节点看详情，拖动/滚轮缩放`}
+        title="Workflow map"
+        description={`每行一个 workflow，从左读到右：谁触发 → 哪个 workflow → 跑哪些 make 命令 → 读写哪些数据。点一行、一个 make 命令或一个数据格子，下面展开它的上下游（蓝框=上游，青框=下游，橙框=两者）；子图里可以继续点。最下面是没有 workflow 触发的节点，全图在最后的开关里。`}
       >
-        <FlowGraphView graph={graph} />
+        <FlowExplorer graph={graph} map={map} />
       </SectionCard>
 
       <footer className="border-t pt-6 text-[11px] leading-relaxed text-muted-foreground [overflow-wrap:anywhere]">

@@ -1,9 +1,11 @@
 """Read-only adapter for Claude Code transcripts, not a stable runtime API.
 
 Source: ~/.claude/projects/<workspace-slug>[-<worktree>]/<session>.jsonl and
-<session>/subagents/agent-<id>.jsonl. Only record types, tool names, stop
-reasons, ids and timestamps are read. Prompts, responses, tool inputs/outputs,
-titles and paths never leave this module (docs/design/office-attention-radar.md §3).
+<session>/subagents/agent-<id>.jsonl. Record types, tool names, stop reasons,
+ids, timestamps, the session title, a short detail per step (tool target or the
+first line of an assistant message) and the agent's own plan are read
+(lib/office/plan.py). Owner prompts and tool outputs are never read
+(docs/design/office-attention-radar.md §3).
 """
 from __future__ import annotations
 
@@ -13,6 +15,7 @@ from pathlib import Path
 import re
 from typing import NamedTuple
 
+from lib.office import plan
 from lib.office.attention import INPUT_TOOLS, timestamp, tool_kind
 from lib.schema import OfficeCfg
 
@@ -38,6 +41,7 @@ class Event(NamedTuple):
     closes: str | None = None   # call id this event resolves
     pending: bool = False       # opens a tool call that may block on approval
     skill: str | None = None
+    detail: str | None = None   # short human-readable target: file, command, query, first line of a message (lib/office/plan.py)
 
 
 def workspace_slug(workspace: Path) -> str:
@@ -109,8 +113,9 @@ def metadata(path: Path, parent: str | None, workspace: Path, cfg: OfficeCfg) ->
             except (OSError, ValueError): return None
             date = timestamp(record.get("timestamp"))
             from lib.office.attention import iso
+            from lib.office.sources import repo_name
             return {"id": session_identity(path, parent), "started_at": iso(date) if date else None, "parent": parent,
-                    "agent_type": agent_type(path) if parent else None}
+                    "agent_type": agent_type(path) if parent else None, "repo": repo_name(record["cwd"])}
     return None
 
 
@@ -167,13 +172,14 @@ def events(record: dict) -> list[Event]:
         if not isinstance(block, dict): continue
         block_type = block.get("type")
         if block_type in {"thinking", "redacted_thinking"}: out.append(Event("thinking", "working", tool="think", skill=skill))
-        elif block_type == "text": out.append(Event("message", "working", skill=skill))
+        elif block_type == "text": out.append(Event("message", "working", skill=skill, detail=plan.first_line(block.get("text"))))
         elif block_type == "tool_use" and isinstance(block.get("name"), str):
             name, call = block["name"], block.get("id") if isinstance(block.get("id"), str) else None
-            if name in INPUT_TOOLS: out.append(Event("waiting", "waiting", opens=call, skill=skill)); continue
+            detail = plan.tool_detail(name, block.get("input"))
+            if name in INPUT_TOOLS: out.append(Event("waiting", "waiting", opens=call, skill=skill, detail=detail)); continue
             tool = tool_kind(name)
             label = {"edit": "edit", "read": "read", "command": "command", "web": "web", "agent": "agent"}.get(tool, "tool")
-            out.append(Event(label, "working", tool=tool, opens=call, pending=True, skill=skill))
+            out.append(Event(label, "working", tool=tool, opens=call, pending=True, skill=skill, detail=detail))
     if message.get("stop_reason") == "end_turn" and not any(event.opens for event in out):
         out.append(Event("ended", "idle", skill=skill))
     return out

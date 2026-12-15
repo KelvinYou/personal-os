@@ -17,7 +17,7 @@ import { DataHealth } from "@/components/data-health";
 import { FinanceAttention } from "@/components/finance/finance-attention";
 import type { LoadResult } from "@/lib/report";
 import type { EntranceNotice } from "@/lib/office-finance";
-import type { ProposalView } from "@/lib/finance-research.gen";
+import type { Proposals } from "@/lib/finance-research.gen";
 import { financeStations, type FinanceStation } from "@/lib/office-departments";
 
 export function FinanceAside({ notice, station, demo, onStation }: { notice: EntranceNotice; station: FinanceStation; demo: boolean; onStation: (id: FinanceStation) => void }) {
@@ -32,7 +32,7 @@ export function FinanceAside({ notice, station, demo, onStation }: { notice: Ent
   </div>;
 }
 
-export function FinanceDetail({ station, demo, notice, finance, onProposals }: { station: FinanceStation; demo: boolean; notice: EntranceNotice; finance: LoadResult | null; onProposals?: (proposals: ProposalView[]) => void }) {
+export function FinanceDetail({ station, demo, notice, finance, onProposals }: { station: FinanceStation; demo: boolean; notice: EntranceNotice; finance: LoadResult | null; onProposals?: (proposals: Proposals) => void }) {
   const title = financeStations.find(s => s.id === station)?.title;
   return <section id="finance-workstation" aria-label="Selected finance workstation" className="finance-detail" tabIndex={-1}>
     {station === "research" ? <><div className="finance-detail-heading"><div><p className="text-xs text-muted-foreground">Proposals from the Finance manager · MYR · You review, nothing is executed</p><h2 className="text-2xl font-semibold">Research desk</h2></div><PrivacyToggle /></div><ResearchBoard demo={demo} onProposals={onProposals} /></>

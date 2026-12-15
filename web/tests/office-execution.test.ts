@@ -10,7 +10,7 @@ import { OfficeExecution } from "@/lib/office-execution-runtime";
 type RunEvidenceRecord = Parameters<NonNullable<ConstructorParameters<typeof OfficeExecution>[0]["archive"]>["record"]>[0];
 interface Call {
  id?: number; method?: string; result?: unknown;
- params: { threadId?: string; turnId?: string; approvalPolicy?: string; sandboxPolicy: { type: string; networkAccess: boolean }; input: { text: string }[] };
+ params: { threadId?: string; turnId?: string; approvalPolicy?: string; config?: { web_search?: string }; sandboxPolicy: { type: string; networkAccess: boolean }; input: { text: string }[] };
 }
 type Calls = () => Call[];
 const config: ExecutionConfig = { enabled: true, poll_interval_ms: 1000, max_prompt_chars: 8000, max_messages: 40, max_message_chars: 32000, rpc_timeout_seconds: 5, turn_timeout_seconds: 30 };
@@ -59,7 +59,9 @@ test('web task streams replies, continues only its owned thread and excludes for
   assert.equal(starts[1]!.params.threadId,'owned-thread');
   assert.equal(starts[0]!.params.sandboxPolicy.type,'workspaceWrite');
   assert.equal(starts[0]!.params.sandboxPolicy.networkAccess,false);
-  assert.equal(calls().find(c=>c.method==='thread/start')!.params.approvalPolicy,'never');
+  const thread = calls().find(c=>c.method==='thread/start')!;
+  assert.equal(thread.params.approvalPolicy,'never');
+  assert.equal(thread.params.config?.web_search,'live');
   assert.doesNotMatch(JSON.stringify(client.snapshot()),/FOREIGN SECRET/);
   assert.equal(calls().some(c=>c.method==='thread/resume'),false);
  });

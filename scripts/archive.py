@@ -38,6 +38,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
 from lib.config import load_thresholds  # noqa: E402
 from lib.clock import today_kl  # noqa: E402
+from lib.daily_csv import observations  # noqa: E402
 from lib.daily_log import derive_poor_sleep, load_safe  # noqa: E402
 from lib.defaults import measured_fields  # noqa: E402
 from lib.logger import emit_event  # noqa: E402
@@ -47,7 +48,6 @@ DATA_DIR = PROJECT_ROOT / "data"
 DAILY_DIR = DATA_DIR / "daily"
 FITNESS_DIR = DATA_DIR / "fitness"
 ARCHIVE_DIR = DATA_DIR / "archive"
-TEMPLATE = PROJECT_ROOT / "templates" / "daily.md"
 
 DEFAULT_HOT_DAYS = 90
 DEFAULT_FITNESS_DAYS = 30
@@ -255,7 +255,7 @@ def repair_orphan(fp: Path, apply: bool) -> str:
     target = DAILY_DIR / f"{d}.md"
     if not apply:
         return f"  would create {_rel(target)} + patch COROS"
-    target.write_text(TEMPLATE.read_text(encoding="utf-8"), encoding="utf-8")
+    target.write_text("---\n---\n", encoding="utf-8")
     from patch_coros import patch_daily
     fitness = yaml.safe_load(fp.read_text(encoding="utf-8"))
     patch_daily(target, fitness)
@@ -313,7 +313,10 @@ def run(hot_days: int, fitness_days: int, apply: bool, today: date | None = None
         print(f"  keep {d} — {r}")
 
     # --- 3. body.csv (全历史，跨热冷窗口) ---
-    brows = body_rows(all_logs)
+    # CSV observations retain the full history while the archive folds legacy files.
+    measurement_logs = {log.date: log for log in all_logs}
+    measurement_logs.update({log.date: log for log, _ in observations(DAILY_DIR).values()})
+    brows = body_rows(list(measurement_logs.values()))
     body_csv = ARCHIVE_DIR / "body.csv"
     merged_brows = merge_body_rows(body_csv, brows)
     print(f"\n[3/4] 体成分测点: {len(merged_brows)} → {_rel(body_csv)}")

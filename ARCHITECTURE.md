@@ -1,12 +1,8 @@
 # Personal-OS — Architecture
 
-Personal-OS 是单用户本地的数据驱动自我管理系统。核心闭环：optional manual context + official COROS MCP evidence → 逻辑引擎扫描触发熔断告警 → 周度聚合呈现有证据的指标与判据 → coach-planner 仅在例外出现时记录周度 delta。
-
-**设计原则**：
-- **人类可读优先** —— Markdown + YAML 作为存储介质，拒绝 SQLite/DB，保 `cat` + `grep` + 手改的工作流
-- **职责分层** —— AI 负责 flexible narrative（评分解读、blocker 根因、排期叙事），代码负责 deterministic metrics（阈值判定、聚合、熔断）
-- **本地单用户** —— 不做后台 cron / 托管部署 / 多租户；COROS uses client-managed OAuth MCP on demand; Calendar publication remains explicit
-- **失败友好** —— 缺数据跳过而非崩溃；任何一天的日志残缺不影响其他天聚合
+Personal-OS preserves private observations and produces reproducible metrics. The
+agent combines those observations with relevant research to interpret the evidence
+and recommend actions. Existing personal routines and prior reports supply context.
 
 ---
 
@@ -36,7 +32,7 @@ graph TB
     end
 
     subgraph Store ["Data Layer (owner's private data repo 🔒)"]
-        DL["data/daily/<br/>YYYY-MM-DD.md"]
+        DL["data/daily/<br/>observations.csv"]
         MCP["Official COROS MCP<br/>Client OAuth"]
         RPT["data/reports/<br/>周报存档"]
         DEC["data/decisions/<br/>决策日志"]
@@ -115,15 +111,13 @@ graph LR
 
     subgraph Review ["② 周度回顾 (向后看)"]
         PROMPT --> WR["/weekly-review"]
-        WR --> SCORE["四维评分<br/>Output·Health·Mental·Habits"]
-        SCORE --> DIAG["诊断报告<br/>+ WoW 趋势对比"]
-        DIAG --> OBJ["P0/P1/P2 目标<br/>+ 执行约束"]
-        OBJ --> RPT["data/reports/W##.md"]
+        WR --> DIAG["Evidence synthesis and research"]
+        DIAG --> RPT["data/reports/"]
     end
 
     subgraph Plan ["③ 下周排期 (向前看)"]
         RPT --> CP["/coach-planner"]
-        CP --> TT["Standing protocol<br/>Dated delta only when needed"]
+        CP --> TT["Plan suited to the request"]
     end
 
     D -. "full read<br/>(narrative)" .-> WR
@@ -235,23 +229,11 @@ are not migrated or overwritten.
 
 ## 6. Circuit Breakers
 
-`report_gen.py` 独立遍历 `data/config/thresholds.yaml` 的 `circuit_breakers` 列表，按 metric + operator 匹配最近日志逐条判定 —— **没有显式 state machine**，每个 breaker 是独立规则，可同时触发多条。
-
-| Breaker | Metric | Condition | 主要约束 (节选) |
-|---------|--------|-----------|----------------|
-| Sleep Critical | `sleep_duration` | 私有 `circuit_breakers` 规则 | 降低运动和工作负荷 |
-| Sleep Debt L1 | `rolling_7d_sleep_debt` | 私有规则 | 限制训练强度 |
-| Sleep Debt L2 | `rolling_7d_sleep_debt` | 私有规则 | 优先恢复 |
-| Energy Collapse | `energy_level` | 私有规则 | 减少当日负荷 |
-| Mental Overload | `mental_load` | 私有规则 | 缩小任务范围 |
-| Consecutive Poor Sleep | `consecutive_poor_sleep` | 私有规则 | 安排恢复日 |
-| HRV Recovery Alert | `hrv` | 私有规则 | 限制高强度训练 |
-| Spending Surge | `single_transaction` | 私有规则 | 核对额外支出 |
-| Overtraining Warning | `load_ratio` | 私有规则 | 调整训练量 |
-
-完整 `actions` 列表见 `data/config/thresholds.yaml` 的 `circuit_breakers` 块。
-
-**Null-safe 判定**：`report_gen.py` 与 `weekly_synthesis.py` 在 `actual is None` 时**跳过该 breaker**（而非 default 0），避免缺数据日（尤其 HRV 未同步时）产生 false positive。
+The report, COROS assessment, and read-only MCP can compare recorded measurements
+to configured thresholds. Missing measurements are skipped. Threshold comparisons
+provide context for judgment. The weekly evidence synthesis does not score or
+prescribe actions. The MCP's explicit historical rubric tool remains available
+for callers asking to calculate that score.
 
 **Poor Sleep derivation**（Option P-d，替代已删的 `sleep.quality`）：`duration < sleep.poor_sleep_duration_hours` **或** `(awake_min > sleep.awake_min_warning AND hrv < hrv_baseline × sleep.poor_sleep_hrv_ratio)`，唯一实现为 `scripts/lib/daily_log.py::derive_poor_sleep`。`single_transaction` 是最新日志当天的最大已记录消费；新的一天没有消费证据时不会沿用旧日大额消费。
 
@@ -262,7 +244,7 @@ are not migrated or overwritten.
 ```mermaid
 graph TD
     subgraph Backward ["← 向后看 (Diagnostic)"]
-        WR["/weekly-review<br/>4D评分 + WoW趋势<br/>+ P0/P1/P2目标"]
+        WR["/weekly-review<br/>Evidence and research"]
     end
 
     subgraph Forward ["向前看 (Action) →"]
@@ -278,7 +260,7 @@ graph TD
 
     LOGS["Available manual daily logs"] --> WR
     MCP["Official COROS MCP<br/>Live evidence"] --> WR & CP
-    WR -- "P0/P1/P2 + 约束" --> CP
+    WR -- "Evidence from prior review" --> CP
     WR -- "诊断报告" --> REPORT["data/reports/"]
 
     CP -- "时间块排期" --> SCHED["明日/本周计划"]
@@ -297,7 +279,7 @@ graph TD
 
 ### 8.1 Schema 所有权
 
-- `scripts/lib/schema.py::DailyLog` 是 daily frontmatter 的 executable schema；`templates/daily.md` 是人类填写模板，必须保持字段 parity（`tests/test_smoke.py` 守护）
+- `DailyLog` combines manual observations from CSV with fitness data from CSV.
 - 任何未在 Pydantic model 中声明的顶级 key 视为未知（`make lint` 会拒绝）；模板中的可选字段可以为空
 - `data/config/thresholds.yaml` 是所有阈值 + breaker 规则的唯一来源；脚本内禁止硬编码数字
 - `data/user_profile.md` 是作息 / 饮食 / 训练偏好的唯一来源；skill 评分或排期涉及偏好时必须读这里
@@ -308,19 +290,19 @@ graph TD
 | Field | 写入方 | 冲突规则 |
 |-------|--------|----------|
 | `sleep.*` / `readiness.*` / `training.*` / `activities[]` | Official MCP supplies live evidence in memory; owner may explicitly log measurements | No routine MCP writes. Legacy snapshots and provenance remain readable; patch is archive recovery only |
-| `energy_level` / `mental_load` / `deep_work_hours` / `caffeine_cutoff` / `primary_blocker` / `daily_spend` | `/daily-report` skill 或用户手编 | 后写覆盖；skill 遵守"合并不覆盖"（`daily-report/SKILL.md:58`） |
-| 正文 Highlights / Blockers / Next Steps / Nutrition | `/daily-report` skill 或用户手编 | 同上 |
+| `energy_level` / `mental_load` / `deep_work_hours` / `caffeine_cutoff` / `primary_blocker` / `daily_spend` | `/daily-report` skill 或用户手编 | 后写覆盖；skill 遵守"合并不覆盖" |
+| Free-form notes | `/daily-report` skill 或用户手编 | 同上 |
 | `body.*` | 用户手编**独占** | 任何脚本 / skill 不写（per `feedback-body-data-manual`） |
 
 ### 8.3 读契约
 
 | 组件 | 读取内容 |
 |------|---------|
-| `report_gen.py` | 所有 `daily/*.md` frontmatter；**忽略正文** |
+| `report_gen.py` | Daily observations and fitness CSV metrics |
 | `weekly_synthesis.py` | Local logs + optional normalized official MCP stdin; no daily-log writes |
 | `/weekly-review` | Official MCP for target dates + available full manual logs + prompt + previous report |
 | `/coach-planner` | Current official MCP + available manual context + profile + latest report |
-| `/daily-report` | `templates/daily.md` + `data/user_profile.md` + （若存在）当日现有 daily.md（合并模式） |
+| `/daily-report` | `data/daily/observations.csv` |
 | `decisions_due.py` | `data/decisions/*.md` frontmatter only（status + review_date） |
 | `/decision-log` | `templates/decision.md`（schema）+ brain dump input |
 | `calibration.py` | `data/decisions/*.md` frontmatter（confidence + calibration_delta） |
@@ -346,7 +328,7 @@ graph TD
 | 失效 | 系统行为 |
 |------|---------|
 | COROS OAuth/query unavailable | Flag missing live evidence; preserve files; no password fallback or all-clear claim |
-| `data/daily/YYYY-MM-DD.md` 缺失 | 聚合脚本 skip 该日，不崩；`days_logged` 自动少 1 |
+| Date absent from the daily and fitness CSVs | Aggregation skips the day |
 | frontmatter YAML 解析失败 | 聚合脚本打印 warning，skip 该文件，不崩 |
 | 全 null HRV（COROS 未同步或用户未戴表） | HRV Recovery Alert 自动禁用（post-Wave 1 null-skip） |
 | `weekly_synthesis` 找到 0 日志 | 打印 warning，不产出 prompt 文件 |
@@ -405,7 +387,7 @@ graph TB
     end
 
     subgraph Config ["Config Layer"]
-        TMPL["templates/daily.md<br/>(schema)"]
+        OBS["data/daily/observations.csv"]
         THR["data/config/thresholds.yaml"]
         UP["data/user_profile.md"]
     end
@@ -422,7 +404,6 @@ graph TB
 1. **依赖单向向下**：`Agent → Script → Library → Data/Config`；严禁反向
 2. **不跨层直接访问**：Script 层不得直接 `yaml.safe_load` daily frontmatter，必须走 `lib.daily_log.load()`
 3. **输入边界以 pydantic 模型为单位**；聚合结果保留 typed dataclass，wealth report 由 `WealthReport` 定义、CLI 的 dict 只是 JSON wrapper
-4. **Schema 改动流程**：改 `templates/daily.md` → 改 `lib/schema.py` pydantic model → 写 `lib/migrate.py` 的回填逻辑 → `make migrate` 一次性回填 → `make lint` 验证零漂移
 
 ### Library 模块清单
 
@@ -447,7 +428,7 @@ Scoring 的职责切分：
 |------|------|------|
 | 四维 base score 计算（Output/Health/Mental/Habits） | `lib.score.compute_base_score` | 确定性、可 git-diff、可 replay、可写 unit test |
 | Bonus / Penalty 判断（需 qualitative context） | `/weekly-review` skill | 需要 narrative 推理"本周创新解法 +2"这种 |
-| WoW 叙事对比、root cause 分析、P0/P1/P2 目标生成 | `/weekly-review` skill | AI 擅长的 narrative 工作 |
+| Evidence synthesis, contextual explanations and next steps | `/weekly-review` skill | AI 擅长的 narrative 工作 |
 | 排期生成 | `/coach-planner` skill | 同上 |
 | 熔断告警、阈值判定、聚合 | `lib` + scripts | 100% 确定性 |
 
@@ -465,10 +446,10 @@ Report v4 exposes structured dated MYR liabilities, known monthly commitments, a
 
 ## 11. Protocol 与外部集成
 
-- `data/protocol/standard_week.md` 是唯一的人类可读 standing timetable，coach-planner 的周节奏、训练闸门和饮食协议都以它为准。
-- `data/protocol/standard_week.yaml` 不是第二份 timetable，而是 Calendar integration projection：只承载 recurring anchors、timezone、start date 和 idempotency keys，供显式 `make sync-protocol` 使用。standing schedule 改动后 projection 视为 stale；发布前依据 Markdown 刷新并审查 diff。
-- `data/reports/YYYY-w##-calendar.yaml` 是指定周显式发布时生成的 dated Calendar sidecar；普通周和只有 delta 的周都不自动生成。发布前依据该周当前排期重建并审查 diff，随后运行 `make sync-calendar WEEK=...`。
-- COROS uses official client OAuth MCP on demand; Calendar publication remains explicit. No scheduler is configured by this migration.
+- `data/protocol/standard_week.md` records the owner's previous routine and its rationale.
+- `data/protocol/standard_week.yaml` carries recurring anchors for explicit Calendar publication.
+- `data/reports/YYYY-w##-calendar.yaml` carries a dated schedule when the owner requests publication. Review the projection before syncing the requested week.
+- COROS uses official client OAuth MCP on demand and a local fitness refresh.
 
 ## 12. Startup-Idea Pipeline
 
@@ -494,13 +475,14 @@ CLI typo from creating idea records in the parent repository.
 Each run follows this ownership boundary:
 
 ```text
-input YAML → context validator → model proposals → checklist filter → closed-world registry
+input YAML → context validator → optional public research → model proposals → checklist filter → closed-world registry
            → bounded debate / research manager → deterministic ledger gate
            → immutable run Markdown → typed user confirmation/result events
 ```
 
 The pipeline may record an assumption ledger and user-entered validation
-results. It never contacts customers, spends money, performs web search, emits
+results. When explicitly supplied a public research question, the Claude engine
+can gather web evidence before evaluation. It never contacts customers, executes tests, emits
 a success probability, or writes a build/stop decision. A final user decision
 may be captured separately by `decision-log`; that journal does not own the
 idea claim graph.

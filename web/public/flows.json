@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-13T02:28:47.995078+00:00",
-  "input_hash": "945d265e90376fa823be573b9b39dd38c13256d87303ed7687d22add8cbdd4cb",
+  "generated_at": "2026-12-15T06:16:13.540474+00:00",
+  "input_hash": "d0ca9229386140a34f9d773192c71b28ced137e55a3f7f32461a1c1d4d06f599",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -21,7 +21,7 @@
       "kind": "workflow",
       "group": null,
       "meta": {
-        "summary": "Threshold alerts and circuit breakers over recent logs · trigger: manual",
+        "summary": "Threshold observations over recent logs · trigger: manual",
         "trigger": "manual",
         "area": "life",
         "skill": null
@@ -34,7 +34,7 @@
       "kind": "workflow",
       "group": null,
       "meta": {
-        "summary": "Weekly synthesis report and next-week P0/P1/P2 objectives · trigger: manual · skill: weekly-review",
+        "summary": "Weekly evidence and synthesis · trigger: manual · skill: weekly-review",
         "trigger": "manual",
         "area": "life",
         "skill": "weekly-review"
@@ -194,6 +194,19 @@
         "trigger": "manual",
         "area": "life",
         "skill": "social-post"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:xhs-curate-post",
+      "label": "xhs-curate-post",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "XHS research on the phone -> curated IG carousel + Reel, staged for the owner to Share · trigger: manual · skill: xhs-curate-post",
+        "trigger": "manual",
+        "area": "life",
+        "skill": "xhs-curate-post"
       },
       "rank": 0
     },
@@ -385,7 +398,7 @@
       "kind": "workflow",
       "group": null,
       "meta": {
-        "summary": "Guard daily-log schema / template parity and migrations · trigger: manual · skill: contract-guardian",
+        "summary": "Validate daily observations and support historical migrations · trigger: manual · skill: contract-guardian",
         "trigger": "manual",
         "area": "dev",
         "skill": "contract-guardian"
@@ -427,6 +440,19 @@
         "summary": "Regenerate the /flows pipeline graph from Makefile, scripts and this registry · trigger: manual",
         "trigger": "manual",
         "area": "dev",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:coros-csv",
+      "label": "coros-csv",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Refresh the last seven days of COROS fitness CSVs · trigger: schedule · schedule: daily at 09:00 local time · launchd: com.personal-os.coros-csv",
+        "trigger": "schedule",
+        "area": "life",
         "skill": null
       },
       "rank": 0
@@ -494,6 +520,14 @@
       "meta": {},
       "group": null,
       "rank": 1
+    },
+    {
+      "id": "make:test-fast",
+      "label": "test-fast",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
     },
     {
       "id": "make:content-run",
@@ -600,16 +634,16 @@
       "rank": 1
     },
     {
-      "id": "make:blender-build",
-      "label": "blender-build",
+      "id": "make:sculta-build",
+      "label": "sculta-build",
       "kind": "make-target",
       "meta": {},
       "group": null,
       "rank": 1
     },
     {
-      "id": "make:blender-smoke",
-      "label": "blender-smoke",
+      "id": "make:sculta-smoke",
+      "label": "sculta-smoke",
       "kind": "make-target",
       "meta": {},
       "group": null,
@@ -1064,46 +1098,6 @@
       "rank": 2
     },
     {
-      "id": "script:blender/office_back_walls.py",
-      "label": "blender/office_back_walls.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 1
-    },
-    {
-      "id": "script:blender/office_cutaway_blockout.py",
-      "label": "blender/office_cutaway_blockout.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 0
-    },
-    {
-      "id": "script:blender/quality.py",
-      "label": "blender/quality.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 0
-    },
-    {
-      "id": "script:blender/smoke.py",
-      "label": "blender/smoke.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 1
-    },
-    {
-      "id": "script:blender_build.py",
-      "label": "blender_build.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 2
-    },
-    {
       "id": "script:build_kenney_characters.py",
       "label": "build_kenney_characters.py",
       "kind": "script",
@@ -1144,10 +1138,26 @@
       "rank": 2
     },
     {
+      "id": "script:coros_csv.py",
+      "label": "coros_csv.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:coros_health.py",
       "label": "coros_health.py",
       "kind": "script",
       "group": "logic-check",
+      "meta": {},
+      "rank": 2
+    },
+    {
+      "id": "script:daily_observation.py",
+      "label": "daily_observation.py",
+      "kind": "script",
+      "group": null,
       "meta": {},
       "rank": 2
     },
@@ -1424,6 +1434,14 @@
       "rank": 0
     },
     {
+      "id": "script:lib/daily_csv.py",
+      "label": "lib/daily_csv.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:lib/daily_log.py",
       "label": "lib/daily_log.py",
       "kind": "script",
@@ -1450,6 +1468,14 @@
     {
       "id": "script:lib/delivery.py",
       "label": "lib/delivery.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
+      "id": "script:lib/fitness_csv.py",
+      "label": "lib/fitness_csv.py",
       "kind": "script",
       "group": null,
       "meta": {},
@@ -1752,6 +1778,14 @@
       "rank": 0
     },
     {
+      "id": "script:lib/office/judge.py",
+      "label": "lib/office/judge.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:lib/office/monitor.py",
       "label": "lib/office/monitor.py",
       "kind": "script",
@@ -2032,6 +2066,14 @@
       "rank": 2
     },
     {
+      "id": "script:make_reel.py",
+      "label": "make_reel.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:nutrition.py",
       "label": "nutrition.py",
       "kind": "script",
@@ -2104,6 +2146,22 @@
       "rank": 1
     },
     {
+      "id": "script:phone.py",
+      "label": "phone.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
+      "id": "script:phone_post.py",
+      "label": "phone_post.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:post_chart.py",
       "label": "post_chart.py",
       "kind": "script",
@@ -2136,12 +2194,28 @@
       "rank": 2
     },
     {
+      "id": "script:sculta_build.py",
+      "label": "sculta_build.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 2
+    },
+    {
       "id": "script:session_eval.py",
       "label": "session_eval.py",
       "kind": "script",
       "group": "eval",
       "meta": {},
       "rank": 2
+    },
+    {
+      "id": "script:session_judge.py",
+      "label": "session_judge.py",
+      "kind": "script",
+      "group": "office",
+      "meta": {},
+      "rank": 0
     },
     {
       "id": "script:setup_private.py",
@@ -2170,6 +2244,14 @@
     {
       "id": "script:sync_coros.py",
       "label": "sync_coros.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 1
+    },
+    {
+      "id": "script:test_fast.py",
+      "label": "test_fast.py",
       "kind": "script",
       "group": null,
       "meta": {},
@@ -2275,15 +2357,15 @@
       "rank": 0
     },
     {
-      "id": "path:/data/daily/",
-      "label": "/data/daily/",
+      "id": "path:/data/finance/",
+      "label": "/data/finance/",
       "kind": "data-path",
       "meta": {},
       "rank": 0
     },
     {
-      "id": "path:/data/finance/",
-      "label": "/data/finance/",
+      "id": "path:/data/fitness/",
+      "label": "/data/fitness/",
       "kind": "data-path",
       "meta": {},
       "rank": 0
@@ -2692,7 +2774,7 @@
     },
     {
       "from": "workflow:world-builder",
-      "to": "make:blender-build",
+      "to": "make:sculta-build",
       "kind": "invokes"
     },
     {
@@ -2742,16 +2824,6 @@
     },
     {
       "from": "make:report",
-      "to": "make:lint",
-      "kind": "depends-on"
-    },
-    {
-      "from": "make:report",
-      "to": "make:check",
-      "kind": "depends-on"
-    },
-    {
-      "from": "make:report",
       "to": "make:weekly",
       "kind": "depends-on"
     },
@@ -2793,6 +2865,11 @@
     {
       "from": "make:test",
       "to": "script:kb_eval.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:test-fast",
+      "to": "script:test_fast.py",
       "kind": "invokes"
     },
     {
@@ -2846,23 +2923,23 @@
       "kind": "invokes"
     },
     {
-      "from": "make:blender-build",
-      "to": "script:blender_build.py",
+      "from": "make:sculta-build",
+      "to": "script:sculta_build.py",
       "kind": "invokes"
     },
     {
-      "from": "make:blender-smoke",
-      "to": "script:blender_build.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:blender-smoke",
-      "to": "script:blender/smoke.py",
+      "from": "make:sculta-smoke",
+      "to": "script:sculta_build.py",
       "kind": "invokes"
     },
     {
       "from": "make:today",
-      "to": "script:local_today.py",
+      "to": "script:daily_observation.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:daily",
+      "to": "script:daily_observation.py",
       "kind": "invokes"
     },
     {
@@ -3367,7 +3444,7 @@
     },
     {
       "from": "make:help",
-      "to": "make:blender-build",
+      "to": "make:sculta-build",
       "kind": "invokes"
     },
     {
@@ -3437,8 +3514,13 @@
     },
     {
       "from": "script:archive.py",
-      "to": "path:/data/daily/",
+      "to": "path:/data/",
       "kind": "writes"
+    },
+    {
+      "from": "script:archive.py",
+      "to": "path:/data/fitness/",
+      "kind": "reads"
     },
     {
       "from": "script:archive.py",
@@ -3447,23 +3529,8 @@
     },
     {
       "from": "script:archive.py",
-      "to": "path:/data/daily/",
-      "kind": "reads"
-    },
-    {
-      "from": "script:archive.py",
-      "to": "path:/templates/",
-      "kind": "reads"
-    },
-    {
-      "from": "script:archive.py",
       "to": "path:/data/archive/",
       "kind": "writes"
-    },
-    {
-      "from": "script:blender/office_back_walls.py",
-      "to": "path:/web/",
-      "kind": "reads"
     },
     {
       "from": "script:build_kenney_characters.py",
@@ -3612,7 +3679,7 @@
     },
     {
       "from": "script:lib/migrate.py",
-      "to": "path:/data/daily/",
+      "to": "path:/data/",
       "kind": "reads"
     },
     {
@@ -3652,12 +3719,12 @@
     },
     {
       "from": "script:patch_coros.py",
-      "to": "path:/data/",
+      "to": "path:/data/fitness/",
       "kind": "reads"
     },
     {
       "from": "script:patch_coros.py",
-      "to": "path:/data/daily/",
+      "to": "path:/data/",
       "kind": "reads"
     },
     {
@@ -3716,6 +3783,11 @@
       "kind": "reads"
     },
     {
+      "from": "script:test_fast.py",
+      "to": "path:/tests/",
+      "kind": "reads"
+    },
+    {
       "from": "script:travel_lint.py",
       "to": "path:/data/travel/",
       "kind": "reads"
@@ -3727,7 +3799,7 @@
     },
     {
       "from": "script:weekly_synthesis.py",
-      "to": "path:/data/",
+      "to": "path:/data/fitness/",
       "kind": "reads"
     },
     {

@@ -6,9 +6,12 @@ import { parseOfficeSnapshot } from "./office-contract";
 
 const run = promisify(execFile);
 const ROOT = path.resolve(process.cwd(), "..");
-export async function loadOfficeSnapshot() {
-  const { stdout } = await run(path.join(ROOT, ".venv/bin/python3"), [path.join(ROOT, "scripts/office_monitor.py"), "--json"], {
-    cwd: ROOT, timeout: 10000, maxBuffer: 2 * 1024 * 1024,
+/** `workspace`: this repo (3D office). `all`: every repo under home (agent board). */
+export type OfficeScope = "workspace" | "all";
+export async function loadOfficeSnapshot(scope: OfficeScope = "workspace") {
+  const args = [path.join(ROOT, "scripts/office_monitor.py"), "--json", ...(scope === "all" ? ["--scope", "all"] : [])];
+  const { stdout } = await run(path.join(ROOT, ".venv/bin/python3"), args, {
+    cwd: ROOT, timeout: 10000, maxBuffer: 8 * 1024 * 1024,
   });
   return parseOfficeSnapshot(JSON.parse(stdout));
 }

@@ -73,19 +73,12 @@ class PoorSleepDerivationTests(unittest.TestCase):
 
 
 class DailySchemaBoundaryTests(unittest.TestCase):
-    def test_daily_template_has_unambiguous_frontmatter_fences(self):
-        template = (ROOT / "templates" / "daily.md").read_text(encoding="utf-8")
-        fences = [line for line in template.splitlines() if line.strip() == "---"]
-        self.assertEqual(fences, ["---", "---"])
-
     def test_coros_patch_keeps_manual_fields_in_frontmatter(self):
         from patch_coros import patch_daily
 
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "2026-09-18.md"
-            content = (ROOT / "templates" / "daily.md").read_text(encoding="utf-8")
-            content = content.replace("  weight:             # 体重 (kg)", "  weight: 71          # 体重 (kg)")
-            path.write_text(content, encoding="utf-8")
+            path.write_text("---\nbody:\n  weight: 71\nsleep:\n  duration:\n---\n", encoding="utf-8")
 
             changed = patch_daily(path, {"sleep": {"duration": 7.0}})
 
@@ -105,18 +98,19 @@ class DailySchemaBoundaryTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             DailyLog(date=date(2026, 1, 9), mental_load=8)
 
-    def test_template_mentions_every_runtime_frontmatter_field(self):
+    def test_manual_csv_preserves_notes_and_observations(self):
+        from lib.daily_csv import save
+        from lib.daily_log import load, notes_for
         from lib.schema import DailyLog
 
-        template = (ROOT / "templates" / "daily.md").read_text(encoding="utf-8")
-        for field in DailyLog.model_fields:
-            if field == "date":
-                continue
-            self.assertRegex(
-                template,
-                rf"(?m)^\s*#?\s*{re.escape(field)}\s*:",
-                msg=f"templates/daily.md 缺少 schema 字段 {field}",
-            )
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            day = date(2026, 1, 9)
+            observation = DailyLog(date=day, energy_level=7, body={"weight": 72})
+            save(folder, {str(day): (observation, 'Walked, rested.\nRead "Dune".')})
+            path = folder / f"{day}.md"
+            self.assertEqual(load(path), observation)
+            self.assertEqual(notes_for(path), 'Walked, rested.\nRead "Dune".')
 
 
 class DailyLogWarningTests(unittest.TestCase):

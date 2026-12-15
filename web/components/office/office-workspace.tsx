@@ -37,7 +37,7 @@ import type { EntranceNotice } from "@/lib/office-finance";
 import { departmentFromQuery, type Department, type FinanceStation, type ContentStation } from "@/lib/office-departments";
 import { contentWaits, researchWaitCount, researchWaits, waitNote, waitTotal, type TownWait } from "@/lib/office-attention";
 import { parseResearchSnapshot } from "@/lib/finance-research-contract";
-import type { ProposalView } from "@/lib/finance-research.gen";
+import type { Proposals } from "@/lib/finance-research.gen";
 
 import { characterProfile } from "@/lib/office-character";
 // Sessions are people; skills are badges (office-attention-radar.md §1).
@@ -82,7 +82,7 @@ function useResearchReview(demo: boolean | null) {
       .catch(() => { /* unavailable research adds no wait; the Research desk shows its own error */ });
     return () => abort.abort();
   }, [demo]);
-  const update = useCallback((proposals: ProposalView[]) => setCount(researchWaitCount(proposals)), []);
+  const update = useCallback((proposals: Proposals) => setCount(researchWaitCount(proposals)), []);
   return { count, update };
 }
 

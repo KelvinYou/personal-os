@@ -88,7 +88,9 @@ test("home viewer interactions", async ({ page }, testInfo) => {
     await walk.click();
     await page.keyboard.press("r");
     await orbit.click();
-    await page.locator(".wyn-stage canvas").click({ position: { x: 40, y: 40 } });
+    // Focus the scene on open canvas: the corners carry floating HUD controls.
+    const stage = page.locator(".wyn-stage canvas"), stageBox = (await stage.boundingBox())!;
+    await stage.click({ position: { x: stageBox.width - 40, y: stageBox.height / 2 } });
     const fig0 = await figure();
     await page.keyboard.down("w");
     try {

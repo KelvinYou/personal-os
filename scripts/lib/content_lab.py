@@ -31,7 +31,7 @@ class Model(BaseModel):
 
 
 class GateResult(Model):
-    question: int = Field(ge=1, le=5, strict=True)
+    question: int = Field(ge=1, strict=True)
     result: Literal["pass", "fail", "unknown"]
     note: str = Field(default="", max_length=4000)
 
@@ -46,7 +46,7 @@ class Evidence(Model):
 class Experiment(Model):
     hypothesis: str = Field(default="", max_length=4000)
     changed_variable: str = Field(default="", max_length=4000)
-    gate: list[GateResult] = Field(default_factory=list, max_length=5)
+    gate: list[GateResult] = Field(default_factory=list)
     demand_evidence: list[Evidence] = Field(default_factory=list, max_length=100)
 
     @model_validator(mode="after")
@@ -173,8 +173,8 @@ class LabRecord(Model):
 
     @model_validator(mode="after")
     def coherent(self):
-        if self.stage == "ready" and (self.readiness.factual != "passed" or self.readiness.visual != "passed" or self.readiness.owner_review != "accepted"):
-            raise ValueError("readiness: ready requires factual/visual passes and owner acceptance")
+        if self.stage == "ready" and self.readiness.owner_review != "accepted":
+            raise ValueError("readiness: ready requires owner acceptance")
         if len({p.platform for p in self.publications}) != len(self.publications):
             raise ValueError("publications: one publication per platform")
         if self.stage == "published" and not self.publications:
@@ -263,6 +263,42 @@ def bounded_read(file: Path, root: Path, limit: int = TEXT_LIMIT) -> bytes:
         os.close(fd)
 
 
+def validate_deliverables(post: Path, root: Path) -> None:
+    """Require readable content and validate any media supplied with it."""
+    for name in ("post.md", "publish.txt"):
+        path = post / name
+        if path.exists() or path.is_symlink():
+            try:
+                copy = bounded_read(path, root).decode("utf-8")
+                if copy.strip() and "\0" not in copy:
+                    break
+            except (OSError, ValueError) as exc:
+                raise ValueError(f"{name}: unreadable post content") from exc
+    else:
+        raise ValueError("post.md or publish.txt: expected readable nonempty post content")
+
+    images = post / "images"
+    if not images.exists() and not images.is_symlink():
+        return
+    if images.is_symlink() or not images.is_dir() or not images.resolve().is_relative_to(post.resolve()):
+        raise ValueError("images: expected a directory inside the post")
+    for path in images.iterdir():
+        if not IMAGE.fullmatch(path.name):
+            continue
+        data = bounded_read(path, root, IMAGE_LIMIT)
+        match path.suffix.lower():
+            case ".png":
+                valid = data.startswith(b"\x89PNG\r\n\x1a\n")
+            case ".jpg" | ".jpeg":
+                valid = data.startswith(b"\xff\xd8\xff")
+            case ".webp":
+                valid = data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+            case _:
+                valid = False
+        if not valid:
+            raise ValueError(f"images/{path.name}: unreadable image")
+
+
 def validate_post(post: Path, root: Path, _record_bytes=_UNREAD) -> LabRecord | None:
     try:
         if not POST_ID.fullmatch(post.name) or post.is_symlink() or not post.resolve(strict=True).is_relative_to(root.resolve(strict=True)):
@@ -275,27 +311,7 @@ def validate_post(post: Path, root: Path, _record_bytes=_UNREAD) -> LabRecord | 
             return None
         record = LabRecord.model_validate(yaml.safe_load(_record_bytes.decode("utf-8")))
         if record.stage == "ready":
-            try:
-                copy = bounded_read(post / "publish.txt", root).decode("utf-8")
-                if not copy.strip() or "\0" in copy:
-                    raise ValueError()
-            except (OSError, ValueError) as exc:
-                raise ValueError("publish.txt: ready requires readable nonempty copy") from exc
-            try:
-                images = post / "images"
-                if images.is_symlink() or not images.resolve(strict=True).is_relative_to(post.resolve()):
-                    raise ValueError()
-                names = sorted(p for p in images.iterdir() if IMAGE.fullmatch(p.name))
-                if not names:
-                    raise ValueError()
-                for file in names:
-                    data = bounded_read(file, root, IMAGE_LIMIT)
-                    ext = file.suffix.lower()
-                    valid = (ext == ".png" and data.startswith(b"\x89PNG\r\n\x1a\n")) or (ext in (".jpg", ".jpeg") and data.startswith(b"\xff\xd8\xff")) or (ext == ".webp" and data[:4] == b"RIFF" and data[8:12] == b"WEBP")
-                    if not valid:
-                        raise ValueError()
-            except (OSError, ValueError) as exc:
-                raise ValueError("images: ready requires readable numbered PNG/JPEG/WebP images") from exc
+            validate_deliverables(post, root)
         return record
     except (OSError, ValueError, yaml.YAMLError) as exc:
         raise ValueError(f"{post.name}: {exc}") from exc
@@ -372,7 +388,7 @@ def _transition(record: LabRecord, command, now: datetime) -> dict | None:
             values["stage"] = "production"
             queue()
         else:
-            values["stage"] = "published" if record.publications else ("ready" if command.decision == "accepted" and record.readiness.factual == record.readiness.visual == "passed" else "review")
+            values["stage"] = "published" if record.publications else ("ready" if command.decision == "accepted" else "review")
     elif command.action == "approve_idea":
         if record.stage == "research" and record.pipeline.status == "queued":
             return None

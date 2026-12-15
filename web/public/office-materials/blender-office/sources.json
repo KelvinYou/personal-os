@@ -1,11 +1,12 @@
 {
   "author": "Personal-OS owner",
   "pack": "blender-office",
-  "origin": "blender-build",
+  "origin": "blender-legacy",
   "files": [
     {
       "file": "office-back-walls.glb",
-      "build_script": "scripts/blender/office_back_walls.py",
+      "source_commit": "f1e4fc2",
+      "source_script": "scripts/blender/office_back_walls.py",
       "generator": "Khronos glTF Blender I/O v5.3.43",
       "license": "LicenseRef-owner",
       "bytes": 375412,

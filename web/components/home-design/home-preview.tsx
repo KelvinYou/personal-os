@@ -1,6 +1,11 @@
 "use client";
 
 import { Button } from "@astryxdesign/core/Button";
+import { Heading } from "@astryxdesign/core/Heading";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Spinner } from "@astryxdesign/core/Spinner";
+import { Text } from "@astryxdesign/core/Text";
+import { VStack } from "@astryxdesign/core/VStack";
 import { useEffect, useRef, useState } from "react";
 import { Expand, ExternalLink } from "lucide-react";
 import { DataState } from "@/components/shared/data-state";
@@ -36,23 +41,23 @@ export function HomePreview() {
     catch { setFullscreenError(true); }
   }
 
-  return (
-    <section aria-label="Interactive apartment preview" className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-muted-foreground">Drag to orbit · Scroll or pinch to zoom</p>
-        <div className="flex flex-wrap gap-3">
-          <Button label="Full screen" variant="secondary" icon={<Expand size={16} aria-hidden="true" />} onClick={() => void fullscreen()} isDisabled={state !== "ready"}>
-            Full screen
-          </Button>
-          <Button href="/home-design/viewer" target="_blank" rel="noopener noreferrer" label="Open viewer" variant="secondary" icon={<ExternalLink size={16} aria-hidden="true" />}>
-            Open viewer
-          </Button>
-        </div>
-      </div>
-      {state === "loading" && <DataState state="loading" title="Loading your apartment" description="Preparing the local 3D model and room controls." />}
-      {state === "error" && <DataState state="error" title="Preview unavailable" description="The apartment model could not load, or this browser could not start WebGL. Try again or open the viewer directly." action={<Button label="Try again" variant="primary" onClick={() => { setState("loading"); setAttempt(value => value + 1); }}>Try again</Button>} />}
-      {fullscreenError && <p role="status" className="text-sm text-muted-foreground">Full screen is unavailable in this browser. Use Open viewer for a larger view.</p>}
-      <iframe ref={frame} key={attempt} title="Full apartment 3D preview" src="/home-design/viewer" allow="fullscreen" allowFullScreen onError={() => setState("error")} className={`w-full rounded-2xl border bg-card ${state === "error" ? "hidden" : ""}`} style={{ height: "min(900px, 85svh)", minHeight: 570 }} />
+  return <>
+    <header className="home-design-bar">
+      <VStack gap={0.5}>
+        <Heading level={1}>Home design</Heading>
+        <Text type="supporting" color="secondary">Mid-century minimal apartment. Dimensions are approximate, so measure on site before buying furniture.</Text>
+      </VStack>
+      <HStack gap={2} wrap="wrap">
+        <Button label="Full screen" variant="ghost" icon={<Expand size={16} aria-hidden="true" />} onClick={() => void fullscreen()} isDisabled={state !== "ready"} />
+        <Button href="/home-design/viewer" target="_blank" rel="noopener noreferrer" label="Open viewer" variant="ghost" icon={<ExternalLink size={16} aria-hidden="true" />} />
+      </HStack>
+      {fullscreenError && <Text type="supporting" color="secondary" role="status">Full screen is unavailable in this browser. Use Open viewer for a larger view.</Text>}
+    </header>
+    <section aria-label="Interactive apartment preview" className="home-design-stage">
+      {state === "error"
+        ? <DataState state="error" title="Preview unavailable" className="home-design-error" description="The apartment model could not load, or this browser could not start WebGL. Try again, or open the viewer directly." action={<Button label="Try again" variant="primary" onClick={() => { setState("loading"); setAttempt(value => value + 1); }} />} />
+        : <iframe ref={frame} key={attempt} title="Full apartment 3D preview" src="/home-design/viewer" allow="fullscreen" allowFullScreen onError={() => setState("error")} />}
+      {state === "loading" && <HStack gap={2} align="center" className="home-design-loading" role="status"><Spinner size="sm" /><Text type="supporting">Loading your apartment…</Text></HStack>}
     </section>
-  );
+  </>;
 }

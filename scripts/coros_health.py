@@ -26,7 +26,7 @@ def main() -> int:
         "assessment_date": snapshot.period_end.isoformat(),
         "metrics": metrics,
         "alerts": [{"name": tb.name, "metric": tb.metric, "actual": tb.actual,
-                    "enforcement": tb.enforcement, "actions": tb.actions} for tb in tripped],
+                    "operator": tb.operator, "threshold": tb.threshold} for tb in tripped],
         "note": "No alert is not proof of recovery when required measurements are missing.",
     }, indent=2))
     return 0

@@ -55,7 +55,6 @@
           "items": {
             "$ref": "#/$defs/GateResult"
           },
-          "maxItems": 5,
           "title": "Gate",
           "type": "array"
         },
@@ -103,7 +102,6 @@
       "additionalProperties": false,
       "properties": {
         "question": {
-          "maximum": 5,
           "minimum": 1,
           "title": "Question",
           "type": "integer"

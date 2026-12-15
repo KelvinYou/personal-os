@@ -64,6 +64,21 @@ class OfficeTests(unittest.TestCase):
         self.file(); self.file(OTHER, self.root / "workspace-other")
         self.assertEqual([s["session_id"] for s in self.snap()["sessions"]], [IDENT])
 
+    def test_board_scope_spans_repos_and_names_each_by_repo_never_path(self):
+        from lib.office.sources import repo_name
+        repo_name.cache_clear()
+        (self.workspace / ".git").mkdir()
+        other = self.root / "other-repo"; (other / ".git").mkdir(parents=True); (other / "src").mkdir()
+        nested = self.workspace / "data"; (nested / ".git").mkdir(parents=True)
+        worktree = self.root / "wt"; worktree.mkdir(); (worktree / ".git").write_text(f"gitdir: {other}/.git/worktrees/wt\n")
+        third, fourth = "019dfa2a-1111-7000-8000-000000000003", "019dfa2a-1111-7000-8000-000000000004"
+        self.file(); self.file(OTHER, other / "src"); self.file(third, nested); self.file(fourth, worktree)
+        wide = Monitor(self.source, self.root, self.root / "wide-cache", CFG).snapshot(NOW)
+        self.assertEqual({s["session_id"]: s["repo"] for s in wide["sessions"]},
+                         {IDENT: "workspace", OTHER: "other-repo", third: "workspace/data", fourth: "other-repo"})
+        self.assertEqual({s["session_id"] for s in self.snap()["sessions"]}, {IDENT, third})
+        self.assertNotIn(str(self.root), (self.root / "wide-cache" / "projection.json").read_text())
+
     def test_two_sessions_keep_independent_state(self):
         first = self.file(); second = self.file(OTHER)
         self.append(first, event("task_started")); self.append(second, event("task_complete"))
@@ -127,6 +142,41 @@ class OfficeTests(unittest.TestCase):
         output = json.dumps(self.snap()); cache = (self.cache / "projection.json").read_text()
         for value in [str(self.workspace), "PRIVATE_INSTRUCTIONS", "SECRET_ARGUMENT", "SECRET_RESPONSE"]:
             self.assertNotIn(value, output); self.assertNotIn(value, cache)
+
+    def test_codex_title_comes_from_the_session_index_latest_line_wins(self):
+        p = self.file(); self.append(p, event("task_started"))
+        self.assertIsNone(self.snap()["sessions"][0]["title"])
+        index = self.root / "session_index.jsonl"
+        lines = [{"id": IDENT, "thread_name": "Old name", "updated_at": "x"}, "not json", {"id": OTHER, "thread_name": "Other thread"},
+                 {"id": IDENT, "thread_name": "Review   the\nboard", "updated_at": "y"}]
+        index.write_text("".join((line if isinstance(line, str) else json.dumps(line)) + "\n" for line in lines))
+        sessions = self.snap()["sessions"]
+        self.assertEqual([s["title"] for s in sessions], ["Review the board"])
+        self.assertNotIn("Other thread", json.dumps(sessions))
+        self.assertNotIn("Review", (self.cache / "projection.json").read_text())
+
+    def test_codex_exec_runs_get_a_fixed_label_not_free_text(self):
+        p = self.file()
+        meta = json.loads(p.read_text()); meta["payload"]["source"] = "exec"
+        p.write_text(json.dumps(meta) + "\n"); self.append(p, event("task_started"))
+        self.assertEqual(self.snap()["sessions"][0]["title"], "Scripted Codex run")
+
+    def test_codex_exec_run_links_to_the_session_that_launched_it_without_caching_paths(self):
+        post = self.workspace / "posts" / "one"; post.mkdir(parents=True)
+        run = self.file(cwd=post)
+        meta = json.loads(run.read_text()); meta["payload"]["source"] = "exec"
+        run.write_text(json.dumps(meta) + "\n"); self.append(run, event("task_started"))
+        caller_id, other_id = "00000000-0000-4000-8000-0000000000c1", "00000000-0000-4000-8000-0000000000c2"
+        early = NOW - timedelta(minutes=1)
+        self.append(self.file(caller_id), event("task_started", early),
+                    response("custom_tool_call", early, name="exec", input=f'P={post}; codex exec -s workspace-write -C $P - < prompt.txt'))
+        # Names a different folder, and later: must not win.
+        self.append(self.file(other_id), event("task_started", early),
+                    response("custom_tool_call", NOW - timedelta(seconds=10), name="exec", input=f"codex exec -C {self.workspace / 'posts' / 'two'}"))
+        sessions = {s["session_id"]: s for s in self.snap()["sessions"]}
+        self.assertEqual(sessions[IDENT]["launched_by"], caller_id)
+        self.assertIsNone(sessions[caller_id]["launched_by"])
+        self.assertNotIn(str(self.workspace), (self.cache / "projection.json").read_text())
 
     def test_missing_source_and_symlink_cache_fail_explicitly(self):
         monitor = Monitor(self.root / "missing", self.workspace, self.cache, CFG)

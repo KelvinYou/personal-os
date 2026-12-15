@@ -18,7 +18,7 @@ import yaml
 
 from .breakers import evaluate
 from .config import load_thresholds
-from .daily_log import iter_all, iter_week, load, week_bounds
+from .daily_log import iter_all, iter_week, load, notes_for, week_bounds
 from .metrics import compute_weekly_aggregate, latest_metrics
 from .score import compute_base_score
 from .schema import Thresholds
@@ -82,12 +82,11 @@ class PersonalOS:
     def get_daily_log(self, day: str, include_body: bool = True) -> dict:
         d = _parse_date(day)
         path = self.daily_dir / f"{d.isoformat()}.md"
-        if not path.is_file():
-            raise FileNotFoundError(f"no daily log for {d.isoformat()}")
+
         log = load(path)
         out: dict = {"date": d.isoformat(), "frontmatter": _json_safe(log.model_dump(mode="json"))}
         if include_body:
-            _, body = _split(path.read_text(encoding="utf-8"))
+            body = notes_for(path).lstrip("\n")
             out["body"] = body[:MAX_BODY_CHARS]
             out["body_truncated"] = len(body) > MAX_BODY_CHARS
         return out
@@ -121,7 +120,7 @@ class PersonalOS:
             "metrics": _json_safe(metrics),
             "alerts": [
                 {"name": t.name, "metric": t.metric, "actual": t.actual, "operator": t.operator,
-                 "threshold": t.threshold, "enforcement": t.enforcement, "actions": t.actions}
+                 "threshold": t.threshold}
                 for t in tripped
             ],
             "note": "No alert is not proof of recovery when measurements are missing.",

@@ -28,23 +28,14 @@ the tax rate from age or monthly savings amount.
 | Lifestyle (books/electronics/gym/internet) | RM2,500 | Claim it on the side, don't spend specifically to save tax | |
 | SSPN (child education savings) | Net deposit RM8,000 | Only relevant if there's an eligible child and the user confirms applicability | From YA2025, only one parent per child can claim |
 
-**PRS's correct role**: the money is locked until age 55, fund choice is limited, and fees are
-higher than buying ETFs directly. So **don't** treat PRS as a substitute for the stock core. Treat
-it as a "tax-optimization defensive/retirement sleeve" in the portfolio — trading RM3,000/year for
-a certain tax return, nothing more; the rest of the money still goes into the index core (§3). Be
-explicit about this trade-off when giving advice — don't let the user sacrifice liquidity and
-growth to save on tax.
-
-> Decision rule: first confirm the user's marginal tax rate (ask about annual income or infer from
-> daily logs). If the marginal rate ≥ 19%, the PRS RM3,000 is worth doing; if still in the
-> tax-free/3% bracket (annual taxable income < RM35k), the tax return is too small — better to
-> invest that money directly into the index core instead.
+Evaluate PRS using the owner's verified tax context, fees, liquidity needs,
+and available investments. Research the current terms before estimating a benefit.
 
 ---
 
 ## 2. Cash / Savings Layering — MY tools in practice (2026 landscape)
 
-Echoes playbook §1's emergency fund and earmarked goals. Specific tools (**rates change — verify
+Emergency-fund target lives in `data/finance/policy.yaml`. Specific tools (**rates change — verify
 against interest_rates.yaml + WebSearch before citing**):
 
 | Tier | Purpose | Approx. 2026 rate | MY tool examples |
@@ -59,13 +50,13 @@ Key points:
 - **Don't lock the emergency fund in an FD** — it needs to be available on demand, so put it in a
   high-yield digital-bank current account.
 - **Don't let excess cash sit idle in a current account long-term** — it erodes to inflation over
-  time; deploy it into the core per playbook §3.
+  time; quantify the idle amount and let the owner choose where it goes.
 - User profile: if not Bumiputera, ASB isn't usable — the substitute is an ASNB fixed-price fund or
   an MMF; confirm this before making a recommendation.
 
 ---
 
-## 3. Global Index ETFs — The Right Way for a Malaysian Investor to Buy (Important)
+## 3. Global Index ETF Research
 
 If an investor buys **US-listed** stocks/ETFs directly through a broker, there are two often
 overlooked tax traps that erode returns over the long run. When picking core holdings, **prefer
@@ -87,10 +78,10 @@ Ireland-domiciled UCITS ETFs** over US-listed ETFs:
 - This is exactly the core reason why "any Malaysian seriously investing in global stocks should go
   through UCITS rather than US-listed funds."
 
-### Recommended core holdings (Ireland-domiciled UCITS, Acc accumulating, auto-reinvesting)
+### Examples to compare (Ireland-domiciled UCITS, Acc accumulating, auto-reinvesting)
 | Ticker | Tracks | TER | Notes |
 |--------|------|-----|------|
-| `VWRA` | FTSE All-World (global developed + emerging) | 0.22% | One fund, globally diversified — the core default |
+| `VWRA` | FTSE All-World (global developed + emerging) | 0.14% (cut from 0.19% on 2026-07-28, Vanguard factsheet 2026-07-31) | One fund, globally diversified. LSE-listed: **not tradable on moomoo MY or Webull MY** (owner confirmed 2026-12-14); needs a broker with LSE access such as IBKR (not SC-licensed) |
 | `CSPX` | S&P 500 | 0.07% | US large-cap only, lower fee |
 | `VUAA` | S&P 500 | 0.07% | Vanguard equivalent of CSPX |
 

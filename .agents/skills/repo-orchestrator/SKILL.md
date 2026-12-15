@@ -169,7 +169,7 @@ Before proposing a parent bump, check the relevant invariants:
   not become a competing copy.
 - `ARCHITECTURE.md` and `docs/plan*.md` agree on implemented versus proposed
   layers. Flag stale status claims instead of silently editing historical docs.
-- `templates/daily.md`, `scripts/lib/schema.py`, and migration/lint logic move
+- `scripts/lib/daily_csv.py`, `scripts/lib/schema.py`, and migration/lint logic move
   together for daily-log schema changes.
 - `data/config/thresholds.yaml` owns thresholds; do not accept new magic numbers in
   scripts or skills.

@@ -2,8 +2,11 @@
 
 ## Sub-features
 
-- h1 "Home design" page with `Full screen` and `Open viewer` actions around a same-origin iframe
-  (`title="Full apartment 3D preview"`, `src=/home-design/viewer`).
+- Full-height page like the office: a thin bar with h1 "Home design", `Full screen` and `Open viewer`,
+  then a same-origin iframe filling the rest (`title="Full apartment 3D preview"`, `src=/home-design/viewer`).
+- Viewer HUD (built by `web/lib/home-preview.ts`, not `apartment.html`): view modes + room chips top-left,
+  `Doors and seats` (open on desktop, closed under 640px) and `Scene settings` panels top-right
+  (bottom sheet on phones), status and key hint bottom-left. Clicks to focus the canvas must avoid the corners.
 - Viewer: view modes `Enter & walk` / `Third person` / `Dollhouse view`; room focus `Whole home`,
   `Floor plan`, `Living`, `Dining`, `Kitchen`, `Bedroom`, `Work & movement`, `Bathroom`.
 - Door select + `Close <room> door`, `Take a seat` select + `Sit down` / `Stand up`.

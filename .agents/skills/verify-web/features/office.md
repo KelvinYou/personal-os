@@ -55,7 +55,8 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
 - Classic town (frozen): `/office?scene=town` — the former garden town, walk/cameras, worker list,
   posts board. Its suites: `office-player`, `office-camera`, `office-courtyard`, `office-team`,
   `office-posts`, `office-workbench`.
-- Posts moved to `/posts` (nav **Posts**).
+- Posts moved to `/posts` (nav **Posts**). The open post lives in `?post=<id>` (reload, share and browser Back work);
+  cards are native buttons; a partial list names the skipped folders (`skipped` in the API).
 - Content Lab: `?dept=content&station=research|production|review|results` (titles Ideas / Pipeline / Review / Results), a third building west of the Lab. Projected station buttons, click/F interaction and the accessible workstation nav open the same panel. The default/fullscreen world and composer retain their owners.
 
 ## Content Lab journey
@@ -144,7 +145,7 @@ node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
   --route /office/characters --wait-for canvas --click Seated --click Side --width 390 --label mini-seated
 ```
 
-The radar shares these figures and the Furniture Kit props. Its town has Blender timber-and-plaster
+The radar shares these figures and the Furniture Kit props. Its town has timber-and-plaster
 pavilions, department-coloured terrace tiles, and stone paving on the avenue and plaza.
 Wait for `.radar-canvas-shell[data-assets-ready="true"]` in addition to labels before capturing the world.
 Home uses the same source geometry; its architectural style stays Walnut House.
@@ -173,7 +174,7 @@ cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
   --click 'Research' --expect-text 'Who is ahead at year 20' --expect-text 'Demo proposals cannot be reviewed' --label research-demo --read-only
 ```
 
-Research desk: amounts stay masked and the what-if inputs are hidden until Show amounts. What-if sends
+Research desk: `kind: research` displays sourced briefs on arbitrary questions and shares the review controls. Private findings follow the finance privacy toggle. The buy-vs-rent calculator and its what-if controls are available for modeled proposals. Amounts stay masked and the what-if inputs are hidden until Show amounts. What-if sends
 `POST /api/finance/research` `op: whatif` (never saved); Accept / Ask for revision / Decline append to
 private `data/finance/research/reviews.jsonl` — never click them in a real-data capture.
 

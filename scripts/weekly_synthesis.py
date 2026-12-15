@@ -2,9 +2,7 @@
 # flow: weekly-report
 """Weekly Synthesis — 周度数据聚合管道.
 
-Thin glue over scripts/lib/: aggregates a target week, runs the deterministic
-base-score computation, fills the prompt file consumed by the weekly-review
-skill.
+Aggregate the observations for a target week and prepare evidence for review.
 """
 from __future__ import annotations
 
@@ -18,21 +16,11 @@ import yaml
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
 
-from lib.breakers import evaluate  # noqa: E402
 from lib.config import load_thresholds  # noqa: E402
 from lib.coros_mcp import CorosSnapshot, load_snapshot  # noqa: E402
-from lib.daily_log import DAILY_DIR, iter_all, iter_week, week_bounds  # noqa: E402
+from lib.daily_log import DAILY_DIR, iter_all, iter_week, notes_for, week_bounds  # noqa: E402
 from lib.logger import emit_event  # noqa: E402
-from lib.metrics import compute_weekly_aggregate, latest_metrics  # noqa: E402
-from lib.score import compute_base_score, format_breakdown_md  # noqa: E402
-
-
-def _read_body(path: Path) -> str:
-    content = path.read_text(encoding="utf-8")
-    parts = content.split("---", 2)
-    if len(parts) < 3:
-        return ""
-    return parts[2].strip()
+from lib.metrics import compute_weekly_aggregate  # noqa: E402
 
 
 def _fmt(value: float | None, digits: int = 1, suffix: str = "") -> str:
@@ -113,22 +101,6 @@ def generate_weekly_synthesis(target_date: date | None = None,
             and _has_coros_source(monday + timedelta(days=i), fitness_dir))
         for i in range(7)
     )
-    # Breaker eval uses logs up to the week's last day, so historic weeks
-    # get the breaker state that was relevant then. Raw logs on purpose:
-    # an alarm must fire on evidence, never on a baseline fill.
-    logs_up_to_week = [l for l in all_logs if l.date <= week_last]
-    metrics = latest_metrics(
-        logs_up_to_week,
-        sleep_baseline,
-        cfg.sleep.debt_window_days,
-        sleep_cfg=cfg.sleep,
-    )
-    if coros_snapshot is not None:
-        metrics = coros_snapshot.metrics(logs_up_to_week, cfg, week_last)
-    tripped = evaluate(metrics, cfg.circuit_breakers)
-    base_score = compute_base_score(agg, week_logs, cfg.scoring,
-                                    caffeine_cutoff=cfg.caffeine.cutoff_time)
-
     # --- Summary ---
     print("=" * 50)
     print("[Status: OK] Weekly Synthesis Complete")
@@ -151,30 +123,28 @@ def generate_weekly_synthesis(target_date: date | None = None,
     print(f"  Poor Sleep days  : {agg.poor_sleep_days} / {agg.sleep_days} observed sleep days" if agg.sleep_days else "  Poor Sleep days  : unavailable")
     print(f"  Rolling 7d debt  : {agg.rolling_7d_sleep_debt:.1f}h observed" if agg.sleep_days else "  Rolling 7d debt  : unavailable")
     print(f"  Weekly debt (display): {agg.total_sleep_debt:.1f}h observed" if agg.sleep_days else "  Weekly debt (display): unavailable")
-    print(f"  Training sessions: {agg.training_sessions}")
-    print(f"  Weekly load      : {agg.weekly_total_load:.0f}")
+    print(f"  Recorded training sessions: {agg.training_sessions}")
+    load_days = sum(log.training.today_load is not None for log in week_logs)
+    load_summary = f"{agg.weekly_total_load:.0f} across {load_days} observed days" if load_days else "unavailable"
+    print(f"  Training load    : {load_summary}")
     if agg.latest_body:
         print(f"  Body ({agg.latest_body_date}): {agg.latest_body}")
     print(f"  Total Spend      : RM{agg.total_spend:.2f} recorded" if agg.spend_days else "  Total Spend      : unavailable")
-    print(f"  Breakers Trip    : {len(tripped)}")
-    for tb in tripped:
-        print(f"    [TRIPPED] {tb.name}: {tb.metric}={tb.actual}")
     print("-" * 50)
     print(f"  Sources          : COROS {agg.coros_days}d, body {agg.body_days}d, work {agg.work_days}d")
     print("-" * 50)
-    print(base_score.summary_line())
     print("=" * 50)
 
     # --- Prompt assembly ---
     profile_file = PROJECT_ROOT / "data" / "user_profile.md"
-    profile_content = profile_file.read_text(encoding="utf-8") if profile_file.exists() else "未找到 data/user_profile.md。"
+    profile_content = profile_file.read_text(encoding="utf-8") if profile_file.exists() else "No profile file is available."
 
     # Per-day slices preserve unknown values; no baseline is synthesized.
     logs_compiled: list[str] = []
     for log in week_logs:
         fp = DAILY_DIR / f"{log.date.isoformat()}.md"
-        body = _read_body(fp) if fp.exists() else ""
-        snippet = body[:500] if body else "(空)"
+        body = notes_for(fp).strip()
+        observation = body or "(No notes)"
         meta_dump = yaml.dump(
             log.model_dump(exclude={"date"}, exclude_none=False),
             allow_unicode=True,
@@ -186,7 +156,7 @@ def generate_weekly_synthesis(target_date: date | None = None,
             + (f"**MCP tools:** {', '.join(next((r.tools for r in coros_snapshot.records if r.date == log.date), []))}\n"
                if coros_snapshot else "")
             + f"```yaml\n{meta_dump}\n```\n"
-            f"**核心摘录：**\n{snippet}...\n"
+            f"**Daily notes:**\n{observation}\n"
         )
 
     sunday = monday + timedelta(days=6)
@@ -196,7 +166,6 @@ def generate_weekly_synthesis(target_date: date | None = None,
     lines.append("> 本文件由 `scripts/weekly_synthesis.py` 自动生成，供 weekly-review skill 消费。")
     lines.append("> System prompt 由 skill 本身提供；本文件仅含数据。")
     lines.append(f"> Health evidence: {source_note}")
-    lines.append("> Scoring policy: telemetry-observed-v1 (2026-09-29 cutover); do not compare historical full scores directly.")
     lines.append("")
     lines.append("## 0. 全局用户画像与偏好 (User Profile)")
     lines.append(profile_content.strip())
@@ -240,24 +209,6 @@ def generate_weekly_synthesis(target_date: date | None = None,
     lines.append(f"- 已记录支出：RM{agg.total_spend:.2f}（{agg.spend_days} 个记录日）" if agg.spend_days else "- 支出：未记录")
     lines.append("")
 
-    lines.append("## 2. 🚨 Circuit Breaker 熔断状态 (System Alerts)")
-    if tripped:
-        for tb in tripped:
-            auto = tb.enforcement == "auto"
-            tag = "TRIPPED" if auto else "ADVISORY"
-            lines.append(
-                f"- **[{tag}] {tb.name}**: `{tb.metric}` = {tb.actual} (阈值: {tb.operator} {tb.threshold})"
-            )
-            lines.append(
-                "  - 强制行为限制:" if auto
-                else "  - 建议（engine 无法验证/执行，由 agent 判断）:"
-            )
-            for a in tb.actions:
-                lines.append(f"    - {a}")
-    else:
-        lines.append("- No breaker triggered on observed evidence. Missing measurements are unknown; this is not proof of recovery or a live all-clear.")
-    lines.append("")
-
     lines.append("## 2.5 身体测量快照（手动记录）")
     lb = agg.latest_body or {}
     if lb:
@@ -266,13 +217,6 @@ def generate_weekly_synthesis(target_date: date | None = None,
             lines.append(f"- {key}: {value}")
     else:
         lines.append("- 本周无体成分数据。")
-    lines.append("")
-
-    lines.append("## 3. Deterministic Base Score (代码自动计算，AI 只做 bonus/penalty 调整)")
-    lines.append("")
-    lines.append(format_breakdown_md(base_score))
-    lines.append("")
-    lines.append("> Blank optional fields are unknown. Only observed criteria receive points; a full /100 requires all criteria.")
     lines.append("")
 
     # --- Decision Journal summary ---
@@ -324,15 +268,6 @@ def generate_weekly_synthesis(target_date: date | None = None,
         "coros_days": agg.coros_days,
         "body_days": agg.body_days,
         "work_days": agg.work_days,
-        "tripped_breakers": [tb.name for tb in tripped],
-        "observed_score_points": round(base_score.total, 2),
-        "full_score_available": base_score.complete,
-        "base_score": {
-            "output": round(base_score.output.points, 2),
-            "health": round(base_score.health.points, 2),
-            "mental": round(base_score.mental.points, 2),
-            "habits": round(base_score.habits.points, 2),
-        },
         "avg_sleep": round(agg.avg_sleep, 2) if agg.avg_sleep is not None else None,
         "avg_hrv": round(agg.avg_hrv, 1) if agg.avg_hrv is not None else None,
         "rolling_7d_sleep_debt": round(agg.rolling_7d_sleep_debt, 2),

@@ -9,7 +9,7 @@ import { parseOfficeSnapshot, type OfficeSnapshot } from "@/lib/office-contract"
  * still raise a notification. Browsers throttle hidden-tab timers (Chrome: at
  * most once per minute after ~5 hidden minutes), which bounds alert latency.
  */
-export function useOffice(enabled: boolean, background = false) {
+export function useOffice(enabled: boolean, background = false, scope: "workspace" | "all" = "workspace") {
   const [snapshot, setSnapshot] = useState<OfficeSnapshot | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -31,7 +31,7 @@ export function useOffice(enabled: boolean, background = false) {
       const deadline = setTimeout(() => requestController.abort(), 12000);
       setLoading(true);
       try {
-        const response = await fetch("/api/office/state", { cache: "no-store", signal: requestController.signal });
+        const response = await fetch(scope === "all" ? "/api/office/state?scope=all" : "/api/office/state", { cache: "no-store", signal: requestController.signal });
         if (!response.ok) throw new Error("Source unavailable");
         const value = parseOfficeSnapshot(await response.json());
         if (!disposed && current === generation) { setSnapshot(value); setError(null); interval = value.poll_interval_ms; }
@@ -53,6 +53,6 @@ export function useOffice(enabled: boolean, background = false) {
     };
     void refresh(); document.addEventListener("visibilitychange", visibility);
     return () => { disposed = true; clearTimeout(timer); controller?.abort(); document.removeEventListener("visibilitychange", visibility); };
-  }, [enabled, background, attempt]);
+  }, [enabled, background, attempt, scope]);
   return { snapshot, error, loading, retry };
 }

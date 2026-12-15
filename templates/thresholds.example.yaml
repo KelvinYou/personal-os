@@ -1,4 +1,4 @@
-# Malaysia/MYR example only. Review every value and action before enabling.
+# Malaysia/MYR example only. Thresholds can help interpret recorded observations.
 owner_configured: false
 # Local office operational limits; optional for existing installations.
 office:
@@ -9,7 +9,7 @@ office:
   max_candidates: 256
   max_read_bytes: 2097152
   max_record_bytes: 262144
-  recent_events: 8
+  recent_events: 20
   # Attention radar (docs/design/office-attention-radar.md §6); all optional.
   review_window_seconds: 1800     # ended turn stays in "ready for review" this long
   pending_tool_seconds: 45        # a Claude tool call without result this long is flagged "needs you"
@@ -51,6 +51,15 @@ office:
   content_pipeline:
     enabled: false                # true: approving an idea starts a headless claude -p run
     timeout_seconds: 2700         # one package, including image generation
+  # AI value score + savings tips for finished sessions on /board (scripts/session_judge.py).
+  judge:
+    enabled: false
+    model: claude-haiku-5-5
+    max_per_run: 6                # sessions judged per background run
+    digest_chars: 12000           # trimmed transcript sent per session
+    timeout_seconds: 120
+    max_budget_usd: 0.10          # per call cap
+    rejudge_after_seconds: 3600   # a resumed session is scored again after this
 # Deck lint (make deck-lint); optional. See docs/presentation-guide.md § Visual acceptance.
 presentation:
   focal_text_ratio: 3.0        # largest text >= 3x the slide's body size
@@ -110,89 +119,53 @@ logging_defaults:
 circuit_breakers:
 - name: Sleep Critical
   description: 单日睡眠严重不足
-  enforcement: auto
+  enforcement: advisory
   condition:
     metric: sleep_duration
     operator: <
     value: 6.5
-  actions:
-  - 禁止晨跑，改为低心率快走或完全休息
-  - 禁止大重量抗阻训练 (Deload only)
-  - Deep Work 上限 4h，强制午休 20min
-  - 22:00 强制断电零容忍
 - name: Sleep Debt Level 1
   description: 7天滚动睡眠负债中度 (5-8h)
-  enforcement: auto
+  enforcement: advisory
   condition:
     metric: rolling_7d_sleep_debt
     operator: '>='
     value: 5.0
-  actions:
-  - 晨跑降级为 Zone 2 慢跑 (HR ≤ 145bpm, ≤ 30min)，禁止 Tempo/间歇
-  - 抗阻训练降重 30% (Deload Mode)
-  - 每日强制补午休 20-30min
-  - 连续 3 天 ≥ 7.5h 睡眠后自动解除本级限制
 - name: Sleep Debt Level 2
   description: 7天滚动睡眠负债严重 (>8h)
-  enforcement: auto
+  enforcement: advisory
   condition:
     metric: rolling_7d_sleep_debt
     operator: '>'
     value: 8.0
-  actions:
-  - 晨跑降级为低心率快走 (HR < 120bpm)，禁止一切跑步
-  - 抗阻训练降重 50% 或改为纯徒手
-  - 每日强制补午休 20-30min
-  - 周末禁止安排任何产出目标
-  - 降至 Level 1 后恢复 Zone 2 慢跑权限
 - name: Energy Collapse
   description: 精力值跌破安全线
-  enforcement: auto
+  enforcement: advisory
   condition:
     metric: energy_level
     operator: <
     value: 4
-  actions:
-  - 当日立即取消所有训练
-  - Deep Work 上限 2h，仅允许低认知任务
-  - 提前至 21:30 执行断电协议
-  - 次日晨间禁止跑步
 - name: Mental Overload
   description: 心智负荷过载
-  enforcement: auto
+  enforcement: advisory
   condition:
     metric: mental_load
     operator: '>='
     value: 7
-  actions:
-  - 禁止当日安排额外会议或社交
-  - Deep Work 切换为单任务模式 (禁止并行)
-  - 强制插入 15min 散步/呼吸间隔 per 2h
-  - 晚间禁止技术阅读，仅允许轻度娱乐
 - name: Consecutive Poor Sleep
   description: 连续多日低质量睡眠
-  enforcement: auto
+  enforcement: advisory
   condition:
     metric: consecutive_poor_sleep
     operator: '>='
     value: 2
-  actions:
-  - 触发 System Offline 模式：次日视为恢复日
-  - 禁止一切高强度训练直到录得 1 天 Fair+
-  - 咖啡因窗口收紧至 10:00 前
-  - Deep Work 上限 3h
 - name: HRV Recovery Alert
   description: HRV 跌破恢复安全线，身体修复能力受损
-  enforcement: auto
+  enforcement: advisory
   condition:
     metric: hrv
     operator: <
     value: 30
-  actions:
-  - 当日禁止一切高强度训练，仅允许拉伸/快走
-  - 强制午休 20-30min
-  - 22:00 强制断电零容忍
-  - 次日如 HRV 仍 < 30，触发 System Offline 恢复日
 - name: Spending Surge
   description: 单笔大额消费预警
   enforcement: advisory
@@ -200,22 +173,13 @@ circuit_breakers:
     metric: single_transaction
     operator: '>'
     value: 30.0
-  actions:
-  - 日志中必须记录消费理由 (合理代偿/社交/冲动)
-  - 当周剩余天数自炊率必须 ≥ 95%
-  - 如本周已触发 2 次，锁定周末外食额度为 RM0
 - name: Overtraining Warning
   description: ATI/CTI 急慢比过训预警
-  enforcement: auto
+  enforcement: advisory
   condition:
     metric: load_ratio
     operator: '>'
     value: 1.5
-  actions:
-  - 当日禁止安排额外训练，改为主动恢复 (拉伸/散步)
-  - 下一次训练降重 30% 至 load_ratio < 1.3
-  - 强制 8h 睡眠机会窗口
-  - 次日 HRV 必须反弹至 baseline 以上才恢复训练
 scoring:
   output_max: 40
   health_max: 30
@@ -316,3 +280,13 @@ scoring:
           - 1
         else_points: 0
         max_points: 2
+
+# Caption lint before phone publishing (scripts/phone_post.py lint). Platform limits, checked 2026-12-14.
+social_posts:
+  ig_caption_max_chars: 2200
+  ig_hashtags_max: 5
+  ig_carousel_max_images: 20
+  threads_max_chars: 500
+  threads_max_images: 20
+  x_weighted_max: 280
+  x_images_per_post: 4

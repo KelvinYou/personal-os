@@ -12,6 +12,8 @@ from typing import Iterable, Iterator
 
 import yaml
 
+from .daily_csv import observations
+from .fitness_csv import TABLES, fitness_index
 from .clock import today_kl
 from .schema import DailyLog, SleepCfg, parse_date_from_filename
 
@@ -30,13 +32,35 @@ def _split_frontmatter(content: str) -> tuple[dict, str] | None:
 
 def load(path: Path) -> DailyLog:
     """Parse a daily log path → DailyLog. Raises ValidationError on schema drift."""
+    fitness = fitness_index(path.parent).get(path.stem)
+    manual = observations(path.parent).get(path.stem)
+    if manual:
+        meta = manual[0].model_dump()
+        if fitness:
+            meta.update(fitness.model_dump(include=set(TABLES) | {"coros_synced"}))
+        return DailyLog.model_validate(meta)
+    if fitness and not path.exists():
+        return fitness.model_copy(deep=True)
     content = path.read_text(encoding="utf-8")
     split = _split_frontmatter(content)
     if split is None:
         raise ValueError(f"{path.name}: no frontmatter")
     meta, _ = split
     meta["date"] = parse_date_from_filename(path)
+    if fitness:
+        meta.update(fitness.model_dump(include=set(TABLES) | {"coros_synced"}))
     return DailyLog.model_validate(meta)
+
+
+def notes_for(path: Path) -> str:
+    manual = observations(path.parent).get(path.stem)
+    if manual:
+        return manual[1]
+    if path.is_file():
+        text = path.read_text(encoding="utf-8")
+        parsed = _split_frontmatter(text)
+        return parsed[1] if parsed else text
+    return ""
 
 
 def load_safe(path: Path) -> tuple[DailyLog | None, str | None]:
@@ -49,7 +73,9 @@ def load_safe(path: Path) -> tuple[DailyLog | None, str | None]:
 
 def iter_all(log_dir: Path | None = None) -> Iterator[DailyLog]:
     d = Path(log_dir) if log_dir else DAILY_DIR
-    for fp in sorted(d.glob("*.md")):
+    paths = set(d.glob("*.md"))
+    paths.update(d / f"{day}.md" for day in fitness_index(d).keys() | observations(d).keys())
+    for fp in sorted(paths):
         log, err = load_safe(fp)
         if log is not None:
             yield log
@@ -62,7 +88,7 @@ def iter_week(monday: date, log_dir: Path | None = None) -> Iterator[DailyLog]:
     d = Path(log_dir) if log_dir else DAILY_DIR
     for i in range(7):
         fp = d / f"{(monday + timedelta(days=i)).isoformat()}.md"
-        if fp.exists():
+        if fp.exists() or fp.stem in fitness_index(d) or fp.stem in observations(d):
             log, err = load_safe(fp)
             if log is not None:
                 yield log

@@ -492,3 +492,59 @@ has not been merged into AGENTS.md.
 **Status at capture:** pending
 
 **Outcome (2026-12-13):** rejected — owner: a one-off preference, not a lasting rule. No AGENTS.md change.
+
+## 2026-12-14 — Product recommendation without availability, comparison or fee check
+
+**Class:** finance advice
+
+**What I did:** Told the owner to buy VWRA instead of VT/VOO, citing only the playbook's withholding-tax rule. I did not compare it with VT/VOO, did not price fees, and did not check whether moomoo MY lists it. It does not.
+
+**Your correction:** "盲目叫我买vwra，没有做过任何research关于是否比vt / voo好…没有把手续费考虑进来…没有确认moomoo是否有vwra，而且没有" and "playbook太多限制了，删掉".
+
+**Proposed AGENTS.md change:** None. Applied in the wealth-manager skill instead: deleted `references/wealth-building-playbook.md`, replaced default allocation ratios with `data/finance/policy.yaml` targets (null → offer options and ask), and added a "Product Recommendation Check" section (availability on the owner's broker, side-by-side comparison, all-in cost at real ticket size, label unverified figures).
+
+**Enforcement level:** skill rule. This is a judgment check, so a lint or test cannot detect it; escalate to a skill eval if it recurs.
+
+**Status at capture:** pending
+
+**Outcome (2026-12-14):** accepted — owner approved. No AGENTS.md change; the rule lives in the wealth-manager skill ("Product Recommendation Check" and `policy.yaml`-only allocation targets). Recorded in `enforcement.md`.
+
+## 2026-12-14 — Asked the owner for facts a web search could answer
+
+**Class:** offloaded-lookup
+
+**What I did:** Ended a finance answer by asking the owner to open moomoo and read the fees from the order preview, when moomoo's public pricing and help-center pages state them.
+
+**Your correction:** "关于这个，你应该自己去search而不是问我"
+
+**Target file:** `docs/agent-protocol.md` § Collaboration Notes — "Before asking the owner for a fact, try to find it yourself (web search, official pages, repo data). Ask only for what is private to the owner or not published, and say what you already checked."
+
+**Enforcement level:** docs. Whether a fact is publicly findable is a judgment call; no schema or lint can detect it.
+
+**Status at capture:** pending
+
+**Outcome (2026-12-14):** accepted — owner approved ("先 search 再问 approve"). Landed in `docs/agent-protocol.md` § Collaboration Notes. Recorded in `enforcement.md`.
+
+
+## 2026-12-14 — Reel visual baseline in social-post skill
+
+**Class:** `post-conventions` (joins class D in enforcement.md)
+
+**What I did:** Across at least 4 Reel sessions (v3, v4, v5, GR Inflammation) I started from a guessed style each time: boring openings, mobile-layout portfolio clips, blurry browser captures and subjects cropped at the frame edge. The same corrections were repeated every round (source: `/insights` report 2026-12-14).
+
+**Your correction:** "too boring", "用 desktop 不要 mobile", "blurry", "不好看"; approved writing the baseline into the skill on 2026-12-14.
+
+**Proposed AGENTS.md change:** none — target is `.agents/skills/social-post/SKILL.md`. Add a "Reel baseline" section:
+- Portfolio footage and screenshots use the desktop layout only, unless the owner asks for mobile.
+- Browser captures render at ≥1920px window width with deviceScaleFactor 2; no upscaled frames.
+- Open with a conflict hook in the first 2 s; every scene has motion; no static slides.
+- Keep text and subjects inside an edge safe area so IG cropping does not cut them.
+- When a restyle is applied, the post's original meaning must still read.
+- Before showing the owner, self-score hook, legibility, sharpness, desktop-only and edge safety out of 10; fix anything below 8 first.
+- When the request also asks to improve the skill, update the skill first, then produce the content with it.
+
+**Enforcement level:** docs, plus a partial lint later — taste (hook strength, "fancy") is a judgment call; resolution, device scale and loudness could become an ffprobe check if the docs rule alone does not stop repeats.
+
+**Status at capture:** pending
+
+**Outcome (2026-12-14):** accepted — owner approved ("批准"). No AGENTS.md change; landed as § "Reel baseline" in `.agents/skills/social-post/SKILL.md`. Class D count updated in `enforcement.md`.

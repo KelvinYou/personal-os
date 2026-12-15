@@ -44,6 +44,51 @@
 
 ## 2. 关键决策与被拒的替代方案
 
+### 3D authoring: Sculta replaces Blender (2026-12-15)
+
+The owner chose [Sculta](https://github.com/wrong-nebula/sculta) for all 3D builds and removed the
+Blender tooling (`make sculta-build`, `scripts/sculta/*.sculta`; workflow: `design/sculta-scene-workflow.md`).
+Sculta is a headless, text-script modeller made for agents: no GUI, Python runtime or GPU, and every
+build is a diffable script. **Rejected**: keeping Blender (`bpy` scripts plus Blender MCP) — heavy
+install, not even present on this machine, and a viewport-centred tool agents drive awkwardly.
+**Carried over**: the shipped office back-wall GLB stays frozen as `origin: blender-legacy` (source in
+commit `f1e4fc2`) until the office footprints next change, then gets ported to Sculta.
+
+### Agent board: show step details and plan progress (2026-12-15)
+
+The owner dropped the "fixed labels only" privacy rule for the observation projection: the board
+should show what each agent is doing, its whole flow and how complete it is. Kept: owner prompts and
+tool outputs stay unread; absolute paths are shortened. Completion comes only from the agent's own
+plan (TodoWrite / Task*, claude-mem `work_state_write`, Codex `update_plan`). **Rejected:** estimating
+a percentage from tool counts, tokens or elapsed time, because there is no denominator and the number
+would look precise while being made up. Design: `docs/design/office-attention-radar.md` §3.5.
+
+### Agent board: an AI judge scores finished sessions (2026-12-14)
+
+The owner chose an automatic value score over rating sessions themselves. On `/board`, each finished
+top-level session gets a 1–10 value score, a one-line outcome and up to three ways it could have used
+fewer tokens or less time, written by `claude-haiku-5-5` through `scripts/session_judge.py`
+(design: `office-attention-radar.md` §3.4).
+
+**What this overrides, and what it does not**: Session eval's "the generator never grades its own
+session" (above) still holds for `reports/evals/` — `judgement` stays human. The board score is a
+separate, disposable hint: it lives in private `data/runtime/ai-office/judgements.json`, is never
+copied into eval records or AGENTS.md, and a different model from the one that did the work writes it.
+
+**Rejected**: the owner rating each row 1–5 (accurate but nobody clicks 30 rows a day); rule-only
+tips from signals (cheap but cannot say what a session was worth). **Trigger**: the board's API starts
+a detached run when unscored sessions exist; no cron, consistent with §1 item 2. Cost is about $0.002
+per session; `office.judge.enabled: false` turns it off.
+
+**Not spun out as a standalone product (2026-12-14)**: the owner surveyed shipping the board as a web
+app other people could open to score their own local sessions, and chose not to build it. A hosted site
+cannot read a visitor's `~/.claude` or `~/.codex`, so it would have to be a local CLI (`npx`-style).
+Local session dashboards (claude-view, Claud-ometer, claude-code-karma, ClaudeScope), multi-agent
+"needs you" monitors (AgentMon, Taskcue, openagentpeek) and Claude Code's own `/insights` already cover
+most of it. The only parts not found elsewhere are the per-session value score with savings tips, and
+Codex plus Claude on one board, and either is easy to copy. The board stays a local Personal-OS
+feature; §1 item 12 still applies.
+
 ### Momentum shadow tracking runs on launchd (2026-11-06)
 
 The owner approved one exception to §1 item 2 (no scheduled jobs): a user-level launchd agent,
@@ -220,19 +265,9 @@ signal（工具调用序列、错误重试等），本身不含隐私数据；�
 
 ---
 
-## 3. Kill criteria —— decision journal 三级熔断
+## 3. Decision journal evaluation
 
-任一触发就重新评估，不许「再跑一个季度看看」：
-
-| 级别 | 条件 | 验证什么 | 行动 |
-|---|---|---|---|
-| **Capture kill** | 12 周内决策数 < 5 | 捕获习惯没形成 | schema 太重或入口不对 —— 重新设计或放弃 L1 |
-| **Review kill** | 12 周内 reviewed + pushed < 2 | 回顾习惯没形成 | surface 机制无效（`make check` 被忽略？）—— 修 nudge 或放弃 |
-| **Value kill** | 6 个月内 0 条 lesson 影响后续行为 | 日志是 write-only | 有捕获价值无学习价值 —— 降级为纯归档，不投入 Phase 2 |
-
-**成功长什么样**（6 个月）：≥ 12 条 reviewed；≥ 1 条 `calibration_delta: worse` 且其 lesson
-被后续 daily / weekly 引用；用户至少一次主动说「我去查一下决策日志」；`decision_type` 里
-proactive ≥ 30%（否则日志只记录了被迫应对）。
+Use observed capture, review, and downstream usefulness to evaluate the journal when asked. Select the time window and measures for the question.
 
 ---
 

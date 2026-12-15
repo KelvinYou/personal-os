@@ -3,11 +3,8 @@
 Owner of the detailed collaboration conventions for all harnesses (Claude Code / Codex / …). `AGENTS.md` keeps the always-on rules and points here for each task-specific section.
 
 ## Repository Conventions
-- Daily log filename format: `YYYY-MM-DD.md`
-- YAML frontmatter must validate against `scripts/lib/schema.py`; the field list must stay in parity with the template (optional fields may be left blank)
 - All thresholds are read from the owner's `data/config/thresholds.yaml` — no hardcoded magic numbers in scripts
 - Scripts use Python 3, dependencies in `requirements.txt` (`make setup` installs into `.venv/`)
-- All output must conform to the CommonMark standard
 - `web/` UI uses [Astryx](https://github.com/meta/astryx) (`@astryxdesign/core/<Name>` components, `var(--color-*)` tokens); there is no local design system — don't add token files, custom primitives or design lint ([wiring](../web/README.md#interface-design))
 - Before saying a `web/` change works, drive it with `.agents/skills/verify-web/` (isolated launch → doctor → journey → evidence → cleanup) and cite the evidence folder; when a route, control or entry point changes, update its `features/` file in the same change
 - Before creating or changing any 3D scene, asset, camera or movement control (`/office`, `/home-design`, or new), read [`design/3d-scene-standard.md`](design/3d-scene-standard.md); office and home follow the same standard, and only §4 per-scene parameters may differ
@@ -17,20 +14,16 @@ Owner of the detailed collaboration conventions for all harnesses (Claude Code /
 - Done means checked: `make test` (Python + web typecheck + Vitest, ~30 s) passes; the Stop hook `scripts/verify_hook.py` enforces it for code changed this session. Session rules: [Agent session discipline](dev-sop.md#agent-session-discipline).
 
 ## Collaboration Notes
-- Scheduling and scoring rules live in the `coach-planner` skill
-- Log style: engineer's-eye view, marked with `[Status: OK/Warning/Critical]`
-- When a request concerns weekend design, travel framing, public writing, or personal knowledge direction, read the owner's `data/reference/personal-direction.md` if present; otherwise ask when needed
-- All content — logs, reports, and skills alike — is written in English. Sole exception: `data/travel/` (see [repo-layout.md](repo-layout.md)) — trip plans may use the traveler's preferred language, because map search queries, mini-program names and restaurant names have to stay in the local script to be usable on the ground
-- Before creating or editing authored visual artifacts (PPT, post, explanatory graphics), read `docs/artifact-design-guide.md` and private `data/reference/artifact-style.md` when present, then the medium adapter (`docs/presentation-guide.md` or `docs/social-post-visual-guide.md`) and applicable artifact skill. Load `data/posts/brand.md` and account identity images only for posts unless explicitly requested for another medium. Blog structural rules do not govern slides or carousels; artifact language follows the user's brief.
-- Process, architecture or flow diagrams rendered as images (still or GIF/MP4 loop) for a post, slide or explainer: write a spec and render it with `scripts/diagram/render.mjs` per [`docs/diagram-visual-guide.md`](diagram-visual-guide.md). Change style in `scripts/diagram/tokens.json` / `kit.js`, never per diagram. Mermaid inside Markdown docs stays Mermaid.
-- Before writing questions for a decision-maker, review findings, status updates or handoffs, follow [`knowledge/bluf-decision-questions.md`](knowledge/bluf-decision-questions.md): question-first titles, A/B options with a recommendation, "default unless you object" for trivial items, openable evidence. The same BLUF order applies to any conclusion-bearing document: the conclusion and its practical consequence sit directly under the title, then verification scope, then evidence.
+- Before asking the owner for a fact, try to find it yourself (web search, official pages, repo data). Ask only for what is private to the owner or not published, and say what you already checked.
+- Read the owner's recorded preferences in `data/reference/preferences.md` (language, post wording, pinned comment, image style) before writing chat replies, posts, images or outward text.
+- Use the owner's observations, preferences, and relevant current research. Treat routines, thresholds, previous reports, and style guides as context. Choose the sources, language, and format to suit the task and audience.
+- Use design guides, personal reference material, and reusable renderers where they help the requested deliverable. Preserve source evidence and private information.
+- Use [the decision-question guide](knowledge/bluf-decision-questions.md) when it fits the audience and purpose.
 - For a personal avatar or a job-application photo, use the owner's preferred portrait recorded in `data/career/application-profile.md`.
 - During an authorized browser walkthrough, continue routine reversible verification and cleanup without asking; keep any confirmation the active tool policy requires.
-- Read `data/reference/voice-guide.md` if present before writing **outward-facing text** (blog / LinkedIn / README prose / commit body). Internal repo reports use the `[Status: ...]` convention.
+- The owner’s voice guide can inform outward-facing copy when relevant to the brief.
 - For targeted updates to an existing document, preserve its tables, section coverage and presentation unless the user explicitly requests a structural change. Scope a request to simplify one part to that part.
-- For image generation requests, follow `data/reference/photo-editing/STYLE-PREFERENCES.md` if present (it owns style choice and when to ask). Save all generated variants and revisions under `data/reference/photo-editing/<YYYY-MM-DD>-<subject>/`, preserve source inputs, and link the saved outputs when delivering.
-- Write every social post's title, caption, pinned comment and in-image text in moderate Malaysian Chinese colloquial wording (e.g. scan, e-wallet, lah/leh used sparingly). Slang must not alter verified facts or disclaimers.
-- Every social post's `publish.txt` pinned comment asks one concrete question readers can answer from their own experience, tied to the post (revised 2026-12-11 from the next-topic A/B rule; replies and comments are the signals Threads and XHS distribute on). A next-topic A/B choice is allowed when it is that question; do not substitute a generic opinion poll or an unrelated engagement question. Keep the pinned-comment draft in `post.md` aligned.
+- Consult the owner’s image preferences when relevant. Preserve source inputs and save the requested deliverables in the task’s destination.
 
 ## Audit the Agent Itself After a Session Ends
 `make eval` converts a transcript into a record under `reports/evals/`: facts + mechanical
@@ -70,13 +63,18 @@ records above: the party being corrected can't be the one deciding its own instr
 - Detecting "this is a correction" is a judgment call I make in the moment — there is no hook that
   fires on this deterministically, so I can miss one. If you notice I should have logged something
   and didn't, tell me to log it retroactively.
-- Each entry: date, what I did, your correction (quoted), a proposed AGENTS.md wording change, and
-  the proposed enforcement level (see the ladder above) with why a higher level doesn't work.
-  Status starts `pending`.
-- I never merge an entry into AGENTS.md myself. You review the queue (ask me to "review the
-  correction queue" any time, or batch it into a session like the one that added this section),
-  accept/reword/reject each one, and only then does it land in AGENTS.md — the entry then moves to
-  `reports/corrections/archive.md` with the outcome noted.
+- Each entry: date, what I did, your correction (quoted), a **target file** with the proposed
+  wording, and the proposed enforcement level (see the ladder above) with why a higher level
+  doesn't work. Status starts `pending`.
+- **Target the narrowest owner of the behavior:** the skill's `SKILL.md` or reference file when one
+  skill owns it, the topic doc under `docs/` for a repo convention, a lint/test when the ladder allows.
+  `AGENTS.md` is the target only for a rule that applies to every task.
+- I never apply an entry myself before review. You review the queue (ask me to "review the
+  correction queue" any time), accept/reword/reject each one. On accept I edit the target file in
+  the same session, add or update the row in `reports/corrections/enforcement.md`, and move the
+  entry to `reports/corrections/archive.md` with the outcome and the file it landed in.
+  Exception: when you directly ask for the file change in the same message (e.g. "delete the
+  playbook"), I make it at once and the entry records it as already applied.
 - Low volume is fine — this isn't meant to fire every session. If it's firing constantly, that's
   itself a signal the underlying instructions are wrong often enough to need a bigger rewrite, not
   a queue of patches.

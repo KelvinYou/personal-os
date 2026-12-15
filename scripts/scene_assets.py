@@ -12,7 +12,8 @@ from urllib.parse import unquote, urlparse
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILT = 'blender-build'  # manifest origin for GLBs produced by scripts/blender/ in this repo
+BUILT = 'sculta-build'  # manifest origin for GLBs produced by scripts/sculta/ in this repo
+LEGACY = 'blender-legacy'  # frozen Blender-built GLBs; source lives at `source_commit`, no rebuild path
 BUILT_LICENSE = 'LicenseRef-owner'
 PIVOT_TOLERANCE = 0.001  # metres; exporter float noise, not a design allowance
 
@@ -108,8 +109,8 @@ def catalog(root=ROOT, verify=True):
     for manifest in sorted(base.glob('*/sources.json')):
         doc = json.loads(manifest.read_text())
         names = {f['file'] for f in doc['files']}
-        built = doc.get('origin') == BUILT
-        if not built and 'CC0' not in (manifest.parent / 'License.txt').read_text():
+        built, legacy = doc.get('origin') == BUILT, doc.get('origin') == LEGACY
+        if not (built or legacy) and 'CC0' not in (manifest.parent / 'License.txt').read_text():
             raise ValueError(f'{manifest}: missing CC0 licence notice')
         for record in doc['files']:
             file = within(manifest.parent, record['file'])
@@ -119,8 +120,11 @@ def catalog(root=ROOT, verify=True):
             if built:
                 script = record.get('build_script', '')
                 if record.get('license') != BUILT_LICENSE or not record.get('generator') or not record.get('verified_at') \
-                        or not script.startswith('scripts/blender/') or not (root / script).is_file():
+                        or not script.startswith('scripts/sculta/') or not (root / script).is_file():
                     raise ValueError(f'{file}: built asset needs its repo build script, generator and owner licence')
+            elif legacy:
+                if record.get('license') != BUILT_LICENSE or not record.get('generator') or not record.get('source_commit'):
+                    raise ValueError(f'{file}: legacy asset needs its generator, source commit and owner licence')
             elif record['license'] != 'CC0-1.0' or not record.get('source_url') or not record.get('verified_at'):
                 raise ValueError(f'{file}: incomplete source/licence metadata')
             if file.suffix == '.glb':
@@ -193,18 +197,18 @@ def import_model(archive, pack, model, alias, source_url, root=ROOT):
 
 
 def import_built(glb, pack, model, alias, build_script, root=ROOT):
-    """Register a GLB from `make blender-build`. Provenance is the repo build script, so rebuilds may replace bytes."""
+    """Register a GLB from `make sculta-build`. Provenance is the repo build script, so rebuilds may replace bytes."""
     if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', pack):
         raise ValueError('Pack must be a lowercase slug')
     if not re.fullmatch(r'[\w-]+', model) or alias and not re.fullmatch(r'[A-Za-z][A-Za-z0-9]*', alias):
         raise ValueError('Use a model basename and a simple asset alias')
     script = PurePosixPath(build_script)
-    if script.parts[:2] != ('scripts', 'blender') or '..' in script.parts or not (root / script).is_file():
-        raise ValueError('build-script must be an existing file under scripts/blender/')
+    if script.parts[:2] != ('scripts', 'sculta') or '..' in script.parts or not (root / script).is_file():
+        raise ValueError('build-script must be an existing file under scripts/sculta/')
     data = Path(glb).read_bytes()
     doc = glb_document(data)
     if dependencies(doc):
-        raise ValueError('Built GLB must embed its textures; export with export_format="GLB"')
+        raise ValueError('Built GLB must embed its textures')
     info = model_info(data)
     # 3d-scene-standard §1: pivot is the centre of the floor footprint (+Y up, ground at y = 0).
     centre = [(info['min'][a] + info['max'][a]) / 2 for a in (0, 2)]
@@ -212,8 +216,8 @@ def import_built(glb, pack, model, alias, build_script, root=ROOT):
         raise ValueError(f'Pivot must be the floor-footprint centre; got min y {info["min"][1]:.3f}, '
                          f'footprint centre x/z {centre[0]:.3f}/{centre[1]:.3f}. Fix the origin in the build script')
     generator = doc.get('asset', {}).get('generator', '')
-    if 'Blender' not in generator:
-        raise ValueError(f'GLB was not written by Blender (generator: {generator or "missing"})')
+    if not generator.startswith('sculta'):
+        raise ValueError(f'GLB was not written by Sculta (generator: {generator or "missing"})')
     destination = root / 'web/public/office-materials' / pack
     manifest_path = destination / 'sources.json'
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {
@@ -237,7 +241,7 @@ def import_built(glb, pack, model, alias, build_script, root=ROOT):
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n')
     readme = destination / 'README.md'
     if not readme.exists():
-        readme.write_text(f'# {pack} — models built in Blender\n\nOwner-authored. Each GLB in sources.json names the `scripts/blender/` script that rebuilds it (`make blender-build`), the exporter that wrote it and its verified hash. Rebuild and re-import instead of editing a GLB by hand.\n')
+        readme.write_text(f'# {pack} — models built in Sculta\n\nOwner-authored. Each GLB in sources.json names the `scripts/sculta/` script that rebuilds it (`make sculta-build`), the exporter that wrote it and its verified hash. Rebuild and re-import instead of editing a GLB by hand.\n')
     if alias:
         registry[alias] = asset_path
         registry_path.write_text(json.dumps(registry, indent=2) + '\n')

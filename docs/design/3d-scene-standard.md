@@ -8,7 +8,7 @@ This is the one standard for real-time 3D in Personal-OS. The office and the hom
 |---|---|
 | Scene conventions, navigation feel, acceptance | This document |
 | Generating an asset (image-to-3D, providers, retopology, PBR checks) | [AI assisted 3D asset workflow](../knowledge/ai-3d-asset-workflow.md) |
-| Authoring a Blender scene and delivering it to the web | [Reference-driven Blender workflow](blender-scene-workflow.md) |
+| Authoring a scene in Sculta and delivering it to the web | [Reference-driven Sculta workflow](sculta-scene-workflow.md) |
 | 2D interface around the canvas | [Astryx](https://github.com/meta/astryx) components and tokens ([wiring](../../web/README.md#interface-design)) |
 | Office layout, seats, walls, walkable ground | `web/lib/office-layout.ts` |
 | Character identity and wardrobe | `web/lib/office-character.ts` |
@@ -52,7 +52,7 @@ Point lights are allowed only for visible lamps and never cast shadows. An optio
 ### External assets and provenance
 
 - No remote requests at runtime. Files live in `web/public/<scene>-materials/`, with a `README.md` and a `sources.json` recording source URL, download URL, licence, bytes, SHA-256 and verification date (pattern: `web/public/home-materials/`).
-- Licence: CC0, or a licence recorded in `sources.json` that permits local redistribution. Owner-built Blender models record `origin: blender-build` and their `scripts/blender/` build script instead of a source URL ([workflow](blender-scene-workflow.md)).
+- Licence: CC0, or a licence recorded in `sources.json` that permits local redistribution. Owner-built Sculta models record `origin: sculta-build` and their `scripts/sculta/` build script instead of a source URL ([workflow](sculta-scene-workflow.md)). The one pre-Sculta Blender asset is frozen as `origin: blender-legacy` with its `source_commit`.
 - Reference images, floor plans, concept art and screenshots stay in ignored `data/runtime/…/design/`, never in `web/public/` or `docs/`.
 
 ## 2. Navigation: movement and controls
@@ -159,7 +159,7 @@ The radar walks a person only when the observed zone or tool changes, at the sta
 
 `/office` is one flat town: `worldScale = 1.37`; views Overview, First person and
 Third person (only kelvin.ai walks; Lab people keep the radar rule that position is
-status). Buildings use Blender-authored timber and plaster backdrops, colour-coded
+status). Buildings use timber and plaster backdrops (frozen Blender-built GLB), colour-coded
 terrace floors, and Furniture Kit props. The Lab keeps the radar room at the origin (26 × 20);
 Finance (18 × 20) sits at `x = 34` across a paved plaza. Content Lab (18 × 20) sits
 at `x = -30`, with four workstations and an avenue connection. Combined town framing

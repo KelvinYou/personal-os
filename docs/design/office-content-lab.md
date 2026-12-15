@@ -370,12 +370,10 @@ queues. All writes are rejected with `409 pipeline_running` while a run owns the
 A write that queues work starts the runner detached when `office.content_pipeline.enabled`.
 
 **Gate the agent cannot talk past.** After the agent exits, the runner — not the
-agent — decides `review`: 6–9 numbered 3:4 images (PNG/JPEG header dimensions),
-non-empty `publish.txt`, `verification.md`, `prompts.md`, five gate results with
-question 1 `pass`, at least one demand observation, and factual/visual `passed`.
-Any miss sets `failed` with the named checks. Critic work inside the agent uses
-Claude to judge Codex-generated images (different model families) and caps
-regeneration at two rounds per page.
+agent — decides `review` after a successful run with valid records and readable
+deliverables. Optional assets are checked for integrity. The requested medium
+determines format, duration, page count and aspect ratio. Owner acceptance records
+readiness, and optional factual and visual notes remain visible.
 
 **Out of scope here (next slice):** screenshot-to-metrics ingestion, the weekly
 learner that feeds results back to the idea agent, critic calibration on past

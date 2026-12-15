@@ -326,13 +326,39 @@ class ProposalView(Model):
     post_id: str | None = Field(description="Content Lab post folder already filed from this proposal")
 
 
+class ResearchBrief(Model):
+    """A private, sourced answer to any finance research question."""
+
+    schema_version: Literal[1]
+    id: ID
+    kind: Literal["research"]
+    title: Text
+    question: Text
+    prepared_on: date
+    review_by: date | None = None
+    findings: str = Field(min_length=1)
+    sources: list[Source]
+
+    def fingerprint(self) -> str:
+        return hashlib.sha256(self.model_dump_json().encode()).hexdigest()[:16]
+
+
+class ResearchBriefView(Model):
+    proposal: ResearchBrief
+    result: None = None
+    fingerprint: str
+    status: Literal["ready_for_review", "accepted", "revise", "declined"]
+    reviews: list[Review]
+    stale: bool
+
+
 class ResearchSnapshot(Model):
     as_of: date
     source: Literal["private", "demo", "missing"]
     rules_verified_at: date
     rules_stale: bool
     rules_sources: list[Source]
-    proposals: list[ProposalView]
+    proposals: list[ProposalView | ResearchBriefView]
     invalid_files: list[str] = Field(description="Proposal files that failed validation; never silently skipped")
 
 
@@ -369,7 +395,18 @@ def read_snapshot(directory: Path | None, today: date, rules: PurchaseRules, sou
     reviews = read_reviews(directory / "reviews.jsonl") if directory else []
     for path in sorted(directory.glob("*.yaml")) if directory and directory.is_dir() else []:
         try:
-            proposals.append(view(Proposal.model_validate(yaml.safe_load(path.read_text(encoding="utf-8"))), rules, reviews, today, posts_dir))
+            raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and raw.get("kind") == "research":
+                brief = ResearchBrief.model_validate(raw)
+                revision = brief.fingerprint()
+                mine = [r for r in reviews if r.proposal_id == brief.id and r.written_for == revision]
+                proposals.append(ResearchBriefView(
+                    proposal=brief, fingerprint=revision, reviews=mine,
+                    status=mine[-1].decision if mine else "ready_for_review",
+                    stale=brief.review_by is not None and today > brief.review_by,
+                ))
+            else:
+                proposals.append(view(Proposal.model_validate(raw), rules, reviews, today, posts_dir))
         except (ValueError, yaml.YAMLError):
             invalid.append(path.name)
     proposals.sort(key=lambda v: v.proposal.prepared_on, reverse=True)
@@ -378,11 +415,12 @@ def read_snapshot(directory: Path | None, today: date, rules: PurchaseRules, sou
                             proposals=proposals, invalid_files=invalid)
 
 
-def append_review(directory: Path, proposal_id: str, decision: str, note: str, written_for: str, known: list[ProposalView]) -> None:
+def append_review(directory: Path, proposal_id: str, decision: str, note: str, written_for: str, known: list[ProposalView | ResearchBriefView]) -> None:
     target = next((v for v in known if v.proposal.id == proposal_id), None)
     if target is None:
         raise ResearchError("proposal_not_found", 404)
-    if target.result.inputs_fingerprint != written_for:
+    revision = target.fingerprint if isinstance(target, ResearchBriefView) else target.result.inputs_fingerprint
+    if revision != written_for:
         raise ResearchError("proposal_changed", 409)
     review = Review(proposal_id=proposal_id, decision=decision, note=note, written_for=written_for, reviewed_at=datetime.now(timezone.utc))
     with (directory / "reviews.jsonl").open("a", encoding="utf-8") as handle:

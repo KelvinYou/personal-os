@@ -1,25 +1,8 @@
-# Schedule Rules Quick Reference
+# Scheduling and Calendar Reference
 
-Coach-planner's public rules quick reference. Personal times, training day types, meal plans,
-equipment, cost, and sleep baselines don't belong in this file; they must be read from private
-runtime data.
-
-## Ownership
-
-- `data/protocol/standard_week.md`: the single human-readable owner of the standing timetable.
-- `data/protocol/standard_week.yaml`: the Calendar anchors projection of the standing timetable.
-- `data/user_profile.md`: personal schedule, diet, training preferences, and phase targets.
-- `data/config/thresholds.yaml`: sleep, HRV, training, and circuit breaker thresholds.
-- `data/reports/YYYY-w##-delta.md`: records only exception-week changes relative to the standing protocol.
-
-Every scheduling pass reads `data/protocol/standard_week.md` first, then profile, daily logs, and the
-weekly report. Don't infer personal baselines from this file, and don't turn this file into a second
-timetable.
-
-## Planning rules
-
-The complete protocol-versus-delta decision rule lives in `../SKILL.md` under
-"Next-Week Plan". Use that rule; this reference supplies output shapes only.
+The private standing week, profile and previous deltas are sources of context
+for a new plan. The owner's current request determines its format and scope.
+The sidecar below is used when publishing to Calendar.
 
 ## Google Calendar sidecar
 
@@ -28,7 +11,7 @@ The complete protocol-versus-delta decision rule lives in `../SKILL.md` under
 - `--protocol`: reads `data/protocol/standard_week.yaml`, syncs recurring anchors.
 - `--week` (required for weekly publication): reads `data/reports/YYYY-w##-calendar.yaml` and syncs that week.
 
-Exception-week sidecar schema:
+Dated Calendar sidecar schema:
 
 ```yaml
 week: "YYYY-W##"
@@ -44,7 +27,7 @@ events:
 
 Sync is delete-then-insert keyed by `week`; the sidecar must be regenerated in full, never append a
 single event. A delta alone never creates a sidecar; write
-`data/reports/YYYY-w##-calendar.yaml` only for an explicit publication request. OAuth and
+`data/reports/YYYY-w##-calendar.yaml` for an explicit publication request. OAuth and
 permission notes are in `scripts/lib/gcal.py`.
 
 ## Weekly delta output

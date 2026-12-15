@@ -200,7 +200,21 @@ export type Stale = boolean;
  * Content Lab post folder already filed from this proposal
  */
 export type PostId = string | null;
-export type Proposals = ProposalView[];
+export type SchemaVersion1 = 1;
+export type Id1 = string;
+export type Kind1 = "research";
+export type Title1 = string;
+export type Question1 = string;
+export type PreparedOn1 = string;
+export type ReviewBy1 = string | null;
+export type Findings = string;
+export type Sources = Source1[];
+export type Result = null;
+export type Fingerprint = string;
+export type Status1 = "ready_for_review" | "accepted" | "revise" | "declined";
+export type Reviews1 = Review[];
+export type Stale1 = boolean;
+export type Proposals = (ProposalView | ResearchBriefView)[];
 /**
  * Proposal files that failed validation; never silently skipped
  */
@@ -357,4 +371,26 @@ export interface Review {
   note: Note;
   written_for: WrittenFor1;
   reviewed_at: ReviewedAt;
+}
+export interface ResearchBriefView {
+  proposal: ResearchBrief;
+  result: Result;
+  fingerprint: Fingerprint;
+  status: Status1;
+  reviews: Reviews1;
+  stale: Stale1;
+}
+/**
+ * A private, sourced answer to any finance research question.
+ */
+export interface ResearchBrief {
+  schema_version: SchemaVersion1;
+  id: Id1;
+  kind: Kind1;
+  title: Title1;
+  question: Question1;
+  prepared_on: PreparedOn1;
+  review_by: ReviewBy1;
+  findings: Findings;
+  sources: Sources;
 }

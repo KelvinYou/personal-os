@@ -14,7 +14,9 @@ test("Python research snapshot validates, including dict-shaped input notes; dri
   const value = python(["read", "--demo"]);
   const snapshot = parseResearchSnapshot(value);
   assert.equal(snapshot.source, "demo");
-  assert.equal(snapshot.proposals[0].result.scenarios.length, 9);
+  const modeled = snapshot.proposals[0].result;
+  assert.ok(modeled);
+  assert.equal(modeled.scenarios.length, 9);
   const badNote = structuredClone(value); badNote.proposals[0].proposal.input_notes.property_price = 42;
   assert.throws(() => parseResearchSnapshot(badNote));
   const unknown = structuredClone(value); unknown.proposals[0].result.unexpected = true;

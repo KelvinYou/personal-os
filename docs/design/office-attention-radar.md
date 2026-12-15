@@ -52,7 +52,7 @@ New design decisions: four attention zones, tool stations, subagent scale, a day
 ~/.claude/projects/<slug>*/<id>/subagents/agent-*.jsonl
   -> lib/office/claude.py   ClaudeAdapter [NEW]
        -> lib/office/attention.py         [NEW: zone + wait rules, single owner]
-       -> Monitor.snapshot  schema v3     [MODIFIED]
+       -> Monitor.snapshot  schema v5     [MODIFIED]
        -> data/runtime/ai-office/projection.json [cache, rebuildable]
   -> office_monitor.py --json -> /api/office/state -> office-contract.ts v2
        -> projectRadar (office-radar.ts)  [NEW view model]
@@ -64,7 +64,7 @@ Both adapters read the client's own records, exactly like the original Codex
 observation. One project-scoped Claude Code hook adds exact permission waits
 (§4.1); no other client configuration is changed.
 
-## 3. Observation schema v3
+## 3. Observation schema v5
 
 Breaking change, owned by Python. `parseOfficeSnapshot` accepts only v2;
 fixtures and browser mocks move to v2 in the same change.
@@ -84,15 +84,96 @@ Session keys (v1 keys plus four):
 | `attention_since` | ISO or null | When the session entered this zone |
 | `tool` | `edit`, `read`, `command`, `web`, `agent`, `think`, `other`, null | Current station while working |
 | `segments` | `[{at, state, attention, tool}]` | Change points, oldest first, bounded by `max_segments` |
+| `title` | one line, ≤120 chars, or null | Session title (v4, §3.2); null for subagents and untitled sessions |
+| `launched_by` | id or null | `codex exec` run → the session whose shell call started it (v5, §3.3) |
 | `model` | model id or null | Last model seen (v3) |
 | `agent_type` | name or null | Claude subagent type from `agent-<id>.meta.json` `agentType` (v3) |
 | `usage` | `{input, output, cache_read, cache_write}` or null | Token totals across models (v3, §3.1) |
 | `cost_usd` | number or null | Estimated list-price USD (v3, §3.1) |
 | `subagents` | `[{session_id, agent_type, model, state, attention, started_at, last_event_at, usage, cost_usd}]` | Every subagent of this session inside the history window, oldest first (v3) |
 
-Privacy is unchanged: only fixed labels, tool kinds, timestamps and ids leave
-the adapter. No prompt, response, tool argument, tool output, title or path is
-read into the projection. The Claude `ai-title` and message text are never parsed.
+Privacy: fixed labels, tool kinds, timestamps, ids, the session title (§3.2), a
+short detail per step and the agent's own plan (§3.5) leave the adapter. Owner
+prompts, tool outputs and reasoning are never read into the projection, and
+absolute paths are shortened to their last two parts.
+
+### 3.2 Session titles (v4, 2026-12-14)
+
+The owner chose titles over generated character names on the agent board, so it says what each
+session is about. The title is the one free-text field in the projection:
+
+- Claude: the latest `custom-title` (`/rename`) wins over the latest `ai-title`. Cached in the
+  private projection like other session state.
+- Codex: `thread_name` from `~/.codex/session_index.jsonl` (latest line per id), read at snapshot
+  time and never cached; only ids of sessions in the snapshot are kept.
+- Cleaned to one line without control characters and capped at 120 characters (`TITLE_MAX_CHARS`
+  in `monitor.py` and `office-contract.ts`). Subagents have no title; they show their agent type.
+- Office-owned runs title the coordinator with the first line of the owner's instruction.
+- The agent board (`/board`) shows `sessionTitle()`: title, else skill, else subagent type, else
+  "Untitled session". The 3D office keeps its character names by the owner's choice.
+  `codex exec` runs (`source: exec`) never get a thread name and show the fixed label
+  "Scripted Codex run". Character names stay only as avatar appearance seeds. Phone pushes and wait reports keep fixed
+  text and never include titles.
+
+### 3.3 Who launched a scripted Codex run (v5, 2026-12-14)
+
+A `codex exec` rollout records no parent. The caller is found from its own transcript instead:
+
+- While reading any Claude or Codex session, a shell tool call whose command contains `codex exec`
+  is kept as a launch: its time plus a SHA-256 digest of each absolute path in the command. The
+  cache holds digests only, never the paths or the command (last 40 launches per session).
+- A scripted run's `cwd` is digested the same way. Its `launched_by` is the session with the latest
+  launch naming that folder at or before the run started (5 s clock slack). No match: null.
+- On the board a run with a known caller rides inside the caller's card (`N Codex runs` with their cost)
+  and its cost adds to the caller's total. A run whose caller is not on the board keeps its own row,
+  named `Codex run for "<caller title>"` when the caller is known, with a `Started by` link. The 3D
+  office is unchanged.
+
+### 3.4 AI value score on the board (2026-12-14)
+
+The owner chose an automatic judge (DECISIONS.md, "Agent board: an AI judge…"). It sits outside the
+observation snapshot so the monitor's no-transcript-text rule is unchanged:
+
+- `scripts/session_judge.py` takes finished (`review`/`done`) top-level sessions last active today,
+  skipping subagents and Codex runs that ride in a caller's card. A session is scored again only after
+  it resumes and `office.judge.rejudge_after_seconds` has passed since its last score.
+- `lib/office/judge.py` builds a digest: owner prompts (injected `<…>` text and compaction summaries
+  dropped), agent replies, tool counts, failed tool results, capped at `digest_chars` keeping the start
+  and the end; plus facts (span, tokens, cost of the session, its subagents and the Codex runs it started).
+- One `claude -p` call per session: `--tools ""`, `--setting-sources ""`, `--no-session-persistence`,
+  cwd outside the workspace, `--json-schema` output, `--max-budget-usd` cap. The judge leaves no
+  transcript, so it never appears on the board. Output is validated and capped before storage.
+- Scores live in private `data/runtime/ai-office/judgements.json` (0600). `/api/office/judgements`
+  (local-only) returns them and starts a detached run when any session is unscored; one run at a time
+  (file lock), at most `max_per_run` sessions per run.
+- The board shows a coloured score chip on each finished row (8–10 green, 5–7 amber, 1–4 red, dashed
+  "–" while unscored) and the reason, result and savings tips at the top of the row's details.
+
+### 3.5 Step details and agent plans (2026-12-15)
+
+The owner removed the "fixed labels only" rule so the board can show what each agent is doing and
+how far along it is. `lib/office/plan.py` owns both; the snapshot stays `schema_version` 5 with
+optional fields, so older snapshots still parse.
+
+- **Step detail** (`events[].detail`, session `detail`): the target of a tool call — file (last two
+  path parts), Bash `description` else command, Grep/Glob pattern, search query, fetched URL,
+  subagent description, skill name, first question of an input request, `server · tool` for MCP —
+  or the first line of an assistant message. One line, at most 140 characters, absolute paths
+  shortened. Session `detail` is the latest non-result detail and is sent only while working or
+  waiting. `recent_events` (thresholds) sets how many steps are kept.
+- **Plan** (session `plan`: `{title, note, steps[{text, status}], updated_at, closed}`): the agent's
+  own task list, latest write wins. Claude Code `TodoWrite` replaces the list (`activeForm` for the
+  step in progress); `TaskCreate` appends and `TaskUpdate` changes a step by 1-based id; claude-mem
+  `work_state_write` upserts one `task` of a named `list` (a new list name starts a new plan; a
+  list-level `status: done` sets `closed`); Codex `update_plan` replaces the list and its
+  `explanation` becomes `note`. Statuses normalise to `pending | doing | done | dropped`; at most
+  40 steps of 160 characters. Plan calls in a skipped head (`max_read_bytes`) are still folded in.
+- **Completion** is computed only from a plan: done over total with dropped steps left out of both,
+  and a closed list counts as finished. Sessions without a plan show no percentage; tool counts,
+  tokens or time never stand in for one.
+- **Flow** needs no new data: the board colours each session's change points by tool kind
+  (`sessionFlow`, `flowPieces` in `lib/agent-board.ts`); waiting and idle keep the state colours.
+- Owner prompts, tool outputs and reasoning stay unread. Phone pushes and wait reports keep fixed text.
 
 ### 3.1 Tokens, estimated cost and the subagent tree (v3, 2026-11-30)
 
@@ -239,7 +320,7 @@ States: loading, live, partial coverage (one source unavailable), empty (no sess
 
 | Contract | Owner | Consumers | Verification |
 |---|---|---|---|
-| Observation v3 | `monitor.py` + `attention.py` | office_monitor CLI, state API, contract parser, fixtures | `tests/test_office.py`, `tests/test_office_claude.py`, `web/tests/office.test.ts` |
+| Observation v5 | `monitor.py` + `attention.py` | office_monitor CLI, state API, contract parser, fixtures | `tests/test_office.py`, `tests/test_office_claude.py`, `web/tests/office.test.ts` |
 | Claude adapter | `lib/office/claude.py` | Monitor, waits | synthetic transcripts only; no real sessions in tests |
 | Wait metric | `lib/office/waits.py` | `agent_wait.py`, `weekly_synthesis.py` | `tests/test_office_waits.py` |
 | Radar view model | `web/lib/office-radar.ts` | scene, queue, timeline | `web/tests/office-radar.test.ts` (zones, slots, replay) |
@@ -250,7 +331,7 @@ States: loading, live, partial coverage (one source unavailable), empty (no sess
 
 - Permission waits are exact for Claude sessions started with the hook (§4.1, owner-approved 2026-11-08) and inferred for older sessions. Codex permission waits remain unobserved.
 - Claude subagents stand in the room only while fresh (inside the review window) to keep it readable; older ones are listed in their parent's tree. Their wait is not counted (the parent waits).
-- Token totals are partial when a transcript is larger than `max_read_bytes` on first read (`coverage: partial`); Codex attributes all cumulative tokens to the latest model.
+- State reads only the last `max_read_bytes` of a large transcript (`coverage: partial`), but token totals and the title come from a usage-only scan of the skipped head (2026-12-14), so cost stays whole; records over `max_record_bytes` are still passed over. Codex attributes all cumulative tokens to the latest model.
 - Codex subagent linkage is not recorded in the rollout; Codex parents stay null.
 - Replay covers the history window (`history_days`) and segment cap only.
 

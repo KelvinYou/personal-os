@@ -105,8 +105,8 @@ export class OfficeExecution {
     await this.rpc("initialize", { clientInfo: { name: "personal_os_direct_tasks", version: "1.0" } });
     this.write({ method: "initialized", params: {} });
     if (this.data.status === "stopping") return;
-    const result = await this.rpc(this.data.thread_id ? "thread/resume" : "thread/start", { ...(this.data.thread_id ? { threadId: this.data.thread_id } : {}), cwd: this.options.root, sandbox: "workspace-write", approvalPolicy: "never",
-      developerInstructions: "You are the user's web office coding assistant. Work in the current repository. Preserve all unrelated work; other sessions are active. Do not commit, push, deploy, send messages to others, or spawn subagents unless the user explicitly asks. Network access is disabled. Give concise progress and final results in the user's language. Never claim success without checking the result." });
+    const result = await this.rpc(this.data.thread_id ? "thread/resume" : "thread/start", { ...(this.data.thread_id ? { threadId: this.data.thread_id } : {}), cwd: this.options.root, sandbox: "workspace-write", approvalPolicy: "never", config: { web_search: "live" },
+      developerInstructions: "You are the user's web office coding assistant. Work in the current repository. Preserve all unrelated work; other sessions are active. Do not commit, push, deploy, send messages to others, or spawn subagents unless the user explicitly asks. Use hosted web search for public research when helpful. Keep personal or confidential data out of search queries and external pages. Give concise progress and final results in the user's language. Never claim success without checking the result." });
     if (result.sandbox?.type !== "workspaceWrite" || result.approvalPolicy !== "never" || typeof result.thread?.id !== "string") throw new ExecutionError("runtime_policy_mismatch");
     this.data.thread_id = result.thread.id;
   }
