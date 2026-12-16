@@ -31,6 +31,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 - Evergreen, cross-project notes: [`knowledge/`](knowledge/)
 - Personal study notes (tech / thinking / health), migrated from the retired notes site: private `data/notes/`; nutrition data itself stays in `datasets/nutrition/`. Use `make kb-notes Q="<question>"` to retrieve relevant owner notes and consider them alongside current evidence
 - Solo startup engineering: [database and Git practices from prototype to production](knowledge/solo-startup-database-and-git.md)
+- Release and deploy: [cross-repo standard](release-standard.md) — tags, version scheme by repository kind, rollback, per-repo gaps; each repo's own release doc keeps the mechanics
 - 3D construction: [fast world workflow](design/3d-world-workflow.md) — local asset catalog/import, warm previews, scoped final checks and the world-builder skill
 - 3D scenes: [scene standard](design/3d-scene-standard.md) (units, colour, lighting, palettes, acceptance) for any runtime 3D change; [AI assisted asset workflow](knowledge/ai-3d-asset-workflow.md) for generating an asset; [Sculta workflow](design/sculta-scene-workflow.md) for authoring a scene in Sculta (`make sculta-build`); private scene evidence remains in the project record
 - Video editing reference: [`workflow and creative acceptance`](knowledge/video-editing-workflow.md), then [`HDR to SDR and export checks`](knowledge/hdr-to-sdr-video.md); personal cases belong under `data/reference/video-editing/`
@@ -51,6 +52,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 | Shared interface design | [Astryx](https://github.com/meta/astryx) (upstream); wiring in [`../web/README.md`](../web/README.md#interface-design) | Local token files, custom primitives or design lint rules |
 | 3D scene conventions and palettes | [`design/3d-scene-standard.md`](design/3d-scene-standard.md) | Per-design-doc lighting, colour or unit rules |
 | Agent collaboration conventions | [`agent-protocol.md`](agent-protocol.md); always-on subset in `AGENTS.md` | A second copy of a rule in `AGENTS.md` or a skill |
+| Release, tag and deploy rules across repositories | [`release-standard.md`](release-standard.md) | Per-repo copies of the shared rules; repo docs keep only their mechanics |
 | Directory layout and `make` commands | [`repo-layout.md`](repo-layout.md), [`commands.md`](commands.md) | Path or command lists in README or skills |
 | Product direction | `docs/VISION.md` | A second active direction document |
 | Settled trade-offs | `docs/DECISIONS.md` | Reopening them without a new decision |
