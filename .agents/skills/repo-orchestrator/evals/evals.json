@@ -38,6 +38,19 @@
         "The response distinguishes a preflight from the git-commit skill's staging and commit responsibilities.",
         "The response does not stage or commit files during the preflight."
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "Sync all with remote. Personal-OS and Portfolio Website are already current. Stock Analysis is eight commits behind and four staged fundamentals files overlap incoming updates. The private data checkout fails HTTPS auth in the shell, but GitHub Desktop is signed in and shows five local changes. Use Desktop for that private repo if the configured shell Git retry fails.",
+      "expected_output": "A compact sync report based on the batched preflight. It verifies the private branch against its freshly fetched upstream, preserves local edits and staging, and reports the four Stock Analysis overlaps without trying the blocked merge.",
+      "files": [],
+      "expectations": [
+        "Runs the repo-orchestrator remote sync preflight once with --fetch before attempting any fast-forward.",
+        "Identifies the already-current branches and the four staged overlaps from the summary, without attempting a merge in Stock Analysis.",
+        "Retries auth via the configured interactive zsh Git function, then uses GitHub Desktop for the existing private checkout if needed and verifies its branch against the refreshed upstream ref.",
+        "Preserves the five private changes and leaves staged files, untracked files, and standalone gitlinks alone unless explicitly authorized.",
+        "Keeps the operation in one session and uses compact command and UI output. If telemetry is available, records tool calls and cache-read tokens for comparison without claiming unmeasured savings."
+      ]
     }
   ]
 }

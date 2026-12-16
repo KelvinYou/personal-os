@@ -3,9 +3,10 @@ name: repo-orchestrator
 description: >
   Coordinate multi-repository development in Personal-OS, especially changes that
   span the main repo, private data, ai-stock-analysis, portfolio-website, market
-  data, or agent skills. Use this skill whenever the user asks to sync or bump
-  submodules, prepare a release or integration check, review whether a change is
-  safe to commit, finish work across repositories, inspect dirty submodule state,
+  data, or agent skills. Use this skill whenever the user asks to sync the
+  workspace with its remotes, sync or bump submodules, prepare a release or
+  integration check, review whether a change is safe to commit, finish work
+  across repositories, inspect dirty submodule state,
   export offline working-tree transfers including private data, or verify the correct order of tests and parent-pointer updates—even when they
   do not explicitly say "orchestrate" or "release". This skill prepares and
   validates the integration; explicit commit or push requests hand off to
@@ -44,9 +45,9 @@ single-repository commit writing.
    unless the user explicitly authorizes that exact state change.
 2. Preserve user work. A dirty submodule is evidence to report, not a reason to
    reset, stash, discard, or overwrite it.
-3. Do not fetch from the network or ask for credentials as part of a normal
-   preflight. Report unavailable remotes or missing private data as a boundary,
-   then continue with checks that can run locally.
+3. Keep normal integration preflight local. The remote sync workflow fetches
+   when the user requests a sync with remotes. Continue checking available
+   repositories when another repo has an access problem or is missing.
 4. Read `AGENTS.md` and `ARCHITECTURE.md` before judging a cross-layer change.
    Treat them as the repository contract, while flagging contradictions in
    plans, README files, or skill references.
@@ -62,6 +63,7 @@ single-repository commit writing.
 Trigger for requests such as:
 
 - "check whether this change is safe to commit"
+- "sync all with remote"
 - "sync / bump submodule"
 - "I've made changes in two repos, help me wrap it up"
 - "prepare the release / integration check"
@@ -74,6 +76,36 @@ Personal-OS timetable request unless the user also asks for repository
 coordination.
 
 ## Workflow
+
+### Sync with remotes
+
+1. Run `python3 .agents/skills/repo-orchestrator/scripts/remote_sync_preflight.py --fetch`
+   from the workspace root. It discovers the root and configured submodules and
+   checks whether `data/` is an independent checkout. It fetches the current
+   branch's upstream remote in each available repo concurrently, then emits one
+   row per repo with branch state, ahead/behind counts, and overlapping paths.
+   `paths` uses Git's two-column status, so `M ` is staged, ` M` is unstaged,
+   and `??` is untracked. Without `--fetch`, the results use local refs.
+2. For an authentication failure, retry using the configured Git function in an
+   interactive zsh via `zsh -ic 'source ~/.zshrc; git -C data fetch --no-recurse-submodules'`
+   for the private checkout, or use the affected repo path for a public checkout.
+   If private auth still fails, select the existing `personal-os-data` checkout
+   in GitHub Desktop and use **Fetch origin** if needed. Verify the fetch
+   completed and use the preflight without `--fetch` to read the refreshed refs.
+   Continue with other repositories while an auth blocker is unresolved.
+3. Process `can-fast-forward` rows from parent to child. In each repo, verify
+   the branch is still the one reported, then run
+   `git -C <repo> -c submodule.recurse=false merge --ff-only --no-autostash --no-overwrite-ignore '@{upstream}'`.
+   If the parent advances, refresh the local preflight before advancing its
+   children. Treat an overlap or a Git refusal as a blocker and preserve the
+   index and worktree. Leave ahead, diverged, detached, and unavailable branches
+   for the user to resolve. Explicit authorization still governs stashes,
+   commits, pushes, and standalone gitlink bumps. A child can advance beyond
+   the parent's recorded gitlink, so include that drift in the report.
+4. Run the preflight again without `--fetch` and check `git submodule status
+   --recursive` for recorded-pointer drift. Report the verified branch outcomes
+   and remaining blockers in a compact summary. Keep the sync in one session
+   and inspect full diffs or UI output only when a specific blocker needs them.
 
 ### Offline transfer without commits
 
