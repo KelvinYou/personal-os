@@ -27,6 +27,8 @@ docs/knowledge/_graph.md
 
 # === Local caches ===
 /.cache/
+/node_modules/.vite/
+/node_modules/.vitest-cache/
 
 # === macOS ===
 .DS_Store
