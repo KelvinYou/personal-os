@@ -8,6 +8,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 ```
 /config/                  — public regulatory and pipeline settings (wealth_rules.yaml / idea_pipeline.yaml) and the workflow registry (workflows.toml); personal thresholds live in data/config/
 /config/projects.yaml     — project registry: siblings (../x) and repos/ submodules with kind/status; new projects start as siblings, validated by `make projects`
+/config/skills-cheatsheet.yaml — source of the owner-facing skill/doc cheat sheet (`make skills-cheatsheet` → docs/skills-cheatsheet.md)
 /market/                  — externally observable market facts (interest_rates / fx.yaml, jobs/); public, no personal info
 /data/                    — user's own independent private repo; ignored by the public parent
 /data/config/             — private thresholds.yaml and settings.yaml (timezone); required for personal runs
@@ -27,6 +28,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /docs/INDEX.md            — durable-doc routing, source-of-truth matrix, and agent read order
 /docs/repo-layout.md    — this directory map; validated by `make doctor`, parsed by the flow graph
 /docs/commands.md       — full `make` command reference
+/docs/skills-cheatsheet.md — generated "I want to do X → skill / doc" index for the owner; edit config/skills-cheatsheet.yaml instead
 /docs/agent-protocol.md — collaboration protocol: writing, artifacts, images, posts, wrap-up, audits, corrections
 /docs/knowledge/          — evergreen cross-project notes; new notes use the minimal knowledge-note contract
 /docs/personal-direction.md — public routing note for optional private data/reference/personal-direction.md

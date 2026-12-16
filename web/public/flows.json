@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T21:29:41.344220+00:00",
-  "input_hash": "3a0befe214318ff5a2dbf635701e35db0931512ecd3da0935b4daa7c80a99e0d",
+  "generated_at": "2026-12-16T02:11:14.760542+00:00",
+  "input_hash": "93b7ebb51122b68ba6bca54f91154adba1bb516a2935e0062bdf4e9915f84ebd",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -735,6 +735,14 @@
       "kind": "make-target",
       "meta": {},
       "group": "docs-check",
+      "rank": 1
+    },
+    {
+      "id": "make:skills-cheatsheet",
+      "label": "skills-cheatsheet",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
       "rank": 1
     },
     {
@@ -2258,6 +2266,14 @@
       "rank": 2
     },
     {
+      "id": "script:skills_cheatsheet.py",
+      "label": "skills_cheatsheet.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 2
+    },
+    {
       "id": "script:sync_calendar.py",
       "label": "sync_calendar.py",
       "kind": "script",
@@ -2437,6 +2453,13 @@
       "rank": 0
     },
     {
+      "id": "path:/docs/skills-cheatsheet.md",
+      "label": "/docs/skills-cheatsheet.md",
+      "kind": "data-path",
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "path:/market/",
       "label": "/market/",
       "kind": "data-path",
@@ -2490,6 +2513,15 @@
       "label": "/web/",
       "kind": "data-path",
       "meta": {},
+      "rank": 0
+    },
+    {
+      "id": "submodule:.claude",
+      "label": ".claude",
+      "kind": "submodule",
+      "meta": {
+        "summary": "(not checked out)"
+      },
       "rank": 0
     },
     {
@@ -3003,6 +3035,11 @@
       "kind": "invokes"
     },
     {
+      "from": "make:skills-cheatsheet",
+      "to": "script:skills_cheatsheet.py",
+      "kind": "invokes"
+    },
+    {
       "from": "make:kb-check",
       "to": "script:kb_check.py",
       "kind": "invokes"
@@ -3290,6 +3327,11 @@
     {
       "from": "make:help",
       "to": "make:kb-check",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:help",
+      "to": "make:skills-cheatsheet",
       "kind": "invokes"
     },
     {
@@ -3795,6 +3837,16 @@
     {
       "from": "script:setup_private.py",
       "to": "path:/data/config/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:skills_cheatsheet.py",
+      "to": "path:/docs/skills-cheatsheet.md",
+      "kind": "writes"
+    },
+    {
+      "from": "script:skills_cheatsheet.py",
+      "to": "path:/docs/skills-cheatsheet.md",
       "kind": "reads"
     },
     {

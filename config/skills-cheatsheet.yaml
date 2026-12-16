@@ -1,0 +1,120 @@
+# Owner-facing cheat sheet: "I want to do X → use skill Y / read doc Z".
+# Source for docs/skills-cheatsheet.md (generated: `make skills-cheatsheet`).
+#
+# Rules (enforced by tests/test_skills_cheatsheet.py):
+# - Every .agents/skills/<name>/SKILL.md appears exactly once.
+# - `skill` must exist in .agents/skills/, unless `global: true` (user/plugin skill).
+# - `see` paths must exist in this repo (public docs only; no data/ paths).
+# - An entry may have no `skill`: a reference-only operation.
+# Routing for agents stays in each SKILL.md `description`; fix a missed trigger there, not here.
+
+groups:
+  - title: 每日 / 每周 / 决策
+    entries:
+      - skill: daily-report
+        when: 记录今天的状态、睡眠、精力、观察
+      - skill: coach-planner
+        when: 今天/这周做什么、排日程、改计划
+      - skill: weekly-review
+        when: 周复盘、看趋势、出周报
+      - skill: decision-log
+        when: 记下一个重要决定，或回顾以前的决定
+
+  - title: 求职 / 学习
+    entries:
+      - skill: profile-optimizer
+        when: 改简历、LinkedIn、作品集，ATS / 岗位匹配
+      - skill: learning-agent
+        when: 学什么、技术趋势、招聘需求、薪资、职业方向
+
+  - title: 理财
+    entries:
+      - skill: wealth-manager
+        when: 股票、组合、存款放哪、净值、买房 vs 租房、录入交易
+        see: [docs/design/finance-research.md]
+      - skill: quant-backtest-review
+        when: 跑 / 复核 ai-stock-analysis 的回测、信号、策略对比
+
+  - title: 内容 / 社媒
+    entries:
+      - skill: content-ideas
+        when: 想选题、把选中的点子放进 Content Lab
+      - skill: social-post
+        when: 做一篇帖子：文案、图、视频、多平台
+        see: [docs/social-post-visual-guide.md]
+      - skill: dbs-title-cover-intro
+        when: 只要标题、封面文字、视频开头
+      - skill: post-grader
+        when: 草稿写好了，审一下 / 打分
+      - skill: copy-editing
+        when: 改稿、润色、校对，保留原意和语气
+      - skill: xhs-curate-post
+        when: 刷 XHS 找内容 → 做搬运轮播 + Reel 并发布
+      - when: 剪视频、HDR 转 SDR、导出检查
+        see: [docs/knowledge/video-editing-workflow.md, docs/knowledge/hdr-to-sdr-video.md]
+
+  - title: 旅行
+    entries:
+      - skill: travel-plan
+        when: 规划 / 修改行程、住哪、配套页面
+        see: [docs/design/travel-md-html-build.md]
+
+  - title: 写代码 / 设计 web
+    entries:
+      - skill: design-doc
+        when: 需求或想法 → 实施计划 / 技术设计 / ADR
+        see: [docs/dev-sop.md]
+      - skill: astryx-project
+        when: 改 web/ 的任何页面或 UI 组件
+      - skill: frontend-design
+        when: 新 UI 的视觉方向、字体、不要模板感
+      - skill: verify-web
+        when: 说 web/ 改好之前先跑一遍并留证据；页面坏了 / 卡住
+      - skill: world-builder
+        when: 给 3D office / 世界加房间、家具、角色
+        see: [docs/design/3d-scene-standard.md, docs/design/3d-world-workflow.md]
+      - skill: diagram-flow
+        when: Mermaid / 流程图 / 架构图新增、修复、渲染不一致
+        see: [docs/diagram-visual-guide.md, docs/diagram-components.md]
+      - skill: diagnose
+        global: true
+        when: 难查的 bug、性能退化
+      - skill: tdd
+        global: true
+        when: 测试先行写功能 / 修 bug
+      - skill: grill-me
+        global: true
+        when: 让 AI 追问、压力测试一个方案
+
+  - title: 仓库 / 提交 / 审查
+    entries:
+      - skill: contract-guardian
+        when: 改了 schema、字段、跨层边界，想确认改全了
+      - skill: repo-orchestrator
+        when: 同步远端、更新子模块、跨仓库收尾、能不能提交
+      - skill: git-commit
+        when: 提交（拆分、写 message、先子仓库后父仓库）
+      - skill: code-review
+        global: true
+        when: 审查当前 diff 的 bug（/code-review）
+      - skill: simplify
+        global: true
+        when: 清理、简化刚改的代码（/simplify）
+
+  - title: 交付物（文档 / 图 / PPT）
+    entries:
+      - when: 做给别人看的页面、报告、artifact
+        see: [docs/artifact-design-guide.md]
+      - when: 做 PPT
+        see: [docs/presentation-guide.md]
+
+  - title: 维护 AI 本身
+    entries:
+      - skill: skill-creator
+        when: 新建 / 修改 skill、跑 eval、调触发描述
+        see: [reports/skill-regressions/README.md]
+      - skill: find-skills
+        global: true
+        when: 找有没有现成 skill 可以装
+      - when: 让 AI 以后换个做法（行为纠正）
+        see: [reports/corrections/pending.md, docs/agent-protocol.md]

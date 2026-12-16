@@ -12,7 +12,7 @@ IDEA_ENGINE ?= demo
 IDEA_MODEL ?= sonnet
 IDEA_CONFIG ?= config/idea_pipeline.yaml
 
-.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph kb-notes kb-notes-eval migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate projects help
+.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph skills-cheatsheet kb-notes kb-notes-eval migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate projects help
 
 ## 建立 .venv 并安装依赖 (public repo 即可跑)
 setup:
@@ -184,6 +184,10 @@ travel-check-all:
 ## 不依赖 node —— 查的是「语法合法但渲染错」的那几类 bug (literal \n / 未声明 classDef)
 check-mermaid:
 	@python3 $(SCRIPTS_DIR)/check_mermaid.py
+
+## Regenerate docs/skills-cheatsheet.md (owner-facing skill/doc index) from config/skills-cheatsheet.yaml
+skills-cheatsheet:
+	@$(PYTHON) $(SCRIPTS_DIR)/skills_cheatsheet.py
 
 ## Validate knowledge-note frontmatter, links, freshness, and the public/private boundary
 kb-check:
@@ -406,6 +410,7 @@ help:
 	@echo "  make diagram-check      — render all diagram-kit examples as a smoke test"
 	@echo "  make diagram-lint       — lint diagram meaning and geometry (SPEC=... for one)"
 	@echo "  make kb-check           — 检查知识笔记契约"
+	@echo "  make skills-cheatsheet  — 重新生成 skill 速查表 (docs/skills-cheatsheet.md)"
 	@echo "  make kb-index           — 生成知识目录"
 	@echo "  make kb-eval            — 运行知识检索评估"
 	@echo "  make kb-graph           — 生成知识图视图"
