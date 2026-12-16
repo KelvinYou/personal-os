@@ -209,12 +209,15 @@ export function boardProgress(cards: BoardCard[]): { done: number; total: number
 }
 
 // ---- Flow: what kind of work filled a session's time ----
-export type FlowKind = ToolKind | "waiting" | "idle";
-export const flowKinds: FlowKind[] = ["think", "read", "edit", "command", "web", "agent", "other", "waiting", "idle"];
-export const flowLabels: Record<FlowKind, string> = { think: "Thinking", read: "Reading", edit: "Editing", command: "Terminal", web: "Web", agent: "Delegating", other: "Tools", waiting: "Waiting on you", idle: "Idle" };
+// Seven tool kinds fold into four working groups so a legend stays readable at a glance:
+// web lookups count as reading; terminal, subagents and other tools count as running tools.
+export type FlowKind = "think" | "read" | "edit" | "run" | "waiting" | "idle";
+export const flowKinds: FlowKind[] = ["think", "read", "edit", "run", "waiting", "idle"];
+export const flowLabels: Record<FlowKind, string> = { think: "Thinking", read: "Reading", edit: "Editing", run: "Running tools", waiting: "Waiting on you", idle: "Idle" };
+export const flowGroup: Record<ToolKind, FlowKind> = { think: "think", read: "read", web: "read", edit: "edit", command: "run", agent: "run", other: "run" };
 export interface FlowPiece { kind: FlowKind; from: number; to: number }
 
-const flowKind = (segment: OfficeSegment): FlowKind => segment.attention === "needs_you" ? "waiting" : segment.attention === "working" ? segment.tool ?? "think" : "idle";
+const flowKind = (segment: OfficeSegment): FlowKind => segment.attention === "needs_you" ? "waiting" : segment.attention === "working" ? flowGroup[segment.tool ?? "think"] : "idle";
 
 /** Change points as [from, to] pieces in epoch ms, clipped to the window; neighbours of one kind merge. */
 export function flowPieces(segments: OfficeSegment[], from: number, to: number): FlowPiece[] {

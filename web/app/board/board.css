@@ -38,10 +38,7 @@
 [data-flow=think] { --k: var(--color-data-categorical-purple); }
 [data-flow=read] { --k: var(--color-data-categorical-blue); }
 [data-flow=edit] { --k: var(--color-data-categorical-teal); }
-[data-flow=command] { --k: var(--color-data-categorical-pink); }
-[data-flow=web] { --k: var(--color-data-categorical-cyan); }
-[data-flow=agent] { --k: var(--color-data-categorical-brown); }
-[data-flow=other] { --k: var(--color-data-gray-4); }
+[data-flow=run] { --k: var(--color-data-categorical-pink); }
 [data-flow=waiting] { --k: var(--k-waiting); }
 [data-flow=idle] { --k: var(--color-data-gray-2); }
 .board-legend li[data-flow]::before { background: var(--k); }
@@ -51,7 +48,7 @@
 .board-toggle button + button { border-left: 1px solid var(--color-border); }
 .board-toggle button[aria-pressed=true] { background: var(--color-text-primary); color: var(--color-background-card); font-weight: var(--font-weight-medium); }
 
-.board-day-chart { --lane-h: 22px; --lane-gap: 6px; position: relative; height: calc(var(--lanes) * (var(--lane-h) + var(--lane-gap))); min-height: 40px; margin-bottom: 4px; }
+.board-day-chart { --lane-h: 22px; --lane-gap: 6px; --bar-min: 10px; position: relative; height: calc(var(--lanes) * (var(--lane-h) + var(--lane-gap))); min-height: 40px; margin-bottom: 4px; }
 .board-tick, .board-now { position: absolute; top: -22px; bottom: -4px; border-left: 1px solid var(--color-border); pointer-events: none; }
 .board-tick span, .board-now span { position: absolute; top: 0; left: 4px; font-size: 11px; color: var(--color-text-secondary); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .board-now { border-left: 2px solid var(--color-text-primary); }
@@ -61,10 +58,14 @@
 .board-bar { position: relative; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 3px; overflow: hidden; cursor: pointer; background: var(--k-idle); }
 .board-bar > span { position: absolute; top: 0; bottom: 0; background: var(--k); }
 .board-bar-label { position: absolute; inset: 0 8px; display: flex; align-items: center; font-style: normal; font-size: 12px; font-weight: var(--font-weight-medium);
-  color: var(--color-background-card); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  color: var(--color-background-card); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
+  text-shadow: 0 0 2px color-mix(in srgb, var(--color-text-primary) 70%, transparent), 0 0 4px color-mix(in srgb, var(--color-text-primary) 40%, transparent); }
 .board-bar:hover, .board-bar:focus-visible { box-shadow: 0 0 0 2px var(--color-text-primary); }
 .board-bar-tip { position: absolute; z-index: 3; bottom: calc(100% + 6px); left: 0; max-width: 34ch; padding: 4px 8px; border-radius: 6px; font-size: 12px; line-height: 1.35;
   background: var(--color-text-primary); color: var(--color-background-card); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; pointer-events: none; }
+.board-bar-tip { display: flex; flex-direction: column; width: max-content; }
+.board-bar-tip > span { overflow: hidden; text-overflow: ellipsis; }
+.board-bar-tip-when { opacity: .75; }
 .board-bar-tip[data-side=end] { left: auto; right: 0; }
 .board-bars > li:hover .board-bar-tip, .board-bar:focus-visible + .board-bar-tip { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
@@ -129,6 +130,8 @@
 .board-trail { font-size: 13px; }
 .board-trail { min-width: 0; max-width: 100%; }
 .board-trail[open] { flex-basis: 100%; }
+/* An open live card scrolls inside itself so it cannot stretch the Working column past the Finished list. */
+.board-card .board-details, .board-needs-card .board-details { max-height: min(60vh, 520px); overflow-y: auto; overscroll-behavior: contain; scrollbar-gutter: stable; }
 .board-trail summary { display: inline-flex; min-height: 32px; align-items: center; cursor: pointer; color: var(--color-accent); font-weight: var(--font-weight-medium); }
 .board-details { min-width: 0; max-width: 100%; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding: 10px 12px; border-radius: var(--radius-inner); background: var(--color-background-muted); font-size: 13px; }
 .board-facts { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
@@ -159,7 +162,7 @@
 @media (max-width: 700px) {
   .board { padding: 18px 14px 40px; }
   .board-day { padding: 14px 12px 10px; }
-  .board-day-chart { --lane-h: 16px; --lane-gap: 5px; }
+  .board-day-chart { --lane-h: 16px; --lane-gap: 5px; --bar-min: 8px; }
   .board-bar-label { display: none; }
   .board-tick[data-odd=true] span { display: none; }
 }

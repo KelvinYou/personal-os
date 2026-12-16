@@ -1,7 +1,7 @@
 // vitest run tests/agent-board.test.ts — board columns from the radar view model.
 import { test } from "vitest";
 import assert from "node:assert/strict";
-import { boardProgress, boardRepos, boardTitles, buildBoard, durationLabel, flowPieces, planProgress, sessionFlow, filterRepo, cardSpend, buildTimeline, costLabel, groupDone, modelLabel, sessionSpend, spanLabel, tokenLabel } from "@/lib/agent-board";
+import { boardProgress, boardRepos, boardTitles, buildBoard, durationLabel, flowKinds, flowPieces, planProgress, sessionFlow, filterRepo, cardSpend, buildTimeline, costLabel, groupDone, modelLabel, sessionSpend, spanLabel, tokenLabel } from "@/lib/agent-board";
 import { parseOfficeSnapshot, sessionTitle } from "@/lib/office-contract";
 import { projectRadar } from "@/lib/office-radar";
 import { DEMO_NOW, demoSnapshot } from "@/components/office/demo-state";
@@ -176,6 +176,14 @@ test("flow pieces merge neighbours of one kind and map attention to waiting / id
   assert.equal(flow.pieces[0].from, 0); assert.equal(flow.pieces.at(-1)!.to, 1);
   assert.equal(flow.totals.reduce((sum, total) => sum + total.ms, 0), flow.span);
   assert.equal(durationLabel(95_000), "2m");
+});
+
+test("activity view folds seven tool kinds into four working groups", () => {
+  const t = (m: number) => new Date(Date.UTC(2026, 11, 15, 10, m)).toISOString();
+  const seg = (m: number, tool: "read" | "web" | "command" | "agent" | "other" | "edit") => ({ at: t(m), state: "working" as const, attention: "working" as const, tool });
+  const pieces = flowPieces([seg(0, "read"), seg(5, "web"), seg(10, "command"), seg(15, "agent"), seg(20, "other"), seg(25, "edit")], Date.parse(t(0)), Date.parse(t(30)));
+  assert.deepEqual(pieces.map(piece => [piece.kind, (piece.to - piece.from) / 60000]), [["read", 10], ["run", 15], ["edit", 5]]);
+  assert.ok(flowKinds.length <= 6);
 });
 
 test("timeline bars carry an activity view of the same span", () => {

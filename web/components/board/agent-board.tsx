@@ -279,6 +279,7 @@ const kindWords = { working: "working", waiting: "waiting on you", idle: "idle" 
 
 function DayTimeline({ timeline, now }: { timeline: Timeline; now: number }) {
   const left = (t: number) => `${((t - timeline.start) / (timeline.end - timeline.start)) * 100}%`;
+  const at = (fraction: number) => timeline.start + fraction * (timeline.end - timeline.start);
   const [colorBy, setColorBy] = useState<"state" | "activity">("state");
   const used = useMemo(() => new Set(timeline.bars.flatMap(bar => bar.flow.map(piece => piece.kind))), [timeline]);
   return (
@@ -306,7 +307,7 @@ function DayTimeline({ timeline, now }: { timeline: Timeline; now: number }) {
         <span className="board-now" style={{ left: left(now) }}><span>Now</span></span>
         <ol className="board-bars">
           {timeline.bars.map(bar => (
-            <li key={bar.id} style={{ ["--lane" as string]: bar.lane, left: `${bar.from * 100}%`, width: `max(4px, ${(bar.to - bar.from) * 100}%)` }}>
+            <li key={bar.id} style={{ ["--lane" as string]: bar.lane, left: `${bar.from * 100}%`, width: `max(var(--bar-min), ${(bar.to - bar.from) * 100}%)` }}>
               <button type="button" className="board-bar" data-live={bar.live} onClick={() => focusSession(bar.id)}
                 aria-label={`${bar.title}: ${bar.pieces.map(piece => kindWords[piece.kind]).filter((word, i, all) => all.indexOf(word) === i).join(", then ")}. Show details`}>
                 {colorBy === "state"
@@ -314,7 +315,10 @@ function DayTimeline({ timeline, now }: { timeline: Timeline; now: number }) {
                   : bar.flow.map((piece, i) => <span key={i} data-flow={piece.kind} style={{ left: `${((piece.from - bar.from) / Math.max(bar.to - bar.from, 1e-9)) * 100}%`, width: `${((piece.to - piece.from) / Math.max(bar.to - bar.from, 1e-9)) * 100}%` }} />)}
                 {bar.to - bar.from >= 0.09 && <em className="board-bar-label" aria-hidden="true">{bar.title}</em>}
               </button>
-              <span className="board-bar-tip" data-side={bar.from > 0.5 ? "end" : "start"} aria-hidden="true">{bar.title}</span>
+              <span className="board-bar-tip" data-side={bar.from > 0.5 ? "end" : "start"} aria-hidden="true">
+                <span className="board-bar-tip-title">{bar.title}</span>
+                <span className="num board-bar-tip-when">{time(new Date(at(bar.from)).toISOString())}–{bar.live ? "now" : time(new Date(at(bar.to)).toISOString())} · {durationLabel(at(bar.to) - at(bar.from))}</span>
+              </span>
             </li>
           ))}
         </ol>
@@ -365,12 +369,15 @@ function WorkingCard({ item, now }: { item: BoardCard; now: number }) {
 function PlanChip({ plan }: { plan: OfficePlan | null | undefined }) {
   const progress = planProgress(plan);
   if (!progress) return null;
-  return <span className="board-plan-chip num" data-finished={progress.finished} title={`Plan: ${progress.done} of ${progress.total} steps done`}>{progress.done}/{progress.total}</span>;
+  return <span className="board-plan-chip num" data-finished={progress.finished} title={`Plan: ${progress.done} of ${progress.total} steps done`}>{progress.done}/{progress.total} steps</span>;
 }
 
 function SpendBar({ value, max }: { value: number; max: number }) {
-  return <span className="board-spend-bar" aria-hidden="true"><span style={{ width: `${max > 0 ? Math.max(2, (value / max) * 100) : 0}%` }} /></span>;
+  const share = max > 0 ? (value / max) * 100 : 0;
+  return <span className="board-spend-bar" aria-hidden="true" title={`${Math.round(share)}% of today's most expensive session`}><span style={{ width: `${max > 0 ? Math.max(2, share) : 0}%` }} /></span>;
 }
+
+const NEW_HINT = "Finished recently; still inside the review window";
 
 function DoneRow({ item, max }: { item: BoardCard; max: number }) {
   const { worker } = item;
@@ -388,7 +395,7 @@ function DoneRow({ item, max }: { item: BoardCard; max: number }) {
             <SpendBar value={spend.total} max={max} />
           </span>
           <span className="board-done-side">
-            {item.fresh && <span className="board-new">New</span>}
+            {item.fresh && <span className="board-new" title={NEW_HINT}>New</span>}
             <PlanChip plan={worker.plan} />
             {worker.usage && <span className="num board-done-cost">{spendLabel(spend)}</span>}
             {worker.last_event_at && <time className="num" dateTime={worker.last_event_at}>{time(worker.last_event_at)}</time>}
@@ -413,7 +420,7 @@ function DoneGroup({ title, items, max }: { title: string; items: BoardCard[]; m
             <SpendBar value={total} max={max} />
           </span>
           <span className="board-done-side">
-            {items.some(item => item.fresh) && <span className="board-new">New</span>}
+            {items.some(item => item.fresh) && <span className="board-new" title={NEW_HINT}>New</span>}
             <span className="num board-done-cost">{costLabel(total)}</span>
             {latest && <time className="num" dateTime={latest}>{time(latest)}</time>}
           </span>
@@ -561,7 +568,7 @@ export function AgentBoard({ roster, rosterError }: { roster: OfficeSkill[]; ros
               <section className="board-col" data-zone="done" aria-labelledby="board-done-title">
                 <h2 id="board-done-title" className="board-section-title">Finished today <span className="board-count num">{board.done.length}</span></h2>
                 {board.done.length ? <>
-                  <p className="board-col-note">Newest first. The number is an AI value score out of 10; a longer bar means a higher cost. Click a row for the review and savings tips.</p>
+                  <p className="board-col-note">Newest first. The square is an AI value score out of 10. The bar under each title is its cost against today&rsquo;s most expensive session (<span className="num">{costLabel(maxSpend) ?? "$0"}</span> = full width). Click a row for the review and savings tips.</p>
                   <ol className="board-done">{entries.map(entry => entry.kind === "one"
                     ? <DoneRow key={entry.item.worker.session_id} item={entry.item} max={maxSpend} />
                     : <DoneGroup key={`group-${entry.title}`} title={entry.title} items={entry.items} max={maxSpend} />)}</ol>
