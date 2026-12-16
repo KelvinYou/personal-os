@@ -3,7 +3,7 @@ name: xhs-curate-post
 description: >
   Research Xiaohongshu (XHS) on the owner's Android phone, pick the best posts on a topic,
   and turn them into an original curated Instagram carousel + Reel for a curation account
-  (first: @gr.antiinflammatory), then publish it to Instagram, Threads and X from the phone.
+  (first: @gr.nutritionnotes, formerly @gr.antiinflammatory), then publish it to Instagram, Threads and X from the phone.
   Use when the owner says 刷xhs找, 帮我research后做搬运, 做下一篇, 整理成帖子, or asks to
   post / make a reel for that account — even without naming the skill.
 ---

@@ -9,17 +9,18 @@
 | Hashtags 6–10 lose their `#` | Instagram caps captions at 5 hashtags (since 2025-12) | write 5 |
 | Chinese text missing after `adb shell input text` | stock adb input is ASCII only | `phone.py type` / `type-file` (ADBKeyboard, restores Sogou after) |
 | X ignores the whole typed text, no error | X drops long ADBKeyboard broadcasts (20+ chars), and focus can vanish after an IME switch | `phone.py type` sends 10-char code-point chunks; tap the field again if the cursor is gone |
-| X rejects the IG username | X handles: max 15 chars, letters/digits/underscore only | `@gr_antiinflam` |
+| X rejects the IG username | X handles: max 15 chars, letters/digits/underscore only | `@gr_nutrinotes` (was `@gr_antiinflam`) |
 | Shell error on `input text '%s|%s…'` | `|` reached the device shell unquoted | wrap the whole `input text '…'` in one quoted string, or use `phone.py type` |
 | Carousel cut to a wide crop | Instagram defaults to the first image's square/landscape crop | Ratio → Portrait before Next |
 | Threads gallery picked the Reel video as page 1 | the video thumbnail looks exactly like the cover; Threads shows the duration only small in a corner | zoom the full-res screenshot before selecting; images come in the order tapped (numbers on tiles) |
-| Facebook rejects the Page name `GR的抗炎日记` | Page names may not have all-caps words | `Gr的抗炎日记 Anti-Inflammatory` (owner chose 2026-12-14) |
+| Facebook rejects the Page name `GR的抗炎日记` | Page names may not have all-caps words | `Gr 营养笔记 Nutrition Notes` (renamed 2026-12-16; name changes are in Accounts Centre > Profiles > Page setup, from the main profile) |
 | Facebook Create does nothing | a toast "attempted to create too many Pages recently" flashes for 2 s | wait 15 min without retrying; check Your Pages for a duplicate first |
 | No Trial Reel option | new accounts may not have it yet | post as a normal Reel, note it in the report |
 | Xiaomi security-scan screen covers the app | MIUI scans a freshly installed app | press Back once; never tap Install on ads there |
 | Search for a broad topic returns teaching worksheets | `健康教学` matches kindergarten lesson plans | specific keywords plus 教程 / 营养师 / 误区 |
 | User tab reveals naming patterns | — | XHS "用户" tab: big accounts name a person (爱跑步的李老师), topic-only names stay tiny |
 | Credit `@Name中文` tags a stranger | IG/Threads link `@Peggy` to an unrelated account; CJK isn't allowed in handles | credit without `@` ("XHS creator Peggy许解婕") |
+| Facebook caption stops after the first line and a "finish your post later?" sheet appears | `phone.type_text` presses Enter (keyevent 66) between lines; the FB composer treats it as leaving the field | send the newline as a character inside `ADB_INPUT_CHARS` (code point 10), then compare the field text with the caption file |
 | IG Share asks "Share this post to Facebook too?" | it links IG to the page admin's *personal* profile | tap Not now; cross-post to the FB Page via Accounts Center only |
 | Reel edges cut off, feels like a slideshow | page fills 1080 px, zoompan crops 3.5 %, IG buttons cover the right edge | keep text inside the safe zone, beats under 1 s, add trending audio in-app |
 | Pages land in the wrong order in a picker | galleries sort by file time, and Codex finishes pages out of order | `phone_post.py stage`: fresh album, push last page first, 1.2 s apart |
@@ -29,6 +30,7 @@
 | X compose button not found by text | X's floating button has no label | tap it by position (88.8 % width, y 2020 on 1080x2340) |
 | First 10 characters of a caption land at the end | the cursor moved right after the IME switch | 2 s pause after switching to ADBKeyboard; `caption_matches` requires the field to *start* with the caption |
 | `ui` returns nothing on IG | a system dialog ("Rate Instagram") sits on top and is not in the app's tree | screenshot once, tap "No, Thanks" by position |
+| `phone_post.py threads` times out on "Add a topic" | Threads renamed it "Tag community" (2026-12-16), and the label is not in the uiautomator tree | scroll the composer to the top, tap the grey "Tag community" text beside the username by position, then type the topic in "Search topics" |
 | Threads "AI content" check fails although labelled | the tag sits below the images, off-screen | read the ⋯ menu: "Remove AI label" means it is on |
 | `input text` types nothing for a Chinese topic | adb `input text` is ASCII only | `phone.type_text` (ADBKeyboard) for topics like 美食 |
 | `phone.py push file /sdcard/Movies/x` lands in `/sdcard/Pictures/sdcard/Movies/x` | the dir argument is relative to Pictures | pass a bare folder name (`push reel.mp4 GR04reel`) |
