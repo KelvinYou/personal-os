@@ -62,6 +62,37 @@
         "The response installs or copies the checker into the repository being gated.",
         "The response notes that a parse-only gate misses valid-but-wrong Mermaid."
       ]
+    },
+    {
+      "id": 7,
+      "prompt": "Here are my notes on our payment approval flow (pasted in Chinese). Visualize them as an interactive page so I can study them for an English-language interview.",
+      "expected_output": "The agent writes every visible string on the page in English (code identifiers unchanged), even though the source notes and the chat are in Chinese, and keeps the chat reply itself in the owner's chat language.",
+      "expectations": [
+        "All headings, labels, buttons, simulator log lines and table text on the page are English.",
+        "Code identifiers, file paths and line references are copied unchanged.",
+        "The response does not translate the page back into the source-note language."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Build an explainer page with icons and a header illustration for this architecture walkthrough. Codex is installed on this machine.",
+      "expected_output": "The agent checks that the Codex CLI is available and uses its image_gen tool for the illustrative UI art (hero, step icons) in the owner's bold diagram-kit look, keeps diagrams and data as HTML/SVG, and falls back gracefully when an image is missing.",
+      "expectations": [
+        "The agent checks Codex availability (e.g. `which codex`) before choosing an art source.",
+        "Hero and icon art come from Codex image_gen, not emoji or hand-drawn SVG placeholders.",
+        "Image prompts specify one shared style and forbid text inside the images.",
+        "The page still renders cleanly if an image file is missing (onerror fallback or removal)."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Draw the 'assumed vs actual transaction' comparison as a chart on the explainer page.",
+      "expected_output": "The agent lays out labelled boxes with HTML flex/grid (or SVG with measured text) so labels never spill past their boxes, then renders the page at desktop, tablet and phone widths and fixes any overflow or intersecting boxes before handing it over.",
+      "expectations": [
+        "No label is placed in a fixed-width SVG box without measuring the text.",
+        "The page is screenshotted or DOM-checked at 3 widths (about 1280, 760 and 390 px) before the agent says it is done.",
+        "The agent reports the overlap check result instead of claiming the layout is clean without rendering it."
+      ]
     }
   ]
 }

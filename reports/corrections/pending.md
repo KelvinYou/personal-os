@@ -65,3 +65,17 @@ doesn't work; which class in enforcement.md this joins, if any>
 **Enforcement level:** project decision
 
 **Status:** pending
+
+## 2026-12-16 — Explainer page: language, art source, overlap check
+
+**Class:** `visual-explainer-quality` (new)
+
+**What I did:** Built the V3 bulk-approve explainer page (`data/career/visuals/bulk-v3-approve.html`) in Chinese, used emoji as icons, drew the section-1 chart with hand-placed SVG text in fixed-width boxes, and handed it over after only a JS syntax check, without rendering it.
+
+**Your correction:** "1. 做成全英文 2. ui部分可以用codex的做图功能（只要available） 3. chart里有些overlay了 — 这些都需要记录起来做eval"
+
+**Proposed AGENTS.md change:** None to AGENTS.md. Add to the diagram-flow skill (or a future visual-explainer skill): (a) interview / technical study visuals are written in English even when the notes and chat are Chinese; (b) when `codex` is on PATH, illustrative UI art (hero, icons) comes from Codex image_gen in the diagram-kit look; diagrams stay HTML/SVG; (c) before handing over a page, run a render check at 1280 / 760 / 390 px for overflowing or intersecting boxes (prototype: `data/career/visuals/overlap_check.mjs`). Eval cases 7–9 were added to `.agents/skills/diagram-flow/evals/evals.json`.
+
+**Enforcement level:** test — the overlap check is mechanical, so it should become a script the skill runs (promote `overlap_check.mjs` into `scripts/diagram/` with a test). Language and art source stay docs-level in the skill.
+
+**Status:** pending
