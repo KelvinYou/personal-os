@@ -1,6 +1,7 @@
 """Tests for scripts/verify_hook.py (the "done means checks pass" Stop hook)."""
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
@@ -59,6 +60,58 @@ class ChangedFilesTest(RepoCase):
         (self.root / "tests" / "test_a.py").write_text("def test_a():\n    assert 2\n")
         git(self.root, "commit", "-q", "-am", "agent commit")
         self.assertIn("tests/test_a.py", verify_hook.changed_files(self.root, since))
+
+
+def tool_use(name: str, **inputs: str) -> str:
+    return json.dumps({"type": "assistant", "message": {"content": [
+        {"type": "text", "text": "x"},
+        {"type": "tool_use", "name": name, "input": inputs}]}})
+
+
+class SessionAttributionTest(RepoCase):
+    """Another session editing the same checkout must not trip this session's gate."""
+
+    def transcript(self, *lines: str) -> Path:
+        path = self.root / "session.jsonl"
+        path.write_text("\n".join([*lines, "not json", '{"type": "user"}']) + "\n")
+        return path
+
+    def other_session_edits(self) -> None:
+        (self.root / "scripts").mkdir(exist_ok=True)
+        (self.root / "scripts" / "theirs.py").write_text("x = 1\n")
+
+    def test_files_only_another_session_touched_are_ignored(self):
+        since = time.time() - 60
+        self.other_session_edits()
+        (self.root / "notes.md").write_text("mine\n")
+        t = self.transcript(tool_use("Edit", file_path=str(self.root / "notes.md")))
+        self.assertEqual(verify_hook.changed_files(self.root, since, t), ["notes.md"])
+
+    def test_edit_write_and_bash_named_files_count(self):
+        since = time.time() - 60
+        self.other_session_edits()
+        (self.root / "scripts" / "mine.py").write_text("y = 1\n")
+        (self.root / "tests" / "test_a.py").write_text("def test_a():\n    assert 3\n")
+        (self.root / "notes.md").write_text("sed'd\n")
+        t = self.transcript(
+            tool_use("Write", file_path=str(self.root / "scripts" / "mine.py")),
+            tool_use("Edit", file_path=str(self.root / "tests" / "test_a.py")),
+            tool_use("Bash", command="sed -i '' s/old/new/ notes.md"))
+        self.assertEqual(verify_hook.changed_files(self.root, since, t),
+                         ["notes.md", "scripts/mine.py", "tests/test_a.py"])
+
+    def test_own_commit_still_counts(self):
+        since = time.time() - 60
+        (self.root / "tests" / "test_a.py").write_text("def test_a():\n    assert 4\n")
+        git(self.root, "commit", "-q", "-am", "agent commit")
+        t = self.transcript(tool_use("Edit", file_path=str(self.root / "tests" / "test_a.py")))
+        self.assertEqual(verify_hook.changed_files(self.root, since, t), ["tests/test_a.py"])
+
+    def test_unreadable_transcript_falls_back_to_every_touched_file(self):
+        since = time.time() - 60
+        self.other_session_edits()
+        missing = self.root / "gone.jsonl"
+        self.assertEqual(verify_hook.changed_files(self.root, since, missing), ["scripts/theirs.py"])
 
 
 class TamperTest(RepoCase):

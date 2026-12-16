@@ -28,7 +28,9 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CHECK_TIMEOUT_SECONDS = 90
+# The python suite alone takes ~75-92s (2026-12-16), so 90 timed out a passing run.
+# .claude/settings.json gives the whole hook 600s: up to three checks x 180s fit.
+CHECK_TIMEOUT_SECONDS = 180
 OUTPUT_TAIL_LINES = 30
 
 PY_PREFIXES = ("scripts/", "tests/")
@@ -69,9 +71,66 @@ def _git(args: list[str], root: Path) -> str:
         return ""
 
 
-def changed_files(root: Path, since: float) -> list[str]:
+EDIT_TOOLS = {"Edit": "file_path", "Write": "file_path", "MultiEdit": "file_path",
+              "NotebookEdit": "notebook_path"}
+
+
+def session_activity(transcript: Path | None, root: Path) -> tuple[set[str], str] | None:
+    """(repo-relative paths this session's Edit/Write calls named, all its Bash commands
+    joined), or None when the transcript cannot be read. Edits made by subagents live in
+    their own transcripts and are not seen here."""
+    if transcript is None:
+        return None
+    try:
+        lines = Path(transcript).read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return None
+    edited: set[str] = set()
+    commands: list[str] = []
+    resolved_root = root.resolve()
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(entry, dict) or entry.get("type") != "assistant":
+            continue
+        content = (entry.get("message") or {}).get("content")
+        for block in content if isinstance(content, list) else []:
+            if not isinstance(block, dict) or block.get("type") != "tool_use":
+                continue
+            inputs = block.get("input") or {}
+            name = block.get("name")
+            if name in EDIT_TOOLS and isinstance(inputs.get(EDIT_TOOLS[name]), str):
+                try:
+                    rel = Path(inputs[EDIT_TOOLS[name]]).resolve().relative_to(resolved_root)
+                except ValueError:
+                    continue
+                edited.add(rel.as_posix())
+            elif name == "Bash" and isinstance(inputs.get("command"), str):
+                commands.append(inputs["command"])
+    return edited, "\n".join(commands)
+
+
+def changed_files(root: Path, since: float, transcript: Path | None = None) -> list[str]:
     """Repo-relative paths touched this session: dirty files with mtime >= since,
-    plus every file in commits made since then (a commit must not skip the gate)."""
+    plus every file in commits made since then (a commit must not skip the gate).
+
+    With a readable transcript, only files this session edited (Edit/Write) or named in
+    a Bash command are kept, so another session working in the same checkout does not
+    trip this one's gate. Missed by design, the price of not blaming other sessions: a file
+    changed only by a script this session ran without naming it, or named in Bash by a
+    path relative to a `cd` (e.g. `cd tests && sed -i ... test_a.py`)."""
+    candidates = _touched_files(root, since)
+    activity = session_activity(transcript, root)
+    if activity is None:
+        return candidates
+    edited, commands = activity
+    # Whole repo-relative path only: a bare file name ("README.md") matched files all over the repo.
+    return [rel for rel in candidates if rel in edited or rel in commands]
+
+
+def _touched_files(root: Path, since: float) -> list[str]:
     out: set[str] = set()
     dirty = _git(["ls-files", "-m", "-o", "--exclude-standard"], root).splitlines()
     for rel in dirty:
@@ -155,10 +214,11 @@ def main() -> int:
         return 0
     if event.get("stop_hook_active"):
         return 0
-    since = session_start(event.get("transcript_path"))
+    transcript = event.get("transcript_path")
+    since = session_start(transcript)
     if since is None:
         return 0
-    paths = changed_files(ROOT, since)
+    paths = changed_files(ROOT, since, Path(transcript))
     if not paths:
         return 0
 
