@@ -15,6 +15,12 @@ deliverable in its intended format.
 Apply the owner's recorded post preferences in `data/reference/preferences.md`
 (Malaysian Chinese wording, pinned-comment question, image style).
 
+Platform notes in `references/`, read only the one the task needs: `x-algorithm.md`
+(X ranking), `platform-limits.md` (character and hashtag limits),
+`carousel-frameworks.md`, `short-form-video.md` (Reels/Douyin scripts),
+`chinese-platforms.md` (XHS, Douyin, Bilibili metrics and ad disclosure).
+Recorded preferences override them.
+
 Keep source material and drafted assets in the private post folder. Record sources
 and measurement provenance when available. Protect private and employer
 information, and obtain authorization before publishing.
