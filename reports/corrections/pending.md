@@ -79,3 +79,17 @@ doesn't work; which class in enforcement.md this joins, if any>
 **Enforcement level:** test — the overlap check is mechanical, so it should become a script the skill runs (promote `overlap_check.mjs` into `scripts/diagram/` with a test). Language and art source stay docs-level in the skill.
 
 **Status:** pending
+
+## 2026-12-17 — Tower of Saviors: read rules without moving focus, record them, no idle waits
+
+**Class:** `game-script-process` (new)
+
+**What I did:** Played a Tower of Saviors story fight with raw `adb` taps instead of the existing `game-script-lab` loop. I tapped and long-pressed enemies to read their rules, which put them in the focus queue (priority attack), slept 3–7 s after every move, and judged the stage unwinnable from a hand estimate; the next live turn dealt 66% of a wave, so that claim was wrong.
+
+**Your correction:** "1. 对方有没有技能看看有没有办法做记录，就不需要一直点来看 2. 点完后就是优先攻击的意思，要确认只是长按查看技能但没有点上focus 3. 优化很多停顿的问题，尽量做成完全不用等待 — 加到我的机制中"
+
+**Proposed AGENTS.md change:** None. Rules live in `game-script-lab/games/tower-of-saviors/PITFALLS.md` (P20 focus, P21 stage info, P22 waits) and the memory note `feedback_tos_read_enemy_rules`: (a) drive ToS only through `node run.mjs tower-of-saviors battle|auto`, never raw adb taps; (b) get enemy rules from the pause menu 關卡資訊 (`stage`), not by pressing enemies; any press on an enemy changes focus; (c) never judge a stage winnable or not from a hand estimate, run the solver turn and read `dmgPct`.
+
+**Enforcement level:** code and test — `focus.mjs`, `stageinfo.mjs`, `test/tos-stageinfo.test.mjs` already enforce (b) in the loop. (a) and (c) are docs-level.
+
+**Status:** pending
