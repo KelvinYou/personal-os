@@ -55,6 +55,7 @@ DEFAULT_FITNESS_DAYS = 30
 BODY_FIELDS = (
     "weight", "body_fat_pct", "muscle_kg", "visceral_fat",
     "bmi", "water_pct", "protein_pct", "bone_mass_kg", "basal_metabolism",
+    "waist_cm",
 )
 
 

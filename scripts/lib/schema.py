@@ -65,6 +65,7 @@ class Body(BaseModel):
     protein_pct: float | None = None
     bone_mass_kg: float | None = None
     basal_metabolism: int | None = None
+    waist_cm: float | None = None
 
 
 class DailySpend(BaseModel):
