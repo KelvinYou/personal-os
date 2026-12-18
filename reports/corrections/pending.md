@@ -93,3 +93,46 @@ doesn't work; which class in enforcement.md this joins, if any>
 **Enforcement level:** code and test — `focus.mjs`, `stageinfo.mjs`, `test/tos-stageinfo.test.mjs` already enforce (b) in the loop. (a) and (c) are docs-level.
 
 **Status:** pending
+
+## 2026-12-17 — Tower of Saviors: friend requests may be accepted
+Owner: "no spending diamonds, but can accept friend requests". The post-battle 交友申請 prompt is now answered 確定 (was 取消). Diamonds/魔法石 still never spent without asking.
+
+## 2026-12-18 — GR Threads replies: study real local comments before drafting
+
+**Class:** `social-copy-voice`
+
+**What I did:** Drafted three Threads replies for GR 营养笔记 from the brand content alone. They read like mini posts: a full formula in 「」, parentheses, a tidy closing tip and an emoji at the end.
+
+**Your correction:** "这些语句很ai，多review看看普通malaysia人都是怎样留言的，先做参考再给我最终优化 / 这个优化也需要记录起来"
+
+**Proposed AGENTS.md change:** None. Rule lives in the brand file section "Threads 留言（2026-12-18）" and memory `feedback_reply_voice_from_real_comments`: before drafting any reply or comment, read 10+ real replies under the target post and under one similar Malaysian post, write down their length, opening and wording, and match that. A reply is not a mini post.
+
+**Enforcement level:** docs — voice is judged by reading, not a script. A post-grader check could flag 「」, parentheses and multi-clause tips in replies.
+
+**Status:** pending
+
+## 2026-12-18 — `make` blocked on this Mac: run the venv commands directly
+
+**Class:** `dev-environment`
+
+**What I did:** Ran `make test` as the done check. On this Mac `make` stops at "You have not agreed to the Xcode license agreements", so nothing ran and I reported the check as skipped.
+
+**Your correction:** "这两个在这个电脑拿不到xcode lisence去跑make，看看直接用 venv跑也行 / 记录起来如果make没有permission的时候用venv跑as default"
+
+**Proposed AGENTS.md change:** In "Always": "Done means `make test` passes; if `make` itself cannot run (Xcode license, no permission), run the target's recipe lines directly with `.venv/bin/python3` and say so." The `test` recipe is: `.venv/bin/python3 -m unittest discover -s tests -t . -v`, `python3 scripts/check_mermaid.py`, `.venv/bin/python3 scripts/kb_check.py`, `.venv/bin/python3 scripts/kb_eval.py`, then `cd web && npm run typecheck && npm run test`.
+
+**Enforcement level:** docs — memory note `feedback_make_blocked_use_venv`.
+
+**Status:** pending
+
+## 2026-12-18 — Social Lab commits use the personal Git email
+
+**What I did:** Checked Git identity before committing and found that the new Social Lab data repository inherited the work email.
+
+**Your correction:** "social lab这个project的commit也限制只能用personal email"
+
+**Target:** Social Lab `AGENTS.md`. Verify the author and committer use `ykekelvin0220@gmail.com` for its code and private data commits.
+
+**Enforcement level:** repository-local Git configuration for the email, plus a documented check for identity overrides.
+
+**Status:** applied at owner request.
