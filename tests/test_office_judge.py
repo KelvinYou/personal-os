@@ -37,6 +37,41 @@ class JudgeTests(unittest.TestCase):
         resumed = {"a": {"last_event_at": "earlier", "judged_at": (NOW - timedelta(seconds=CFG.rejudge_after_seconds + 1)).isoformat()}}
         self.assertIn("a", [s["session_id"] for s in judge.pending(snap, resumed, NOW, CFG)])
 
+    def test_stale_score_from_an_earlier_day_is_refreshed_and_empty_sessions_are_skipped(self):
+        old = session("old", ago=60 * 30)
+        early = {"old": {"last_event_at": "scored before it resumed", "judged_at": (NOW - timedelta(days=2)).isoformat()}}
+        self.assertIn("old", [s["session_id"] for s in judge.pending({"sessions": [old]}, early, NOW, CFG)])
+        current = {"old": {"last_event_at": old["last_event_at"], "judged_at": NOW.isoformat()}}
+        self.assertEqual(judge.pending({"sessions": [old]}, current, NOW, CFG), [])
+        blank = session("blank", usage={"input": 0, "output": 0, "cache_read": 0, "cache_write": 0}, cost_usd=0)
+        self.assertEqual(judge.pending({"sessions": [blank]}, {}, NOW, CFG), [])
+
+    def test_run_drops_scores_of_empty_sessions(self):
+        with TemporaryDirectory() as tmp:
+            store = Path(tmp) / "judgements.json"
+            judge.save(store, {"blank": {"value": 1}})
+            blank = session("blank", usage={}, cost_usd=0)
+            judge.run({"sessions": [blank]}, {}, store, CFG, lambda p, c: None, NOW)
+            self.assertNotIn("blank", judge.load(store))
+
+    def test_digest_reports_context_per_turn_not_summed_cache_reads(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "s.jsonl"
+            turn = lambda ident, cached: {"type": "assistant", "message": {"id": ident, "usage": {"input_tokens": 10, "cache_read_input_tokens": cached, "cache_creation_input_tokens": 0}, "content": [{"type": "text", "text": "ok"}]}}
+            # m2 is split over two records, as Claude Code writes a turn with several blocks.
+            path.write_text("\n".join(json.dumps(r) for r in [turn("m1", 59990), turn("m2", 99990), turn("m2", 99990), turn("m3", 199990)]) + "\n")
+            self.assertIn("median 100000, peak 200000 tokens over 3 turns", judge.digest("claude", path, 4000))
+            codex = Path(tmp) / "c.jsonl"
+            codex.write_text(json.dumps({"type": "event_msg", "payload": {"type": "token_count", "info": {"last_token_usage": {"input_tokens": 22000}}}}) + "\n")
+            self.assertIn("median 22000, peak 22000 tokens over 1 turns", judge.digest("codex", codex, 4000))
+
+    def test_prompt_takes_context_and_saving_limits_from_config(self):
+        text = judge.prompt(CFG)
+        self.assertIn(str(CFG.baseline_context_tokens), text)
+        self.assertIn(str(CFG.long_context_tokens), text)
+        self.assertIn(f"${CFG.min_saving_usd:.2f}", text)
+        self.assertNotIn("{", text)
+
     def test_digest_keeps_owner_prompts_and_skips_injected_text(self):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / "s.jsonl"

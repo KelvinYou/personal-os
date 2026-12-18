@@ -40,15 +40,23 @@ value: 1-10, what the session was worth to the owner. 9-10 shipped something dur
 1-3 abandoned, mostly corrections, or nothing lasting. Owner corrections and repeated tool errors lower it.
 value_reason: one sentence why.
 outcome: one sentence, what concretely exists now that did not before.
-savings: up to 3 specific ways the same result could have cost fewer tokens or less time, each with a
-rough size (for example "about 30% fewer tokens"). Base them on the facts: a very large cache read
-means a long context (suggest /clear or splitting the task); many tool calls per prompt means
-exploration that a search subagent or a sharper prompt would cut; an expensive model on a simple
-lookup could use a cheaper model; repeated errors mean a wrong approach. Empty list if it was lean.
+savings: up to 3 specific ways the same result could have cost fewer tokens or less time. Base each on
+the facts and size it from the numbers shown (dollars, calls, turns), not a stock percentage:
+- Context: "cache read" is summed over every turn, so it is not the context size; use the context-per-turn
+  line. Every agent turn already carries about {baseline} tokens of system prompt and tools, which /clear
+  cannot remove. Suggest /clear or splitting the task only when the median turn is above {long}.
+- Many tool calls per prompt mean exploration that a search subagent or a sharper prompt would cut;
+  many sleep/tail/poll commands mean waiting that a background run with a completion notice would cut.
+- An expensive model on a simple lookup could use a cheaper model; repeated errors mean a wrong approach.
+Leave out any tip that would save less than ${min_saving:.2f} on this session's cost. Empty list if it was lean.
 
 Write value_reason, outcome and savings in the language the owner wrote their prompts in.
 
 """
+
+
+def prompt(cfg: OfficeJudgeCfg) -> str:
+    return PROMPT.format(baseline=cfg.baseline_context_tokens, long=cfg.long_context_tokens, min_saving=cfg.min_saving_usd)
 
 
 def _text(content: object) -> str:
@@ -61,6 +69,7 @@ def _text(content: object) -> str:
 def digest(runtime: str, path: Path, limit: int) -> str:
     """Owner prompts, agent replies (trimmed), tool counts and errors. Injected system text is skipped."""
     prompts: list[str] = []; replies: list[str] = []; tools: Counter = Counter(); errors = 0
+    contexts: dict[str, int] = {}  # model turn -> input tokens it carried (cached included)
     with path.open("rb") as stream:
         for raw in stream:
             try: record = json.loads(raw)
@@ -75,9 +84,15 @@ def digest(runtime: str, path: Path, limit: int) -> str:
                     text = _text(content).strip()
                     if text and not text.startswith(("<", "This session is being continued")): prompts.append(text)
                 elif record.get("type") == "assistant" and isinstance(content, list):
+                    usage = message.get("usage") if isinstance(message.get("usage"), dict) else {}
+                    if usage:  # one API call can span several records; the message id keys it
+                        contexts[str(message.get("id") or len(contexts))] = sum(int(usage.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
                     tools.update(b.get("name", "?") for b in content if isinstance(b, dict) and b.get("type") == "tool_use")
                     text = _text(content).strip()
                     if text: replies.append(text)
+            elif record.get("type") == "event_msg" and isinstance(record.get("payload"), dict) and record["payload"].get("type") == "token_count":
+                last = ((record["payload"].get("info") or {}).get("last_token_usage") or {})
+                if last.get("input_tokens"): contexts[str(len(contexts))] = int(last["input_tokens"])  # Codex input already counts cached
             elif record.get("type") == "response_item":
                 payload = record.get("payload") if isinstance(record.get("payload"), dict) else {}
                 kind = payload.get("type")
@@ -88,11 +103,23 @@ def digest(runtime: str, path: Path, limit: int) -> str:
                     tools[str(payload.get("name") or kind)] += 1
                 elif kind in {"function_call_output", "custom_tool_call_output"} and "error" in str(payload.get("output", ""))[:400].lower():
                     errors += 1
-    head = [f"Tool calls: {sum(tools.values())} ({', '.join(f'{n}×{c}' for n, c in tools.most_common(8)) or 'none'}); failed tool results: {errors}; owner prompts: {len(prompts)}."]
-    budget = max(0, limit - len(head[0]))
+    head = [f"Tool calls: {sum(tools.values())} ({', '.join(f'{n}×{c}' for n, c in tools.most_common(8)) or 'none'}); failed tool results: {errors}; owner prompts: {len(prompts)}.",
+            context_line(list(contexts.values()))]
+    budget = max(0, limit - sum(map(len, head)))
     owner = _fit([f"OWNER: {p[:800]}" for p in prompts], budget * 6 // 10)
     agent = _fit([f"AGENT: {r[:400]}" for r in replies], budget - sum(map(len, owner)))
     return "\n".join(head + ["", "Owner prompts:"] + owner + ["", "Agent replies (first and last):"] + agent)
+
+
+def context_line(sizes: list[int]) -> str:
+    if not sizes: return "Context per model turn: unknown."
+    ordered = sorted(sizes)
+    return f"Context per model turn: median {ordered[len(ordered) // 2]}, peak {ordered[-1]} tokens over {len(ordered)} turns."
+
+
+def empty(session: dict) -> bool:
+    """No tokens and no cost: an opened-and-closed session with nothing to judge."""
+    return not any((session.get("usage") or {}).values()) and not session.get("cost_usd")
 
 
 def _fit(items: list[str], budget: int) -> list[str]:
@@ -163,14 +190,20 @@ def save(store: Path, sessions: dict) -> None:
 
 
 def pending(snapshot: dict, judged: dict, now: datetime, cfg: OfficeJudgeCfg) -> list[dict]:
-    """Finished top-level sessions from today (local) that are unscored, or resumed since a score older than the rejudge window."""
+    """Finished top-level sessions from today (local) that are unscored, or resumed since a score older than the rejudge window.
+
+    A stale score is refreshed whatever day the session ended: a session scored early and then resumed
+    must not keep its first score once the day rolls over. Empty sessions are never scored.
+    """
     midnight = now.astimezone().replace(hour=0, minute=0, second=0, microsecond=0)
     out = []
     for s in snapshot["sessions"]:
         last = timestamp(s.get("last_event_at"))
-        if s["attention"] not in FINISHED or s.get("parent_session_id") or s.get("launched_by") or not last or last < midnight: continue
+        if s["attention"] not in FINISHED or s.get("parent_session_id") or s.get("launched_by") or not last or empty(s): continue
         prior = judged.get(s["session_id"])
-        if prior and (prior.get("last_event_at") == s["last_event_at"] or now - (timestamp(prior.get("judged_at")) or now) < timedelta(seconds=cfg.rejudge_after_seconds)): continue
+        stale = bool(prior) and prior.get("last_event_at") != s["last_event_at"]
+        if last < midnight and not stale: continue
+        if prior and (not stale or now - (timestamp(prior.get("judged_at")) or now) < timedelta(seconds=cfg.rejudge_after_seconds)): continue
         out.append(s)
     return sorted(out, key=lambda s: s["last_event_at"], reverse=True)
 
@@ -183,13 +216,17 @@ def run(snapshot: dict, paths: dict[str, tuple[str, Path]], store: Path, cfg: Of
         try: fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: return None
         judged = load(store); count = 0
+        blank = [s["session_id"] for s in snapshot["sessions"] if empty(s) and s["session_id"] in judged]
+        if blank:  # scores stored before empty sessions were skipped
+            for ident in blank: del judged[ident]
+            save(store, judged)
         for session in pending(snapshot, judged, now, cfg)[:cfg.max_per_run]:
             found = paths.get(session["session_id"])
             if not found: continue
             launched = [s for s in snapshot["sessions"] if s.get("launched_by") == session["session_id"]]
             try: body = digest(found[0], found[1], cfg.digest_chars)
             except OSError: continue
-            result = valid(runner(PROMPT + facts(session, launched) + "\n" + body, cfg))
+            result = valid(runner(prompt(cfg) + facts(session, launched) + "\n" + body, cfg))
             if result is None: continue
             judged[session["session_id"]] = {**result, "last_event_at": session["last_event_at"], "judged_at": iso(now), "model": cfg.model}
             save(store, judged); count += 1
