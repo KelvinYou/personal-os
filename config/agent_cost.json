@@ -1,0 +1,35 @@
+{
+  "_doc": "Rules for scripts/agent_cost.py: how to tell, per repo, which unit of work a Claude Code session spent its tokens on and which tool calls were the agent driving the phone by hand. Regexes are Python syntax. See docs/commands.md#agent-cost.",
+  "min_mentions": 20,
+  "repos": {
+    "social-lab": {
+      "unit_pattern": "\\b((?:gr|ig-antiinflam|fb-antiinflam|sod|ss|kyd|quiet-progress)[a-z0-9-]*-\\d{4}-\\d{2}-\\d{2})\\b",
+      "manual": "phone\\.py\\s+(ui|tap|tap-text|shot|type|type-file|clear|push|xhs-search)\\b|adb\\b[^|;&]*\\binput\\b",
+      "script": "\\b(xhs\\.py|gen_pages\\.py|phone_post\\.py|make_reel\\.py|gr_social\\.py|new_post\\.py|post_chart\\.py)\\b|\\bmake\\s+(collect|pages|lint|reel|publish[\\w-]*|gr-stats|new-post|post-chart)\\b",
+      "runlog": "~/Documents/dev/social-lab/data/runlog.jsonl",
+      "runlog_key": "post",
+      "default_policy": "scripts-v1",
+      "unit_doc": "one post folder",
+      "task": "post"
+    },
+    "game-script-lab": {
+      "unit_pattern": "games/([a-z0-9][a-z0-9-]*)",
+      "manual": "adb\\b[^|;&]*\\b(input|screencap|exec-out)\\b|\\bscrcpy\\b",
+      "script": "\\bnode\\s+(?:\\S*/)?run\\.mjs\\b|\\bnpm\\s+(?:test|run)\\b",
+      "runlog": "",
+      "runlog_key": "game",
+      "default_policy": "lab-loop",
+      "unit_doc": "one game folder (games/<id>)",
+      "task": "dev",
+      "budgets": {
+        "requests": 150
+      }
+    }
+  },
+  "_budgets_doc": "Per-unit budgets; agent_cost.py record prints a warning for each one a new row breaks. A repo block may override with its own `budgets`. requests: API requests per unit (cost grows with its square); images: image results kept in context; mixed_share: a session spending less than this share on the unit counts as mixed.",
+  "budgets": {
+    "requests": 100,
+    "images": 20,
+    "mixed_share": 0.8
+  }
+}

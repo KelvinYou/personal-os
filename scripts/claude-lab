@@ -1,0 +1,22 @@
+#!/bin/sh
+# Start a lean Claude Code session inside a lab repo (social-lab, game-script-lab).
+#
+# Why: every request re-reads the starting context, and a session started from personal-os carries every
+# MCP server, claude.ai connector and plugin (~45k tokens headless, ~57k interactive) into each of a lab
+# session's 100–250 requests. The lab's .claude/settings.local.json turns off connectors and unused plugins
+# and shares personal-os's auto memory; this adds --strict-mcp-config with config/mcp-lab[-<repo>].json
+# (no MCP servers by default). Measured 2026-12-18 (headless): social-lab 43.3k → 33.0k, game-script-lab 44.6k → 33.7k at start.
+#
+#   scripts/claude-lab social-lab            interactive
+#   scripts/claude-lab game-script-lab -c    any claude flags pass through
+set -eu
+repo=${1:?usage: claude-lab <repo> [claude args]}
+shift
+here=$(cd "$(dirname "$0")/.." && pwd)
+mcp="$here/config/mcp-lab-$repo.json"
+[ -f "$mcp" ] || mcp="$here/config/mcp-lab.json"
+dir="${LAB_ROOT:-$HOME/Documents/dev}/$repo"
+[ -d "$dir" ] || { echo "no repo at $dir" >&2; exit 1; }
+[ -f "$dir/.claude/settings.local.json" ] || echo "warning: $dir/.claude/settings.local.json missing; connectors and plugins stay on" >&2
+cd "$dir"
+exec claude --strict-mcp-config --mcp-config "$mcp" "$@"
