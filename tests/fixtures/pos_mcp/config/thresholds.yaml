@@ -47,10 +47,6 @@ office:
     approval_delay_seconds: 90    # prompts answered sooner are not pushed
     idle_turns: true              # also push Claude Code's idle_prompt (turn ended, ~60 s idle)
     finance_attention: true       # push once when a new Warning/Critical Finance attention item appears
-  # Autonomous Content Lab runs (office-content-lab.md autonomy revision); optional, off by default.
-  content_pipeline:
-    enabled: false                # true: approving an idea starts a headless claude -p run
-    timeout_seconds: 2700         # one package, including image generation
 # Deck lint (make deck-lint); optional. See docs/presentation-guide.md § Visual acceptance.
 presentation:
   focal_text_ratio: 3.0        # largest text >= 3x the slide's body size

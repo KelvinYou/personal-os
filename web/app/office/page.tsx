@@ -8,11 +8,10 @@ import { financeEntrance, taskEntrance } from "@/lib/office-finance";
 import { workbenchCommand } from "@/lib/finance-workbench-server";import sampleReport from "../../../tests/fixtures/report_contract.json";
 import "./office.css";
 import "./finance-department.css";
-import "./content-lab.css";
 
 export const metadata: Metadata = {
-  title: "Town · Lab, Finance & Content Lab · Personal OS",
-  description: "One flat town for agent attention, financial review and content research, production and results.",
+  title: "Town · Lab & Finance · Personal OS",
+  description: "One flat town for agent attention and financial review.",
 };
 
 export const dynamic = "force-dynamic";

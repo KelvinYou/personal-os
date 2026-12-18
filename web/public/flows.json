@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T02:11:14.760542+00:00",
-  "input_hash": "93b7ebb51122b68ba6bca54f91154adba1bb516a2935e0062bdf4e9915f84ebd",
+  "generated_at": "2026-12-18T09:49:09.678725+00:00",
+  "input_hash": "1719ae552a900c3bf49d0d6718e636cb3ddb188d7f5d95198054ed7e599831e8",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -172,64 +172,12 @@
       "rank": 0
     },
     {
-      "id": "workflow:content-lab",
-      "label": "content-lab",
+      "id": "workflow:copy-edit",
+      "label": "copy-edit",
       "kind": "workflow",
       "group": null,
       "meta": {
-        "summary": "Content Lab queue: ideas drained headlessly into drafts · trigger: manual · skill: content-ideas",
-        "trigger": "manual",
-        "area": "life",
-        "skill": "content-ideas"
-      },
-      "rank": 0
-    },
-    {
-      "id": "workflow:social-post",
-      "label": "social-post",
-      "kind": "workflow",
-      "group": null,
-      "meta": {
-        "summary": "XHS / TikTok image-carousel posts with visual QA · trigger: manual · skill: social-post",
-        "trigger": "manual",
-        "area": "life",
-        "skill": "social-post"
-      },
-      "rank": 0
-    },
-    {
-      "id": "workflow:xhs-curate-post",
-      "label": "xhs-curate-post",
-      "kind": "workflow",
-      "group": null,
-      "meta": {
-        "summary": "XHS research on the phone -> curated IG carousel + Reel, staged for the owner to Share · trigger: manual · skill: xhs-curate-post",
-        "trigger": "manual",
-        "area": "life",
-        "skill": "xhs-curate-post"
-      },
-      "rank": 0
-    },
-    {
-      "id": "workflow:post-titles",
-      "label": "post-titles",
-      "kind": "workflow",
-      "group": null,
-      "meta": {
-        "summary": "XHS / short-video titles, cover text and video opening (social-post step 2) · trigger: manual · skill: dbs-title-cover-intro",
-        "trigger": "manual",
-        "area": "life",
-        "skill": "dbs-title-cover-intro"
-      },
-      "rank": 0
-    },
-    {
-      "id": "workflow:post-copy-edit",
-      "label": "post-copy-edit",
-      "kind": "workflow",
-      "group": null,
-      "meta": {
-        "summary": "AI-tell removal and tightening of post captions (social-post copy pass) · trigger: manual · skill: copy-editing",
+        "summary": "Tighten, proofread or refresh any text, keeping meaning and voice · trigger: manual · skill: copy-editing",
         "trigger": "manual",
         "area": "life",
         "skill": "copy-editing"
@@ -237,15 +185,15 @@
       "rank": 0
     },
     {
-      "id": "workflow:post-grade",
-      "label": "post-grade",
+      "id": "workflow:title-cover-intro",
+      "label": "title-cover-intro",
       "kind": "workflow",
       "group": null,
       "meta": {
-        "summary": "Hook-weighted pre-publication score for post copy (social-post copy pass) · trigger: manual · skill: post-grader",
+        "summary": "Titles, cover text and video openings (also used in social-lab) · trigger: manual · skill: dbs-title-cover-intro",
         "trigger": "manual",
         "area": "life",
-        "skill": "post-grader"
+        "skill": "dbs-title-cover-intro"
       },
       "rank": 0
     },
@@ -538,14 +486,6 @@
       "rank": 0
     },
     {
-      "id": "make:content-run",
-      "label": "content-run",
-      "kind": "make-target",
-      "meta": {},
-      "group": "office",
-      "rank": 1
-    },
-    {
       "id": "make:diagram",
       "label": "diagram",
       "kind": "make-target",
@@ -567,22 +507,6 @@
       "kind": "make-target",
       "meta": {},
       "group": null,
-      "rank": 1
-    },
-    {
-      "id": "make:post-chart",
-      "label": "post-chart",
-      "kind": "make-target",
-      "meta": {},
-      "group": "content",
-      "rank": 1
-    },
-    {
-      "id": "make:posts-check",
-      "label": "posts-check",
-      "kind": "make-target",
-      "meta": {},
-      "group": "office",
       "rank": 1
     },
     {
@@ -1074,6 +998,22 @@
       "rank": 1
     },
     {
+      "id": "make:agent-cost",
+      "label": "agent-cost",
+      "kind": "make-target",
+      "meta": {},
+      "group": "eval",
+      "rank": 0
+    },
+    {
+      "id": "make:agent-costs",
+      "label": "agent-costs",
+      "kind": "make-target",
+      "meta": {},
+      "group": "eval",
+      "rank": 0
+    },
+    {
       "id": "make:skill-evals",
       "label": "skill-evals",
       "kind": "make-target",
@@ -1096,6 +1036,14 @@
       "meta": {},
       "group": null,
       "rank": 0
+    },
+    {
+      "id": "script:agent_cost.py",
+      "label": "agent_cost.py",
+      "kind": "script",
+      "group": "eval",
+      "meta": {},
+      "rank": 1
     },
     {
       "id": "script:agent_wait.py",
@@ -1134,22 +1082,6 @@
       "label": "check_mermaid.py",
       "kind": "script",
       "group": "docs-check",
-      "meta": {},
-      "rank": 2
-    },
-    {
-      "id": "script:content_lab.py",
-      "label": "content_lab.py",
-      "kind": "script",
-      "group": "office",
-      "meta": {},
-      "rank": 2
-    },
-    {
-      "id": "script:content_pipeline.py",
-      "label": "content_pipeline.py",
-      "kind": "script",
-      "group": "office",
       "meta": {},
       "rank": 2
     },
@@ -1232,14 +1164,6 @@
       "group": null,
       "meta": {},
       "rank": 3
-    },
-    {
-      "id": "script:export_content_lab_schema.py",
-      "label": "export_content_lab_schema.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 2
     },
     {
       "id": "script:export_finance_activity_schema.py",
@@ -1412,22 +1336,6 @@
     {
       "id": "script:lib/config.py",
       "label": "lib/config.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 0
-    },
-    {
-      "id": "script:lib/content_lab.py",
-      "label": "lib/content_lab.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 0
-    },
-    {
-      "id": "script:lib/content_pipeline.py",
-      "label": "lib/content_pipeline.py",
       "kind": "script",
       "group": null,
       "meta": {},
@@ -1874,14 +1782,6 @@
       "rank": 0
     },
     {
-      "id": "script:lib/post_chart.py",
-      "label": "lib/post_chart.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 0
-    },
-    {
       "id": "script:lib/schema.py",
       "label": "lib/schema.py",
       "kind": "script",
@@ -2090,14 +1990,6 @@
       "rank": 2
     },
     {
-      "id": "script:make_reel.py",
-      "label": "make_reel.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 0
-    },
-    {
       "id": "script:nutrition.py",
       "label": "nutrition.py",
       "kind": "script",
@@ -2168,30 +2060,6 @@
       "group": "logic-check",
       "meta": {},
       "rank": 1
-    },
-    {
-      "id": "script:phone.py",
-      "label": "phone.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 0
-    },
-    {
-      "id": "script:phone_post.py",
-      "label": "phone_post.py",
-      "kind": "script",
-      "group": null,
-      "meta": {},
-      "rank": 0
-    },
-    {
-      "id": "script:post_chart.py",
-      "label": "post_chart.py",
-      "kind": "script",
-      "group": "content",
-      "meta": {},
-      "rank": 2
     },
     {
       "id": "script:projects.py",
@@ -2695,26 +2563,6 @@
       "kind": "invokes"
     },
     {
-      "from": "workflow:content-lab",
-      "to": "make:content-run",
-      "kind": "invokes"
-    },
-    {
-      "from": "workflow:content-lab",
-      "to": "make:posts-check",
-      "kind": "invokes"
-    },
-    {
-      "from": "workflow:social-post",
-      "to": "make:post-chart",
-      "kind": "invokes"
-    },
-    {
-      "from": "workflow:social-post",
-      "to": "make:posts-check",
-      "kind": "invokes"
-    },
-    {
       "from": "workflow:agent-audit",
       "to": "make:eval",
       "kind": "invokes"
@@ -2922,26 +2770,6 @@
     {
       "from": "make:test-fast",
       "to": "script:test_fast.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:content-run",
-      "to": "script:content_pipeline.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:post-chart",
-      "to": "script:post_chart.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:posts-check",
-      "to": "script:export_content_lab_schema.py",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:posts-check",
-      "to": "script:content_lab.py",
       "kind": "invokes"
     },
     {
@@ -3255,6 +3083,16 @@
       "kind": "invokes"
     },
     {
+      "from": "make:agent-cost",
+      "to": "script:agent_cost.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:agent-costs",
+      "to": "script:agent_cost.py",
+      "kind": "invokes"
+    },
+    {
       "from": "make:skill-evals",
       "to": "script:skill_regressions.py",
       "kind": "invokes"
@@ -3517,16 +3355,6 @@
     {
       "from": "make:help",
       "to": "make:scene-stop",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:help",
-      "to": "make:posts-check",
-      "kind": "invokes"
-    },
-    {
-      "from": "make:help",
-      "to": "make:content-run",
       "kind": "invokes"
     },
     {

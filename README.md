@@ -78,7 +78,6 @@ Common commands (purpose only; the full list is in [docs/commands.md](docs/comma
 | `make calibration` | Decision calibration analysis |
 | `make delivery` | AI delivery ledger: commits, AI share, reverts, tokens vs 4-week baseline |
 | `make travel-build` / `make travel-lint` | Render / lint a travel plan |
-| `make content-run` | Drain the Content Lab queue |
 
 COROS uses the official OAuth MCP connector in your AI client. Follow
 [the official setup guide](https://support.coros.com/hc/en-us/articles/50841795180948-Connect-Your-COROS-to-AI)
@@ -112,7 +111,7 @@ See the [architecture](ARCHITECTURE.md), [project direction](docs/VISION.md), an
 
 ## Web App
 
-The local Next.js app opens on the Office radar. Use the Agent board for today's sessions, Finance for tracked assets and liabilities, or select the Finance and Content Lab desks from the Office.
+The local Next.js app opens on the Office radar. Use the Agent board for today's sessions, Finance for tracked assets and liabilities, or select the Finance desk from the Office. Social-media work (posts, Content Lab, phone publishing) moved to `~/Documents/dev/social-lab` (2026-12-18).
 
 ```bash
 npm --prefix web install # first run only
@@ -123,14 +122,13 @@ make flows              # regenerate web/public/flows.json for /flows
 
 | Route | Shows |
 |---|---|
-| `/` · `/office` | Office radar for agent sessions, with Finance and Content Lab desks |
+| `/` · `/office` | Office radar for agent sessions, with the Finance desk |
 | `/board` | Agent board: who needs you now, today's session timeline, finished sessions with cost and an AI value score |
 | `/finance` | Tracked assets, balance sheet and journal |
 | `/office?scene=town` | Classic Office town |
 | `/office/team` · `/office/collaboration` · `/office/characters` | Skill roster, collaboration board and character previews |
 | `/home-design` | Home design preview |
 | `/flows` | Workflow map (trigger → workflow → make → data) plus the full Makefile, script and submodule graph |
-| `/posts` | Final post carousels and publication copy from the private post collection |
 | `/skill-regressions` | Skill regression evidence |
 | `/eval-rollup` | Monthly agent-signal rollup |
 
@@ -158,12 +156,11 @@ Tests: `make test` runs Python tests, web typecheck and Vitest. `make test-brows
 | `/contract-guardian` | Semantic-contract review for cross-layer changes (schema / scripts / docs) |
 | `/quant-backtest-review` | Adversarial review of ai-stock-analysis backtests and signal code |
 | `/repo-orchestrator` | Multi-repo coordination: submodule sync, integration checks, pre-commit gate |
-| `/social-post` | Plan, generate and review XHS image-carousel posts |
-| `/xhs-curate-post` | Research XHS on the phone, curate into an IG carousel + Reel, stage it for Share |
+| `/social-post` · `/xhs-curate-post` · `/content-ideas` · `/post-grader` | Moved to `~/Documents/dev/social-lab` (2026-12-18) |
 | `/travel-plan` | Trip plans with a verification gate before drafting |
 | `/design-doc` | Size the right planning doc (plan, design doc, ADR) for a change |
 | `/verify-web` | Drive the local web app and capture evidence before calling a change done |
-| `/content-ideas` · `/world-builder` | Content Lab idea pipeline / 3D world building |
+| `/world-builder` | 3D world building |
 | `/git-commit` · `/diagram-flow` | Safe atomic commits across submodules / Mermaid and pipeline diagrams |
 | `/skill-creator` | Create, optimize and eval skills (upstream open-source skill, not maintained here) |
 

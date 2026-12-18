@@ -7,11 +7,11 @@
 import type { KeyboardEvent, ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
-  Activity, Apple, Box, Brain, Building2, CalendarRange, Clapperboard, Clock, Code, Database,
+  Activity, Apple, Box, Brain, Building2, CalendarRange, Clock, Code, Database,
   FileBarChart, FileCheck, FileText, FlaskConical, Folder, Gauge, GitCommit, GitMerge, Globe,
-  GraduationCap, Hand, IdCard, Images, LayoutTemplate, Library, Lightbulb, MonitorCheck,
-  Network, NotebookPen, Palette, Plane, Radio, Scale, Settings, ShieldCheck, Smartphone,
-  SpellCheck, Star, Timer, TrendingUp, Type, User, Wallet, Watch, Workflow, Zap,
+  GraduationCap, Hand, IdCard, LayoutTemplate, Library, Lightbulb, MonitorCheck,
+  Network, NotebookPen, Palette, Plane, Radio, Scale, Settings, ShieldCheck,
+  Timer, TrendingUp, User, Wallet, Watch, Workflow, Zap,
 } from "lucide-react";
 import type { FlowMap, Trigger, WorkflowRow } from "@/lib/flow-map";
 import { COL, MAP_W, layoutRows, type Chip, type RowLayout } from "@/lib/flow-map-layout";
@@ -32,9 +32,7 @@ const WORKFLOW_ICON: Record<string, LucideIcon> = {
   "daily-log": NotebookPen, "logic-engine": Brain, "weekly-review": FileBarChart,
   "coach-planner": CalendarRange, decisions: Scale, wealth: Wallet, "momentum-shadow": TrendingUp,
   "backtest-review": FlaskConical, travel: Plane, learning: GraduationCap, profile: IdCard,
-  "knowledge-base": Library, "startup-ideas": Lightbulb, "content-lab": Clapperboard,
-  "social-post": Images, "xhs-curate-post": Smartphone, "post-titles": Type,
-  "post-copy-edit": SpellCheck, "post-grade": Star, "frontend-design": Palette,
+  "knowledge-base": Library, "startup-ideas": Lightbulb, "frontend-design": Palette,
   "agent-audit": Gauge, "delivery-ledger": Timer, "stop-gate": ShieldCheck, "office-signal": Radio,
   office: Building2, "verify-web": MonitorCheck, "world-builder": Box, "web-ui": LayoutTemplate,
   "repo-integration": GitMerge, "git-commit": GitCommit, "schema-contract": FileCheck,

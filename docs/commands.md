@@ -8,7 +8,7 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make doctor` — environment self-check; distinguishes error / expected (e.g. data not checked out due to missing permission) / warning
 - `make clean-web` — delete isolated Next.js build caches (`web/.next-*`, ~200 MB each) and `web/test-results`; Playwright and one-off `NEXT_DIST_DIR` builds never remove their own
 - `make help` — discover the full command list, including knowledge, Mermaid, and web checks
-- `make test` — Python tests + web typecheck + web unit tests (Vitest, `web/tests/*.test.ts`)
+- `make test` — Python tests + web typecheck + web unit tests (Vitest, `web/tests/*.test.ts`). When `make` itself can't run (e.g. Xcode license not accepted on this Mac), run its recipe lines directly: `.venv/bin/python3 -m unittest discover -s tests -t . -v`, `python3 scripts/check_mermaid.py`, `.venv/bin/python3 scripts/kb_check.py`, `.venv/bin/python3 scripts/kb_eval.py`, then `cd web && npm run typecheck && npm run test`
 - `make test-fast [T="wealth office"]` — inner loop: Python unit tests only, optionally just `tests/test_*<name>*.py`; `-k <pattern>` filters test names. Without make: `.venv/bin/python3 scripts/test_fast.py wealth -k ladder`. Not a done gate: finish with `make test`
 - `make test-browser [SUITES=...]` — real-browser Playwright regressions (`web/tests/browser/*.spec.ts`) on an isolated dev server; not part of `make test`; run it before and after any 3D movement/camera change
 - `make kb-check` / `make kb-index` / `make kb-eval` / `make kb-graph` — knowledge-note contract, compact catalog, retrieval checks, and disposable Mermaid view
@@ -32,6 +32,7 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make report` — prepare the weekly observations for AI analysis
 - `make wealth` — Tracked Assets: cash/maturities/rates + stock valuation (NAV-priced products still excluded)
 - `make finance-template` / `make finance-refresh [DRY=1]` — write a fill-in template (balances, rates, debt, trades) to `data/finance/refresh-input.yaml`, then apply it through `scripts/finance_edit.py` in one validated batch and record today's history snapshot
+- Social-media targets (`content-run`, `post-chart`, `gr-stats`, `gr-reply`, `posts-check`) moved to `~/Documents/dev/social-lab` (2026-12-18); run them there
 - `make nutrition-validate` — check `datasets/nutrition` structure (required fields, enums, unique ids, price/food references, RDA coverage)
 - `make projects [STATUS=active] [KIND=own]` — validate `config/projects.yaml` (enums, paths, `.gitmodules` sync) and list each registered project's branch / worktree / last commit; read-only
 - `make flows` — regenerate `web/public/flows.json` for the `/flows` dashboard (Makefile targets + script read/write edges + submodule touchpoints); `make doctor` warns if this drifts out of sync
@@ -42,3 +43,4 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make delivery [DATE=...] [WEEKS=4]` — AI delivery ledger: commits, AI-assisted share, reverts, fix-commit share, commit size and Claude Code tokens against the trailing baseline; also §4.7 of `make weekly`
 - `make eval` — convert the most recent Claude Code session into an eval record (`SESSION=recent-3` to select one)
 - `make eval-rollup` — monthly agent-signal rollup; the owner reads this, not individual evals
+- <a id="agent-cost"></a>`make agent-cost REPO=<repo> UNIT=<id> [POLICY=...] [NOTE=...]` — tokens, tool calls, manual phone taps and minutes one unit of lab work cost (a social-lab post, a game-script-lab game), from every transcript; rules per repo in `config/agent_cost.json`, rows in `reports/agent-cost/<repo>.jsonl`. `make agent-costs [REPO=...]` prints the table; `record` warns per broken budget (`budgets` in the same config). `scripts/claude-lab <repo> [claude args]` starts a lean lab session (no MCP via `config/mcp-lab.json`, connectors and unused plugins off via the lab's `.claude/settings.local.json`, personal-os auto memory shared). The labs' own `make eval` / `npm run cost` call this

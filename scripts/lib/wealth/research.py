@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Annotated, Literal
@@ -20,7 +21,8 @@ from .files import FINANCE_DIR, ROOT
 
 STRICT = ConfigDict(extra="forbid", allow_inf_nan=False, str_strip_whitespace=True, json_schema_serialization_defaults_required=True)
 RESEARCH_DIR = FINANCE_DIR / "research"
-POSTS_DIR = ROOT / "data" / "posts"
+# Post ideas are filed into Social Lab (moved out of personal-os 2026-12-18); SOCIAL_LAB_POSTS overrides.
+POSTS_DIR = Path(os.environ.get("SOCIAL_LAB_POSTS", Path.home() / "Documents" / "dev" / "social-lab" / "data" / "posts"))
 RULES_PATH = ROOT / "config" / "research" / "kl_rent_vs_buy.yaml"
 ID = Annotated[str, Field(pattern=r"^[a-z0-9][a-z0-9-]{0,79}$")]
 Rate = Annotated[float, Field(ge=-0.5, le=0.5)]

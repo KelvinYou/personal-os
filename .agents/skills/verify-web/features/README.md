@@ -12,7 +12,7 @@ rail is a drawer over the page and closes on navigation. `/` renders the Office 
 
 | Feature | Route | Data source | Last driven |
 | --- | --- | --- | --- |
-| [Office](office.md) | `/`, `/office`, `/office?mode=demo`, `/office?scene=town`, `/office?dept=finance`, `/office?dept=content`, `/posts` | Codex + Claude Code transcripts and private content via `/api/office/*`; demo = simulated | 2026-11-09 |
+| [Office](office.md) | `/`, `/office`, `/office?mode=demo`, `/office?scene=town`, `/office?dept=finance` (`?dept=content` and `/posts` removed 2026-12-18, moved to social-lab) | Codex + Claude Code transcripts via `/api/office/*`; demo = simulated | 2026-11-09 |
 | [Agent board](board.md) | `/board`, `/board?mode=demo` | `/api/office/state` + `/api/office/execution`; demo = simulated | 2026-12-14 |
 | [Finance](finance.md) | `/finance`, `/finance#cash|#stocks|#liabilities|#activity` | `scripts/wealth_check.py` over private `data/finance/` | 2026-11-09 |
 | [Flows](flows.md) | `/flows` | `web/public/flows.json` from `make flows` | 2026-11-08 |

@@ -40,8 +40,8 @@ remain available, but neither is the default anymore.
 | The office measures its own bottleneck | Agent wait on human is reported weekly |
 
 Page pattern: overview (radar scene + attention queue) → detail (selected session) → evidence (timeline).
-Reused components/assets: OfficeWorkspace shell, DataState, Select, Button, shared character builder, scene standard, PostsLibrary, OfficeWorkbench, DirectTask.
-New design decisions: four attention zones, tool stations, subagent scale, a day timeline with replay, opt-in browser notifications, `/posts` route.
+Reused components/assets: OfficeWorkspace shell, DataState, Select, Button, shared character builder, scene standard, PostsLibrary (removed 2026-12-18), OfficeWorkbench, DirectTask.
+New design decisions: four attention zones, tool stations, subagent scale, a day timeline with replay, opt-in browser notifications, `/posts` route (removed 2026-12-18; posts moved to `~/Documents/dev/social-lab`).
 
 ## 2. Architecture
 
@@ -136,7 +136,14 @@ observation snapshot so the monitor's no-transcript-text rule is unchanged:
 
 - `scripts/session_judge.py` takes finished (`review`/`done`) top-level sessions last active today,
   skipping subagents and Codex runs that ride in a caller's card. A session is scored again only after
-  it resumes and `office.judge.rejudge_after_seconds` has passed since its last score.
+  it resumes and `office.judge.rejudge_after_seconds` has passed since its last score; a stale score is
+  refreshed even when the session ended on an earlier day (2026-12-18: a session scored at its first
+  prompt kept "value 1, nothing produced" after 50 more minutes of work). Sessions with no tokens and no
+  cost are never scored, and their old scores are dropped.
+- The digest's head line gives context per model turn (median and peak input tokens, cached included),
+  because summed cache reads grow with turn count and misled the judge into /clear tips on short sessions.
+  The prompt takes `baseline_context_tokens`, `long_context_tokens` and `min_saving_usd` from config:
+  /clear tips only above the long-context median, and no tip worth less than the minimum saving.
 - `lib/office/judge.py` builds a digest: owner prompts (injected `<…>` text and compaction summaries
   dropped), agent replies, tool counts, failed tool results, capped at `digest_chars` keeping the start
   and the end; plus facts (span, tokens, cost of the session, its subagents and the Codex runs it started).
@@ -257,8 +264,8 @@ same adapters, so the live radar and the weekly metric share one definition.
 
 `make agent-wait [DATE=YYYY-MM-DD]` prints the week; `make weekly` adds §4.6
 with turns waited, total and median wait, p90, longest and abandoned count.
-Both end with one Content Lab review line (finished package → owner decision);
-its definition lives in `content_lab.review_waits` (office-world.md "Town attention").
+Both ended with one Content Lab review line until 2026-12-18, when the Content Lab
+moved to `~/Documents/dev/social-lab` and the line was dropped.
 
 **Sessions in play.** Each closed wait is bucketed (1, 2, 3, 4, 5+) by how many
 sessions held the owner's attention when it opened: running agents (fresh
@@ -312,7 +319,7 @@ new features; existing browser specs run against it.
 2. Radar scene with the **attention queue** beside it: needs-you first, then review, oldest first, each with "waiting 12m". The queue replaces the empty "Meet your team" panel; selecting a row selects the person.
 3. Day timeline under the scene: one lane per session, coloured by attention; a scrubber replays the scene at a past moment ("Replaying 14:05 · Back to live").
 4. Office-owned runs (workbench) and the task composer move into a collapsed "Office tasks" section; collaboration keeps its route.
-5. Posts move to `/posts`; the office keeps no posts button or board in the radar.
+5. Posts move to `/posts`; the office keeps no posts button or board in the radar. (2026-12-18: `/posts` removed; posts live in `~/Documents/dev/social-lab`.)
 
 States: loading, live, partial coverage (one source unavailable), empty (no sessions today), error (last observation retained, active people become unknown), replay.
 
@@ -325,7 +332,7 @@ States: loading, live, partial coverage (one source unavailable), empty (no sess
 | Wait metric | `lib/office/waits.py` | `agent_wait.py`, `weekly_synthesis.py` | `tests/test_office_waits.py` |
 | Radar view model | `web/lib/office-radar.ts` | scene, queue, timeline | `web/tests/office-radar.test.ts` (zones, slots, replay) |
 | Scene | `radar-scene.tsx` | `/office` | `web/tests/browser/office-radar.spec.ts`, screenshots, scene standard §5 |
-| Posts route | `app/posts/page.tsx` | nav | `office-posts.spec.ts` moved to `/posts` |
+| Posts route | Removed 2026-12-18 (moved to `~/Documents/dev/social-lab`) | — | — |
 
 ## 10. Known limits
 

@@ -12,7 +12,7 @@ IDEA_ENGINE ?= demo
 IDEA_MODEL ?= sonnet
 IDEA_CONFIG ?= config/idea_pipeline.yaml
 
-.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph skills-cheatsheet kb-notes kb-notes-eval migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate projects help
+.PHONY: office office-check office-push-test finance-push agent-wait delivery ui-rework coros-health archive sync-protocol setup setup-ideas setup-private doctor doctor-web clean-web test test-browser today daily check weekly sync-coros report lint deck-lint travel-lint travel-build travel-check travel-build-all travel-check-all check-mermaid kb-check kb-index kb-eval kb-graph skills-cheatsheet kb-notes kb-notes-eval migrate decisions-due decision-new calibration wealth web flows eval evals evals-list eval-rollup agent-cost agent-costs idea-validate idea-init idea-evaluate idea-confirm-test idea-record-result idea-add-evidence nutrition-validate projects help
 
 ## 建立 .venv 并安装依赖 (public repo 即可跑)
 setup:
@@ -71,11 +71,6 @@ test:
 test-fast:
 	@$(PYTHON) $(SCRIPTS_DIR)/test_fast.py $(T)
 
-.PHONY: content-run
-## Drain the Content Lab queue now (headless claude -p; office.content_pipeline in private thresholds)
-content-run:
-	@$(PYTHON) scripts/content_pipeline.py
-
 .PHONY: diagram diagram-check diagram-lint
 ## Render a flat explainer diagram (PNG/HTML, plus GIF/MP4 when it has steps): make diagram SPEC=path/to/x.spec.json [OUT=dir] [STILL=1]; rules in docs/diagram-visual-guide.md
 diagram:
@@ -91,17 +86,7 @@ diagram-lint:
 	@fail=0; for f in $(if $(SPEC),$(SPEC),scripts/diagram/examples/*.spec.json scripts/diagram/components/*.spec.json); do node scripts/diagram/render.mjs "$$f" output/diagram-lint --lint >/dev/null || fail=1; done; \
 	if [ $$fail = 0 ]; then echo "[Status: OK] diagram lint clean"; else echo "[Status: Critical] diagram lint found errors (see above)"; exit 1; fi
 
-.PHONY: post-chart
-## Render one exact chart page for a post from research data: make post-chart SPEC=data/posts/<id>/charts/03-x.json OUT=data/posts/<id>/images/03-x.png
-post-chart:
-	@test -n "$(SPEC)" -a -n "$(OUT)" || (echo "usage: make post-chart SPEC=page.json OUT=page.png" && exit 2)
-	@$(PYTHON) scripts/post_chart.py "$(SPEC)" "$(OUT)"
-
-.PHONY: posts-check
-## Validate private content-lab records and generated contract drift
-posts-check:
-	@$(PYTHON) scripts/export_content_lab_schema.py --check
-	@$(PYTHON) scripts/content_lab.py
+# Social media targets (post-chart, gr-stats, gr-reply, posts-check, content-run) moved to ~/Documents/dev/social-lab (2026-12-18).
 
 ## 真实浏览器回归 (@playwright/test + 系统 Chrome, 自动起隔离的 Next dev server); 不在 make test 里
 ## 用法: make test-browser [SUITES="office-player home-interactions"]  可选 TEST_PORT / CHROME_PATH
@@ -385,6 +370,15 @@ evals-list:
 eval-rollup:
 	@python3 $(SCRIPTS_DIR)/session_eval.py --rollup $(if $(MONTH),$(MONTH),$(shell $(PYTHON) $(SCRIPTS_DIR)/local_today.py --month))
 
+## 一个 lab 工作单元 (social-lab 的一篇帖、game-script-lab 的一个游戏) 花了多少 token / 手点了几下手机
+## 用法: make agent-cost REPO=social-lab UNIT=gr-xxx-2026-12-20 [POLICY=scripts-v1] [NOTE="..."]
+agent-cost:
+	@python3 $(SCRIPTS_DIR)/agent_cost.py record $(REPO) $(UNIT) $(if $(POLICY),--policy $(POLICY),) $(if $(TASK),--task $(TASK),) $(if $(NOTE),--note "$(NOTE)",)
+
+## 所有 lab 的成本表 (REPO= 只看一个)
+agent-costs:
+	@python3 $(SCRIPTS_DIR)/agent_cost.py table $(REPO)
+
 .PHONY: skill-evals
 ## Summarize independently reviewed synthetic skill regression evidence
 skill-evals:
@@ -448,8 +442,6 @@ help:
 	@echo "  make sculta-build SCRIPT=... OUT=... / sculta-smoke — headless Sculta build + glTF validation"
 	@echo "  make scene-plan / scene-check — changed-file scope / final required checks"
 	@echo "  make scene-stop / scene-reset — stop owned preview / start a fresh baseline"
-	@echo "  make posts-check        — validate private content-lab records and generated contract drift"
-	@echo "  make content-run        — drain the Content Lab queue now (autonomous headless run)"
 	@echo "  make flows              — 重新生成 /flows 数据流仪表盘的数据"
 	@echo "  make delivery           — AI delivery ledger: commits, AI share, reverts, fix share, commit size, tokens (可选: DATE=... WEEKS=4)"
 	@echo "  make eval               — 最近一次 session 转 eval (可选: SESSION=recent-3)"

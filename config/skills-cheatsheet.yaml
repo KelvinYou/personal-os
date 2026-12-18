@@ -36,20 +36,12 @@ groups:
         when: 跑 / 复核 ai-stock-analysis 的回测、信号、策略对比
 
   - title: 内容 / 社媒
+    # 选题、做帖、小红书发布在 ~/Documents/dev/social-lab（2026-12-18 搬出）
     entries:
-      - skill: content-ideas
-        when: 想选题、把选中的点子放进 Content Lab
-      - skill: social-post
-        when: 做一篇帖子：文案、图、视频、多平台
-        see: [docs/social-post-visual-guide.md]
       - skill: dbs-title-cover-intro
         when: 只要标题、封面文字、视频开头
-      - skill: post-grader
-        when: 草稿写好了，审一下 / 打分
       - skill: copy-editing
         when: 改稿、润色、校对，保留原意和语气
-      - skill: xhs-curate-post
-        when: 刷 XHS 找内容 → 做搬运轮播 + Reel 并发布
       - when: 剪视频、HDR 转 SDR、导出检查
         see: [docs/knowledge/video-editing-workflow.md, docs/knowledge/hdr-to-sdr-video.md]
 

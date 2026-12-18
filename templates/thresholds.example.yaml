@@ -47,10 +47,6 @@ office:
     approval_delay_seconds: 90    # prompts answered sooner are not pushed
     idle_turns: true              # also push Claude Code's idle_prompt (turn ended, ~60 s idle)
     finance_attention: true       # push once when a new Warning/Critical Finance attention item appears
-  # Autonomous Content Lab runs (office-content-lab.md autonomy revision); optional, off by default.
-  content_pipeline:
-    enabled: false                # true: approving an idea starts a headless claude -p run
-    timeout_seconds: 2700         # one package, including image generation
   # AI value score + savings tips for finished sessions on /board (scripts/session_judge.py).
   judge:
     enabled: false
@@ -60,6 +56,9 @@ office:
     timeout_seconds: 120
     max_budget_usd: 0.10          # per call cap
     rejudge_after_seconds: 3600   # a resumed session is scored again after this
+    baseline_context_tokens: 60000  # context a fresh agent turn already carries (system prompt, tools)
+    long_context_tokens: 120000     # median context per turn above this earns a /clear or split tip
+    min_saving_usd: 0.10            # savings tips worth less than this are left out
 # Deck lint (make deck-lint); optional. See docs/presentation-guide.md § Visual acceptance.
 presentation:
   focal_text_ratio: 3.0        # largest text >= 3x the slide's body size
@@ -280,13 +279,3 @@ scoring:
           - 1
         else_points: 0
         max_points: 2
-
-# Caption lint before phone publishing (scripts/phone_post.py lint). Platform limits, checked 2026-12-14.
-social_posts:
-  ig_caption_max_chars: 2200
-  ig_hashtags_max: 5
-  ig_carousel_max_images: 20
-  threads_max_chars: 500
-  threads_max_images: 20
-  x_weighted_max: 280
-  x_images_per_post: 4

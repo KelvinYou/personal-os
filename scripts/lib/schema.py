@@ -303,16 +303,6 @@ class OfficePushCfg(BaseModel):
     finance_attention: bool = True
 
 
-class OfficeContentPipelineCfg(BaseModel):
-    """Autonomous Content Lab runs (docs/design/office-content-lab.md, autonomy revision).
-
-    Off by default: enabling lets an approved idea start a headless `claude -p` run.
-    """
-    model_config = ConfigDict(extra="forbid")
-    enabled: bool = False
-    timeout_seconds: int = Field(default=2700, ge=300, le=10800)
-    max_budget_usd: float | None = Field(default=None, gt=0, le=100)
-    model: str | None = Field(default=None, pattern=r"^[a-z0-9.\-\[\]]{1,64}$")
 
 
 class OfficeJudgeCfg(BaseModel):
@@ -329,6 +319,9 @@ class OfficeJudgeCfg(BaseModel):
     timeout_seconds: int = Field(default=120, ge=20, le=900)
     max_budget_usd: float = Field(default=0.10, gt=0, le=5)
     rejudge_after_seconds: int = Field(default=3600, ge=300, le=86400)
+    baseline_context_tokens: int = Field(default=60000, ge=0, le=1000000)   # a fresh agent turn's system prompt and tools
+    long_context_tokens: int = Field(default=120000, ge=1, le=2000000)      # median turn above this earns a /clear tip
+    min_saving_usd: float = Field(default=0.10, ge=0, le=100)               # tips saving less are dropped
 
 
 class OfficePriceCfg(BaseModel):
@@ -367,7 +360,6 @@ class OfficeCfg(BaseModel):
     collaboration: OfficeCollaborationCfg | None = None
     execution: OfficeExecutionCfg | None = None
     push: OfficePushCfg | None = None
-    content_pipeline: OfficeContentPipelineCfg | None = None
     judge: OfficeJudgeCfg | None = None
 
 
@@ -388,16 +380,6 @@ class PresentationCfg(BaseModel):
     rhythm_min_content_slides: int = Field(ge=2, le=50)     # share rule applies from this deck size
 
 
-class SocialPostsCfg(BaseModel):
-    """Platform limits for the caption lint in scripts/phone_post.py (xhs-curate-post skill)."""
-    model_config = ConfigDict(extra="forbid")
-    ig_caption_max_chars: int = Field(ge=1)
-    ig_hashtags_max: int = Field(ge=0)        # Instagram caps hashtags at 5 since 2025-12
-    ig_carousel_max_images: int = Field(ge=1)
-    threads_max_chars: int = Field(ge=1)
-    threads_max_images: int = Field(ge=1)
-    x_weighted_max: int = Field(ge=1)         # CJK and emoji count 2
-    x_images_per_post: int = Field(ge=1)
 
 
 class Thresholds(BaseModel):
@@ -415,7 +397,6 @@ class Thresholds(BaseModel):
     scoring: Scoring
     office: OfficeCfg | None = None
     presentation: PresentationCfg | None = None
-    social_posts: SocialPostsCfg | None = None
 
 
 def parse_date_from_filename(path: Path) -> date:

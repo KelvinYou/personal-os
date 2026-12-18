@@ -28,14 +28,13 @@ import { OfficeTimeline } from "./office-timeline";
 import { OfficeWorkbench } from "./workbench";
 import { DirectTask } from "./direct-task";
 import { FinanceAside, FinanceDetail } from "./finance-department";
-import { ContentAside, ContentLabPanel, useContentLab } from "./content-lab";
 import { useWorldFullscreen } from "./use-world-fullscreen";
 import { OfficeMusic } from "./office-music";
 import { PrivacyProvider } from "@/components/shared/privacy";
 import type { LoadResult } from "@/lib/report";
 import type { EntranceNotice } from "@/lib/office-finance";
-import { departmentFromQuery, type Department, type FinanceStation, type ContentStation } from "@/lib/office-departments";
-import { contentWaits, researchWaitCount, researchWaits, waitNote, waitTotal, type TownWait } from "@/lib/office-attention";
+import { departmentFromQuery, type Department, type FinanceStation } from "@/lib/office-departments";
+import { researchWaitCount, researchWaits, waitNote, waitTotal, type TownWait } from "@/lib/office-attention";
 import { parseResearchSnapshot } from "@/lib/finance-research-contract";
 import type { Proposals } from "@/lib/finance-research.gen";
 
@@ -108,11 +107,9 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
   const notice: EntranceNotice = financeNotice ?? { title: "Finance data unavailable", detail: "Open Finance to check the source.", href: "/finance", asOf: null };
   const [department, setDepartmentState] = useState<Department>("lab");
   const [station, setStation] = useState<FinanceStation>("analysis");
-  const [contentStation, setContentStation] = useState<ContentStation>("research");
   const [mode, setMode] = useState<"live" | "demo" | null>(null);
-  const contentData = useContentLab(mode === null ? null : mode === "demo");
   const research = useResearchReview(mode === null ? null : mode === "demo");
-  const townWaits = useMemo(() => [...contentWaits(contentData.collection.items), ...researchWaits(research.count)], [contentData.collection.items, research.count]);
+  const townWaits = useMemo(() => researchWaits(research.count), [research.count]);
   const elsewhere = waitTotal(townWaits);
   const [scenario, setScenario] = useState<DemoScenario>("team");
   const [demoState] = useState<OfficeState>("working");
@@ -127,9 +124,6 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
   const [camera, setCamera] = useState({ command: "reset", sequence: 0 });
   const [sceneVersion, setSceneVersion] = useState(0);
   const [tasksOpen, setTasksOpen] = useState(false);
-  const [contentWide, setContentWide] = useState(true);
-  const [contentScene, setContentScene] = useState(false);
-  const [historyOpen, setHistoryOpen] = useState(false);
   const [clock, setClock] = useState(() => Date.now());
   const alerts = useAlertPreference();
   // World shell: one stable tree. Everything beside the canvas renders once into a detached node that
@@ -151,7 +145,7 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
     // Deep links choose the department panel; the camera always shows the whole town.
     const linked = departmentFromQuery(params);
     setDepartmentState(linked.department);
-    if (linked.department === "content") setContentStation(linked.station); else setStation(linked.station);
+    setStation(linked.station);
     // A deep link is a selection: it opens the panel that holds what it points at.
     if (params.has("dept") || params.has("station") || window.location.hash === "#office-tasks") setPanelOpen(true);
     const requested = params.get("scenario");
@@ -188,18 +182,18 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
     return () => document.removeEventListener("keydown", escape);
   }, [screen, selectedId, panelOpen]);
   const control = (command: string) => setCamera(value => ({ command, sequence: value.sequence + 1 }));
-  const syncUrl = (next: Department, nextStation: FinanceStation | ContentStation) => {
+  const syncUrl = (next: Department, nextStation: FinanceStation) => {
     const url = new URL(window.location.href);
     url.searchParams.set("dept", next);
-    if (next === "finance" || next === "content") url.searchParams.set("station", nextStation); else url.searchParams.delete("station");
+    if (next === "finance") url.searchParams.set("station", nextStation); else url.searchParams.delete("station");
     window.history.replaceState(null, "", url);
   };
   const showDepartment = useCallback((next: Department) => {
     // Switching departments changes the panel only; the camera never locks onto one building.
     setDepartmentState(next); setSelectedId(null); setPanelOpen(true);
-    syncUrl(next, next === "content" ? contentStation : station);
+    syncUrl(next, station);
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [station, contentStation]);
+  }, [station]);
   const chooseStation = useCallback((next: FinanceStation) => {
     setStation(next); setPanelOpen(true);
     if (department !== "finance") { setDepartmentState("finance"); setSelectedId(null); }
@@ -207,13 +201,7 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
     requestAnimationFrame(() => document.getElementById("finance-workstation")?.scrollIntoView({ block: "nearest", behavior: "instant" }));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [department]);
-  const chooseContentStation = useCallback((next: ContentStation) => {
-    setContentStation(next); setDepartmentState("content"); setSelectedId(null); setPanelOpen(true);
-    syncUrl("content", next);
-    if (!screen.immersive) requestAnimationFrame(() => document.getElementById("content-workstation")?.scrollIntoView({ block: "nearest", behavior: "instant" }));
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [screen.immersive]);
-  const openWait = (wait: TownWait) => { if (wait.department === "content") chooseContentStation(wait.station); else chooseStation(wait.station); };
+  const openWait = (wait: TownWait) => chooseStation(wait.station);
   const select = useCallback((id: string) => {
     // A person lives in the Lab; selecting one never moves a camera the user positioned.
     if (department !== "lab") { setDepartmentState("lab"); syncUrl("lab", station); }
@@ -223,31 +211,20 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [workers, department, station]);
   function prepareFollowUp(run: WorkRun) {
-    if (department === "content") { setContentWide(true); setHistoryOpen(false); }
     if (run.task.skill_id && roster.some(skill => skill.id === run.task.skill_id)) setAssignedSkill(run.task.skill_id);
     setPrepared({ id: crypto.randomUUID(), text: followUpDraft(run, execution?.max_prompt_chars ?? 8000) }); setTasksOpen(true);
   }
 
-  const lab = department === "lab", financeDepartment = department === "finance", content = department === "content";
-  const contentNote = waitNote(townWaits, "content"), researchNote = waitNote(townWaits, "finance");
-  const badgeLab = counts.needs_you, badgeContent = waitTotal(townWaits.filter(w => w.department === "content")), badgeFinance = waitTotal(townWaits.filter(w => w.department === "finance"));
-  const badges = useMemo(() => ({ lab: badgeLab, content: badgeContent, finance: badgeFinance }), [badgeLab, badgeContent, badgeFinance]);
+  const lab = department === "lab", financeDepartment = department === "finance";
+  const researchNote = waitNote(townWaits, "finance");
+  const badgeLab = counts.needs_you, badgeFinance = waitTotal(townWaits.filter(w => w.department === "finance"));
+  const badges = useMemo(() => ({ lab: badgeLab, finance: badgeFinance }), [badgeLab, badgeFinance]);
   const labNote = counts.needs_you ? `${counts.needs_you} need you` : `${counts.working} working`;
-  const contentSummary: Record<ContentStation, string> = contentData.loading ? { research: "Reading records", production: "Reading records", review: "Reading records", results: "Reading records" } : contentData.error ? { research: "Records unavailable", production: "Records unavailable", review: "Records unavailable", results: "Records unavailable" } : {
-    research: `${contentData.collection.items.filter(i => i.record?.stage === "idea").length} ideas waiting for approval`,
-    production: `${contentData.collection.items.filter(i => i.record && ["queued", "running"].includes(i.record.pipeline.status)).length} in production · ${contentData.collection.items.filter(i => i.record?.pipeline.status === "failed").length} failed`,
-    review: `${contentData.collection.items.filter(i => i.record?.stage === "review" && i.record.pipeline.status === "idle").length} to review · ${contentData.collection.items.filter(i => i.record?.stage === "ready").length} ready`,
-    results: `${contentData.collection.items.filter(i => i.record?.measurements.length).length} posts with recorded results`,
-  };
-  function prepareContentTask(text: string) {
-    setContentWide(true); setHistoryOpen(false); setAssignedSkill("social-post"); setPrepared({ id: crypto.randomUUID(), text }); setTasksOpen(true); setPanelOpen(true);
-    // DirectTask focuses the prepared composer after its updated layout is committed.
-  }
-  return <PrivacyProvider><main id="main-content" className={`office-page radar-page ${content ? "content-page" : ""}`}>
+  return <PrivacyProvider><main id="main-content" className="office-page radar-page">
     {/* The scene is the page; the heading stays for assistive tech and in-page navigation. */}
-    <h1 className="sr-only">{lab ? "Who needs you right now?" : content ? "Content Lab" : "Finance"}</h1>
+    <h1 className="sr-only">{lab ? "Who needs you right now?" : "Finance"}</h1>
     {(rosterError || error) && <p className="office-source-notice world-page-notice" role="alert"><Info size={17} />{rosterError ?? error}</p>}
-    <div ref={worldRef} className={`office-world ${content ? `content-world ${contentWide ? "content-wide" : ""} ${contentScene ? "content-scene-open" : ""}` : ""} world-fullscreen ${screen.immersive ? "" : "world-page"} ${screen.screen === "expanded" ? "world-expanded" : ""}`} data-world-screen={screen.screen}>
+    <div ref={worldRef} className={`office-world world-fullscreen ${screen.immersive ? "" : "world-page"} ${screen.screen === "expanded" ? "world-expanded" : ""}`} data-world-screen={screen.screen}>
     <PortalRootContext.Provider value={screen.immersive ? worldRef.current : null}>
     <div className="office-workspace radar-workspace">
       <section className="office-room-panel" aria-label="Town">
@@ -256,7 +233,6 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
           {mode !== null && <nav className="world-hud-departments" aria-label="World departments">
             <ToggleButton size="sm" label={`Lab, ${labNote}`} isPressed={lab} onPressedChange={() => showDepartment("lab")} icon={<FlaskConical size={14} aria-hidden="true" />}>Lab<span className="world-hud-note">{labNote}</span></ToggleButton>
             <ToggleButton size="sm" label={researchNote ? `Finance, ${researchNote}` : "Finance"} isPressed={financeDepartment} onPressedChange={() => showDepartment("finance")} icon={<Landmark size={14} aria-hidden="true" />}>Finance{researchNote && <span className="world-hud-note">{researchNote}</span>}</ToggleButton>
-            <ToggleButton size="sm" label={contentNote ? `Content Lab, ${contentNote}` : "Content Lab"} isPressed={content} onPressedChange={() => showDepartment("content")}>Content Lab{contentNote && <span className="world-hud-note">{contentNote}</span>}</ToggleButton>
           </nav>}
           <div className="world-hud-actions">
             <OfficeMusic />
@@ -267,7 +243,7 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
           </div></div>
         {screen.note && <p className="world-fullscreen-note" role="status">{screen.note}{screen.screen === "expanded" ? " Press Escape or Exit fullscreen to leave." : ""}</p>}
         <div className="office-viewport">
-          <SceneBoundary key={sceneVersion} onRetry={() => setSceneVersion(n => n + 1)}><RadarScene workers={workers} selectedId={selectedId} animate={motion && !reduceMotion} now={now} replay={!!replayAt} cameraCommand={camera} onSelect={select} onDeselect={() => setSelectedId(null)} department={department} station={station} financeNotice={notice.title} onDepartment={showDepartment} onStation={chooseStation} contentStation={contentStation} contentSummary={contentSummary} onContentStation={chooseContentStation} badges={badges} /></SceneBoundary>
+          <SceneBoundary key={sceneVersion} onRetry={() => setSceneVersion(n => n + 1)}><RadarScene workers={workers} selectedId={selectedId} animate={motion && !reduceMotion} now={now} replay={!!replayAt} cameraCommand={camera} onSelect={select} onDeselect={() => setSelectedId(null)} department={department} station={station} financeNotice={notice.title} onDepartment={showDepartment} onStation={chooseStation} badges={badges} /></SceneBoundary>
           <div className="office-camera-controls" aria-label="Camera controls"><IconButton variant="ghost" label="Reset camera view" tooltip="Reset view" icon={<RotateCcw size={16} aria-hidden="true" />} onClick={() => control("reset")} /><span /><IconButton variant="ghost" label="Zoom out" icon={<Minus size={17} aria-hidden="true" />} onClick={() => control("out")} /><IconButton variant="ghost" label="Zoom in" icon={<Plus size={17} aria-hidden="true" />} onClick={() => control("in")} /><span /><IconButton variant="ghost" label="Focus selected person" icon={<Focus size={17} aria-hidden="true" />} isDisabled={!selected} onClick={() => control("focus")} /></div>
           <p className="office-camera-hint"><MousePointer2 size={13} />Drag to orbit · Scroll to zoom · W A S D walk kelvin.ai{screen.screen === "native" ? screen.escapeLocked ? " · Hold Esc to leave fullscreen" : " · Esc leaves fullscreen" : ""}</p>
           {loading && !workers.length && <div className="office-room-message"><DataState state="loading" title="Finding local sessions" description="Reading only this workspace's Codex and Claude Code records." /></div>}
@@ -275,8 +251,8 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
         </div>
       </section>
 
-      <aside id="office-world-panel" className="office-detail radar-aside" hidden={!panelOpen} aria-label={content ? "Content Lab workstations" : financeDepartment ? "Finance workstations" : selected ? "Session details" : "Attention queue"}>
-        {content ? <ContentAside station={contentStation} onStation={chooseContentStation} data={contentData} wide={contentWide} onWide={() => setContentWide(v => !v)} sceneOpen={contentScene} onScene={() => setContentScene(v => !v)} /> : financeDepartment ? <FinanceAside notice={notice} station={station} demo={mode === "demo"} onStation={chooseStation} /> : selected ? <RadarDetails worker={selected} now={now} onClose={() => setSelectedId(null)} onParent={select} inRoom={id => workers.some(worker => worker.session_id === id)} /> : <AttentionQueue queue={queue} now={now} onSelect={select} replay={!!replayAt} elsewhere={townWaits} onWait={openWait} />}
+      <aside id="office-world-panel" className="office-detail radar-aside" hidden={!panelOpen} aria-label={financeDepartment ? "Finance workstations" : selected ? "Session details" : "Attention queue"}>
+        {financeDepartment ? <FinanceAside notice={notice} station={station} demo={mode === "demo"} onStation={chooseStation} /> : selected ? <RadarDetails worker={selected} now={now} onClose={() => setSelectedId(null)} onParent={select} inRoom={id => workers.some(worker => worker.session_id === id)} /> : <AttentionQueue queue={queue} now={now} onSelect={select} replay={!!replayAt} elsewhere={townWaits} onWait={openWait} />}
         <div ref={panelSlot} className="world-panel-slot" />
       </aside>
     </div>
@@ -286,17 +262,12 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
     {extras && createPortal(<PortalRootContext.Provider value={screen.immersive ? worldRef.current : null}>
       {financeDepartment && <FinanceDetail station={station} demo={mode === "demo"} notice={notice} finance={finance} onProposals={research.update} />}
 
-      <ContentLabPanel station={contentStation} data={contentData} demo={mode === "demo"} active={content} onPrepare={prepareContentTask} />
-
       {lab && snapshot && <OfficeTimeline sessions={sessions} workers={liveWorkers} observedAt={snapshot.observed_at} replayAt={replayAt} onReplay={setReplayAt} selectedId={selectedId} onSelect={select} />}
 
-      {mode === "live" && <Collapsible hidden={financeDepartment} id="office-tasks" className={`radar-tasks ${content ? "content-tasks" : ""}`} isOpen={tasksOpen} onOpenChange={setTasksOpen}
+      {mode === "live" && <Collapsible hidden={financeDepartment} id="office-tasks" className="radar-tasks" isOpen={tasksOpen} onOpenChange={setTasksOpen}
         trigger={<span className="radar-tasks-trigger">Office tasks <span>Runs the office started, review and follow-ups</span></span>}>
         <div className="office-task-layout">
-        {/* Outside Content Lab the history is always shown; only Content Lab folds it. */}
-        {content ? <Collapsible className="office-task-history-slot" trigger="Past tasks and saved results" isOpen={historyOpen} onOpenChange={setHistoryOpen}>
-          <OfficeWorkbench execution={execution} connected={executionConnected} onPrepare={prepareFollowUp} />
-        </Collapsible> : <div className="office-task-history-slot"><OfficeWorkbench execution={execution} connected={executionConnected} onPrepare={prepareFollowUp} /></div>}
+        <div className="office-task-history-slot"><OfficeWorkbench execution={execution} connected={executionConnected} onPrepare={prepareFollowUp} /></div>
         <div className="office-task-composer-slot"><DirectTask prepared={prepared} roster={roster} skillId={assignedSkill} onSkill={setAssignedSkill} onSnapshot={setExecution} onConnection={setExecutionConnected} onAgent={select} canFocus={!!execution?.thread_id && workers.some(worker => worker.session_id === execution.thread_id)} onFocus={() => { if (execution?.thread_id) select(execution.thread_id); }} /></div>
         </div>
       </Collapsible>}
@@ -306,7 +277,7 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
   </main></PrivacyProvider>;
 }
 
-const waitPlace = { content: "Content Lab", finance: "Finance" } as const;
+const waitPlace = { finance: "Finance" } as const;
 function AttentionQueue({ queue, now, onSelect, replay, elsewhere, onWait }: { queue: RadarWorker[]; now: number; onSelect: (id: string) => void; replay: boolean; elsewhere: TownWait[]; onWait: (wait: TownWait) => void }) {
   // Other departments' waits are current records, not part of the replayed day.
   const others = replay ? [] : elsewhere;
@@ -320,7 +291,7 @@ function AttentionQueue({ queue, now, onSelect, replay, elsewhere, onWait }: { q
     {/* Agent sessions block a running turn, so they stay first; department waits follow. */}
     {!!others.length && <section className="radar-elsewhere" aria-label="Waiting in other departments">
       <h2>ELSEWHERE IN TOWN</h2>
-      <ul>{others.map(wait => <li key={`${wait.department}-${wait.station}`}><AstryxButton variant="secondary" className={`radar-queue-row office-rich-button ${wait.station === "production" ? "attention-needs_you" : "attention-review"}`} label={`${waitPlace[wait.department]}: ${wait.label}`} onClick={() => onWait(wait)}><span className="office-row-body">
+      <ul>{others.map(wait => <li key={`${wait.department}-${wait.station}`}><AstryxButton variant="secondary" className="radar-queue-row office-rich-button attention-review" label={`${waitPlace[wait.department]}: ${wait.label}`} onClick={() => onWait(wait)}><span className="office-row-body">
         <i aria-hidden="true" />
         <span><strong>{waitPlace[wait.department]}</strong><small>{wait.label}</small></span>
         <span className="radar-queue-time"><b>{wait.count}</b><small>open</small></span>

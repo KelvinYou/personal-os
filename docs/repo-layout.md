@@ -35,7 +35,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /docs/voice-guide.md      — public routing note for optional private data/reference/voice-guide.md
 /docs/artifact-design-guide.md — shared authored-artifact design and delivery; private selected style in data/reference/artifact-style.md
 /docs/presentation-guide.md — PPT format adapter; inherits shared artifact design
-/docs/social-post-visual-guide.md — social-post format adapter; identity stays under data/posts/
+/docs/social-post-visual-guide.md — moved to ~/Documents/dev/social-lab (2026-12-18) with data/posts/
 /docs/dev-sop.md          — feature/bug-fix SOP (design → implement → test → review → merge; simple vs. complex/subtask-loop paths)
 /docs/design/             — technical design docs (implementation-ready specs, ADR-adjacent)
 /docs/plans/              — multi-phase project plans with phase-by-phase status; ROADMAP §4 links into these, don't duplicate their checklists
@@ -45,6 +45,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /SETUP.md                 — first-time bootstrap flow; the top comment block is an interactive script for the agent
 /templates/               — blank template files
 /reports/evals/           — session eval records (produced by make eval; audits the agent itself, not me); not private, so it lives here rather than data/
+/reports/agent-cost/       — token / tool-call / manual-tap cost per unit of lab work (social-lab posts, game-script-lab games), one jsonl per repo (make agent-cost)
 /reports/corrections/     — pending.md is the correction queue (see [agent-protocol.md](agent-protocol.md#correction-queue)); archive.md holds merged/rejected entries
 /scripts/                 — automation scripts (Python 3)
 /tests/                   — unit tests + fixtures (never read real private data)

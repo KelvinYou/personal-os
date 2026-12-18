@@ -1,27 +1,33 @@
-// One flat town on /office: Lab, Finance and Content Lab are
-// open, roofless buildings standing on a grass town with paths, a plaza, trees,
-// shrubs and flower beds. No doors, no page changes. kelvin.ai can walk anywhere.
+// One flat town on /office: Lab and Finance are open, roofless buildings, beside
+// an empty west pavilion whose baked back wall stays until the town GLB is rebuilt
+// (Content Lab moved to the social-lab repo). They stand on a grass town with paths,
+// a plaza, trees, shrubs and flower beds. No doors, no page changes. kelvin.ai can walk anywhere.
 // World units, worldScale 1.37 (scene standard §4). +Z faces the overview camera.
 import { ROOM } from "./office-radar";
 import buildingLayout from "./office-building-layout.json";
 import { createPlayer, officeParams, type WalkWorld } from "./office-navigation";
 import type { FloorBox } from "./scene-floor.mjs";
 
-export type Department = "lab" | "finance" | "content";
+/** Interactive departments. */
+export type Department = "lab" | "finance";
+/** Every building footprint in the layout, including the empty west pavilion. */
+export type Building = Department | "content";
 export type FinanceStation = "assets" | "notices" | "analysis" | "research";
-export type ContentStation = "research" | "production" | "review" | "results";
-export type DepartmentSelection = { department: "lab" | "finance"; station: FinanceStation } | { department: "content"; station: ContentStation };
+export type DepartmentSelection = { department: Department; station: FinanceStation };
 export interface Area { id: string; title: string; x: number; z: number; width: number; depth: number }
 export type Rect = { x: number; z: number; width: number; depth: number };
 
-export const departments: Record<Department, Area> = {
+export const departments: Record<Building, Area> = {
   // First building: the attention radar, at its original origin so every radar slot stays valid.
   lab: { id: "lab", title: "Lab", ...buildingLayout.lab },
   // Second building: Finance, across a small plaza from the Lab.
   finance: { id: "finance", title: "Finance", ...buildingLayout.finance },
-  content: { id: "content", title: "Content Lab", ...buildingLayout.content },
+  // Empty pavilion: footprint kept for the baked back wall, floor and paths; no department inside.
+  content: { id: "content", title: "Pavilion", ...buildingLayout.content },
 };
-export const departmentOrder: Department[] = ["content", "lab", "finance"];
+export const departmentOrder: Department[] = ["lab", "finance"];
+/** Geometry order: floors, walls, paths and greenery cover every footprint. */
+export const buildingOrder: Building[] = ["content", "lab", "finance"];
 
 const labRight = departments.lab.x + departments.lab.width / 2;
 const financeLeft = departments.finance.x - departments.finance.width / 2;
@@ -41,13 +47,13 @@ export const paths: Rect[] = [
   AVENUE,
   PLAZA,
   { x: PLAZA.x, z: (PLAZA.z + PLAZA.depth / 2 + AVENUE.z) / 2, width: 3, depth: AVENUE.z - PLAZA.z - PLAZA.depth / 2 },
-  ...departmentOrder.map(id => { const a = departments[id]; const front = a.z + a.depth / 2; return { x: a.x, z: (front + AVENUE.z) / 2, width: 4, depth: AVENUE.z - front }; }),
+  ...buildingOrder.map(id => { const a = departments[id]; const front = a.z + a.depth / 2; return { x: a.x, z: (front + AVENUE.z) / 2, width: 4, depth: AVENUE.z - front }; }),
 ];
 export const PLANTER = { x: PLAZA.x, z: PLAZA.z, radius: 1.6 };
 
-/** Overview framing for the whole town: all three buildings, plaza and avenue. */
+/** Overview framing for the whole town: all three footprints, plaza and avenue. */
 export const town: Area = (() => {
-  const areas = departmentOrder.map(id => departments[id]);
+  const areas = buildingOrder.map(id => departments[id]);
   const left = Math.min(...areas.map(a => a.x - a.width / 2)), right = Math.max(...areas.map(a => a.x + a.width / 2));
   const back = -ROOM.depth / 2, front = AVENUE.z + AVENUE.depth / 2;
   return { id: "town", title: "Town", x: (left + right) / 2, z: (back + front) / 2, width: right - left, depth: front - back };
@@ -64,12 +70,6 @@ export const financeStations: { id: FinanceStation; title: string; short: string
 ];
 /** The Finance manager stands beside the research desk, facing the camera. Not an obstacle, like every person. */
 export const financeManagerSpot = { x: fx + 2.1, z: 2.9 };
-export const contentStations: { id: ContentStation; title: string; x: number; z: number }[] = [
-  { id: "research", title: "Ideas", x: -35, z: -4 },
-  { id: "production", title: "Pipeline", x: -25, z: -4 },
-  { id: "review", title: "Review", x: -35, z: 3.5 },
-  { id: "results", title: "Results", x: -25, z: 3.5 },
-];
 
 // ---- Greenery: deterministic (seeded LCG, scene standard §1), never on a building or path ----
 export interface Tree { x: number; z: number; scale: number; kind: "round" | "pine"; tint: number }
@@ -77,7 +77,7 @@ export interface Bush { x: number; z: number; scale: number; tint: number }
 export interface FlowerBed { x: number; z: number; width: number; depth: number }
 const inflate = (r: Rect, by: number): Rect => ({ ...r, width: r.width + by * 2, depth: r.depth + by * 2 });
 const inside = (r: Rect, x: number, z: number) => Math.abs(x - r.x) <= r.width / 2 && Math.abs(z - r.z) <= r.depth / 2;
-const buildingRects = (): Rect[] => departmentOrder.map(id => departments[id]);
+const buildingRects = (): Rect[] => buildingOrder.map(id => departments[id]);
 /** Areas greenery must leave clear: buildings (with a margin for walking around them), paths and the planter. */
 export const keepClear = (): Rect[] => [...buildingRects().map(r => inflate(r, 1.6)), ...paths.map(p => inflate(p, .6))];
 
@@ -85,7 +85,7 @@ function lcg(seed: number) { let s = seed; return () => (s = s * 16807 % 2147483
 
 export const flowerBeds: FlowerBed[] = [
   // Either side of each building's front path, and two at the plaza's avenue edge.
-  ...departmentOrder.flatMap(id => { const a = departments[id]; const z = a.z + a.depth / 2 + 1.7; return [-1, 1].map(side => ({ x: a.x + side * 4.4, z, width: 4, depth: 1.4 })); }),
+  ...buildingOrder.flatMap(id => { const a = departments[id]; const z = a.z + a.depth / 2 + 1.7; return [-1, 1].map(side => ({ x: a.x + side * 4.4, z, width: 4, depth: 1.4 })); }),
   ...[-1, 1].map(side => ({ x: PLAZA.x + side * 3.4, z: PLAZA.z + PLAZA.depth / 2 + 1.6, width: 2.6, depth: 1.4 })),
 ];
 
@@ -115,7 +115,7 @@ export const trees: Tree[] = (() => {
 /** Low shrubs along the building fronts' side margins and beside the avenue. */
 export const bushes: Bush[] = (() => {
   const random = lcg(1108), out: Bush[] = [];
-  for (const id of departmentOrder) {
+  for (const id of buildingOrder) {
     const a = departments[id];
     for (const side of [-1, 1]) for (let k = 0; k < 4; k++) out.push({ x: a.x + side * (a.width / 2 + 1), z: a.z - a.depth / 2 + 2.5 + k * 5, scale: .8 + random() * .4, tint: Math.floor(random() * 3) });
   }
@@ -133,14 +133,13 @@ const rect = (x: number, z: number, width: number, depth: number): Rect => ({ x,
 
 /** Solid things kelvin.ai walks around. People are not obstacles: they move with observed state. */
 export function townObstacles(stationXs: number[], stationZ: number, doneBenchZ: number, reviewDesk: { x: number; z: number }): Rect[] {
-  const walls = departmentOrder.map(id => { const a = departments[id]; return rect(a.x, a.z - a.depth / 2, a.width, .5); });
+  const walls = buildingOrder.map(id => { const a = departments[id]; return rect(a.x, a.z - a.depth / 2, a.width, .5); });
   return [
     ...walls,
     ...stationXs.flatMap(x => [rect(x, stationZ - .1, 3, 1.7), rect(x, stationZ + .95, .8, .76)]),
     ...Array.from({ length: 8 }, (_, i) => rect(-10 + i * 2.85, doneBenchZ, 2.2, .8)),
     rect(reviewDesk.x, reviewDesk.z, 3.2, 1.7),
     ...financeStations.flatMap(s => [rect(s.x, s.z, 3.2, 1.7), rect(s.x, s.z + .95, .8, .76)]),
-    ...contentStations.map(s => rect(s.x, s.z, 3.2, 1.7)),
     rect(fx - departments.finance.width / 2 + 1.6, -ROOM.depth / 2 + 1.4, 2, 1), rect(fx + departments.finance.width / 2 - 2, 3, 1, 1),
     rect(fx + 4, 5.5, 2.4, 2.4), rect(fx - 4, 6.5, 2.2, .8),
     rect(PLANTER.x, PLANTER.z, PLANTER.radius * 2, PLANTER.radius * 2),
@@ -164,14 +163,12 @@ export const TOWN_WALK_SPEED = officeParams.runSpeed;
 /** kelvin.ai starts in the plaza, in front of the planter, facing the back of the town. */
 export const townSpawn = () => ({ ...createPlayer(), x: PLAZA.x, z: PLAZA.z + 3.6, yaw: 0, facing: 0 });
 
-export const isDepartment = (value: unknown): value is Department => value === "lab" || value === "finance" || value === "content";
+export const isDepartment = (value: unknown): value is Department => value === "lab" || value === "finance";
 export const isFinanceStation = (value: unknown): value is FinanceStation => financeStations.some(s => s.id === value);
-export const isContentStation = (value: unknown): value is ContentStation => contentStations.some(s => s.id === value);
 
-/** Department-specific deep links; unknown content stations select Research, Finance selects Workbench. */
+/** Department deep links; unknown departments land on the Lab, unknown stations select Workbench. */
 export function departmentFromQuery(params: URLSearchParams): DepartmentSelection {
   const dept = params.get("dept"), station = params.get("station");
-  if (dept === "content") return { department: "content", station: isContentStation(station) ? station : "research" };
   return { department: dept === "finance" ? "finance" : "lab", station: isFinanceStation(station) ? station : "analysis" };
 }
 

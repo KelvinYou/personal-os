@@ -23,8 +23,7 @@ import { pads, radarSlots, ROOM, STATION_Z, stations, toolLabels, waitedFor, zon
 import { clampDt, sceneParams, STANDARD } from "@/lib/scene-standard.mjs";
 import { ContextWatch, TownSign } from "./scene-parts";
 import { KenneyAsset, KenneyTownShell } from "./kenney-office-assets";
-import { departments, departmentOrder, financeStations, financeManagerSpot, contentStations, panOvershoot, town, townObstacles, townSpawn, townWalkWorld, type Area, type Department, type FinanceStation, type ContentStation } from "@/lib/office-departments";
-import { ContentLabBuilding } from "./content-lab-building";
+import { departments, departmentOrder, financeStations, financeManagerSpot, panOvershoot, town, townObstacles, townSpawn, townWalkWorld, type Area, type Department, type FinanceStation } from "@/lib/office-departments";
 import { officeParams, type PlayerPose } from "@/lib/office-navigation";
 import { CameraBlend, InteractWatch, OverviewPlayer, PlayerCamera, PlayerHud, useOfficePlayer, type OfficePlayerControls } from "./office-player";
 import { OfficePerson } from "./office-character-model";
@@ -42,10 +41,9 @@ const palette = { wall: "#7b80ad", cap: "#b9bfd7", needs: "#ef925b", needsPad: "
 const STAND_Y = .82, SEAT_Y = .62;
 type SceneProps = { workers: RadarWorker[]; selectedId: string | null; animate: boolean; now: number; replay: boolean; cameraCommand: { command: string; sequence: number }; onSelect: (id: string) => void; onDeselect: () => void;
   department: Department; station: FinanceStation; financeNotice: string; onDepartment: (id: Department) => void; onStation: (id: FinanceStation) => void;
-  contentStation: ContentStation; contentSummary: Record<ContentStation, string>; onContentStation: (id: ContentStation) => void;
   /** Owner waits per building, shown as a badge on its projected name (web/lib/office-attention.ts). */
   badges?: Partial<Record<Department, number>> };
-type Anchor = { id: string; title: string; at: V3; kind: "department" | "desk" | "content"; action: () => void };
+type Anchor = { id: string; title: string; at: V3; kind: "department" | "desk"; action: () => void };
 type Label = { id: string; x: number; y: number; ax: number; ay: number };
 
 function FloorText({ at, title, width, ratio = 7 }: { at: V3; title: string; width: number; ratio?: number }) {
@@ -145,7 +143,7 @@ function SelectedOutline({ department }: { department: Department }) {
 function BuildingSigns() {
   return <group>{departmentOrder.map(id => {
     const area = departments[id];
-    return <TownSign key={id} at={[area.x, 4.73, area.z - area.depth / 2 + .455]} title={area.title.toUpperCase()} width={id === "content" ? 5.8 : 4.8} ratio={12} />;
+    return <TownSign key={id} at={[area.x, 4.73, area.z - area.depth / 2 + .455]} title={area.title.toUpperCase()} width={4.8} ratio={12} />;
   })}</group>;
 }
 
@@ -344,7 +342,7 @@ function AnchorProjector({ anchors, badges, placed, onPosition }: { anchors: Anc
   useFrame(({ camera, size }) => {
     const next: Label[] = [];
     for (const anchor of anchors) {
-      // A small canvas (Content Lab's wide workspace, narrow windows) keeps building names only;
+      // A small canvas (narrow windows) keeps building names only;
       // the workstation nav beside it offers the same buttons as readable text.
       if (anchor.kind !== "department" && size.width < MIN_DETAIL_CANVAS) continue;
       point.set(...anchor.at).project(camera);
@@ -412,22 +410,21 @@ export default function RadarScene(props: SceneProps) {
   }, []);
   // The done shelf stays quiet: its labels appear only for the selected person.
   // Narrow screens label only who needs you; the queue below lists everyone else.
-  const ids = useMemo(() => visibleWorkers.filter(worker => worker.session_id === props.selectedId || (props.department !== "content" && (narrow ? worker.attention === "needs_you" : worker.attention !== "done"))).map(worker => worker.session_id), [visibleWorkers, props.selectedId, props.department, narrow]);
+  const ids = useMemo(() => visibleWorkers.filter(worker => worker.session_id === props.selectedId || (narrow ? worker.attention === "needs_you" : worker.attention !== "done")).map(worker => worker.session_id), [visibleWorkers, props.selectedId, props.department, narrow]);
   const byId = new Map(visibleWorkers.map(worker => [worker.session_id, worker]));
   const widths = useMemo(() => new Map(visibleWorkers.map(worker => [worker.session_id, labelText(worker, props.now).length * 6.4 + (worker.badge ? worker.badge.length * 5.6 + 24 : 0) + 44])), [visibleWorkers, props.now]);
-  const { onDepartment, onStation, onSelect, onContentStation } = props;
+  const { onDepartment, onStation, onSelect } = props;
   const anchors = useMemo<Anchor[]>(() => [
     ...departmentOrder.map(id => ({ id: `dept-${id}`, title: departments[id].title, at: [departments[id].x, 6.6, departments[id].z - departments[id].depth / 2 + .2] as V3, kind: "department" as const, action: () => onDepartment(id) })),
     ...financeStations.map(desk => ({ id: `desk-${desk.id}`, title: desk.short, at: [desk.x, 2.7, desk.z] as V3, kind: "desk" as const, action: () => onStation(desk.id) })),
-    ...contentStations.map(desk => ({ id: `content-${desk.id}`, title: desk.title, at: [desk.x, 2.7, desk.z] as V3, kind: "content" as const, action: () => onContentStation(desk.id) })),
-  ], [onDepartment, onStation, onContentStation]);
+  ], [onDepartment, onStation]);
   // Overview level of detail: building names always; workstation buttons only for the selected building
   // (its physical desk signs still name the others). Narrow screens keep building names only.
-  const shownAnchors = useMemo(() => anchors.filter(a => a.kind === "department" || (!narrow && (a.kind === "desk" ? props.department === "finance" : props.department === "content"))), [anchors, narrow, props.department]);
+  const shownAnchors = useMemo(() => anchors.filter(a => a.kind === "department" || (!narrow && props.department === "finance")), [anchors, narrow, props.department]);
   const badges = useMemo(() => props.badges ?? {}, [props.badges]);
   const anchorRects = useRef<Placed[]>([]);
   // Desks and Lab people are the F targets; positions are read live from the scene.
-  const deskTargets = useMemo(() => [...financeStations.map(desk => ({ id: `desk-${desk.id}`, title: `Open ${desk.title}`, x: desk.x, z: desk.z + 1.6, action: () => onStation(desk.id) })), ...contentStations.map(desk => ({ id: `content-${desk.id}`, title: `Open Content ${desk.title}`, x: desk.x, z: desk.z + 1.6, action: () => onContentStation(desk.id) }))], [onStation, onContentStation]);
+  const deskTargets = useMemo(() => [...financeStations.map(desk => ({ id: `desk-${desk.id}`, title: `Open ${desk.title}`, x: desk.x, z: desk.z + 1.6, action: () => onStation(desk.id) }))], [onStation]);
   const slotTargets = useMemo(() => visibleWorkers.filter(w => !w.parent_session_id).map(w => { const at = slots.get(w.session_id)!.at; return { id: w.session_id, title: `Check on ${personName(w)}`, x: at[0], z: at[2], action: () => onSelect(w.session_id) }; }), [visibleWorkers, slots, onSelect]);
   const nearTargets = () => [...deskTargets, ...slotTargets];
   const nearby = near ? nearTargets().find(t => t.id === near.id) : undefined;
@@ -439,7 +436,7 @@ export default function RadarScene(props: SceneProps) {
       <ambientLight intensity={.25} color="#fff3df" />
       <directionalLight position={[-9, 22, 12]} intensity={3} color="#fff0d4" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-62} shadow-camera-right={62} shadow-camera-top={30} shadow-camera-bottom={-30} shadow-camera-near={.5} shadow-camera-far={120} shadow-bias={-.0004} shadow-normalBias={.035} />
       <directionalLight position={[8, 6, 10]} intensity={.45} color="#e8eeff" />
-      <Suspense fallback={null}><TownLandscape /><KenneyTownShell /><MemoRoom /><BuildingSigns /><SelectedOutline department={props.department} /><FinanceBuilding station={props.station} active={props.department === "finance"} notice={props.financeNotice} onStation={props.onStation} /><ContentLabBuilding station={props.contentStation} active={props.department === "content"} summaries={props.contentSummary} onStation={onContentStation} /></Suspense>
+      <Suspense fallback={null}><TownLandscape /><KenneyTownShell /><MemoRoom /><BuildingSigns /><SelectedOutline department={props.department} /><FinanceBuilding station={props.station} active={props.department === "finance"} notice={props.financeNotice} onStation={props.onStation} /></Suspense>
       {visibleWorkers.map(worker => <RadarPerson key={worker.session_id} worker={worker} slot={slots.get(worker.session_id)!} selected={worker.session_id === props.selectedId} animate={props.animate && visible} onSelect={() => props.onSelect(worker.session_id)} />)}
       <SubagentLinks workers={visibleWorkers} slots={slots} />
       <ContactShadows position={[town.x, .005, 0]} opacity={.28} scale={town.width + 8} blur={2.6} far={4} resolution={1024} frames={1} color="#887b64" />
@@ -447,7 +444,7 @@ export default function RadarScene(props: SceneProps) {
       {walking ? <PlayerCamera player={controls.player} keys={controls.keys} controls={controls} view={controls.view as "first" | "third"} count={0} visible={visible} world={world} />
         : <><RadarCamera command={props.cameraCommand} focusId={props.selectedId} follow={controls.player} root={controls.bindings.ref} /><OverviewPlayer controls={controls} count={0} world={world} /></>}
       <CameraBlend view={controls.view} command={props.cameraCommand} />
-      <InteractWatch controls={controls} ids={[]} onSelect={() => {}} targets={[...financeStations.map(desk => ({ name: `finance-desk-${desk.id}`, onInteract: () => onStation(desk.id) })), ...contentStations.map(desk => ({ name: `content-desk-${desk.id}`, onInteract: () => onContentStation(desk.id) })), ...visibleWorkers.filter(w => !w.parent_session_id).map(w => ({ name: `radar-${w.session_id}`, onInteract: () => onSelect(w.session_id) }))]} />
+      <InteractWatch controls={controls} ids={[]} onSelect={() => {}} targets={[...financeStations.map(desk => ({ name: `finance-desk-${desk.id}`, onInteract: () => onStation(desk.id) })), ...visibleWorkers.filter(w => !w.parent_session_id).map(w => ({ name: `radar-${w.session_id}`, onInteract: () => onSelect(w.session_id) }))]} />
       <NearWatch controls={controls} targets={nearTargets} onNear={setNear} root={controls.bindings.ref} />
       <ContextWatch onLost={() => setLost(true)} />
       {!walking && <AnchorProjector anchors={shownAnchors} badges={badges} placed={anchorRects} onPosition={setAnchorLabels} />}
@@ -458,7 +455,7 @@ export default function RadarScene(props: SceneProps) {
     {!walking && anchorLabels.map(label => {
       const anchor = shownAnchors.find(a => a.id === label.id);
       if (!anchor) return null;
-      const current = anchor.kind === "department" ? anchor.id === `dept-${props.department}` : anchor.kind === "content" ? props.department === "content" && anchor.id === `content-${props.contentStation}` : props.department === "finance" && anchor.id === `desk-${props.station}`;
+      const current = anchor.kind === "department" ? anchor.id === `dept-${props.department}` : props.department === "finance" && anchor.id === `desk-${props.station}`;
       // The badge is CSS content (data-badge), so the button's text and accessible name stay the building name;
       // the department buttons above the town carry the same count as readable text.
       const badge = anchor.kind === "department" ? badges[anchor.id.slice(5) as Department] : undefined;

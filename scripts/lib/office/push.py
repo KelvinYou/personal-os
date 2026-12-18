@@ -15,8 +15,6 @@ import urllib.request
 MESSAGES = {
     "approval": ("Agent needs your approval", "A Claude Code session may be waiting for your approval.", "raised_hand"),
     "idle": ("Agent is waiting for you", "A Claude Code session finished its turn and is waiting for your reply.", "hourglass"),
-    "content_review": ("Content ready for review", "A content package finished its checks and is waiting for your review.", "art"),
-    "content_failed": ("Content run needs attention", "A content pipeline run failed its checks. Open Content Lab for the reason.", "warning"),
     "finance_attention": ("Finance needs attention", "A new item entered the Finance attention list. Open Finance for details.", "moneybag"),
     "test": ("Personal-OS push test", "Phone push for agent waits is working.", "white_check_mark"),
 }

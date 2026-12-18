@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Box3, Color, Matrix4, Mesh, MeshStandardMaterial, Vector3, type Group, type InstancedMesh, type Material } from "three";
-import { departments, departmentOrder, type Department } from "@/lib/office-departments";
+import { buildingOrder, departments, type Building } from "@/lib/office-departments";
 import assets from "@/lib/office-assets.json";
 import buildingColors from "@/lib/office-building-colors.json";
 import type { V3 } from "@/lib/office-life";
@@ -34,7 +34,7 @@ export function KenneyAsset({ kind, at = [0, 0, 0], scale = 3.2, yaw = 0 }: { ki
   return <group position={at} scale={scale} rotation={[0, yaw, 0]}><primitive object={built.object} dispose={null} /></group>;
 }
 
-function PavilionFloor({ department }: { department: Department }) {
+function PavilionFloor({ department }: { department: Building }) {
   const area = departments[department];
   const tile = buildingColors[`${department}Floor`];
   const grout = useMemo(() => new Color(tile).multiplyScalar(.70), [tile]);
@@ -87,7 +87,7 @@ function TownBackWalls({ scene }: { scene: Group }) {
   return <primitive object={walls} dispose={null} />;
 }
 
-/** Static floors and walls for all three departments. Characters and interactions live in the radar. */
+/** Static floors and walls for every building footprint (Lab, Finance and the empty west pavilion). Characters and interactions live in the radar. */
 export function KenneyTownShell() {
   // Suspend until the complete local asset set is ready; no partial blank floor.
   const [backWalls] = useGLTF(runtimeAssets);
@@ -102,7 +102,7 @@ export function KenneyTownShell() {
   });
   const { lab, finance } = departments;
   return <group name="kenney-modular-town">
-    {departmentOrder.map(id => <PavilionFloor key={id} department={id} />)}
+    {buildingOrder.map(id => <PavilionFloor key={id} department={id} />)}
     <TownBackWalls scene={backWalls.scene} />
     <KenneyAsset kind="plant" at={[lab.x - lab.width / 2 + .7, 0, lab.z - lab.depth / 2 + 1.6]} scale={2.8} />
     <KenneyAsset kind="plant" at={[finance.x + finance.width / 2 - .7, 0, finance.z - finance.depth / 2 + 1.6]} scale={2.8} />

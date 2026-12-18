@@ -78,7 +78,7 @@ queue, the live tab-title count and the screen-reader summary:
 
 | Department | Waits on the owner | Opens |
 | --- | --- | --- |
-| Content Lab | Posts in `review` with an idle pipeline; failed runs (same kinds as the `content_review` / `content_failed` phone push) | Review / Pipeline station |
+| Content Lab | Removed 2026-12-18 (moved to `~/Documents/dev/social-lab`); was: posts in `review` with an idle pipeline and failed runs | — |
 | Finance | Research proposals with status `ready_for_review` | Research desk |
 
 Ideas are excluded: an idea becomes work only after the owner says go, so it is
@@ -87,7 +87,10 @@ station keeps its own error. Replay hides the rows, since they are current
 records, not part of the replayed day. The Research desk reports its proposals
 back after a review so the count stays current without a reload.
 
-Review latency: `readiness.reviewed_at` records every owner decision (the runner
+> 2026-12-18: Content Lab moved to `~/Documents/dev/social-lab`; personal-os no longer counts its waits or
+> adds the Content Lab review line below to `make agent-wait` / weekly §4.6.
+
+Review latency (historical): `readiness.reviewed_at` records every owner decision (the runner
 restores it, so an agent cannot write it). `review_waits` in
 `scripts/lib/content_lab.py` opens a wait at each succeeded run and closes it at
 the next change-request note or decision; `make agent-wait` and weekly §4.6 add

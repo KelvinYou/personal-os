@@ -4,8 +4,6 @@
 import { Button } from "@/components/ui/button";
 import { Button as AstryxButton } from "@astryxdesign/core/Button";
 import { ToggleButton } from "@astryxdesign/core/ToggleButton";
-import { PostsBoard } from "./posts-board";
-import type { PostSummary } from "@/lib/office-posts-contract";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { ContactShadows, OrbitControls, RoundedBox } from "@react-three/drei";
@@ -22,7 +20,7 @@ import { neighborhoods, amenities, coffeePosts, groundOutline, hostSeat, seatLay
 
 import { deskAt, officeDepth, deskAngle, seatedAt, type V3 } from "@/lib/office-life";
 type LabelPoint = [number, number, number, number];
-type SceneProps = { posts?: PostSummary[]; onOpenPosts?: () => void; skillCatalog?: string[]; workers: OfficeSession[]; selectedId: string | null; animate: boolean; cameraCommand: { command: string; sequence: number }; onSelect: (id: string) => void; onDeselect: () => void };
+type SceneProps = { skillCatalog?: string[]; workers: OfficeSession[]; selectedId: string | null; animate: boolean; cameraCommand: { command: string; sequence: number }; onSelect: (id: string) => void; onDeselect: () => void };
 
 function OfficeSign({ at, title, subtitle, width = 2.4, rotation = [0, 0, 0] }: { at: V3; title: string; subtitle: string; width?: number; rotation?: V3 }) {
   const texture = useMemo(() => {
@@ -364,22 +362,8 @@ function LabelPosition({ workers, seats, onPosition }: { workers: OfficeSession[
   return null;
 }
 
-// Project into the host DOM, matching worker labels without a nested React root.
-function BoardPosition({ onPosition }: { onPosition: (value: [number, number] | null) => void }) {
-  const point = useMemo(() => new Vector3(), []);
-  const last = useRef<[number, number] | null>(null);
-  useFrame(({ camera, size }) => {
-    point.set(amenities.dailyBoard.x, 3.2, amenities.dailyBoard.z).project(camera);
-    const next: [number, number] | null = point.z > -1 && point.z < 1 && Math.abs(point.x) < 1 && Math.abs(point.y) < 1
-      ? [(point.x * .5 + .5) * size.width, (-point.y * .5 + .5) * size.height] : null;
-    if (!next && last.current || next && (!last.current || Math.abs(next[0] - last.current[0]) + Math.abs(next[1] - last.current[1]) > .5)) { last.current = next; onPosition(next); }
-  });
-  return null;
-}
-
 export default function OfficeScene(props: SceneProps) {
   const navigation = useOfficePlayer();
-  const [boardLabel, setBoardLabel] = useState<[number, number] | null>(null);
   const walking = navigation.view !== "overview";
   const [lost, setLost] = useState(false);
   const [showLabels, setShowLabels] = useState(true);
@@ -400,15 +384,14 @@ export default function OfficeScene(props: SceneProps) {
     <hemisphereLight args={["#eaf0ec", "#b9a98c", .8]} />
     <directionalLight position={[-10, 24, 10]} intensity={3.1} color="#fff0d4" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-34} shadow-camera-right={34} shadow-camera-top={34} shadow-camera-bottom={-34} shadow-camera-near={0.5} shadow-camera-far={70} shadow-bias={-0.0004} shadow-normalBias={0.035} shadow-radius={4} />
     <directionalLight position={[6, 5, 8]} intensity={0.45} color="#e8eeff" />
-    <group position={[0, 0, 0]}><MemoRoom count={seatCount} walking={walking} /><PostsBoard posts={props.posts ?? []} onOpen={props.onOpenPosts} />{props.workers.map((worker, i) => <Person key={worker.session_id} skillId={worker.skill?.id} session={worker} selected={worker.session_id === props.selectedId} animate={props.animate && visible && worker.state !== "unknown" && worker.state !== "error"} onSelect={() => props.onSelect(worker.session_id)} index={seats[i]} at={seatedAt(seats[i])} />)}<Person session={{ session_id: "kelvin.ai", state: "idle" }} host selected={false} animate={props.animate && visible} onSelect={() => {}} player={navigation.entered ? navigation.player.current : undefined} hidden={navigation.view === "first"} at={hostSeat} /></group>
+    <group position={[0, 0, 0]}><MemoRoom count={seatCount} walking={walking} />{props.workers.map((worker, i) => <Person key={worker.session_id} skillId={worker.skill?.id} session={worker} selected={worker.session_id === props.selectedId} animate={props.animate && visible && worker.state !== "unknown" && worker.state !== "error"} onSelect={() => props.onSelect(worker.session_id)} index={seats[i]} at={seatedAt(seats[i])} />)}<Person session={{ session_id: "kelvin.ai", state: "idle" }} host selected={false} animate={props.animate && visible} onSelect={() => {}} player={navigation.entered ? navigation.player.current : undefined} hidden={navigation.view === "first"} at={hostSeat} /></group>
     <ContactShadows position={[0, -.06, 0]} opacity={0.32} scale={66} blur={2.8} far={5} resolution={512} frames={1} color="#887b64" />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -.07, 0]} receiveShadow><planeGeometry args={[200, 200]} /><meshStandardMaterial color="#f8f3e7" roughness={1} /></mesh>
     {navigation.view !== "overview" ? <PlayerCamera player={navigation.player} keys={navigation.keys} controls={navigation} view={navigation.view} count={seatCount} visible={visible} /> : <CameraRig count={seatCount} focusId={props.selectedId} command={props.cameraCommand} focus={focusedIndex >= 0 ? (props.workers[focusedIndex].state === "idle" ? [1, 0, 1] : deskAt(seats[focusedIndex])) : null} />}
     {navigation.view === "overview" && <OverviewPlayer controls={navigation} count={seatCount} />}
     <CameraBlend view={navigation.view} command={props.cameraCommand} />
-    {walking && <InteractWatch targets={props.onOpenPosts ? [{ name: "office-posts-board", onInteract: props.onOpenPosts }] : []} controls={navigation} ids={props.workers.map(worker => worker.session_id)} onSelect={props.onSelect} />}
-    {props.onOpenPosts && <BoardPosition onPosition={setBoardLabel} />}
+    {walking && <InteractWatch controls={navigation} ids={props.workers.map(worker => worker.session_id)} onSelect={props.onSelect} />}
     <ContextWatch onLost={() => setLost(true)} />
     {showLabels && !walking && <LabelPosition workers={props.workers} seats={seats} onPosition={setLabels} />}
-  </Canvas>{props.onOpenPosts && boardLabel && <Button className="office-posts-board-label" style={{ left: boardLabel[0], top: boardLabel[1] }} onClick={event => { event.stopPropagation(); props.onOpenPosts?.(); }}>Browse posts</Button>}<PlayerHud controls={navigation} />{!walking && <ToggleButton size="sm" className="office-label-toggle" label="Name labels" isPressed={showLabels} onPressedChange={setShowLabels}>Name labels <span aria-hidden="true">{showLabels ? "On" : "Off"}</span></ToggleButton>}{showLabels && !walking && <><svg className="office-label-leaders" aria-hidden="true">{labels.map((p, i) => <line key={i} x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} />)}</svg>{props.workers.map((worker, i) => labels[i] && <AstryxButton key={worker.session_id} variant="ghost" label={`${workerName(worker)}: ${worker.skill?.id ?? worker.agent?.role ?? "Observed session"}: ${worker.standby ? "Standby" : stateLabels[worker.state]}`} className={`office-floating-label state-${worker.state} ${props.workers.length > 1 ? "office-label-multi" : ""} ${props.workers.length > 8 ? "office-label-dense" : ""} ${worker.session_id === props.selectedId ? "office-label-selected" : ""}`} style={{ left: labels[i][0], top: labels[i][1] }} onClick={() => props.onSelect(worker.session_id)}><span className="office-row-body"><span /><strong>{workerName(worker)}</strong><i /><span className="office-label-state">{worker.standby ? "Standby" : !worker.skill && worker.agent ? worker.agent.role === "coordinator" ? "Coordinator" : worker.agent.assignment : stateLabels[worker.state]}</span></span></AstryxButton>)}{labels[props.workers.length] && <div className="office-floating-label office-host-label" style={{ left: labels[props.workers.length][0], top: labels[props.workers.length][1] }}><strong>kelvin.ai</strong><span>Office owner</span></div>}</>}</div>;
+  </Canvas><PlayerHud controls={navigation} />{!walking && <ToggleButton size="sm" className="office-label-toggle" label="Name labels" isPressed={showLabels} onPressedChange={setShowLabels}>Name labels <span aria-hidden="true">{showLabels ? "On" : "Off"}</span></ToggleButton>}{showLabels && !walking && <><svg className="office-label-leaders" aria-hidden="true">{labels.map((p, i) => <line key={i} x1={p[0]} y1={p[1]} x2={p[2]} y2={p[3]} />)}</svg>{props.workers.map((worker, i) => labels[i] && <AstryxButton key={worker.session_id} variant="ghost" label={`${workerName(worker)}: ${worker.skill?.id ?? worker.agent?.role ?? "Observed session"}: ${worker.standby ? "Standby" : stateLabels[worker.state]}`} className={`office-floating-label state-${worker.state} ${props.workers.length > 1 ? "office-label-multi" : ""} ${props.workers.length > 8 ? "office-label-dense" : ""} ${worker.session_id === props.selectedId ? "office-label-selected" : ""}`} style={{ left: labels[i][0], top: labels[i][1] }} onClick={() => props.onSelect(worker.session_id)}><span className="office-row-body"><span /><strong>{workerName(worker)}</strong><i /><span className="office-label-state">{worker.standby ? "Standby" : !worker.skill && worker.agent ? worker.agent.role === "coordinator" ? "Coordinator" : worker.agent.assignment : stateLabels[worker.state]}</span></span></AstryxButton>)}{labels[props.workers.length] && <div className="office-floating-label office-host-label" style={{ left: labels[props.workers.length][0], top: labels[props.workers.length][1] }}><strong>kelvin.ai</strong><span>Office owner</span></div>}</>}</div>;
 }

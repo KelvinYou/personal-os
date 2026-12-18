@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # flow: office
-"""Agent wait on human for one week, from local Codex / Claude Code records, plus Content Lab review latency. Read-only."""
+"""Agent wait on human for one week, from local Codex / Claude Code records. Read-only."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ from lib.clock import today_kl, user_timezone
 from lib.config import ROOT, load_thresholds
 from lib.daily_log import week_bounds
 from lib.office.sources import claude_projects, codex_sessions
-from lib.office.waits import content_review_markdown, content_review_week, markdown, week_waits
+from lib.office.waits import markdown, week_waits
 
 
 def main() -> int:
@@ -30,9 +30,8 @@ def main() -> int:
     except FileNotFoundError:
         print("[Status: Critical] Neither Codex nor Claude Code records are readable for this workspace.")
         return 1
-    content = content_review_week(ROOT / "data" / "posts", monday, user_timezone())
-    if args.json: print(json.dumps({"monday": monday.isoformat(), **week.summary(), "content_review": content}))
-    else: print("\n".join(markdown(week, cfg) + content_review_markdown(content)))
+    if args.json: print(json.dumps({"monday": monday.isoformat(), **week.summary()}))
+    else: print("\n".join(markdown(week, cfg)))
     return 0
 
 

@@ -121,52 +121,22 @@ trigger = "manual"
 make = ["idea-validate", "idea-init", "idea-evaluate", "idea-confirm-test", "idea-record-result", "idea-add-evidence"]
 
 # --- Content -------------------------------------------------------------
+# Social media work (posts, Content Lab, XHS publishing) moved to ~/Documents/dev/social-lab on 2026-12-18.
+# The two writing skills stay here too for non-post text (blog, profile copy).
 
 [[workflow]]
-id = "content-lab"
-title = "Content Lab queue: ideas drained headlessly into drafts"
-area = "life"
-trigger = "manual"
-skill = "content-ideas"
-make = ["content-run", "posts-check"]
-
-[[workflow]]
-id = "social-post"
-title = "XHS / TikTok image-carousel posts with visual QA"
-area = "life"
-trigger = "manual"
-skill = "social-post"
-make = ["post-chart", "posts-check"]
-
-[[workflow]]
-id = "xhs-curate-post"
-title = "XHS research on the phone -> curated IG carousel + Reel, staged for the owner to Share"
-area = "life"
-trigger = "manual"
-skill = "xhs-curate-post"
-
-# Third-party copy skills that social-post calls (installed with `npx skills add`).
-
-[[workflow]]
-id = "post-titles"
-title = "XHS / short-video titles, cover text and video opening (social-post step 2)"
-area = "life"
-trigger = "manual"
-skill = "dbs-title-cover-intro"
-
-[[workflow]]
-id = "post-copy-edit"
-title = "AI-tell removal and tightening of post captions (social-post copy pass)"
+id = "copy-edit"
+title = "Tighten, proofread or refresh any text, keeping meaning and voice"
 area = "life"
 trigger = "manual"
 skill = "copy-editing"
 
 [[workflow]]
-id = "post-grade"
-title = "Hook-weighted pre-publication score for post copy (social-post copy pass)"
+id = "title-cover-intro"
+title = "Titles, cover text and video openings (also used in social-lab)"
 area = "life"
 trigger = "manual"
-skill = "post-grader"
+skill = "dbs-title-cover-intro"
 
 [[workflow]]
 id = "frontend-design"

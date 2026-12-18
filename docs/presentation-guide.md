@@ -79,7 +79,7 @@ Before extending a new treatment to the whole deck, render and inspect three rep
 - Keep text, charts and diagrams editable where the tools support it; embed required 3D illustrations as image assets. Describe any flattened slides or other editability limits. Do not drop artwork to make the deck entirely native shapes.
 - Inspect every rendered slide at presentation size and check the native file's page count and order. Verify that required artwork is embedded in the deck and visible on the specified slides; record slide numbers and asset paths in production notes. Embedded media alone does not prove a 3D visual treatment. A deck with zero 3D artwork fails the shared 3D style unless explicitly overridden by the owner or a supplied template. Report unverified rendering or font substitutions.
 - Run `make deck-lint DECK=…` on the final `.pptx` before delivery; a deck with findings is a draft. In Claude Code a Stop hook (`scripts/deck_hook.py`) enforces this for every `.pptx` changed in the session. Exempt an appendix inventory or closing slide only through `{"deck_lint": {"exempt": [n], "reason": "…"}}` in the task's `production.json`; an exemption without a reason is ignored.
-- Keep sources, prompts, previews and exports together in the task's specified destination; do not store decks under `data/posts/` merely because they share the visual style.
+- Keep sources, prompts, previews and exports together in the task's specified destination; do not store decks under `~/Documents/dev/social-lab/data/posts/` merely because they share the visual style.
 
 ## Research basis
 

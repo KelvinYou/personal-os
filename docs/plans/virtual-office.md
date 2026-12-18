@@ -6,7 +6,7 @@ This document owns delivery status and verification. [The design and operating c
 
 ## Revamp — 2026-11-08
 
-The office was re-anchored as an attention radar ([design](../design/office-attention-radar.md)): Claude Code observation, attention zones, day replay, browser alerts, `/posts` route and the weekly agent-wait metric. The garden town is frozen at `/office?scene=town`. Verification evidence: `data/runtime/ai-office/radar-evidence/` (private).
+The office was re-anchored as an attention radar ([design](../design/office-attention-radar.md)): Claude Code observation, attention zones, day replay, browser alerts, `/posts` route (removed 2026-12-18; posts moved to `~/Documents/dev/social-lab`) and the weekly agent-wait metric. The garden town is frozen at `/office?scene=town`. Verification evidence: `data/runtime/ai-office/radar-evidence/` (private).
 
 ## Success check and scene freeze — 2026-11-08
 

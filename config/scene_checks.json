@@ -31,8 +31,7 @@
     "office-team",
     "office-characters",
     "home-interactions",
-    "office-departments",
-    "content-lab"
+    "office-departments"
   ],
   "rules": [
     {
@@ -103,19 +102,6 @@
         "office-departments",
         "office-radar",
         "finance-workbench"
-      ]
-    },
-    {
-      "scope": "content-lab",
-      "patterns": [
-        "web/components/office/content-lab*",
-        "web/app/office/content-lab.css",
-        "web/lib/content-lab*",
-        "web/app/api/office/content-lab/*"
-      ],
-      "suites": [
-        "content-lab",
-        "office-departments"
       ]
     }
   ],

@@ -25,7 +25,6 @@ import type { ExecutionSnapshot } from "@/lib/office-execution-contract";
 import { OfficeWorkbench } from "./workbench";
 import { followUpDraft, type WorkRun } from "@/lib/office-work-contract";
 import { DirectTask } from "./direct-task";
-import { PostsLibrary, usePostCollection } from "./posts-library";
 
 const OfficeScene = dynamic(() => import("./office-scene"), { ssr: false, loading: () => <div className="office-scene-placeholder"><Box size={30} /><span>Opening the office…</span></div> });
 class SceneBoundary extends Component<{ children: ReactNode; onRetry: () => void }, { failed: boolean }> {
@@ -61,9 +60,6 @@ export function TownWorkspace({ roster, rosterError }: { roster: OfficeSkill[]; 
     catch { setFullscreenError("Browser fullscreen is unavailable. Expanded view is active; press Escape to leave."); }
   }
   const [mode, setMode] = useState<"live" | "demo" | null>(null);
-  const [postsOpen, setPostsOpen] = useState(false);
-  const posts = usePostCollection(mode === "live");
-  function openPosts() { setPostsOpen(true); posts.retry(); }
   const [demoState, setDemoState] = useState<OfficeState>("working");
   const [scenario, setScenario] = useState<DemoScenario>("single");
   const [execution, setExecution] = useState<ExecutionSnapshot | null>(null);
@@ -146,7 +142,6 @@ export function TownWorkspace({ roster, rosterError }: { roster: OfficeSkill[]; 
   const sourceLabel = mode === "demo" ? "DEMO · SIMULATED EVENTS" : error ? "SOURCE UNAVAILABLE" : loading ? "READING LOCAL RECORDS" : "SKILL EMPLOYEES";
 
   return <main ref={pageRef} id="main-content" className={`office-page ${immersive ? "office-immersive" : ""} ${detailsOpen ? "" : "office-details-hidden"}`}>
-    {mode === "live" && <PostsLibrary open={postsOpen} onClose={() => setPostsOpen(false)} {...posts} onRetry={posts.retry} />}
     <header className="office-heading">
       <div><p className="office-eyebrow"><span /> PERSONAL OS / VIRTUAL OFFICE</p><h1>A little space for big ideas<span>.</span></h1><p className="office-subtitle">Give your AI a task. Watch the work take shape.</p></div>
       <div className={`office-preview-tag ${roomError ? "office-tag-error" : ""}`}>{mode === "demo" ? <Sparkles size={14} /> : <Radio size={14} />}{sourceLabel}<span>{mode === "demo" ? "No live connection" : "Local observation + direct tasks"}</span></div>
@@ -156,7 +151,6 @@ export function TownWorkspace({ roster, rosterError }: { roster: OfficeSkill[]; 
       <div className="office-source-choice"><Select label="Source" value={mode ?? "live"} onValueChange={changeMode} options={[{ value: "live", label: "Live office" }, { value: "demo", label: "Demo office" }]} /></div>
       <div className="office-source-facts"><span>{loading ? "Reading evidence…" : `${sessions.length} skill employees`}</span><span>{snapshot ? `Observed ${time(snapshot.observed_at)}${mode === "demo" ? " · sample time" : ""}` : "No observation yet"}</span></div>
       <ToggleButton size="sm" label={immersive ? "Exit fullscreen" : "Fullscreen"} isPressed={immersive} onPressedChange={toggleFullscreen} icon={immersive ? <Minimize2 size={15} /> : <Maximize2 size={15} />} />
-      {mode === "live" && <Button onClick={openPosts}><FileText size={16} aria-hidden="true" />Posts</Button>}
       <ButtonLink href={mode === "demo" ? "/office?mode=demo" : "/office"} variant="outline" size="sm"><Radio size={14} aria-hidden="true" />Radar view</ButtonLink>
       {mode === "live" && <ButtonLink href="/office/collaboration" variant="outline" size="sm"><GitBranch size={14} aria-hidden="true" />Collaboration</ButtonLink>}
       {mode === "live" && <Button variant="outline" size="sm" disabled={live.loading} onClick={live.retry}><RefreshCw size={14} />{live.loading ? "Refreshing…" : "Refresh"}</Button>}
@@ -174,7 +168,7 @@ export function TownWorkspace({ roster, rosterError }: { roster: OfficeSkill[]; 
         <div className="office-room-toolbar"><div className="office-room-name"><span className="office-room-dot" /><strong>The KL studio</strong><span>Garden village</span></div><div className="office-toolbar-actions"><ButtonLink href="/office/characters" variant="outline">Meet the cast ↗</ButtonLink><ToggleButton isIconOnly label={detailsOpen ? "Hide session details" : "Show session details"} isPressed={detailsOpen} onPressedChange={setDetailsOpen} icon={detailsOpen ? <PanelRightClose size={16} /> : <PanelRightOpen size={16} />} /><SegmentedControl label="Office view" size="sm" value={view} onChange={value => setView(value as typeof view)}><SegmentedControlItem value="room" label="3D room" icon={<Box size={14} />} /><SegmentedControlItem value="list" label="Worker list" icon={<FileText size={14} />} /></SegmentedControl></div></div>
         <div className="office-viewport">
           {view === "room" ? <>
-            <SceneBoundary key={sceneVersion} onRetry={() => setSceneVersion(n => n + 1)}><OfficeScene posts={posts.collection.posts} onOpenPosts={mode === "live" ? openPosts : undefined} skillCatalog={roster.map(skill => skill.id)} workers={workers} selectedId={selectedId} animate={motion && !reduceMotion} cameraCommand={camera} onSelect={select} onDeselect={() => setSelectedId(null)} /></SceneBoundary>
+            <SceneBoundary key={sceneVersion} onRetry={() => setSceneVersion(n => n + 1)}><OfficeScene skillCatalog={roster.map(skill => skill.id)} workers={workers} selectedId={selectedId} animate={motion && !reduceMotion} cameraCommand={camera} onSelect={select} onDeselect={() => setSelectedId(null)} /></SceneBoundary>
             <div className="office-scene-caption"><span>{mode === "demo" ? "DEMO STUDIO" : "LOCAL WORKSPACE"}</span></div>
             <div className="office-camera-controls" aria-label="Camera controls"><IconButton variant="ghost" label="Reset camera view" tooltip="Reset view" icon={<RotateCcw size={16} />} onClick={() => control("reset")} /><span /><IconButton variant="ghost" label="Zoom out" icon={<Minus size={17} />} onClick={() => control("out")} /><IconButton variant="ghost" label="Zoom in" icon={<Plus size={17} />} onClick={() => control("in")} /><span /><IconButton variant="ghost" label="Focus selected worker" icon={<Focus size={17} />} isDisabled={!workers.some(worker => worker.session_id === selectedId)} onClick={() => control("focus")} /></div>
             <p className="office-camera-hint"><MousePointer2 size={13} />Drag to orbit · Scroll to zoom</p>

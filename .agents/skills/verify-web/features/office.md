@@ -1,4 +1,4 @@
-# Office (town: Lab, Finance and Content Lab)
+# Office (town: Lab and Finance)
 
 Design owners: [office town](../../../../docs/design/office-world.md) (departments, layout, deep links) and
 [attention radar](../../../../docs/design/office-attention-radar.md) (the Lab).
@@ -13,15 +13,14 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
   Drive: `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --click 'Play music' --click 'Pause music' --label office-music --read-only`.
 - Page = the world. Beside the sidebar the Office page is only the 3D town filling the column; there is
   no visible header, source bar, Lab key, page footer or below-scene content. The h1 ("Who needs you
-  right now?" / "Content Lab" / "Finance") is visually hidden. Demo is URL-only (`?mode=demo`);
+  right now?" / "Finance") is visually hidden. Demo is URL-only (`?mode=demo`);
   Classic town (`?scene=town`) and `/office/collaboration` are URL-only; an `Alert me` choice saved
   earlier still applies. A source or roster error shows as an alert over the scene.
-- HUD departments (`World departments`: `Lab · N need you`, `Finance · <notice>`, `Content Lab`) in the
+- HUD departments (`World departments`: `Lab · N need you`, `Finance · <notice>`) in the
   town toolbar, rendered after mount: one flat town, three buildings in one
-  canvas; switching never changes page. Projected building names always sit over the scene, with an
+  canvas (the west one is an empty pavilion with no department since 2026-12-18); switching never changes page. Projected building names always sit over the scene, with an
   owner-wait count badge (CSS `data-badge`; the button name stays the building name). Workstation buttons
-  (`Assets`, `Notices`, `Workbench`, `Research`; `Ideas`, `Pipeline`, `Review`, `Results`) and the Content
-  Lab summary board appear only for the selected building; projected buttons and person labels push each
+  (`Assets`, `Notices`, `Workbench`, `Research`) appear only for the selected building; projected buttons and person labels push each
   other up instead of overlapping. Deep links: `?dept=finance&station=assets|notices|analysis`. Old
   `/office/world[?place=finance]` links redirect here.
 - Radar scene: four zones (Needs you, Ready for review, Working stations, Done shelf), floating
@@ -33,14 +32,13 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
   `web-fetch`. Drive:
   `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --wait-for .radar-label --click 'web-fetch: Working for 4m' --click 'Open parent session' --expect-text 'Subagents' --expect-text 'With subagents' --label lab-subagent-tree --read-only`
 - Side panel (`Show panel` / `Hide panel`, closed on entry; selecting a person, department or
-  station opens it, and so does a deep link with `dept`, `station` or `#office-tasks`; Escape closes it): attention queue, details, Finance detail, Content Lab, timeline
+  station opens it, and so does a deep link with `dept`, `station` or `#office-tasks`; Escape closes it): attention queue, details, Finance detail, timeline
   and `Office tasks` all live here.
 - Attention queue (panel, "LOOK AT NEXT"): needs-you then review, oldest first; a row opens
   session details with `Back to queue`. Below it, `ELSEWHERE IN TOWN` lists other departments' owner
-  decisions (`web/lib/office-attention.ts`): `Content Lab: N posts to review` / `N runs failed` and
-  `Finance: N proposals to review`; a row opens that station. The same labels appear on the HUD
+  decisions (`web/lib/office-attention.ts`): `Finance: N proposals to review`; a row opens that station. The same labels appear on the HUD
   department buttons. Demo seeds one Finance
-  proposal and no Content Lab wait. Drive:
+  proposal. Drive:
   `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --click 'Show panel' --click 'Finance: 1 proposal to review' --expect-text 'Research desk' --label town-waits --read-only`
   (expectations run after clicks, so assert `ELSEWHERE IN TOWN` in a separate drive without the click).
 - Day timeline ("TODAY"): one lane per session, `Replay day`, `Back to live`, slider "Replay time".
@@ -52,54 +50,16 @@ Design owners: [office town](../../../../docs/design/office-world.md) (departmen
   exits. Suite: `office-immersive`. Drive:
   `--route '/office?mode=demo&scenario=team' --wait-for '.radar-canvas-shell[data-assets-ready="true"]' --click 'Fullscreen' --expect-text 'Exit fullscreen' --label fullscreen --read-only`
   (`drive.mjs` runs every `--wait-for` before clicking, so never wait for the fullscreen class).
-- Classic town (frozen): `/office?scene=town` — the former garden town, walk/cameras, worker list,
-  posts board. Its suites: `office-player`, `office-camera`, `office-courtyard`, `office-team`,
-  `office-posts`, `office-workbench`.
-- Posts moved to `/posts` (nav **Posts**). The open post lives in `?post=<id>` (reload, share and browser Back work);
-  cards are native buttons; a partial list names the skipped folders (`skipped` in the API).
-- Content Lab: `?dept=content&station=research|production|review|results` (titles Ideas / Pipeline / Review / Results), a third building west of the Lab. Projected station buttons, click/F interaction and the accessible workstation nav open the same panel. The default/fullscreen world and composer retain their owners.
+- Classic town (frozen): `/office?scene=town` — the former garden town, walk/cameras, worker list
+  (its posts board was removed 2026-12-18). Its suites: `office-player`, `office-camera`, `office-courtyard`, `office-team`,
+  `office-workbench`.
+- Posts (`/posts`) and the Content Lab department (`?dept=content`) were removed 2026-12-18; both moved to `~/Documents/dev/social-lab`.
 
 ## Content Lab journey
 
-Select **Content Lab** in the HUD departments or click its building. Station ids are unchanged;
-their titles changed in the autonomy revision: `research` = **Ideas** (heading *Ideas board*),
-`production` = **Pipeline**. Ideas lists `stage: idea` records filed by the `content-ideas` skill,
-with **Approve idea** (queues and, when `office.content_pipeline.enabled`, starts the detached
-headless run) and **Archive**. Pipeline shows queued/running/failed work with the last run's
-reason and log name; failed runs offer **Retry run** and **Archive**. Expand/Compact workspace
-changes width; mobile starts with the scene hidden and exposes Show scene/Hide scene.
-Review shows cover cards through PostsLibrary. Enlarge image opens a separate
-fit-to-screen dialog; Escape returns focus to its trigger. **Approve content** saves
-owner review; **Request changes** (with a note) re-queues the pipeline, no task is sent; **Archive** stops it.
-Never approve, request changes or archive on live data during verification: each is a real owner decision. Results reads optional Python-validated `lab.yaml` records and offers
-Record published post results for already-published links and observed counts. The form's **Platform**
-select (XHS / Instagram / Threads / TikTok) picks which publication the link and counts belong to; the link
-label follows it (`Published Instagram link`), Instagram shares read `Shares (sends)`, Threads comments read
-`Comments (replies)`, and `Non-follower reach` is a count. One publication per platform per post.
-Never enter invented metrics into live data during verification. Synthetic tests
-cover saves, reload and conflict retention. Zero, unknown and unavailable remain distinct. The explicit comparison
-window is 168–192 hours after that platform's publication, filtered by the board's **Platform** select and traffic
-coverage; the median line names the platform's primary signal (`Median replies (primary signal)` on Threads). Fewer
-than three comparable posts remains an incomplete comparison.
-
-```bash
-cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
-  --route '/office?dept=content&station=research' --heading 'Content Lab' \
-  --wait-for '.radar-canvas-shell[data-assets-ready="true"]' \
-  --expect-text 'Ideas board' --label content-ideas --read-only
-node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
-  --route '/office?dept=content&station=review' --heading 'Content Lab' \
-  --wait-for '.radar-canvas-shell[data-assets-ready="true"]' \
-  --expect-text 'Final carousels and publication copy' --label content-review --read-only
-node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
-  --route '/office?dept=content&station=results' --heading 'Content Lab' \
-  --wait-for '.content-lab-panel:not([hidden])' \
-  --expect-text 'Results board' --width 390 --dark --label content-results --read-only
-```
-
-Demo uses synthetic lab metadata and never reads private posts. To see real
-carousels use Live office; missing optional records show unknown, not published.
-Keep screenshots private. Synthetic browser suite: `content-lab`.
+Removed 2026-12-18: the Content Lab (Ideas / Pipeline / Review / Results), its `content-lab` browser
+suite and the posts reader moved to `~/Documents/dev/social-lab`. The west building is now an empty pavilion with no
+department, button or panel; nothing to drive here.
 
 ## How to get to it (user POV)
 
@@ -115,8 +75,6 @@ cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
 cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
   --route "/office?scene=town&mode=demo&scenario=team" --wait-for canvas --wait-for .office-host-label \
   --expect-text "Radar view" --label town-frozen
-cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
-  --route /posts --expect-text "Final carousels and publication copy" --label posts-route
 ```
 
 Proof: `after.png` shows people standing in zones with labels and the queue on the right;
@@ -184,8 +142,7 @@ to overview, R to the plaza; touch uses the joystick. The live pose is `data-pla
 `.radar-canvas-shell`. Department switching, desk buttons, deep links, legacy redirects, reload,
 320/390, dark and the third-person walk to a desk are in `office-departments.spec.ts` (synthetic records only). Do not click Show amounts in real-data captures.
 `--click 'Finance'` hits the top-nav **Finance** dashboard link first; use `?dept=finance`, then click a
-desk button (`Notices`, `Assets`, `Workbench`, `Research`). Desk buttons do not exist while the Lab or
-Content Lab is selected.
+desk button (`Notices`, `Assets`, `Workbench`, `Research`). Desk buttons do not exist while the Lab is selected.
 At ≤ 640 px the desk buttons are hidden (too small over the whole town); drive Finance there
 through `?dept=finance&station=…`, not `--click 'Notices'`.
 

@@ -162,7 +162,8 @@ Third person (only kelvin.ai walks; Lab people keep the radar rule that position
 status). Buildings use timber and plaster backdrops (frozen Blender-built GLB), colour-coded
 terrace floors, and Furniture Kit props. The Lab keeps the radar room at the origin (26 × 20);
 Finance (18 × 20) sits at `x = 34` across a paved plaza. Content Lab (18 × 20) sits
-at `x = -30`, with four workstations and an avenue connection. Combined town framing
+at `x = -30`, with four workstations and an avenue connection (since 2026-12-18 an empty
+building shell with no department; the Content Lab moved to `~/Documents/dev/social-lab`). Combined town framing
 includes all three buildings; walk/pan ground is centred at `(1, 3)` with extent
 108 × 50. Existing Lab/Finance coordinates and the plaza spawn remain unchanged.
 Each building has a back wall with window bays and an eave. The side and front

@@ -42,13 +42,12 @@ def _agent_wait_section(monday: date, cfg) -> list[str]:
     from lib.clock import user_timezone
     from lib.config import ROOT
     from lib.office.sources import claude_projects, codex_sessions
-    from lib.office.waits import content_review_markdown, content_review_week, markdown, week_waits
-    content = content_review_markdown(content_review_week(ROOT / "data" / "posts", monday, user_timezone()))
+    from lib.office.waits import markdown, week_waits
     try:
         week = week_waits(codex_sessions(), ROOT, claude_projects() if cfg.office.claude_enabled else None, cfg.office, monday, user_timezone())
     except (OSError, ValueError):
-        return ["## 4.6 Agent wait on human (review latency)", "", "- [Status: Warning] Local agent records unavailable; run make agent-wait for diagnostics.", *content]
-    return markdown(week, cfg.office) + content
+        return ["## 4.6 Agent wait on human (review latency)", "", "- [Status: Warning] Local agent records unavailable; run make agent-wait for diagnostics.", ""]
+    return markdown(week, cfg.office)
 
 
 def _delivery_section(monday: date) -> list[str]:

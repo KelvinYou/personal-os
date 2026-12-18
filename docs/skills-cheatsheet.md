@@ -30,12 +30,8 @@
 
 | 我想… | 用 | 参考 |
 |---|---|---|
-| 想选题、把选中的点子放进 Content Lab | `/content-ideas` |  |
-| 做一篇帖子：文案、图、视频、多平台 | `/social-post` | [`social-post-visual-guide.md`](social-post-visual-guide.md) |
 | 只要标题、封面文字、视频开头 | `/dbs-title-cover-intro` |  |
-| 草稿写好了，审一下 / 打分 | `/post-grader` |  |
 | 改稿、润色、校对，保留原意和语气 | `/copy-editing` |  |
-| 刷 XHS 找内容 → 做搬运轮播 + Reel 并发布 | `/xhs-curate-post` |  |
 | 剪视频、HDR 转 SDR、导出检查 | — | [`video-editing-workflow.md`](knowledge/video-editing-workflow.md)<br>[`hdr-to-sdr-video.md`](knowledge/hdr-to-sdr-video.md) |
 
 ## 旅行

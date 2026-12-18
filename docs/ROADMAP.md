@@ -87,7 +87,7 @@ that the owner does not want. Do not implement E1–E4 or `scripts/apply_schedul
 
 | 线 | 待办 | 详细计划 |
 |---|---|---|
-| Office Content Lab | Planned: capability check → third building → research/production tasks → output review and recorded results; v1 uses the existing department panel, moves into the immersive shell when it lands | [plans/office-content-lab.md](plans/office-content-lab.md) |
+| Office Content Lab | Moved to `~/Documents/dev/social-lab` (2026-12-18), plan included; the 3D town keeps only an empty building shell | `~/Documents/dev/social-lab/docs/plans/` |
 | AI-native full-stack foundations | Planned: execution → backend/data correctness → reliable LLM features → evaluation and operations; supports the existing P0 cloud milestone | [plans/ai-native-full-stack-foundations.md](plans/ai-native-full-stack-foundations.md) |
 | Go ledger & payment API | Planned: design → double-entry + idempotent API → concurrency → outbox/recovery → optional AI consumer; does not replace §1 P0 | [plans/go-ledger-payment-api.md](plans/go-ledger-payment-api.md) |
 | Public mirror | 3 项发布前检查；阈值泄漏核对与 [合并计划 Phase 1](plans/telemetry-and-definition-consolidation.md#phase-1--fix-live-instructions-and-make-telemetry-records-possible) 联动，完成公开路径扫描后再勾选 | [drafts/personal-os-public-readme.md](drafts/personal-os-public-readme.md) |

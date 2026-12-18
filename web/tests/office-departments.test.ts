@@ -43,7 +43,7 @@ test("Lab keeps the radar room at the origin; Finance stands across a plaza, all
   const [labLeft, labRight] = edges(departments.lab), [finLeft, finRight] = edges(departments.finance);
   assert.deepEqual([labLeft, labRight, departments.lab.depth], [-ROOM.width / 2, ROOM.width / 2, ROOM.depth]);
   assert.ok(PLAZA.x - PLAZA.width / 2 > labRight && PLAZA.x + PLAZA.width / 2 < finLeft, "plaza sits between the buildings");
-  // Content Lab extends the town west; existing Lab/Finance coordinates remain fixed.
+  // The empty west pavilion extends the town west; existing Lab/Finance coordinates remain fixed.
   assert.deepEqual(edges(town), [-39, finRight]);
   for (const r of [departments.lab, departments.finance, ...paths]) assert.ok(inside(GROUND, r.x - r.width / 2, r.z - r.depth / 2) && inside(GROUND, r.x + r.width / 2, r.z + r.depth / 2), "everything stands on the grass");
   // Every radar pad and station still lies inside the Lab, so attention slots are unchanged.

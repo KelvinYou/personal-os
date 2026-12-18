@@ -2,7 +2,7 @@
 
 The post uses the proposal's public scenario only (PostBrief.public_inputs), never the
 owner's recorded figures. Exact numbers travel as data (sources/research-data.json);
-chart pages are rendered from it by scripts/post_chart.py, never by image generation.
+chart pages are rendered from it by Social Lab's scripts/post_chart.py, never by image generation.
 See docs/design/finance-research.md §6.
 """
 from __future__ import annotations
@@ -120,7 +120,7 @@ Sources:
 
 
 def file_post_idea(view: ProposalView, rules: PurchaseRules, today: date, posts_dir: Path = POSTS_DIR) -> str:
-    """Create data/posts/<slug>-<date>/ as a Content Lab idea. Never overwrites."""
+    """Create <Social Lab>/data/posts/<slug>-<date>/ as a Content Lab idea. Never overwrites."""
     if view.status != "accepted":
         raise ResearchError("proposal_not_accepted", 409)
     proposal = view.proposal

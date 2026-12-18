@@ -3,7 +3,6 @@
 // Finance manager research desk (docs/design/finance-research.md). The Finance manager
 // writes the proposal and prose; Python owns every number; the owner reviews here.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
 import { BookOpenCheck, Grid3x3, LineChart as LineIcon, ListChecks, Send, Table2, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NumberInput } from "@astryxdesign/core/NumberInput";
@@ -268,9 +267,9 @@ function PublicPost({ view, demo, post }: { view: ProposalView; demo: boolean; p
         <Table density="compact" verticalAlign="top" className="w-full text-left text-sm"><TableHeader><TableRow isHeaderRow><TableHeaderCell scope="col">Changed from your records</TableHeaderCell><TableHeaderCell scope="col">Public value and reason</TableHeaderCell></TableRow></TableHeader>
           <TableBody>{brief.owner_derived.map(key => <TableRow key={key}><TableCell>{key.replaceAll("_", " ")}</TableCell><TableCell><span className="num">{formatInput(key, brief.public_inputs[key as keyof typeof brief.public_inputs])}</span> · <span className="text-muted-foreground">{brief.public_notes[key]}</span></TableCell></TableRow>)}</TableBody></Table>
       </div>
-      {filed ? <p className="text-sm" role="status">Filed as <span className="font-medium">{filed}</span>. Approve it in <Link href="/office?dept=content&station=research" className="underline">Content Lab → Ideas</Link> to start production.</p>
+      {filed ? <p className="text-sm" role="status">Filed as <span className="font-medium">{filed}</span>. Approve it in Social Lab to start production.</p>
         : <div className="flex flex-wrap items-center gap-3">
-          <Button onClick={() => void send()} disabled={demo || busy || view.status !== "accepted"}>Send to Content Lab</Button>
+          <Button onClick={() => void send()} disabled={demo || busy || view.status !== "accepted"}>Send to Social Lab</Button>
           <span className="text-xs text-muted-foreground">{demo ? "Demo proposals cannot be filed." : view.status !== "accepted" ? "Accept the proposal first." : "Creates an idea; nothing is generated or published until you approve it there."}</span>
         </div>}
       {message && <p className="text-sm" role="status">{message}</p>}

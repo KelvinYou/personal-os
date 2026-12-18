@@ -167,49 +167,6 @@ def markdown(week: WeekWaits, cfg: OfficeCfg) -> list[str]:
     return lines
 
 
-def content_review_summary(records: list, start: datetime, end: datetime, now: datetime) -> dict:
-    """Content Lab packages waiting for owner review, by when they reached review (lib/content_lab.py review_waits)."""
-    from lib.content_lab import review_waits
-    closed: list[float] = []; open_ages: list[float] = []; unmeasured = 0
-    for record in records:
-        for wait in review_waits(record):
-            opened = wait["opened"]
-            if wait["kind"] == "open":
-                # Still waiting is a fact about now: report it only for the week that contains now.
-                if start <= now < end: open_ages.append((now - opened).total_seconds())
-            elif start <= opened < end:
-                if wait["kind"] == "closed": closed.append(wait["seconds"])
-                else: unmeasured += 1
-    closed.sort()
-    hours = lambda seconds: round(seconds / 3600, 1)
-    return {"reviewed": len(closed), "median_hours": hours(median(closed)) if closed else None, "longest_hours": hours(closed[-1]) if closed else None,
-            "open": len(open_ages), "oldest_open_hours": hours(max(open_ages)) if open_ages else None, "unmeasured": unmeasured}
-
-
-def content_review_markdown(summary: dict | None) -> list[str]:
-    """One line under §4.6: the owner is the reviewer for content, too. None = posts root unavailable."""
-    if summary is None:
-        return ["- Content Lab review: private posts are unavailable; not measured.", ""]
-    if not any(summary[k] for k in ("reviewed", "open", "unmeasured")):
-        return ["- Content Lab review: no package reached review this week.", ""]
-    parts = [f"{summary['reviewed']} reviewed" + (f", median {summary['median_hours']} h, longest {summary['longest_hours']} h" if summary["reviewed"] else "")]
-    if summary["open"]: parts.append(f"{summary['open']} still waiting (oldest {summary['oldest_open_hours']} h)")
-    if summary["unmeasured"]: parts.append(f"{summary['unmeasured']} without a recorded review time")
-    return [f"- Content Lab review (package ready → your decision): {'; '.join(parts)}.", ""]
-
-
-def content_review_week(posts: Path, monday: date, tz: ZoneInfo, now: datetime | None = None) -> dict | None:
-    """Read the private posts root for one week; None when it is unavailable."""
-    from lib.content_lab import read_collection
-    now = now or datetime.now(timezone.utc)
-    start = datetime.combine(monday, time.min, tz).astimezone(timezone.utc)
-    try:
-        collection, _errors = read_collection(posts)
-    except (OSError, ValueError):
-        return None
-    return content_review_summary([item.record for item in collection.items if item.record], start, start + timedelta(days=7), now)
-
-
 def play_reading(week: WeekWaits, cfg: OfficeCfg) -> str:
     """Name where long waits happen, so the advice follows the data rather than a fixed rule.
 

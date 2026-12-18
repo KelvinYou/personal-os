@@ -1,6 +1,6 @@
 "use client";
 
-import { WalletCards, Activity, Workflow, Moon, Sun, FlaskConical, Box, House, Images, SquareKanban, type LucideIcon } from "lucide-react";
+import { WalletCards, Activity, Workflow, Moon, Sun, FlaskConical, Box, House, SquareKanban, type LucideIcon } from "lucide-react";
 import { SideNav, SideNavHeading, SideNavItem, SideNavSection } from "@astryxdesign/core/SideNav";
 import { NavIcon } from "@astryxdesign/core/NavIcon";
 import { usePathname } from "next/navigation";
@@ -18,9 +18,6 @@ const SECTIONS: { title: string; links: NavLink[] }[] = [
   ] },
   { title: "Money", links: [
     { href: "/finance", label: "Finance", icon: WalletCards, match: p => p.startsWith("/finance") },
-  ] },
-  { title: "Publishing", links: [
-    { href: "/posts", label: "Posts", icon: Images, match: p => p.startsWith("/posts") },
   ] },
   { title: "Agents", links: [
     { href: "/eval-rollup", label: "Agent signals", icon: Activity, match: p => p.startsWith("/eval-rollup") },

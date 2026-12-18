@@ -76,8 +76,7 @@ test("radar: live fixture, empty and failing sources stay honest", async ({ page
   let mode: "ok" | "empty" | "fail" = "ok";
   await page.route("**/api/office/state", route => mode === "fail" ? route.fulfill({ status: 503, json: { error: { code: "source_unavailable" } } }) : route.fulfill({ json: { ...fixture, sessions: mode === "empty" ? [] : fixture.sessions } }));
   await page.route("**/api/office/work", route => route.fulfill({ json: { schema_version: 1, runs: [], has_more: false } }));
-  // Department waits read private records in live mode; keep them empty so only sessions count.
-  await page.route("**/api/office/content-lab", route => route.fulfill({ json: { schema_version: 1, items: [], partial: false } }));
+  // Department waits read private records in live mode; keep them unavailable so only sessions count.
   await page.route("**/api/finance/research", route => route.fulfill({ status: 503, json: { error: { code: "research_unavailable" } } }));
   await page.route("**/api/office/collaboration", route => route.fulfill({ json: { tasks: [], resources: [], events: [], available: true } }));
   await page.route("**/api/office/execution", route => route.fulfill({ json: { schema_version: 1, thread_id: null, turn_id: null, status: "ready", activity: "Ready", error: null, messages: [], input_request: null, poll_interval_ms: 60000, max_prompt_chars: 8000, updated_at: "2026-11-01T12:00:00Z", task: null, agents: [] } }));
@@ -109,8 +108,7 @@ for (const alerts of [true, false]) test(`radar: hidden tab ${alerts ? "keeps po
   const needsYou = { ...fixture.sessions[0], state: "waiting", attention: "needs_you", attention_since: fixture.observed_at, activity_label: "Waiting for your approval", tool: null };
   await page.route("**/api/office/state", route => { if (hidden) hiddenRequests++; return route.fulfill({ json: { ...fixture, sessions: [waiting ? needsYou : fixture.sessions[0]] } }); });
   await page.route("**/api/office/work", route => route.fulfill({ json: { schema_version: 1, runs: [], has_more: false } }));
-  // Department waits read private records in live mode; keep them empty so only sessions count.
-  await page.route("**/api/office/content-lab", route => route.fulfill({ json: { schema_version: 1, items: [], partial: false } }));
+  // Department waits read private records in live mode; keep them unavailable so only sessions count.
   await page.route("**/api/finance/research", route => route.fulfill({ status: 503, json: { error: { code: "research_unavailable" } } }));
   await page.route("**/api/office/collaboration", route => route.fulfill({ json: { tasks: [], resources: [], events: [], available: true } }));
   await page.route("**/api/office/execution", route => route.fulfill({ json: { schema_version: 1, thread_id: null, turn_id: null, status: "ready", activity: "Ready", error: null, messages: [], input_request: null, poll_interval_ms: 60000, max_prompt_chars: 8000, updated_at: "2026-11-01T12:00:00Z", task: null, agents: [] } }));
@@ -126,13 +124,4 @@ for (const alerts of [true, false]) test(`radar: hidden tab ${alerts ? "keeps po
     await page.waitForTimeout(fixture.poll_interval_ms * 2 + 500);
     expect(hiddenRequests, "hidden tab without alerts does not poll").toBe(0);
   }
-});
-
-test("posts live on their own route", async ({ page }) => {
-  await page.route("**/api/office/posts", route => route.fulfill({ json: { posts: [], partial: false } }));
-  await page.goto("/posts");
-  await expect(page.getByRole("heading", { name: "Posts", exact: true })).toBeVisible();
-  await expect(page.getByText("No posts yet")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Close posts" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Posts" })).toHaveAttribute("aria-current", "page");
 });

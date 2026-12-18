@@ -9,7 +9,7 @@ Private `kind: research` briefs support any finance question in the same desk an
 
 The owner wants a Finance manager who does the research and hands over a proposal to
 review. The Content Lab works the same way: the owner asks and reviews, and the agent
-does the work in between.
+does the work in between. (Content Lab moved to `~/Documents/dev/social-lab` on 2026-12-18.)
 
 The first proposal kind is `rent_vs_buy`. It compares buying a KL condo to live in
 against renting a room and investing the same money in a global ETF, over years 0–20.
@@ -72,21 +72,27 @@ Entry points:
 The owner's choice on 2026-11-09: research images are a public XHS post, made by the
 Content Lab pipeline.
 
+> 2026-12-18: the Content Lab, posts data and post tooling moved to
+> `~/Documents/dev/social-lab`. Personal-OS still files the idea, but into
+> `social-lab/data/posts/` (`POSTS_DIR` in `scripts/lib/wealth/research.py`, override with
+> `SOCIAL_LAB_POSTS`); steps 3 onward now run in social-lab.
+
 1. The Finance manager adds `post` to the proposal. It holds `public_inputs` (generic
    market numbers), `owner_derived` (the inputs that came from the owner's records)
    with a public note for each, the reader moment, the hypothesis and the limits on
    what the post may say. Validation rejects a public scenario that reuses any
    owner-derived value.
-2. After the owner **accepts** the proposal, **Send to Content Lab** (`op: post_idea`)
-   creates `data/posts/<slug>-<date>/` with:
+2. After the owner **accepts** the proposal, **Send to Social Lab** (`op: post_idea`)
+   creates `social-lab/data/posts/<slug>-<date>/` with:
    - `post.md`: the idea brief
    - `lab.yaml`: stage `idea`
    - `sources/research-data.json`: the public projection, facts and sources
 
    A proposal can be filed once; the desk then shows the post id.
-3. The owner approves the idea in Content Lab → Ideas, and the autonomous pipeline
-   produces the post.
-   - Chart pages are rendered by `make post-chart` (`scripts/lib/post_chart.py` →
+3. The owner approves the idea in social-lab (the web Ideas UI is gone: set the
+   `lab.yaml` stage there and check with `make posts-check`), and the social-lab pipeline
+   (`make content-run`) produces the post.
+   - Chart pages are rendered by social-lab's `make post-chart` (`scripts/lib/post_chart.py` →
      HTML → `scripts/render_html.mjs`, 1080 × 1440) in the account template.
    - Numbers on a page can only come from `{{fact}}` placeholders bound to the data
      file; a typed digit fails the spec.
@@ -94,7 +100,7 @@ Content Lab pipeline.
 
 ## 6. Phase 2 (not built)
 
-An autonomous loop, modelled on `scripts/content_pipeline.py`: the owner types a
+An autonomous loop, modelled on social-lab's `scripts/content_pipeline.py`: the owner types a
 question on the desk; a runner (`claude -p` with the wealth-manager skill) writes or
 revises the proposal; `validate` acts as the acceptance gate before it reaches the
 review inbox. The runner would also pick up `revise` reviews. More proposal kinds
