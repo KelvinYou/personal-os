@@ -13,6 +13,6 @@ base_currency: MYR
 
 pairs:
   USD_MYR:
-    rate: 4.1860
-    as_of: 2026-12-04
-    source: "Yahoo Finance MYR=X daily close via yfinance (BNM reference rate not checked this refresh)"
+    rate: 4.1660
+    as_of: 2026-12-18
+    source: "Yahoo Finance MYR=X 2026-12-18 bar via chart API (BNM reference rate not checked this refresh)"
