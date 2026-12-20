@@ -5,7 +5,7 @@
     "social-lab": {
       "unit_pattern": "\\b((?:gr|ig-antiinflam|fb-antiinflam|sod|ss|kyd|quiet-progress)[a-z0-9-]*-\\d{4}-\\d{2}-\\d{2})\\b",
       "manual": "phone\\.py\\s+(ui|tap|tap-text|shot|type|type-file|clear|push|xhs-search)\\b|adb\\b[^|;&]*\\binput\\b",
-      "script": "\\b(xhs\\.py|gen_pages\\.py|phone_post\\.py|make_reel\\.py|gr_social\\.py|new_post\\.py|post_chart\\.py)\\b|\\bmake\\s+(collect|pages|lint|reel|publish[\\w-]*|gr-stats|new-post|post-chart)\\b",
+      "script": "\\b(xhs\\.py|gen_pages\\.py|phone_post\\.py|make_reel\\.py|gr_social\\.py|new_post\\.py|post_chart\\.py)\\b|\\bmake\\s+(collect|pages|lint|reel|publish[\\w-]*|gr-stats|new-post|post-chart|xhs-[\\w-]+)\\b",
       "runlog": "~/Documents/dev/social-lab/data/runlog.jsonl",
       "runlog_key": "post",
       "default_policy": "scripts-v1",
@@ -26,10 +26,12 @@
       }
     }
   },
-  "_budgets_doc": "Per-unit budgets; agent_cost.py record prints a warning for each one a new row breaks. A repo block may override with its own `budgets`. requests: API requests per unit (cost grows with its square); images: image results kept in context; mixed_share: a session spending less than this share on the unit counts as mixed.",
+  "_budgets_doc": "Per-unit budgets; agent_cost.py record prints a warning for each one a new row breaks. A repo block may override with its own `budgets`. requests: API requests per unit (cost grows with its square); images: image results kept in context; mixed_share: a session spending less than this share on the unit counts as mixed. base_ctx: tokens at a session's first request (scripts/claude-lab starts at ~33k headless; a full personal-os start is ~45–57k). mean_ctx: average context re-read per request (2026-12 posts ran 150–195k).",
   "budgets": {
     "requests": 100,
     "images": 20,
+    "base_ctx": 45000,
+    "mean_ctx": 150000,
     "mixed_share": 0.8
   }
 }

@@ -82,6 +82,13 @@ class BudgetTest(unittest.TestCase):
         self.assertTrue(any("one unit per session" in w for w in out))
         self.assertEqual(agent_cost.warnings({"metrics": {"requests": 1, "images": 0}}, limits), [])
 
+    def test_heavy_start_and_growing_context_warn_with_the_fix(self):
+        limits = {"base_ctx": 45000, "mean_ctx": 150000}
+        out = agent_cost.warnings({"metrics": {"base_ctx": 55184, "mean_ctx": 192971}}, limits)
+        self.assertEqual(len(out), 2)
+        self.assertIn("claude-lab", out[0])
+        self.assertEqual(agent_cost.warnings({"metrics": {"base_ctx": 33000, "mean_ctx": 120000}}, limits), [])
+
 
 class FindSessionsTest(unittest.TestCase):
     def test_bare_number_does_not_match_a_game_unit(self):

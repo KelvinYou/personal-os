@@ -189,6 +189,12 @@ def warnings(row: dict, limits: dict) -> list[str]:
     if x.get("images", 0) > limits.get("images", float("inf")):
         out.append(f"{x['images']} images > budget {limits['images']}: read screen text (ui / OCR keywords) "
                    "or one contact sheet, not each screenshot")
+    if x.get("base_ctx", 0) > limits.get("base_ctx", float("inf")):
+        out.append(f"start context {x['base_ctx']} > budget {limits['base_ctx']}: start the session with "
+                   "scripts/claude-lab <repo> (no MCP, connectors or unused plugins)")
+    if x.get("mean_ctx", 0) > limits.get("mean_ctx", float("inf")):
+        out.append(f"mean context {x['mean_ctx']} > budget {limits['mean_ctx']}: avoid large file reads and "
+                   "single-image checks, keep long outputs out of context, end the session after the unit")
     return out
 
 
