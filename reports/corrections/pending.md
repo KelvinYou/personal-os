@@ -136,3 +136,74 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** repository-local Git configuration for the email, plus a documented check for identity overrides.
 
 **Status:** applied at owner request.
+
+**Your correction:** "任何一次automation的failure都需要记录起来并更新到script上，并确保不会犯第二次"
+
+**Target:** Social Lab `AGENTS.md` (already requires a PITFALLS entry for a script gap) and any other lab that drives automation.
+**Rule:** after any automation failure, before retrying: add a PITFALLS entry (symptom, cause, fix, enforced by), fix the script, add a test. Do not hand-tap around it. Done: Social Lab P66 (2026-12-21).
+
+**Enforcement level:** code + test per failure; the entry is the record.
+
+**Status:** pending review.
+
+## 2026-12-22 — Post research and the nutrition dataset must be identical
+
+**What I did:** Researched 19 breads for a Social Lab post and left the data only in the post folder.
+
+**Your correction:** "凡事做过的research都要同步到datasets里，这两个是高度绑定的不可以有任何偏差。最好做个script确保0偏差"
+
+**Rule:** research done for a post is synced into `datasets/nutrition` in the same session, with no difference between the two.
+
+**Enforcement level:** code: social-lab `scripts/research_sync.py` (`make test` in both repos, and `xhs.py publish`).
+
+**Status:** applied in Social Lab `AGENTS.md` and the dataset README; no personal-os `AGENTS.md` change made.
+
+## 2026-12-23 — Every correction is checked for a pitfall entry
+
+**What I did:** Fixed each owner correction in the post (some saved to memory) without recording it in the pitfalls list or noticing repeats.
+
+**Your correction:** "我所有对你的纠正都需要看是否需要记录到pitfall，有些是已经重复犯第二次了的"
+
+**Rule:** on every correction, in the same turn: decide whether it belongs in the repo's pitfalls file, search for an earlier entry, mark a repeat, and enforce it in code where possible.
+
+**Enforcement level:** text: social-lab `AGENTS.md` and `PITFALLS.md` P85–P90.
+
+**Status:** applied in Social Lab; no personal-os `AGENTS.md` change made.
+
+## 2026-12-23 — XHS reply drafts: agree first, thank information, polite with emoji
+
+**What I did:** Drafted replies that corrected the reader, answered a tip with 「对哦」, had no emoji, and listed one commenter for a like only.
+
+**Your correction:** 「认同他less sugar糖依然很多」「8的别人是给我info」「附上一些xhs emoji，语气都礼貌客气点」「漏掉ARI回复的chek hup盒装的了」
+
+**Rule:** reply drafts agree first, thank readers who give information, carry one sticker, and every comment on the like list is also checked for a reply.
+
+**Enforcement level:** text: social-lab `PITFALLS.md` P94 and the brand file § 小红书回复语气.
+
+**Status:** applied in Social Lab; no personal-os `AGENTS.md` change made.
+
+## 2026-12-23 — 神魔之塔：打 1 血还继续打，没查原因
+
+**What I did:** Left the battle loop running while a shielded boss took 1 damage per hit, and called a stalled grey board an animation without checking.
+
+**Your correction:** 「我不要再看到打出1了还一直继续转track不到问题」
+
+**Rule:** after 2 turns without damage the run stops; read the enemy skill text and the team's active skills before playing on. Never call a wait "animation" without comparing two frames and the step log.
+
+**Enforcement level:** code and test: game-script-lab `battle.mjs`, `test/tos-fullauto.test.mjs`; PITFALLS P41.
+
+**Status:** applied in game-script-lab; no personal-os `AGENTS.md` change made.
+
+## 2026-12-23 — Explainer page: too much text, no product reason, stale code claim
+
+**Class:** `visual-explainer-quality` (repeat; first entry 2026-12-16, same page)
+
+**What I did:** `data/career/visuals/bulk-v3-approve.html` opened with the engineering problem, never said why the feature exists, and put long text on screen. While redoing it I also found that its main claim (row locks drop at once) was already out of date in the commit it cited.
+
+**Your correction:** 「目前太多字，看看能否做多点 vitualize + explain得更详细一些。按prd说明为什么要做这个bulk payment的东西」
+
+**Proposed AGENTS.md change:** None to AGENTS.md. Add to the diagram-flow skill (or a future visual-explainer skill): (a) section 1 of a feature explainer is the product reason, taken from the PRD with section numbers; (b) each section shows a picture or something to click first, and longer explanation sits in a closed "more" block; (c) before saying "current behaviour", read the code at the cited commit and look for later decision records, not only the first one found.
+
+**Enforcement level:** docs — (a) to (c) are judgment calls. The overlap check proposed on 2026-12-16 is still the only mechanical part.
+
+**Status:** pending
