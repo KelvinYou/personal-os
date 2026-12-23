@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { BotAlert } from "@/components/board/bot-alert";
 import { Button } from "@/components/ui/button";
 import { useOffice } from "@/components/office/use-office";
 import { DEMO_NOW, demoSnapshot } from "@/components/office/demo-state";
@@ -528,6 +529,7 @@ export function AgentBoard({ roster, rosterError }: { roster: OfficeSkill[]; ros
       </header>
 
       {rosterError && <p className="board-notice" role="status">{rosterError}</p>}
+      <BotAlert />
       {error && (
         <div className="board-notice" role="alert">
           <p>{error}</p>
