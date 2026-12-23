@@ -207,3 +207,31 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** docs — (a) to (c) are judgment calls. The overlap check proposed on 2026-12-16 is still the only mechanical part.
 
 **Status:** pending
+
+## 2026-12-23 — Explainer pages: copied the old page format instead of designing the explanation
+
+**Class:** `visual-explainer-quality` (repeat; earlier entries 2026-12-16 and 2026-12-23)
+
+**What I did:** Started three new interview explainers by reusing the layout of an existing page in `data/career/visuals/`, and planned to describe only what the code does today.
+
+**Your correction:** 「不需要按照目前格式。你可以做成更优秀的解释，比如用BLUF格式，更多vitualize，从头到尾解释，并且提供最佳规范不一定要参考目前实现的。主要分享自己对architecture design的想法」
+
+**Proposed AGENTS.md change:** None to AGENTS.md. Add to the same future visual-explainer skill: (a) start with the conclusion, the reason and the cost; (b) explain the flow end to end, with something to click in each section; (c) give the best design, not only the current one, and label "already built" apart from "how I would design it"; (d) an existing page is not a template unless the owner says so.
+
+**Enforcement level:** docs — judgment calls. Layout overflow stays covered by `overlap_check.mjs`.
+
+**Status:** pending
+
+## 2026-12-23 — Architecture page written as an evidence report
+
+**Class:** `visual-explainer-quality` (repeat; earlier entries 2026-12-16 and 2026-12-23, bulk payment page)
+
+**What I did:** `data/career/visuals/cross-currency-withdrawal.html` was built around what shipped, commit evidence and what must not be claimed, then asked the owner who had cut the design down.
+
+**Your correction:** 「这个tasks主要用来表达架构理解，不需要太真实。有没有implement可以写。主要做最best practice的architecture design，主要表达我对architecture design的理解」
+
+**Proposed change:** None to AGENTS.md. Add to the same future visual-explainer skill: when a page is for showing architecture understanding, design the best-practice version first (rules that must hold, module ownership, failure recovery, trade-offs, rollout), and mark each part shipped, partly shipped or design only.
+
+**Enforcement level:** docs — the purpose of a page is a judgment call. Saved in the `interview-page-depth` memory for now.
+
+**Status:** pending
