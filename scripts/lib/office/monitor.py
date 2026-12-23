@@ -26,7 +26,7 @@ from lib.office.sources import repo_name
 from lib.schema import OfficeCfg
 
 SCHEMA_VERSION = 5
-CACHE_VERSION = 10
+CACHE_VERSION = 11
 TITLE_MAX_CHARS = 120
 SCRIPTED_TITLE = "Scripted Codex run"
 STATES = {"working", "waiting", "idle", "completed", "error", "unknown"}
@@ -45,6 +45,7 @@ PROMPT_LABEL = "Waiting for your approval"
 MAX_PENDING_CALLS = 16
 MAX_MODELS = 8
 COUNTERS = ("input", "output", "cache_read", "cache_write_5m", "cache_write_1h")
+LONG = "+long"  # usage bucket suffix for requests billed at a model's long-prompt tier
 
 SUBAGENT_KEYS = ("session_id", "agent_type", "model", "state", "attention", "started_at", "last_event_at", "usage", "cost_usd")
 
@@ -221,9 +222,11 @@ def codex_usage(record: dict) -> tuple[str | None, dict[str, int] | None]:
                   "cache_write_5m": count("cache_write_input_tokens"), "cache_write_1h": 0}
 
 
-def add_usage(result: dict, ident: str, model: str, counters: dict[str, int]) -> None:
+def add_usage(result: dict, ident: str, model: str, counters: dict[str, int], price=None) -> None:
     """Claude: count each message id once; a repeated id replaces its earlier counters."""
     by_model: dict = result["usage"]
+    name = model
+    if price and price.long_over and sum(counters[key] for key in COUNTERS if key != "output") > price.long_over: model += LONG
     previous = result.get("usage_msg")
     if previous and previous[0] == ident and previous[1] in by_model:
         for key in COUNTERS: by_model[previous[1]][key] -= previous[2][key]
@@ -232,7 +235,7 @@ def add_usage(result: dict, ident: str, model: str, counters: dict[str, int]) ->
         by_model[model] = dict.fromkeys(COUNTERS, 0)
     for key in COUNTERS: by_model[model][key] += counters[key]
     result["usage_msg"] = [ident, model, counters]
-    result["model"] = model
+    result["model"] = name
 
 
 def usage_totals(by_model: dict) -> dict | None:
@@ -248,9 +251,10 @@ def usage_cost(by_model: dict, prices: dict) -> float | None:
     cost = 0.0
     for model, counters in by_model.items():
         if not any(counters.values()): continue
-        price = prices.get(model)
+        price = prices.get(model.removesuffix(LONG))
         if price is None: return None
-        cost += sum(counters[key] * getattr(price, key) for key in COUNTERS) / 1_000_000
+        factor = price.long_multiplier if model.endswith(LONG) else 1
+        cost += factor * sum(counters[key] * getattr(price, key) for key in COUNTERS) / 1_000_000
     return round(cost, 4)
 
 
@@ -357,11 +361,10 @@ class Monitor:
         result["events"] = (result["events"] + [{"id": event_id, "at": iso(date), "kind": event.label, "label": SAFE_ACTIVITIES[event.label], "detail": event.detail}])[-self.cfg.recent_events:]
         if event.detail and event.label not in {"tool_done", "tool_error"}: result["detail"] = event.detail
 
-    @staticmethod
-    def _usage(runtime: str, result: dict, record: dict) -> None:
+    def _usage(self, runtime: str, result: dict, record: dict) -> None:
         if runtime == "claude":
             found = claude.usage(record)
-            if found: add_usage(result, *found)
+            if found: add_usage(result, *found, self.cfg.prices.get(found[1]))
             return
         model, total = codex_usage(record)
         if model: result["model"] = model

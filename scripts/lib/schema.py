@@ -332,6 +332,9 @@ class OfficePriceCfg(BaseModel):
     cache_read: float = Field(ge=0)
     cache_write_5m: float = Field(ge=0)
     cache_write_1h: float = Field(ge=0)
+    # Prompt-length tier: a request over `long_over` prompt tokens costs `long_multiplier` times the rates above.
+    long_over: int | None = Field(default=None, ge=1)
+    long_multiplier: float = Field(default=1, ge=1)
 
 
 class OfficeCfg(BaseModel):

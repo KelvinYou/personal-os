@@ -192,6 +192,8 @@ optional fields, so older snapshots still parse.
 - Cost: `office.prices` in the owner's thresholds (model id → USD per million tokens). A session
   with tokens from an unlisted model shows tokens and `cost_usd: null`, never a partial sum. It is a
   list-price estimate, not a subscription bill.
+  A model with `long_over` bills each Claude request whose prompt is above it at `long_multiplier`
+  times its rates (Haiku 5.5).
 - Subagent tree: every subagent file inside `history_days` is read (own `max_candidates` budget) and
   summarised on its parent; only fresh ones (inside the review window) stand in the room.
 - Model ids and agent types pass fixed patterns; the meta file's free-text description is never read out.

@@ -147,6 +147,16 @@ class ClaudeObservationTests(ClaudeFixture):
         self.assertEqual(session["usage"]["output"], 151)
         self.assertIsNone(session["cost_usd"])
 
+    def test_long_prompt_requests_are_billed_at_the_higher_tier(self):
+        priced = OfficeCfg.model_validate({**CFG.model_dump(), "prices": {"claude-haiku-5-5": {"input": 1, "output": 2, "cache_read": 1, "cache_write_5m": 1, "cache_write_1h": 1, "long_over": 100, "long_multiplier": 5}}})
+        self.monitor = Monitor(self.codex, self.workspace, self.cache, priced, self.projects)
+        p = self.transcript()
+        long = self.reply(2, "msg-long", model="claude-haiku-5-5", input_tokens=1, cache_read_input_tokens=100, output_tokens=10)
+        self.add(p, self.prompt(0), self.reply(1, "msg-short", model="claude-haiku-5-5", input_tokens=100, output_tokens=10), long, long)
+        session = self.session(3)
+        self.assertEqual(session["model"], "claude-haiku-5-5")
+        self.assertAlmostEqual(session["cost_usd"], round((120 + 5 * 121) / 1e6, 4))
+
     def test_parent_lists_every_subagent_with_type_and_tokens_even_after_it_leaves_the_room(self):
         p = self.transcript(); self.add(p, self.prompt(0), self.tool(1, "Agent", "spawn-1"))
         sub = self.transcript(MAIN, subagent="abc123"); self.add(sub, self.prompt(2), self.reply(3, "msg-s", model="claude-haiku-5-5", output_tokens=40))
