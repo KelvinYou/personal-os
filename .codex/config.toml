@@ -30,4 +30,4 @@ GOMEMLIMIT = "2GiB"
 # Read tools only for health reviews. Refresh against the live catalog after login.
 [mcp_servers.coros]
 url = "https://mcpus.coros.com/mcp"
-enabled_tools = ["queryDailyHealthData", "querySleepData", "querySleepHrv", "queryRestingHeartRate", "queryTrainingLoadAssessment", "queryRecoveryStatus", "querySportRecords", "getActivityDetail"]
+enabled_tools = ["queryDailyHealthData", "querySleepOverview", "querySleepHrv", "queryEvoLab", "querySportRecords", "queryActivitySummary"]

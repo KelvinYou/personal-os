@@ -6,6 +6,7 @@ import queue
 import re
 import subprocess
 import threading
+import tomllib
 from datetime import timedelta
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -18,19 +19,28 @@ ROOT = Path(__file__).resolve().parents[1]
 TOOLS = [
     "querySleepOverview",
     "queryDailyHealthData",
-    "queryRestingHeartRate",
     "querySleepHrv",
-    "queryTrainingLoadAssessment",
+    "queryEvoLab",
     "querySportRecords",
-    "getActivityDetail",
+    "queryActivitySummary",
 ]
 
 
+def codex_command():
+    """Pass the server URL too: under launchd the project config is not always loaded,
+    and an override without a URL is rejected as `invalid transport`."""
+    config = tomllib.loads((ROOT / ".codex" / "config.toml").read_text(encoding="utf-8"))
+    url = config["mcp_servers"]["coros"]["url"]
+    command = ["codex", "app-server"]
+    for key, value in (("url", url), ("enabled_tools", TOOLS)):
+        command += ["-c", f"mcp_servers.coros.{key}={json.dumps(value)}"]
+    return command
+
+
 def fetch(start, end):
-    config = "mcp_servers.coros.enabled_tools=" + json.dumps(TOOLS)
     messages = queue.Queue()
     process = subprocess.Popen(
-        ["codex", "app-server", "-c", config],
+        codex_command(),
         cwd=ROOT,
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
@@ -53,7 +63,9 @@ def fetch(start, end):
         while True:
             message = messages.get(timeout=60)
             if message is None or "error" in message:
-                raise RuntimeError(f"Codex failed during {method}. Check COROS OAuth.")
+                reason = (message or {}).get("error", {}).get("message", "codex exited")
+                tool = f" ({params['tool']})" if "tool" in params else ""
+                raise RuntimeError(f"Codex failed during {method}{tool}: {reason[:300]}")
             if message.get("id") == 1 and "result" in message:
                 return message["result"]
 
@@ -96,14 +108,13 @@ def fetch(start, end):
         data = {
             "overview": query("querySleepOverview", period),
             "health": query("queryDailyHealthData", recent),
-            "rhr": query("queryRestingHeartRate", recent),
             "hrv": query("querySleepHrv", period).split("Sleep HRV Time Series")[0],
-            "training": query("queryTrainingLoadAssessment", recent),
+            "training": query("queryEvoLab", dict(section="trainingLoad", **recent)),
             "sports": query("querySportRecords", dict(**period, limit=50)),
         }
         data["details"] = {
             label: query(
-                "getActivityDetail", {"labelId": label, "sportType": int(code)}
+                "queryActivitySummary", {"labelId": label, "sportType": int(code)}
             )
             for label, code in re.findall(
                 r"LabelId: (\d+) \| SportType: (\d+)", data["sports"]
@@ -152,6 +163,9 @@ def parse(data, start, end):
         sleep = days[day]["sleep"]
         for stage, value in re.findall(r"(Deep|Light|REM|Awake): ([\dh ]+min)", block):
             sleep[stage.lower() + "_min"] = minutes(value)
+        rhr = re.search(r"^Test RHR: (\d+) bpm", block, re.MULTILINE)
+        if rhr:
+            days[day]["readiness"]["rhr"] = int(rhr[1])
         hr = re.search(
             r"Sleep HR: Avg (\d+) bpm \| Min (\d+) bpm \| Max (\d+) bpm", block
         )
@@ -159,8 +173,6 @@ def parse(data, start, end):
             sleep.update(
                 zip(("avg_hr", "min_hr", "max_hr"), map(int, hr.groups()), strict=True)
             )
-    for day, value in re.findall(r"^(20[\d-]+): (\d+) bpm", data["rhr"], re.MULTILINE):
-        days[day]["readiness"]["rhr"] = int(value)
     for day, block in sections(data["hrv"], r"^(20\d\d-\d\d-\d\d):"):
         for label, key in [("HRV Avg", "hrv"), ("Baseline", "hrv_baseline")]:
             match = re.search(label + r": (\d+) ms", block)

@@ -78,8 +78,8 @@ Manual daily logs → in-memory context merge [MODIFIED]
 The MCP client handles transport; Python consumes normalized evidence in memory.
 No custom OAuth client, password fetcher or general-purpose MCP bridge is needed.
 
-Use the connected tool schemas. Current catalog examples include `querySleepData`,
-`querySleepHrv`, `queryRestingHeartRate`, `queryTrainingLoadAssessment`, and
+Use the connected tool schemas. Current catalog examples include `querySleepOverview`,
+`querySleepHrv`, `queryDailyHealthData`, `queryEvoLab`, `queryActivitySummary`, and
 `querySportRecords`. These are discovery hints, not frozen argument contracts.
 Verify the date representing the sleep night, the user's timezone, and whether
 sleep duration excludes naps. Convert explicit units only. Map daily sleep HRV
