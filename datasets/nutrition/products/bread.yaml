@@ -1,0 +1,532 @@
+# datasets/nutrition/products/bread.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: gardenia_breakthru_whole_wheat
+  brand: Gardenia
+  name: Breakthru Whole Wheat
+  category: bread_wholemeal
+  basis: 100g
+  kcal: 236
+  protein_g: 13.9
+  sugar_g: 6.0
+  fiber_g: 5.5
+  sodium_mg: 438
+  ingredients:
+  - 100% high protein whole wheat flour
+  - Filtered water
+  - Wheat protein
+  - Granulated sugar
+  - Yeast
+  - Milk and milk derivatives
+  - Salt
+  - Vegetable fats (palm)
+  - Malt extract (barley)
+  - Vitamins and minerals
+  contains_added_sugar: true
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9556231111134. Ingredients: 条码库成分文字 + 品牌官网.'
+  source: 标签照; https://world.openfoodfacts.org/product/9556231111134
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 2.8
+  sat_fat_g: 1.2
+  carbs_g: 38.4
+  calcium_mg: 121
+
+- id: massimo_100_whole_wheat
+  brand: Massimo
+  name: 100% Whole Wheat
+  category: bread_wholemeal
+  basis: 100g
+  kcal: 259
+  protein_g: 11.2
+  sugar_g: 2.6
+  fiber_g: 7.9
+  sodium_mg: 376
+  ingredients:
+  - whole wheat flour
+  ingredients_complete: false
+  market: MY
+  notes: 'Barcode 9556755510079. Ingredients: 品牌官网写 100% whole wheat flour；完整成分表只有二手来源. 另有旧版标签 294 kcal、纤维
+    8.8'
+  source: 标签照; https://world.openfoodfacts.org/product/9556755510079
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 4.6
+  sat_fat_g: 2.3
+  carbs_g: 43.2
+  calcium_mg: 107
+
+- id: massimo_fine_wholemeal
+  brand: Massimo
+  name: Fine Wholemeal
+  category: bread_wholemeal
+  basis: 100g
+  kcal: 279
+  protein_g: 11.3
+  sugar_g: 3.3
+  fiber_g: 5.1
+  sodium_mg: 361
+  ingredients:
+  - whole wheat flour
+  ingredients_complete: false
+  market: MY
+  notes: 'Barcode 9556755510055. Ingredients: 品牌官网写 100% high protein whole wheat flour；没有完整成分表. Lotus''s、Sunshine
+    Online 都写 100% whole wheat flour；没有完整成分表。新包装改名 Fine Whole Wheat Loaf'
+  source: 条码库数字，没有标签照; https://world.openfoodfacts.org/product/9556755510055
+  review_status: unreviewed
+  last_verified: '2026-12-22'
+  fat_g: 5.4
+  sat_fat_g: 4.0
+  carbs_g: 46.3
+
+- id: sunshine_komugi_gold_dark_rye_wholemeal
+  brand: Sunshine
+  name: Komugi Gold Dark Rye Wholemeal
+  category: bread_wholemeal
+  basis: 100g
+  kcal: 271
+  protein_g: 13.5
+  sugar_g: 8.4
+  fiber_g: 8.1
+  sodium_mg: 350
+  ingredients:
+  - Wholemeal flour (69%)
+  - Japanese wheat flour (7.6%)
+  - Sunflower seeds
+  - Refined sugar
+  - Wheat gluten
+  - Multigrains (corn grits, brown flax seeds, malted wheat flakes, barley flakes)
+  - Dark rye flour (2.4%)
+  - Vegetable shortening (palm)
+  - Chia seeds
+  - Yeast
+  - Salt
+  - Whole milk powder
+  - Fermented rye flour
+  - Dark malt flour
+  - Oat fibre
+  - Potato flakes
+  - Water
+  - Flavourings and preservative (INS 282)
+  contains_added_sugar: true
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9551004912031. Ingredients: 成分照. Dark rye 只有 2.4%；糖比白面包还高'
+  source: 标签照; https://world.openfoodfacts.org/product/9551004912031
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 7.2
+  sat_fat_g: 2.2
+  carbs_g: 34.0
+
+- id: gardenia_breakthru_bran_wheatgerm
+  brand: Gardenia
+  name: Breakthru Bran & Wheatgerm
+  category: bread_wheat_blend
+  basis: 100g
+  kcal: 267
+  protein_g: 11.5
+  sugar_g: 6.1
+  fiber_g: 2.7
+  sodium_mg: 450
+  ingredients:
+  - High protein unbleached wheat flour
+  - Filtered water
+  - Granulated sugar
+  - Wheat protein
+  - Wheat bran
+  - Wheat germ
+  - Yeast
+  - Fermented grain (wheat)
+  - Vegetable fat (palm)
+  - Salt
+  - Calcium salt
+  - Milk and milk derivatives
+  - Dough conditioners (palm)
+  - Raisin juice concentrate
+  - Vinegar
+  - Vitamins and minerals
+  contains_added_sugar: true
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9556231110281. Ingredients: 成分照. 糖排在 bran 和 germ 前面'
+  source: 标签照; https://world.openfoodfacts.org/product/9556231110281
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 2.7
+  sat_fat_g: 1.2
+  carbs_g: 48.0
+  calcium_mg: 360
+
+- id: massimo_sandwich_loaf_with_wheat_germ
+  brand: Massimo
+  name: Sandwich Loaf with Wheat Germ
+  category: bread_wheat_blend
+  basis: 100g
+  kcal: 270
+  protein_g: 10.5
+  sugar_g: 3.6
+  fiber_g: 3.7
+  sodium_mg: 349
+  ingredients:
+  - Unbleached high protein wheat flour
+  - Water
+  - Sugar
+  - Vegetable fat (palm)
+  - Wheat bran
+  - Wheat germ
+  - Salt
+  - Yeast
+  - Dough conditioner
+  - Emulsifier
+  - Preservative (INS 282)
+  - Vitamin and mineral
+  - Enzyme
+  contains_added_sugar: true
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9556755510048. Ingredients: 成分照. 糖和油排在 bran、germ 前面；400g RM3.50；条码库另有纤维 5.7 的数字，跟标签照不同'
+  source: 标签照; https://world.openfoodfacts.org/product/9556755510048
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 3.6
+  sat_fat_g: 2.8
+  carbs_g: 49.0
+  calcium_mg: 57
+
+- id: massimo_seeded_multigrain_with_barley
+  brand: Massimo
+  name: Seeded Multigrain with Barley
+  category: bread_wheat_blend
+  basis: 100g
+  kcal: 295
+  protein_g: 10.8
+  sugar_g: 4.8
+  fiber_g: 5.6
+  sodium_mg: 318
+  ingredients:
+  - Unbleached high protein wheat flour
+  - Water
+  - Seeds (6%)
+  - Sugar
+  - Barley (4%)
+  - Vegetable fat (palm)
+  - Wheat bran
+  - Wheat protein
+  - Malt extract
+  - Salt
+  - Whey powder
+  - Vitamins and minerals
+  - Fermented rye flour
+  - Yeast
+  - Dough conditioners
+  - Preservative (INS 282)
+  - Emulsifiers
+  - Enzymes
+  contains_added_sugar: true
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9556755510710. Ingredients: 成分照. 大麦 4%，种子 6%；条码库 2026-11 数字为纤维 6.8'
+  source: 标签照; https://world.openfoodfacts.org/product/9556755510710
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 7.2
+  sat_fat_g: 3.3
+  carbs_g: 46.7
+  calcium_mg: 135
+
+- id: gardenia_sommerset_cottage_multigrain_seed
+  brand: Gardenia
+  name: Sommerset Cottage Multigrain & Seed
+  category: bread_wheat_blend
+  basis: 100g
+  kcal: 307
+  protein_g: 14.6
+  sugar_g: 1.1
+  fiber_g: 5.9
+  ingredients:
+  - Filtered water
+  - High protein wheat flour (unbleached)
+  - 100% whole wheat flour
+  - Multigrains and seeds (17%)
+  - Wheat protein
+  - Vegetable fats (palm)
+  - Yeast
+  - Salt
+  - Sourdough powder
+  - Sesame oil
+  - Butter (milk)
+  - Garlic powder
+  - Vitamin C
+  contains_added_sugar: false
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9556231110267. Ingredients: 成分照. 钠的数字不合理，未采用'
+  source: 条码库数字，没有营养标签照; https://world.openfoodfacts.org/product/9556231110267
+  review_status: unreviewed
+  last_verified: '2026-12-22'
+  fat_g: 11.3
+  sat_fat_g: 3.0
+  carbs_g: 35.0
+  sodium_mg: 384
+
+- id: gardenia_breakthru_high_fibre_low_sugar
+  brand: Gardenia
+  name: Breakthru High Fibre & Low Sugar
+  category: bread_unverified
+  basis: 100g
+  kcal: 263
+  protein_g: 11.3
+  sugar_g: 4.8
+  fiber_g: 8.6
+  sodium_mg: 480
+  market: MY
+  notes: 'Barcode 9556231110458. Ingredients: 没找到成分表. 官网、新闻、ohmedia 都没有成分表；ohmedia 引用的每 2 片纤维 4.9g、糖 2.7g
+    与条码库一致；切面是白色'
+  source: 条码库数字，没有标签照; https://world.openfoodfacts.org/product/9556231110458
+  review_status: unreviewed
+  last_verified: '2026-12-22'
+
+- id: sunshine_100_australian_oat_wholemeal
+  brand: Sunshine
+  name: 100% Australian Oat Wholemeal
+  category: bread_unverified
+  basis: 100g
+  kcal: 263
+  protein_g: 11.7
+  sugar_g: 4.9
+  fiber_g: 8.1
+  sodium_mg: 479
+  market: MY
+  notes: 'Barcode 9551004912024. Ingredients: 没找到成分表；100% 可能指燕麦产地. 查过 JB MidasMart、品牌宣传、博客，都没有马来西亚版成分表；新加坡版是另一条码，不能套用'
+  source: 标签照; https://world.openfoodfacts.org/product/9551004912024
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 2.7
+  sat_fat_g: 0.9
+  carbs_g: 44.3
+  calcium_mg: 325
+
+- id: sumo_wonder_harvest_harmony_multigrain_okara
+  brand: Sumo Wonder
+  name: Harvest Harmony Multigrain Okara
+  category: bread_wholemeal
+  basis: 100g
+  kcal: 246
+  protein_g: 14.7
+  sugar_g: 3.7
+  fiber_g: 12.8
+  sodium_mg: 350
+  ingredients:
+  - High protein wholemeal flour (unbleached)
+  - Filtered water
+  - Grains (6%)
+  - Vital wheat gluten
+  - Vegetable fat (palm)
+  - Soy pulp
+  - Sugar
+  - Yeast
+  - Salt
+  - Dough conditioners
+  - Preservative and enzymes
+  contains_added_sugar: true
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9551023620085. Ingredients: Vegan District 商品页 + Mini Me Insights，两处一致. 谷物 6%；素食店和网上较常见，普通超市未确认'
+  source: 标签照; https://world.openfoodfacts.org/product/9551023620085
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 4.1
+  sat_fat_g: 3.2
+  carbs_g: 44.0
+
+- id: adventist_bakery_original_sprouted_7_grains
+  brand: Adventist Bakery
+  name: Original Sprouted 7-Grains
+  category: bread_unverified
+  basis: 100g
+  kcal: 270
+  protein_g: 13.8
+  sugar_g: 1.9
+  fiber_g: 10.8
+  sodium_mg: 273
+  market: MY
+  notes: 'Barcode 9554100120768. Ingredients: 包装写 100% Flour Free；没找到成分表. Jaya 卖的 Rainbows Sprouted（RM10.50）不确定是不是同一款'
+  source: 标签照（2023）; https://world.openfoodfacts.org/product/9554100120768
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 3.3
+  sat_fat_g: 1.3
+  carbs_g: 46.3
+  calcium_mg: 50.7
+
+- id: gardenia_original_classic
+  brand: Gardenia
+  name: Original Classic
+  category: bread_white
+  basis: 100g
+  kcal: 285
+  protein_g: 9.1
+  sugar_g: 6.8
+  fiber_g: 1.5
+  sodium_mg: 515
+  ingredients:
+  - High protein wheat flour (unbleached)
+  - Filtered water
+  - Granulated sugar
+  - Yeast
+  - Vegetable fat (palm)
+  - Salt
+  - Wheat protein
+  - Milk and milk derivatives
+  - Vitamins and minerals
+  contains_added_sugar: true
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9556231111110. Ingredients: 成分照.'
+  source: 标签照; https://world.openfoodfacts.org/product/9556231111110
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 3.8
+  sat_fat_g: 1.9
+  carbs_g: 52.3
+
+- id: top_baker_sandwich_bread
+  brand: Top Baker
+  name: Sandwich Bread
+  category: bread_white
+  basis: 100g
+  kcal: 243
+  protein_g: 10.0
+  fiber_g: 3.3
+  sodium_mg: 352
+  ingredients:
+  - Wheat flour (unbleached)
+  - Purified water
+  - Sugar
+  - Vegetable fat (palm oil)
+  - Yeast
+  - Salt
+  - Emulsifiers (INS471, INS481)
+  - Enzyme
+  - Dextrose monohydrate
+  - Preservative (INS282)
+  - Sourdough
+  contains_added_sugar: true
+  ingredients_complete: true
+  market: MY
+  notes: 'Barcode 9556352202032. Ingredients: 成分照. 标签没写糖'
+  source: 标签照（2023）; https://world.openfoodfacts.org/product/9556352202032
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 1.2
+  sat_fat_g: 1.0
+  carbs_g: 49.8
+
+- id: lotuss_wheat_bran_loaf
+  brand: Lotus's
+  name: Wheat Bran Loaf
+  category: bread_wheat_blend
+  basis: 100g
+  kcal: 268
+  protein_g: 9.1
+  ingredients:
+  - Wheat Flour
+  ingredients_complete: false
+  market: MY
+  notes: 'Barcode 9555216579815. Ingredients: Lotus''s 网店背面照. 顺序：面粉、水、wheat bran、糖；标签没写纤维，糖和钠写 N/A；由 Fuji
+    Bakery Supplies 代工'
+  source: back-of-pack photo in the Lotus's listing
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 2.1
+  carbs_g: 53.1
+
+- id: fuji_bakery_wholemeal_bread
+  brand: Fuji Bakery
+  name: Wholemeal Bread
+  category: bread_unverified
+  basis: 100g
+  kcal: 279
+  protein_g: 9.7
+  market: MY
+  notes: 'Barcode 9557606112442. Ingredients: 没找到成分表. 要拍背面'
+  source: 条码库数字，没有标签照; https://world.openfoodfacts.org/product/9557606112442
+  review_status: unreviewed
+  last_verified: '2026-12-22'
+
+- id: lotuss_white_sandwich_loaf
+  brand: Lotus's
+  name: White Sandwich Loaf
+  category: bread_white
+  basis: 100g
+  kcal: 311
+  protein_g: 8.4
+  ingredients:
+  - Wheat Flour
+  ingredients_complete: false
+  market: MY
+  notes: 'Barcode 9555216579792. Ingredients: Lotus''s 网店背面照. 标签没写纤维；糖和钠写 N/A'
+  source: back-of-pack photo in the Lotus's listing
+  review_status: reviewed
+  last_verified: '2026-12-22'
+  fat_g: 5.4
+  carbs_g: 57.3
+
+- id: mighty_white_natural_white
+  brand: Mighty White
+  name: Super Saver / Natural White
+  category: bread_white
+  basis: 100g
+  market: MY
+  source: 没有
+  review_status: unreviewed
+  last_verified: '2026-12-22'
+
+- id: massimo_white_sandwich_loaf
+  brand: Massimo
+  name: White Sandwich Loaf
+  category: bread_white
+  basis: 100g
+  market: MY
+  source: 没有
+  review_status: unreviewed
+  last_verified: '2026-12-22'
+
+- id: rainbows_original_sprouted_7_grains
+  brand: Rainbows
+  name: The Original Sprouted 7-Grains
+  category: bread_wholemeal
+  basis: 100g
+  kcal: 258
+  protein_g: 12.9
+  fat_g: 2.9
+  sat_fat_g: 1.2
+  carbs_g: 45.0
+  sugar_g: 4.2
+  fiber_g: 7.3
+  sodium_mg: 303
+  calcium_mg: 96
+  ingredients:
+  - Sprouted wheat
+  - Sprouted soy
+  - Sprouted millet
+  - Sprouted mung bean
+  - Sprouted oat
+  - Sprouted lentils
+  - Sprouted barley
+  - Gluten (wheat)
+  - Brown sugar
+  - Plant oil (non-hydrogenated, palm based)
+  - Soy lecithin
+  - Yeast
+  - Salt
+  - Calcium salt
+  - Ascorbic acid
+  review_status: reviewed
+  market: MY
+  source: 标签照
+  last_verified: '2026-12-22'
+  notes: 不放面粉，用发芽谷物和豆类；条码库 2026-04 更新

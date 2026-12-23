@@ -1,0 +1,747 @@
+# datasets/nutrition/products/milk.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: farm_fresh_pure_fresh_milk
+  brand: Farm Fresh
+  name: Pure Fresh Milk
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 65.0
+  protein_g: 3.4
+  fat_g: 3.8
+  sugar_g: 4.3
+  calcium_mg: 122.0
+  contains_added_sugar: false
+  ingredients:
+  - Fresh Milk
+  ingredients_complete: true
+  market: MY
+  notes: Chilled.
+  source: https://www.farmfresh.com.my/fresh-milk/
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_skinny
+  brand: Farm Fresh
+  name: Skinny
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 44.3
+  protein_g: 3.4
+  fat_g: 1.5
+  sugar_g: 4.3
+  calcium_mg: 122.0
+  ingredients:
+  - Fresh Milk
+  ingredients_complete: false
+  market: MY
+  notes: Chilled.
+  source: https://www.farmfresh.com.my/products/skinny-fresh-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_lactose_free
+  brand: Farm Fresh
+  name: Lactose Free
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 65.0
+  protein_g: 3.4
+  fat_g: 3.8
+  sugar_g: 4.3
+  calcium_mg: 122.0
+  ingredients:
+  - Cow's Milk
+  - Lactase
+  ingredients_complete: false
+  market: MY
+  notes: Chilled.
+  source: https://www.farmfresh.com.my/lactose-free-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_full_cream_milk_1000g
+  brand: Farm Fresh
+  name: Full Cream Milk 1000g
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 63.9
+  protein_g: 3.4
+  fat_g: 3.5
+  sugar_g: 5.0
+  calcium_mg: 122.0
+  ingredients:
+  - Milk Powder
+  ingredients_complete: false
+  market: MY
+  notes: Chilled.
+  source: farmfresh.com.my product page (exact URL not recorded)
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_low_fat_milk_1000g
+  brand: Farm Fresh
+  name: Low Fat Milk 1000g
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 44.3
+  protein_g: 3.0
+  fat_g: 1.5
+  sugar_g: 5.0
+  calcium_mg: 122.0
+  ingredients:
+  - Milk Powder
+  ingredients_complete: false
+  market: MY
+  notes: Chilled.
+  source: farmfresh.com.my product page (exact URL not recorded)
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_uht_full_cream_1l
+  brand: Farm Fresh
+  name: UHT Full Cream 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 63.9
+  protein_g: 3.4
+  fat_g: 3.5
+  sugar_g: 5.0
+  calcium_mg: 122.0
+  ingredients:
+  - Milk powder
+  - stabilisers (INS418, INS407)
+  ingredients_complete: false
+  market: MY
+  source: https://www.farmfresh.com.my/uht-full-cream-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_uht_low_fat_1l
+  brand: Farm Fresh
+  name: UHT Low Fat 1L
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 42.8
+  protein_g: 3.0
+  fat_g: 1.2
+  sugar_g: 4.3
+  calcium_mg: 122.0
+  ingredients:
+  - Milk powder
+  - stabilisers
+  ingredients_complete: false
+  market: MY
+  notes: Carbohydrate 5.0 and sugar 4.3 disagree on the page.
+  source: https://www.farmfresh.com.my/uht-low-fat-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: yarra_uht_full_cream_1l
+  brand: Yarra
+  name: UHT Full Cream 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 64.3
+  protein_g: 3.2
+  fat_g: 3.5
+  sugar_g: 5.0
+  calcium_mg: 127.0
+  contains_added_sugar: false
+  ingredients:
+  - Full Cream Milk Powder
+  - Fresh Milk (5%)
+  ingredients_complete: false
+  market: MY
+  source: https://www.farmfresh.com.my/yarra-by-farm-fresh-uht-full-cream-milk/
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: yarra_farm_australian_pasteurized_1000g
+  brand: Yarra
+  name: Farm Australian Pasteurized 1000g
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 65.0
+  protein_g: 3.4
+  fat_g: 3.8
+  sugar_g: 4.3
+  calcium_mg: 122.0
+  ingredients:
+  - Australian Cow's Milk
+  ingredients_complete: false
+  market: MY
+  source: https://www.farmfresh.com.my/yarra-farm-australian-pasteurized-cows-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: yarra_farm_australian_pasteurized_low_fat_1000g
+  brand: Yarra
+  name: Farm Australian Pasteurized Low Fat 1000g
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 51.0
+  protein_g: 3.4
+  fat_g: 1.8
+  sugar_g: 4.3
+  calcium_mg: 114.0
+  ingredients:
+  - Australian Cow's Milk
+  ingredients_complete: false
+  market: MY
+  source: https://www.farmfresh.com.my/yarra-farm-australian-pasteurized-low-fat-cows-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: yarra_uht_strawberry_1l
+  brand: Yarra
+  name: UHT Strawberry 1L
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 61.6
+  protein_g: 3.4
+  fat_g: 2.0
+  sugar_g: 5.4
+  calcium_mg: 139.6
+  contains_added_sugar: true
+  ingredients:
+  - Milk Solids
+  - Fresh Milk (5%)
+  - Sugar
+  ingredients_complete: false
+  market: MY
+  source: https://www.farmfresh.com.my/yarra-by-farm-fresh-uht-strawberry-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_strawberry_700g
+  brand: Farm Fresh
+  name: Strawberry 700g
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 78.4
+  protein_g: 2.8
+  fat_g: 3.2
+  sugar_g: 6.9
+  calcium_mg: 130.8
+  contains_added_sugar: true
+  ingredients:
+  - Cow's Milk
+  - Strawberry Puree (12.5%)
+  - Brown Sugar (2.6%)
+  ingredients_complete: false
+  market: MY
+  source: https://www.farmfresh.com.my/strawberry-flavoured-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_banana_700g
+  brand: Farm Fresh
+  name: Banana 700g
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 74.0
+  protein_g: 2.9
+  fat_g: 3.2
+  sugar_g: 6.5
+  calcium_mg: 97.0
+  contains_added_sugar: true
+  ingredients:
+  - Cow's Milk
+  - Banana Puree (12.5%)
+  - Brown Sugar (2%)
+  ingredients_complete: false
+  market: MY
+  source: https://www.farmfresh.com.my/banana-flavoured-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_chocolate
+  brand: Farm Fresh
+  name: Chocolate
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 88.6
+  protein_g: 3.2
+  fat_g: 3.8
+  sugar_g: 6.4
+  calcium_mg: 104.0
+  contains_added_sugar: true
+  ingredients:
+  - Milk Solid
+  - Sugar
+  - Cocoa Powder (1.7%)
+  ingredients_complete: false
+  market: MY
+  notes: Printed energy is higher than fat + sugar + protein explain; recheck carbohydrate.
+  source: https://www.farmfresh.com.my/chocolate-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_kurma_700g
+  brand: Farm Fresh
+  name: Kurma 700g
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 80.2
+  protein_g: 3.5
+  fat_g: 3.8
+  sugar_g: 6.3
+  calcium_mg: 158.0
+  ingredients:
+  - Cow's Milk
+  - Real Dates Concentrate (9%)
+  ingredients_complete: false
+  market: MY
+  notes: Contains date concentrate (9%).
+  source: https://www.farmfresh.com.my/kurma-milk/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_cafe_latte_700g
+  brand: Farm Fresh
+  name: Café Latte 700g
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 73.0
+  protein_g: 3.4
+  fat_g: 3.2
+  sugar_g: 6.1
+  calcium_mg: 121.1
+  contains_added_sugar: true
+  ingredients:
+  - Cow's Milk
+  - Sugar
+  - Arabica Coffee Powder (1.7%)
+  ingredients_complete: false
+  market: MY
+  source: https://www.farmfresh.com.my/cafe-latte/
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_uht_full_cream_1l
+  brand: Dutch Lady
+  name: UHT Full Cream 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 63.0
+  protein_g: 2.7
+  fat_g: 3.3
+  sat_fat_g: 2.3
+  sugar_g: 5.1
+  added_sugar_g: 0.0
+  calcium_mg: 150.0
+  contains_added_sugar: false
+  ingredients:
+  - Milk solids non fat
+  - milk fat
+  - tricalcium phosphate
+  ingredients_complete: false
+  market: MY
+  source: 'pack label photo: lazada pdp-i2066594202'
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_uht_low_fat_1l
+  brand: Dutch Lady
+  name: UHT Low Fat 1L
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 44.0
+  protein_g: 2.6
+  fat_g: 1.2
+  sat_fat_g: 0.9
+  sugar_g: 5.2
+  added_sugar_g: 0.0
+  calcium_mg: 150.0
+  contains_added_sugar: false
+  ingredients:
+  - Milk solids non fat
+  - milk fat
+  - tricalcium phosphate
+  ingredients_complete: false
+  market: MY
+  source: 'pack label photo: lazada pdp-i2383816308'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_uht_100_fresh_milk_1l
+  brand: Dutch Lady
+  name: UHT 100% Fresh Milk 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 64.0
+  protein_g: 3.5
+  fat_g: 3.4
+  sugar_g: 4.8
+  calcium_mg: 121.0
+  ingredients:
+  - Fresh milk
+  ingredients_complete: true
+  market: MY
+  source: 'pack label photo: lazada pdp-i4047111342 (Mydin)'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_pure_fresh_milk_1l
+  brand: Dutch Lady
+  name: Pure Fresh Milk 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 61.0
+  protein_g: 3.0
+  fat_g: 3.4
+  sugar_g: 4.7
+  calcium_mg: 114.0
+  market: MY
+  notes: Chilled.
+  source: 'brand site: dutchlady.com.my/ready-to-drink/dutch-lady-100-fresh-milk-1l/'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_full_cream_milk_1l
+  brand: Dutch Lady
+  name: Full Cream Milk 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 64.0
+  protein_g: 2.7
+  fat_g: 3.3
+  sat_fat_g: 2.5
+  sugar_g: 5.0
+  calcium_mg: 130.0
+  market: MY
+  notes: Chilled.
+  source: 'brand site: dutchlady.com.my/ready-to-drink/dutch-lady-full-cream-milk-1l/'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_low_fat_high_calcium_1l
+  brand: Dutch Lady
+  name: Low Fat High Calcium 1L
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 43.0
+  protein_g: 3.1
+  fat_g: 1.3
+  sat_fat_g: 1.0
+  sugar_g: 4.8
+  calcium_mg: 130.0
+  market: MY
+  notes: Chilled.
+  source: 'brand site: dutchlady.com.my/ready-to-drink/dutch-lady-low-fat-high-calcium-milk-1l/'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_chocolate_uht_1l
+  brand: Dutch Lady
+  name: Chocolate UHT 1L
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 56.0
+  protein_g: 2.6
+  fat_g: 1.3
+  sat_fat_g: 0.9
+  sugar_g: 6.9
+  added_sugar_g: 1.9
+  calcium_mg: 150.0
+  contains_added_sugar: true
+  contains_sweetener: true
+  ingredients:
+  - Milk solids non fat
+  - sucrose
+  - cocoa powder
+  ingredients_complete: false
+  market: MY
+  notes: Contains sucralose and steviol glycosides.
+  source: 'pack label photo: 200ml pack label photo + 1L brand site，数字一致'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_strawberry_uht_1l
+  brand: Dutch Lady
+  name: Strawberry UHT 1L
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 51.0
+  protein_g: 2.6
+  fat_g: 1.3
+  sat_fat_g: 0.9
+  sugar_g: 6.7
+  added_sugar_g: 1.8
+  calcium_mg: 150.0
+  contains_added_sugar: true
+  contains_sweetener: true
+  ingredients:
+  - Milk solids non fat
+  - sucrose
+  - milk fat
+  ingredients_complete: false
+  market: MY
+  notes: Contains sucralose and steviol glycosides.
+  source: 'pack label photo: 200ml pack label photo + 1L brand site'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_banana_uht_200ml
+  brand: Dutch Lady
+  name: Banana UHT 200ml
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 54.0
+  protein_g: 2.5
+  fat_g: 1.5
+  sat_fat_g: 1.1
+  sugar_g: 6.8
+  added_sugar_g: 1.9
+  calcium_mg: 130.0
+  contains_added_sugar: true
+  market: MY
+  source: 'brand site, possibly an old recipe: brand site（可能旧配方）'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: dutch_lady_coffee_uht_200ml
+  brand: Dutch Lady
+  name: Coffee UHT 200ml
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 39.0
+  protein_g: 2.5
+  fat_g: 1.1
+  sat_fat_g: 1.0
+  sugar_g: 4.9
+  added_sugar_g: 1.3
+  calcium_mg: 130.0
+  contains_added_sugar: true
+  market: MY
+  source: 'brand site, possibly an old recipe: brand site（可能旧配方）'
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: goodday_uht_full_cream_1l
+  brand: Goodday
+  name: UHT Full Cream 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 63.0
+  protein_g: 3.1
+  fat_g: 3.4
+  sugar_g: 5.0
+  added_sugar_g: 0.0
+  calcium_mg: 130.0
+  contains_added_sugar: false
+  market: MY
+  notes: 'Reading confidence: medium.'
+  source: pack label photo, lazada pdp-i820816520（Etika 店图）
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: goodday_uht_low_fat_1l
+  brand: Goodday
+  name: UHT Low Fat 1L
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 49.0
+  protein_g: 3.4
+  fat_g: 1.4
+  sugar_g: 5.6
+  added_sugar_g: 0.0
+  calcium_mg: 130.0
+  contains_added_sugar: false
+  market: MY
+  notes: 'Reading confidence: medium.'
+  source: pack label photo, 同上
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: goodday_uht_chocolate
+  brand: Goodday
+  name: UHT Chocolate
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 63.0
+  protein_g: 3.2
+  fat_g: 2.3
+  sugar_g: 6.9
+  added_sugar_g: 1.9
+  calcium_mg: 130.0
+  contains_added_sugar: true
+  market: MY
+  notes: 'Reading confidence: medium.'
+  source: pack label photo, 同上
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: goodday_chocolate_1l_old_pack
+  brand: Goodday
+  name: Chocolate 1L (old pack)
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 68.0
+  protein_g: 2.8
+  fat_g: 2.1
+  sugar_g: 9.5
+  added_sugar_g: 5.0
+  calcium_mg: 110.0
+  contains_added_sugar: true
+  ingredients:
+  - Milk Solids Non-Fat
+  - Sucrose
+  - Milk Fat
+  ingredients_complete: false
+  market: MY
+  notes: 'Reading confidence: high. Discontinued pack.'
+  source: pack label photo, lazada pdp-i190652668
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: marigold_uht_full_cream_1l
+  brand: Marigold
+  name: UHT Full Cream 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 61.0
+  protein_g: 3.0
+  fat_g: 3.3
+  sat_fat_g: 2.5
+  sugar_g: 4.9
+  calcium_mg: 100.0
+  ingredients:
+  - Milk Solids
+  - Emulsifier
+  - Stabiliser
+  ingredients_complete: false
+  market: SG
+  notes: 'Reading confidence: high. Singapore pack; the Malaysian panel was not found.'
+  source: pack label photo, fairprice.com.sg …12529008
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: marigold_uht_low_fat_1l
+  brand: Marigold
+  name: UHT Low Fat 1L
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 48.0
+  protein_g: 3.4
+  fat_g: 1.3
+  sat_fat_g: 0.8
+  sugar_g: 5.7
+  calcium_mg: 130.0
+  ingredients:
+  - Milk Solids
+  - Stabiliser & Emulsifier
+  - Milk Calcium
+  ingredients_complete: false
+  market: SG
+  notes: 'Reading confidence: high. Singapore pack; the Malaysian panel was not found.'
+  source: pack label photo, fairprice.com.sg …331546
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: marigold_hl_milk_946ml
+  brand: Marigold
+  name: HL Milk 946ml
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 50.0
+  protein_g: 4.2
+  fat_g: 0.9
+  sat_fat_g: 0.6
+  sugar_g: 5.0
+  calcium_mg: 200.0
+  ingredients:
+  - Milk Solids
+  - Fresh Milk
+  - Milk Calcium
+  ingredients_complete: false
+  market: SG
+  notes: 'Reading confidence: high. Singapore pack; the Malaysian panel was not found.'
+  source: pack label photo, fairprice.com.sg …131467
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: marigold_hl_low_fat_chocolate_946ml
+  brand: Marigold
+  name: HL Low Fat Chocolate 946ml
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 71.0
+  protein_g: 4.2
+  fat_g: 0.9
+  sat_fat_g: 0.6
+  sugar_g: 10.7
+  added_sugar_g: 4.8
+  calcium_mg: 200.0
+  contains_added_sugar: true
+  ingredients:
+  - Milk Solids
+  - Sucrose
+  - Cocoa Powder
+  ingredients_complete: false
+  market: SG
+  notes: 'Reading confidence: high. Singapore pack; the Malaysian panel was not found.'
+  source: pack label photo, fairprice.com.sg …10054432
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: magnolia_fresh_milk_1l
+  brand: Magnolia
+  name: Fresh Milk 1L
+  category: milk_full_cream
+  basis: 100ml
+  kcal: 66.0
+  protein_g: 3.2
+  fat_g: 3.8
+  sugar_g: 4.4
+  added_sugar_g: 0.0
+  calcium_mg: 120.0
+  contains_added_sugar: false
+  ingredients:
+  - Fresh Milk (100%)
+  ingredients_complete: true
+  market: MY
+  notes: 'Reading confidence: medium.'
+  source: pack label photo, lazada pdp-i183590013
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: magnolia_chocolate_1l
+  brand: Magnolia
+  name: Chocolate 1L
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 65.0
+  protein_g: 3.2
+  fat_g: 1.5
+  sugar_g: 10.2
+  added_sugar_g: 5.5
+  calcium_mg: 105.0
+  contains_added_sugar: true
+  ingredients:
+  - Fresh Milk (29%)
+  - Milk Solids
+  - Sucrose
+  ingredients_complete: false
+  market: MY
+  notes: 'Reading confidence: medium. Blurry photo; energy reads 65 or 69.'
+  source: pack label photo, 同上
+  review_status: unreviewed
+  last_verified: '2026-12-20'
+
+- id: goodday_uht_strawberry
+  brand: Goodday
+  name: UHT Strawberry
+  category: milk_flavoured
+  basis: 100ml
+  kcal: 50
+  fat_g: 1.2
+  sugar_g: 7.0
+  added_sugar_g: 2.5
+  contains_added_sugar: true
+  market: MY
+  notes: Protein was not recorded.
+  source: pack label photo gd-strawb-np.jpg (Lazada Etika store)
+  review_status: unreviewed
+  last_verified: '2026-12-20'

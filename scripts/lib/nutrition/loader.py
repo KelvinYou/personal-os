@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import csv
 from pathlib import Path
 from typing import Any
 
@@ -33,4 +34,9 @@ def load_dataset(dataset_dir: Path | None = None) -> dict[str, dict]:
 
     foods = {f["id"]: f for f in _load_yaml_dir(dir_path / "foods")}
     prices = {p["food_id"]: p for p in _load_yaml_dir(dir_path / "prices")}
-    return {"foods": foods, "prices": prices}
+    products = {p["id"]: p for p in _load_yaml_dir(dir_path / "products")}
+    market_prices: list[dict[str, str]] = []
+    for f in sorted((dir_path / "market_prices").glob("*.csv")):
+        with f.open(encoding="utf-8", newline="") as handle:
+            market_prices.extend(csv.DictReader(handle))
+    return {"foods": foods, "prices": prices, "products": products, "market_prices": market_prices}

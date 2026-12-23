@@ -1,0 +1,239 @@
+# datasets/nutrition/products/coffee.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: nescafe_3_in_1_original
+  brand: Nescafé
+  name: 3 in 1 Original
+  category: coffee_3in1
+  basis: 100g
+  kcal: 443
+  protein_g: 2.0
+  fat_g: 13.0
+  carbs_g: 79.4
+  sugar_g: 31.0
+  sodium_mg: 430
+  ingredients:
+  - Creamer (contains cow's milk protein)
+  - Sugar
+  - Maltodextrin
+  - Instant coffee (9%)
+  - anticaking agent (INS170(i))
+  - Salt
+  - Flavourings
+  - Sweetener (acesulfame potassium)
+  review_status: reviewed
+  market: MY
+  source: 官网标签图，每100g 照印
+  last_verified: '2026-12-22'
+
+- id: nescafe_3_in_1_rich
+  brand: Nescafé
+  name: 3 in 1 Rich
+  category: coffee_3in1
+  basis: 100g
+  kcal: 457
+  protein_g: 2.0
+  fat_g: 15.5
+  carbs_g: 77.5
+  sugar_g: 30.5
+  sodium_mg: 161
+  ingredients:
+  - Creamer (contains cow's milk protein)
+  - Sugar
+  - Maltodextrin
+  - Instant coffee (12%)
+  - anticaking agent (INS170(i))
+  - Flavourings
+  - Sweeteners (acesulfame potassium, stevia extract)
+  review_status: reviewed
+  market: MY
+  source: 官网标签图，每100g 照印
+  last_verified: '2026-12-22'
+
+- id: nescafe_3_in_1_mild
+  brand: Nescafé
+  name: 3 in 1 Mild
+  category: coffee_3in1
+  basis: 100g
+  kcal: 457
+  protein_g: 2.0
+  fat_g: 16.0
+  carbs_g: 76.3
+  sugar_g: 30.0
+  sodium_mg: 505
+  ingredients:
+  - Creamer (contains cow's milk protein)
+  - Sugar
+  - Maltodextrin
+  - Instant coffee (7%)
+  - anticaking agent (INS170(i))
+  - Flavourings
+  - Salt
+  - Sweeteners (acesulfame potassium, stevia extract)
+  review_status: reviewed
+  market: MY
+  source: 官网标签图，每100g 照印
+  last_verified: '2026-12-22'
+
+- id: oldtown_classic_3_in_1
+  brand: OldTown
+  name: Classic 3 in 1
+  category: coffee_3in1
+  basis: 100g
+  kcal: 443
+  protein_g: 2.5
+  fat_g: 14.6
+  sat_fat_g: 6.3
+  carbs_g: 73.7
+  sugar_g: 28.8
+  fiber_g: 2.8
+  sodium_mg: 161
+  ingredients:
+  - Creamer (glucose syrup, sunflower oil, coconut oil, stabilisers (INS340(ii), INS452(i)), sodium caseinate
+    (cow's milk), emulsifiers (INS471, INS481(i)), anticaking agent (INS551))
+  - Maltodextrin
+  - Sugar
+  - Instant coffee (8%)
+  - Salt
+  - Permitted flavouring
+  - Permitted sweetener (sucralose)
+  review_status: reviewed
+  market: MY
+  source: 标签图只印每条和每100ml；每100g 为换算
+  last_verified: '2026-12-22'
+  notes: 每100g 由每条换算
+
+- id: oldtown_less_sugar_3_in_1
+  brand: OldTown
+  name: Less Sugar 3 in 1
+  category: coffee_3in1
+  basis: 100g
+  kcal: 456
+  protein_g: 3.2
+  fat_g: 16.8
+  sat_fat_g: 7.0
+  carbs_g: 70.9
+  sugar_g: 17.4
+  fiber_g: 4.1
+  sodium_mg: 231
+  ingredients:
+  - Creamer (glucose syrup, sunflower oil, coconut oil, stabilisers (INS340(ii), INS452(i)), sodium caseinate
+    (cow's milk), emulsifiers (INS471, INS481(i)), anticaking agent (INS551))
+  - Maltodextrin
+  - Sugar
+  - Instant coffee (9%)
+  - Salt
+  - Permitted flavouring
+  review_status: reviewed
+  market: MY
+  source: 标签图只印每条和每100ml；每100g 为换算
+  last_verified: '2026-12-22'
+  notes: 每100g 由每条换算
+
+- id: oldtown_extra_rich_3_in_1
+  brand: OldTown
+  name: Extra Rich 3 in 1
+  category: coffee_3in1
+  basis: 100g
+  kcal: 440
+  protein_g: 5.1
+  fat_g: 13.6
+  sat_fat_g: 5.7
+  carbs_g: 73.1
+  sugar_g: 27.2
+  fiber_g: 2.5
+  sodium_mg: 168
+  ingredients:
+  - Creamer (glucose syrup, sunflower oil, coconut oil, stabilisers (INS340(ii), INS452(i)), sodium caseinate
+    (cow's milk), emulsifiers (INS471, INS481(i)), anticaking agent (INS551))
+  - Sugar
+  - Maltodextrin
+  - Instant coffee (12%)
+  - Skimmed milk powder
+  - Salt
+  - Permitted sweetener (sucralose)
+  review_status: reviewed
+  market: MY
+  source: 标签图只印每条和每100ml；每100g 为换算
+  last_verified: '2026-12-22'
+  notes: 每100g 由每条换算
+
+- id: oldtown_hazelnut_3_in_1
+  brand: OldTown
+  name: Hazelnut 3 in 1
+  category: coffee_3in1
+  basis: 100g
+  kcal: 449
+  protein_g: 2.5
+  fat_g: 15.2
+  sat_fat_g: 6.6
+  carbs_g: 74.7
+  sugar_g: 27.5
+  fiber_g: 2.2
+  sodium_mg: 177
+  ingredients:
+  - Creamer (glucose syrup, sunflower oil, coconut oil, stabilisers (INS340(ii), INS452(i)), sodium caseinate
+    (cow's milk), emulsifiers (INS471, INS481(i)), anticaking agent (INS551))
+  - Sugar
+  - Maltodextrin
+  - Instant coffee (8%)
+  - Permitted flavourings
+  - Salt
+  - Permitted sweetener (sucralose)
+  review_status: reviewed
+  market: MY
+  source: 标签图只印每条和每100ml；每100g 为换算
+  last_verified: '2026-12-22'
+  notes: 每100g 由每条换算
+
+- id: oldtown_natural_cane_sugar_3_in_1
+  brand: OldTown
+  name: Natural Cane Sugar 3 in 1
+  category: coffee_3in1
+  basis: 100g
+  kcal: 437
+  protein_g: 3.4
+  fat_g: 12.0
+  sat_fat_g: 5.5
+  carbs_g: 77.5
+  sugar_g: 29.5
+  fiber_g: 2.5
+  sodium_mg: 160
+  ingredients:
+  - Creamer (glucose syrup, sunflower oil, coconut oil, stabilisers (INS340(ii), INS452(i)), sodium caseinate
+    (cow's milk), emulsifiers (INS471, INS481(i)), anticaking agent (INS551))
+  - Maltodextrin
+  - Cane sugar (11%)
+  - Sugar
+  - Instant coffee (9%)
+  - Skimmed milk powder
+  - Permitted flavouring
+  - Salt
+  - Permitted sweetener (sucralose)
+  review_status: reviewed
+  market: MY
+  source: 标签图只印每条和每100ml；每100g 为换算
+  last_verified: '2026-12-22'
+  notes: 每100g 由每条换算
+
+- id: chek_hup_3_in_1_ipoh_white_coffee_original
+  brand: Chek Hup
+  name: 3 in 1 Ipoh White Coffee Original
+  category: coffee_3in1
+  basis: 100g
+  kcal: 480
+  protein_g: 4.0
+  fat_g: 19.0
+  sat_fat_g: 19.0
+  carbs_g: 73.0
+  sugar_g: 29.0
+  fiber_g: 3.0
+  sodium_mg: 140
+  ingredients:
+  - Non-dairy creamer (milk protein)
+  - Rock sugar granules
+  - Instant coffee (12%)
+  review_status: reviewed
+  market: MY
+  source: 官网标签图，每100g 照印
+  last_verified: '2026-12-22'

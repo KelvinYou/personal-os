@@ -1,0 +1,15 @@
+# datasets/nutrition/products/canned_fish.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: ayam_brand_tuna_chunks_in_water_150g
+  brand: Ayam Brand
+  name: Tuna Chunks in Water 150g
+  category: canned_tuna
+  basis: 100g
+  protein_g: 24.4
+  drained_weight_g: 109
+  market: MY
+  notes: Protein is per 100g drained.
+  source: https://ayam.com/products/fish/product/tuna-chunks-in-water-150g
+  review_status: reviewed
+  last_verified: '2026-12-18'

@@ -56,3 +56,26 @@ def food_lookup(dataset: dict, food_id: str) -> dict:
         "micronutrient_source": food.get("micronutrient_source"),
         "micronutrient_fdc_id": food.get("micronutrient_fdc_id"),
     }
+
+
+def product_lookup(dataset: dict, product_id: str) -> dict:
+    """One branded pack plus the newest price seen at each store (cheapest pack per
+    unit wins a tie). RM per 10 g protein uses the price actually charged that day."""
+    product = dataset["products"].get(product_id)
+    if product is None:
+        raise NutritionDataError(f'unknown product id "{product_id}"')
+    latest: dict[str, dict] = {}
+    for row in dataset["market_prices"]:
+        if row["product_id"] != product_id:
+            continue
+        price, pack = float(row["price_myr"]), float(row["pack_size"])
+        protein = product.get("protein_g")
+        edible = product.get("drained_weight_g") or pack
+        seen = {"store": row["store"], "date": row["date"], "price_myr": price,
+                "regular_price_myr": float(row["regular_price_myr"]) if row["regular_price_myr"] else None,
+                "pack": f'{row["pack_size"]}{row["pack_unit"]}', "per_unit": price / pack,
+                "rm_per_10g_protein": round(price / (edible / 100 * protein) * 10, 2) if protein else None}
+        best = latest.get(row["store"])
+        if best is None or (seen["date"], -seen["per_unit"]) > (best["date"], -best["per_unit"]):
+            latest[row["store"]] = seen
+    return {**product, "prices": sorted(latest.values(), key=lambda r: r["per_unit"])}

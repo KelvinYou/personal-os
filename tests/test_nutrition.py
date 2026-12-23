@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from lib.nutrition import NutritionDataError, NutritionSourceMissing, food_lookup, load_dataset  # noqa: E402
+from lib.nutrition import NutritionDataError, NutritionSourceMissing, food_lookup, load_dataset, product_lookup  # noqa: E402
 from lib.nutrition.loader import DEFAULT_DATASET_DIR  # noqa: E402
 
 FIXTURE_DIR = ROOT / "tests" / "fixtures" / "nutrition"
@@ -54,6 +54,18 @@ class NutritionAdapterTests(unittest.TestCase):
         self.assertGreater(len(dataset["foods"]), 0)
         for food_id in dataset["foods"]:
             food_lookup(dataset, food_id)  # must not raise for any real food record
+
+    def test_product_lookup_newest_price_per_store_and_protein_cost(self):
+        row = {"product_id": "p", "regular_price_myr": "", "pack_unit": "g"}
+        dataset = {"products": {"p": {"id": "p", "protein_g": 5}}, "market_prices": [
+            {**row, "store": "a", "date": "2026-01-01", "price_myr": "1", "pack_size": "200"},
+            {**row, "store": "a", "date": "2026-02-01", "price_myr": "4", "pack_size": "200"},
+            {**row, "store": "b", "date": "2026-02-01", "price_myr": "3", "pack_size": "200"},
+            {**row, "product_id": "other", "store": "c", "date": "2026-02-01", "price_myr": "1", "pack_size": "1"}]}
+        prices = product_lookup(dataset, "p")["prices"]
+        self.assertEqual([(r["store"], r["rm_per_10g_protein"]) for r in prices], [("b", 3.0), ("a", 4.0)])
+        with self.assertRaises(NutritionDataError):
+            product_lookup(dataset, "missing")
 
 
 if __name__ == "__main__":

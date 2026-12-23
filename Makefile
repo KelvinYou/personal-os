@@ -68,6 +68,11 @@ test:
 	@python3 $(SCRIPTS_DIR)/check_mermaid.py
 	@$(PYTHON) $(SCRIPTS_DIR)/kb_check.py
 	@$(PYTHON) $(SCRIPTS_DIR)/kb_eval.py
+	@if [ -f ../social-lab/scripts/research_sync.py ]; then \
+		../social-lab/.venv/bin/python3 ../social-lab/scripts/research_sync.py check; \
+	else \
+		echo "[Status: Warning] research ↔ datasets/nutrition NOT compared — ../social-lab missing"; \
+	fi
 	@if [ -d web/node_modules ]; then \
 		cd web && npm run --silent typecheck && npm run --silent test && echo "[Status: OK] web typecheck and interface contracts passed"; \
 	else \

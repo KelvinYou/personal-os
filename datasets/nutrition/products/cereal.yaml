@@ -1,0 +1,332 @@
+# datasets/nutrition/products/cereal.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: nestle_nestum_original_multi_grain_cereal
+  brand: Nestle
+  name: Nestum Original Multi-Grain Cereal
+  category: cereal
+  basis: 100g
+  kcal: 364
+  protein_g: 7.6
+  fat_g: 2.0
+  sat_fat_g: 1.2
+  carbs_g: 76.4
+  sugar_g: 13.2
+  fiber_g: 7.6
+  sodium_mg: 208
+  ingredients:
+  - Cereals 78% (Whole Wheat Grains, Rice, Corn)
+  - Extract of Malt Barley and Starch
+  - Sugar
+  - Minerals
+  - Stabiliser (INS340ii)
+  - Salt
+  - Vitamins
+  - Flavour Vanillin
+  review_status: reviewed
+  market: MY
+  source: labels/nestum-sg-panel.jpg（营养表：FairPrice（新加坡）商品页的标签图（Malaysia 制造），2026-12-23 读图，每25g×4）；labels/nestum-my-ingredients.jpg（大马包装成分表，Open
+    Food Facts 用户拍的包装照 9556001308023）
+  last_verified: '2026-12-23'
+  notes: Per 100g = 25g column x4 (SG pack of the Malaysian-made product); ingredients from the Malaysian
+    pack.
+
+- id: nestle_nestum_3in1_original
+  brand: Nestle
+  name: Nestum 3in1 Original
+  category: cereal
+  basis: 100g
+  kcal: 406
+  protein_g: 8.9
+  fat_g: 8.0
+  carbs_g: 73.1
+  sugar_g: 30.0
+  fiber_g: 3.2
+  sodium_mg: 320
+  ingredients:
+  - Cereal Flakes [Cereals 35% (Whole Wheat Grain, Rice, Corn), Extract of Malt Barley and Starch, Sugar,
+    Stabiliser, Salt]
+  - Creamer
+  - Skimmed Milk Powder
+  - Sugar
+  - Maltodextrin
+  - Minerals
+  - Stabiliser (INS412)
+  - Vitamins
+  - Flavourings
+  - Salt
+  - Stevia Extract
+  review_status: reviewed
+  market: MY
+  source: labels/n3-ori.jpg（Open Food Facts 用户拍的包装照 9556001307729）
+  last_verified: '2026-12-23'
+  notes: Saturated fat is not printed on the Malaysian sachet.
+
+- id: nestle_nestum_3in1_honey
+  brand: Nestle
+  name: Nestum 3in1 Honey
+  category: cereal
+  basis: 100g
+  kcal: 408
+  protein_g: 9.5
+  fat_g: 7.5
+  carbs_g: 74.0
+  sugar_g: 30.0
+  fiber_g: 3.0
+  sodium_mg: 250
+  ingredients:
+  - Cereal Flakes [Cereals 36.9% (Whole Grain Wheat 28.9%, Rice, Corn), Honey (1.7%), Extract of Malt
+    Barley and Starch, Sugar, Stabiliser, Salt]
+  - Creamer
+  - Skimmed Milk Powder
+  - Sugar
+  - Maltodextrin
+  - Minerals
+  - Stabiliser (INS412)
+  - Vitamins
+  - Flavourings
+  - Salt
+  - Stevia Extract
+  review_status: reviewed
+  market: MY
+  source: labels/n3-honey.jpg（Open Food Facts 用户拍的包装照 9556001087638）
+  last_verified: '2026-12-23'
+  notes: Saturated fat is not printed on the Malaysian sachet.
+
+- id: quaker_3in1_oat_cereal_drink_original
+  brand: Quaker
+  name: 3in1 Oat Cereal Drink Original
+  category: cereal
+  basis: 100g
+  kcal: 415
+  protein_g: 5.5
+  fat_g: 10.3
+  sat_fat_g: 6.3
+  carbs_g: 75.1
+  sugar_g: 34.7
+  fiber_g: 3.7
+  sodium_mg: 287
+  ingredients:
+  - Wholegrain Oat (35.57%)
+  - Sugar
+  - Creamer
+  - Cereal Flakes
+  - Calcium Carbonate
+  - Flavourings
+  - Salt
+  - Vitamins
+  review_status: reviewed
+  market: MY
+  source: labels/quaker3.jpg（FairPrice（新加坡）商品页的标签图（Malaysia 制造），2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: nestle_koko_krunch
+  brand: Nestle
+  name: Koko Krunch
+  category: cereal
+  basis: 100g
+  kcal: 372
+  protein_g: 8.0
+  fat_g: 2.5
+  sat_fat_g: 1.0
+  carbs_g: 76.5
+  sugar_g: 26.5
+  fiber_g: 5.5
+  sodium_mg: 180
+  ingredients:
+  - Cereal Grains [Wholegrain Wheat (36.8%), Wheat Flour, Corn Semolina]
+  - Sugar
+  - Fat-reduced Cocoa Powder
+  - Barley Malt Extract
+  - Minerals
+  - Palm Oil
+  - Iodized Salt
+  - Emulsifier (Soya Lecithin)
+  - Natural Flavourings
+  - Antioxidant
+  - Vitamins
+  review_status: reviewed
+  market: MY
+  source: labels/kokokrunch.jpg（FairPrice（新加坡）商品页的标签图（Malaysia 制造），2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: nestle_milo_breakfast_cereal
+  brand: Nestle
+  name: Milo Breakfast Cereal
+  category: cereal
+  basis: 100g
+  kcal: 375
+  protein_g: 8.3
+  fat_g: 3.0
+  sat_fat_g: 1.2
+  carbs_g: 74.9
+  sugar_g: 24.9
+  fiber_g: 7.4
+  sodium_mg: 157
+  ingredients:
+  - Cereal Grains [Wholegrain Wheat Flour (28.4%), Wheat Flour, Corn Semolina]
+  - Sugar
+  - Barley Malt Extract
+  - Fat-Reduced Cocoa Powder
+  - Palm Oil
+  - Minerals
+  - Skimmed Milk Powder
+  - Iodized Salt
+  - Emulsifier (Soya Lecithin)
+  - Flavourings
+  - Antioxidant
+  - Vitamins
+  review_status: reviewed
+  market: MY
+  source: labels/milo.jpg（大马包装营养表，Open Food Facts 用户拍的包装照 9556001240132）；labels/milo-ingredients.jpg（菲律宾市场包装成分表，4800361291446）
+  last_verified: '2026-12-23'
+  notes: Ingredient list is from the Philippine-market pack, not the Malaysian one.
+
+- id: nestle_honey_stars
+  brand: Nestle
+  name: Honey Stars
+  category: cereal
+  basis: 100g
+  kcal: 377
+  protein_g: 7.2
+  fat_g: 2.7
+  sat_fat_g: 0.8
+  carbs_g: 78.6
+  sugar_g: 24.5
+  fiber_g: 4.5
+  sodium_mg: 227
+  ingredients:
+  - Cereal Grains [Wholegrain Wheat (43%), Corn Semolina (37%)]
+  - Sugar
+  - Honey (2%)
+  - Minerals
+  - Palm Oil
+  - Iodized Salt
+  - Stabiliser (INS339iii)
+  - Natural Flavourings
+  - Antioxidant
+  - Vitamins
+  - Colour (Beta-carotene)
+  review_status: reviewed
+  market: MY
+  source: labels/honeystars.jpg（FairPrice（新加坡）商品页的标签图（Malaysia 制造），2026-12-23 读图，含 Malaysia 成分表）
+  last_verified: '2026-12-23'
+
+- id: kelloggs_corn_flakes
+  brand: Kellogg's
+  name: Corn Flakes
+  category: cereal
+  basis: 100g
+  kcal: 385
+  protein_g: 7.0
+  fat_g: 1.0
+  sat_fat_g: 0.3
+  carbs_g: 87.0
+  sugar_g: 8.0
+  fiber_g: 2.6
+  sodium_mg: 460
+  ingredients:
+  - Corn (90%)
+  - Sugar
+  - Malt Extract
+  - Iodised Salt
+  - Vitamins & Minerals
+  - Antioxidant
+  review_status: reviewed
+  market: MY
+  source: labels/cornflakes.jpg、cornflakes-ingredients.jpg（泰国制造同款，Open Food Facts 用户拍的包装照 8852756303056）
+  last_verified: '2026-12-23'
+
+- id: kelloggs_frosties
+  brand: Kellogg's
+  name: Frosties
+  category: cereal
+  basis: 100g
+  kcal: 380
+  protein_g: 5.0
+  fat_g: 0.3
+  sat_fat_g: 0.1
+  carbs_g: 90.0
+  sugar_g: 30.0
+  fiber_g: 3.0
+  sodium_mg: 503
+  ingredients:
+  - Corn (69%)
+  - Sugar
+  - Malt Extract
+  - Iodised Salt
+  - Vitamins & Minerals
+  review_status: reviewed
+  market: MY
+  source: labels/frosties.jpg、frosties-ingredients.jpg（中英马来文包装，Open Food Facts 用户拍的包装照 8852756304060；FairPrice
+    每30g糖 9g 一致）
+  last_verified: '2026-12-23'
+
+- id: kelloggs_coco_pops
+  brand: Kellogg's
+  name: Coco Pops
+  category: cereal
+  basis: 100g
+  kcal: 386
+  protein_g: 5.0
+  fat_g: 2.0
+  sat_fat_g: 0.7
+  carbs_g: 87.0
+  sugar_g: 33.0
+  fiber_g: 2.5
+  sodium_mg: 250
+  ingredients:
+  - Milled Rice (54%)
+  - Sugar
+  - Cocoa Powder
+  - Iodised Salt
+  - Minerals
+  - Malt Extract
+  - Flavouring
+  - Vitamins
+  - Antioxidant
+  review_status: reviewed
+  market: MY
+  source: labels/cocopops.jpg、cocopops-ingredients.jpg（Kellogg 大马分公司代理的泰国包装，Open Food Facts 用户拍的包装照 8852756304077）
+  last_verified: '2026-12-23'
+  notes: Rice share differs by print run (54% on this photo, 60% on the Kellogg MY site).
+
+- id: quaker_whole_rolled_oats
+  brand: Quaker
+  name: Whole Rolled Oats
+  category: cereal
+  basis: 100g
+  kcal: 380
+  protein_g: 12.2
+  fat_g: 9.0
+  sat_fat_g: 1.6
+  carbs_g: 58.0
+  sugar_g: 1.4
+  fiber_g: 9.0
+  sodium_mg: 6
+  ingredients:
+  - 100% Wholegrain Oats
+  review_status: reviewed
+  market: MY
+  source: labels/rolled.jpg（FairPrice（新加坡）商品页的标签图（Malaysia 制造），2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: quaker_instant_oatmeal
+  brand: Quaker
+  name: Instant Oatmeal
+  category: cereal
+  basis: 100g
+  kcal: 381
+  protein_g: 12.2
+  fat_g: 9.0
+  sat_fat_g: 1.6
+  carbs_g: 58.0
+  sugar_g: 1.0
+  fiber_g: 9.5
+  sodium_mg: 6
+  ingredients:
+  - 100% Wholegrain Oats
+  review_status: reviewed
+  market: MY
+  source: labels/instant.jpg（FairPrice（新加坡）商品页的标签图（Malaysia 制造），2026-12-23 读图）
+  last_verified: '2026-12-23'

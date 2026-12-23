@@ -97,3 +97,30 @@ food:
 price:
   required: [food_id, unit_cost_myr, unit, source, last_verified]
   optional_fields: [pack_size, pack_price_myr, is_estimate]
+
+# products/*.yaml — one branded pack each, numbers copied from its label (added
+# 2026-12-22, from the social-lab GR comparison posts). Generic foods stay in foods/.
+# review_status:
+#   reviewed        = a person or the main session compared the number with the label or page
+#   machine_checked = read by a model, passed the arithmetic checks in social-lab
+#   unreviewed      = one reading, nothing checked; confirm before quoting it in public
+product:
+  required: [id, brand, name, category, basis, source, review_status, last_verified]
+  basis_enum: [100g, 100ml]
+  review_status_enum: [reviewed, machine_checked, unreviewed]
+  number_fields: [kcal, protein_g, fat_g, sat_fat_g, carbs_g, sugar_g, added_sugar_g, lactose_g, sucrose_g,
+    fructose_g, glucose_g, fiber_g,
+                  sodium_mg, calcium_mg, drained_weight_g]
+  # An omitted field means "not on the label or not read", never zero.
+  # ingredients_complete: false = only the first items were read.
+  optional_fields: [contains_added_sugar, contains_sweetener, ingredients,
+                    ingredients_complete, market, notes]
+
+# market_prices/YYYY-MM.csv — dated shelf-price observations, append-only. product_id
+# and food_id are optional links; an empty one means the row is not matched yet.
+# price_myr is what was charged that day (may be a promotion), regular_price_myr the
+# non-promotional price when the store shows one.
+market_price:
+  columns: [date, store, store_item_id, product_id, food_id, title, price_myr,
+            regular_price_myr, pack_size, pack_unit, source, note]
+  required: [date, store, title, price_myr, pack_size, pack_unit, source]

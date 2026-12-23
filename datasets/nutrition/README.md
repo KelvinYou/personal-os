@@ -71,3 +71,46 @@ foods page is rebuilt with `npm run generate:nutrition`.
   Nuts/seeds/cocoa/dark-chocolate carbs are mostly fibre/fat-bound and don't
   have a conventionally-measured GI, so they're left blank rather than
   guessed — that's a gap, not an oversight.
+- **MOH Healthier Choice limits for plain bread (December 2025), per 100 g:** fat ≤5 g, sodium ≤360 mg, total
+  sugar ≤5 g, dietary fibre ≥6 g, plus one listed vitamin or mineral. Filled bread: fat ≤10 g, sodium ≤400 mg,
+  sugar ≤7 g, fibre ≥3 g. A pack that meets the numbers does not necessarily carry the logo. Source:
+  <https://myhcl.moh.gov.my/assets/doc/nutrient_criteria.pdf>, p. 4, read 2026-12-22.
+- **Malaysian bread GI (Yusof et al. 2009, abstract read 2026-12-22).** Four commercial breads, 12 healthy
+  adults, glucose = 100: multigrain 56, wholemeal with oatmeal 67, white 82, wholemeal 85. GI did not follow
+  fibre content. The University of Sydney GI database (<https://glycemicindex.com/gi-search/>) attributes the
+  white and wholemeal loaves to Gardenia and the other two to High 5. Recipes may have changed since, so no
+  `products/bread.yaml` row carries a GI. 82 and 85 overlap within error; across that database (name filter)
+  the medians are white 71 (56 rows) and wholemeal 68.5 (30 rows). Source: <https://pubmed.ncbi.nlm.nih.gov/18785052/>.
+
+## Branded packs and dated prices (added 2026-12-22)
+
+- `products/*.yaml`: one record per branded pack, copied from its label. `market_prices/YYYY-MM.csv`:
+  append-only shelf prices with store and date. Both came from the GR nutrition posts in
+  `~/Documents/dev/social-lab`, which now keeps only the finished images and captions of published posts.
+- **Bound to the post research, zero drift** (owner, 2026-12-22). `products/` and `market_prices/` must equal
+  `research/labels.json` and `research/prices.csv` in social-lab `data/posts/`. Change the research, then run
+  social-lab `scripts/research_sync.py sync`; do not edit these files by hand. `make test` fails on a difference.
+- Query: `scripts/nutrition.py product <id>`, `scripts/nutrition.py products [category]`.
+- **`review_status` decides what may be quoted.** `unreviewed` and `machine_checked` rows need a look at
+  the label or page before a public post uses them. The label photos were not kept.
+- `prices/` still feeds `nutrition.py food`; the newer generic prices in `market_prices/` (egg, chicken,
+  tempeh, salmon, dory, kembung) have not replaced it.
+
+### What the comparisons found
+
+- Bread names do not show the flour: Gardenia Bran & Wheatgerm, Gardenia Sommerset, Massimo Wheat Germ, Massimo
+  Seeded Barley and Lotus's Wheat Bran do not list wholemeal flour first. In both wheat germ loaves sugar is listed
+  before the germ.
+- Food Regulations 1985, reg. 74: wholemeal bread needs at least 60% wholemeal in its flour and the percentage on the
+  label (read in the FAO copy; confirm against the latest amendment before quoting).
+- Six Malaysian supermarket tofus have 4.6-11.3 g protein per 100 g on the label. USDA firm tofu (17.3 g,
+  FDC 172475) must not be used for them.
+- A first ingredient of milk solids or milk powder means the milk is reconstituted. Same-brand packs can
+  differ: Farm Fresh Pure Fresh is fresh milk, Farm Fresh Full Cream 1000g starts with milk powder.
+- Dutch Lady chocolate and strawberry UHT contain sucralose and steviol glycosides, so a low added-sugar
+  figure does not mean unsweetened.
+- Total sugar in plain milk and yogurt includes lactose; compare added sugar or the ingredient list.
+- Kembung: about 60% of the whole fish is edible (PhilFCT G073); protein 20.6 g/100 g (FishBase mean).
+- **Oat processing and GI (Tosh & Chu 2015, Br J Nutr 114:1256, PubMed 26330200, abstract read 2026-12-23).**
+  Pooled GI: steel-cut 55, large-flake 53, quick-cooking 71, instant 75. Study averages, not tests of a
+  particular Malaysian pack.

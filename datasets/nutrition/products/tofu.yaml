@@ -1,0 +1,306 @@
+# datasets/nutrition/products/tofu.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: cheong_fatt_traditional_tofu_250g
+  brand: Cheong Fatt
+  name: Traditional Tofu 250g
+  category: tofu
+  basis: 100g
+  kcal: 70
+  protein_g: 11.3
+  market: MY
+  fat_g: 1.4
+  carbs_g: 3.1
+  source: pack label in the Jaya Grocer listing photo, https://www.jayagrocer.com/products/cf-traditional-tofu-250g
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: cheong_fatt_japanese_pressed_tofu
+  brand: Cheong Fatt
+  name: Japanese Pressed Tofu
+  category: tofu
+  basis: 100g
+  kcal: 47
+  protein_g: 6.4
+  market: MY
+  notes: Listing title says 330g, the pack photo says 400g.
+  fat_g: 0.1
+  carbs_g: 5.1
+  source: pack label in the Jaya Grocer listing photo, https://www.jayagrocer.com/products/cf-japanese-pressed-tofu-400g
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: lo_sam_smooth_tofu_300g
+  brand: Lo Sam
+  name: Smooth Tofu 300g
+  category: tofu
+  basis: 100g
+  kcal: 53
+  protein_g: 5.9
+  market: MY
+  fat_g: 2.5
+  source: pack label in the Jaya Grocer listing photo, https://www.jayagrocer.com/products/lo-sam-soft-traditional-tofu-300g
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: cf_organic_smooth_tofu_300g
+  brand: Cheong Fatt
+  name: Organic Smooth Tofu 300g
+  category: tofu
+  basis: 100g
+  kcal: 39
+  protein_g: 5.0
+  market: MY
+  notes: Printed per 300g pack (15.0g protein); divided by 3.
+  source: pack label in the Jaya Grocer listing photo, https://www.jayagrocer.com/products/anzen-organic-smooth-tofu-300g-1
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: lo_sam_pressed_tofu_300g
+  brand: Lo Sam
+  name: Pressed Tofu 板豆腐 300g
+  category: tofu
+  basis: 100g
+  kcal: 52.2
+  protein_g: 4.8
+  market: MY
+  notes: Do not use the USDA firm-tofu figure (17.3g) for this pack.
+  fat_g: 2.8
+  carbs_g: 2
+  ingredients:
+  - Water
+  - Soy bean
+  - Glucono Delta-Lactone
+  - Calcium sulphate
+  - Modified starch (E1422)
+  ingredients_complete: true
+  source: pack label in the Jaya Grocer listing photo, https://www.jayagrocer.com/products/lo-sam-pressed-tofu-300g
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: cheong_fatt_smooth_tofu_300g
+  brand: Cheong Fatt
+  name: Smooth Tofu 高级嫩滑豆腐 300g
+  category: tofu
+  basis: 100g
+  kcal: 36.7
+  protein_g: 4.6
+  market: MY
+  notes: Printed per 300g serving (13.8g protein, 110 kcal); divided by 3.
+  source: pack label in the Jaya Grocer listing photo, https://www.jayagrocer.com/products/cf-smooth-tofu-300g
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: mso_tau_kwa_300g
+  brand: MSO
+  name: Tofu Tau Kwa, Vacuum Pack, 2 pcs (300g)
+  category: tofu_firm
+  basis: 100g
+  kcal: 74
+  protein_g: 4.7
+  fat_g: 2.6
+  carbs_g: 7.9
+  sugar_g: 1.3
+  fiber_g: 0
+  ingredients:
+  - Water
+  - Soy Bean
+  - Salt
+  - Calciumsulfate Dihydrate
+  ingredients_complete: false
+  market: MY
+  notes: From an unpublished draft; the label photo was read once by a model.
+  source: gr-tofu-tempeh-2026-12-21 research/labels.json, photo:ms-tofu-tau-kwa-malaysia-2pcs-pack.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+  sat_fat_g: 0.5
+
+- id: lo_sam_salted_seasoning_bean_curd_400g
+  brand: LO SAM
+  name: Salted Seasoning Bean Curd (Tofu Keras Bergaram), 400 g
+  category: tofu_firm
+  basis: 100g
+  kcal: 79
+  protein_g: 13
+  fat_g: 0.4
+  carbs_g: 6
+  fiber_g: 4
+  sodium_mg: 140
+  ingredients:
+  - Soya Bean
+  - Water
+  - Salt
+  - Calcium Sulphate
+  ingredients_complete: false
+  market: MY
+  notes: From an unpublished draft; the label photo was read once by a model.
+  source: gr-tofu-tempeh-2026-12-21 research/labels.json, photo:off-8885000620302-front.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+  sat_fat_g: 0
+
+- id: vandatempe_tempe_250g
+  brand: VANDATEMPE
+  name: TEMPE
+  category: tempeh
+  basis: 100g
+  kcal: 209
+  protein_g: 18.5
+  fat_g: 10.8
+  carbs_g: 9.2
+  fiber_g: 0.4
+  sodium_mg: 6.8
+  calcium_mg: 47.9
+  ingredients:
+  - Kacang Soya / Soybean
+  - Air / Water
+  - Tepung Beras / Rice Flour
+  - Ragi / Rhizopus
+  ingredients_complete: false
+  market: MY
+  notes: From an unpublished draft; the label photo was read once by a model.
+  source: gr-tofu-tempeh-2026-12-21 research/labels.json, photo:off-9554100062518-front.jpg
+  review_status: reviewed
+  last_verified: '2026-12-21'
+
+- id: mso_tauhu_keras_6pcs
+  brand: MSO
+  name: TAUHU KERAS 6 KEPING
+  category: tofu_firm
+  basis: 100g
+  ingredients:
+  - Air
+  - Kacang Soya
+  - Calciumsulfate Dihydrate.
+  market: MY
+  source: photo:ms-tauhu-keras-malaysia-6pcs-pack.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+
+- id: my_soy_fried_fu_chuk_200g
+  brand: MY SOY
+  name: Fried Bean Curd Slices Fu-Chuk Goreng ゆば (腐竹小炸片) 200g
+  category: bean_curd_sheet
+  basis: 100g
+  kcal: 753.0
+  protein_g: 12.1
+  fat_g: 74.3
+  sat_fat_g: 45.7
+  carbs_g: 9.7
+  sugar_g: 1.6
+  fiber_g: 1.3
+  sodium_mg: 42.0
+  ingredients:
+  - Soybean
+  - Water
+  - Palm Oil
+  market: MY
+  source: photo:my-soy-fried-fufuk-200g.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+
+- id: acik_vegan_five_bean_tempeh_80g
+  brand: Acik Vegan
+  name: 'Five Color Beans Tempeh (Net Weight : +|-80g)'
+  category: tempeh
+  basis: 100g
+  ingredients:
+  - Organic Five Color Beans (Pinto, Adzuki, Mung, Black, Baby Lima)
+  - Tempeh Starter
+  market: MY
+  source: photo:myc-acik-vegan-5-beans-tempeh-80g.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+
+- id: acik_vegan_black_soy_tempeh_80g
+  brand: Acik Vegan
+  name: 'Black Soy Tempeh, Net Weight: +|-80g'
+  category: tempeh
+  basis: 100g
+  ingredients:
+  - Organic Black Soy
+  - Tempeh Starter
+  market: MY
+  source: photo:myc-acik-vegan-black-soy-tempeh-80g.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+
+- id: acik_vegan_white_soy_tempeh_80g
+  brand: Acik Vegan
+  name: 'White Soy Tempeh, Net Weight: +/-80g'
+  category: tempeh
+  basis: 100g
+  ingredients:
+  - Non GMO White Soy
+  - Tempeh Starter
+  market: MY
+  source: photo:myc-tempe-acik-vegan-malaysia-80g.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+
+- id: pojis_tempe_135g
+  brand: Poji's
+  name: Poji's Tempe Berat 135g
+  category: tempeh
+  basis: 100g
+  market: MY
+  source: photo:pojis-tempe-tempeh-malaysia-125g.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+
+- id: vandatempe_tempe_150g
+  brand: Vandatempe Sdn. Bhd.
+  name: Vandatempe (Net Wt 150g)
+  category: tempeh
+  basis: 100g
+  ingredients:
+  - Soyabean / Kacang Soya
+  - Water / Air
+  - Rhizopus
+  market: MY
+  source: photo:tempeh-150g.jpg
+  review_status: reviewed
+  last_verified: '2026-12-21'
+  kcal: 193
+  protein_g: 18.6
+  fat_g: 10.8
+  sat_fat_g: 2.2
+  carbs_g: 9.4
+  sodium_mg: 9
+
+- id: tauhu_merlimau_tauhu_putih_5pcs
+  brand: Tauhu Merlimau
+  name: TAUHU PUTIH TOFU 5 keping/pieces
+  category: tofu
+  basis: 100g
+  market: MY
+  source: photo:tofo-putih-malaysia-5pcs-pack.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+
+- id: tcd_tempe_soybean_chips
+  brand: TCD
+  name: tempe! Soybean Chips
+  category: tempeh
+  basis: 100g
+  ingredients:
+  - Soybean
+  - tapioca starch
+  - vegetable oil
+  - garlic
+  - salt
+  - rhizopus oligosporus
+  market: MY
+  source: photo:off-9551017540085-front.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'
+
+- id: eb_seafood_bean_curd_roll
+  brand: EB
+  name: Seafood Bean Curd Roll (海鲜腐竹卷, Gegelung Fuchuk Makanan Laut); net weight not legible
+  category: bean_curd_sheet
+  basis: 100g
+  market: MY
+  source: photo:off-9555573001080-front.jpg
+  review_status: unreviewed
+  last_verified: '2026-12-21'

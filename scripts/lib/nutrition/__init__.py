@@ -12,11 +12,12 @@ the current read contract in
 """
 from .errors import NutritionSourceMissing, NutritionDataError
 from .loader import load_dataset
-from .query import food_lookup
+from .query import food_lookup, product_lookup
 
 __all__ = [
     "NutritionSourceMissing",
     "NutritionDataError",
     "load_dataset",
     "food_lookup",
+    "product_lookup",
 ]

@@ -1,0 +1,230 @@
+# datasets/nutrition/products/cultured.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: yakult_ace
+  brand: Yakult
+  name: Ace
+  category: cultured_milk
+  basis: 100ml
+  kcal: 60
+  protein_g: 1.3
+  fat_g: 0
+  sugar_g: 14.0
+  sodium_mg: 15
+  ingredients:
+  - Sugar
+  - Skimmed milk powder
+  - Glucose
+  - Vitamin D
+  - Live probiotic culture (Lacticaseibacillus paracasei Shirota)
+  - Flavouring
+  review_status: reviewed
+  market: MY
+  source: yakult.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+
+- id: yakult_ace_light
+  brand: Yakult
+  name: Ace Light
+  category: cultured_milk
+  basis: 100ml
+  kcal: 56
+  protein_g: 1.3
+  fat_g: 0
+  sugar_g: 6.3
+  sodium_mg: 15
+  ingredients:
+  - Maltitol
+  - Sugar
+  - Polydextrose
+  - Skimmed milk powder
+  - Glucose
+  - Stevia
+  - Live probiotic culture (Lacticaseibacillus paracasei Shirota)
+  - Flavouring
+  review_status: reviewed
+  market: MY
+  source: yakult.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+  lactose_g: 2.0
+  sucrose_g: 4.0
+  glucose_g: 0.3
+
+- id: vitagen_lb
+  brand: Vitagen
+  name: LB
+  category: cultured_milk
+  basis: 100ml
+  kcal: 55
+  protein_g: 1.2
+  fat_g: 0
+  sugar_g: 12.2
+  sodium_mg: 75
+  review_status: reviewed
+  market: MY
+  source: vitagen.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+  ingredients:
+  - Water
+  - Sucrose
+  - Non-fat milk solids (3.5%)
+  - Stabiliser (INS466, INS331(iii), INS509, INS401, INS407, INS412)
+  - Glucose
+  - Flavouring
+  - Acidity regulator (INS330)
+  - Emulsifier (INS471)
+  - Live probiotic cultures (Lactobacillus acidophilus LA-5, Lactobacillus paracasei subsp. paracasei
+    L. CASEI 01)
+
+- id: vitagen_grape
+  brand: Vitagen
+  name: Grape
+  category: cultured_milk
+  basis: 100ml
+  kcal: 49
+  protein_g: 0.9
+  fat_g: 0
+  sugar_g: 10.3
+  sodium_mg: 70
+  review_status: reviewed
+  market: MY
+  source: vitagen.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+  ingredients:
+  - Water
+  - Sucrose
+  - Non-fat milk solids (2.5%)
+  - Stabiliser (INS466, INS331(iii), INS509, INS401, INS407, INS412)
+  - Red grape juice (0.5%)
+  - Glucose
+  - Acidity regulator (INS330)
+  - Flavouring
+  - Emulsifier (INS471)
+  - Colouring (INS122, INS133)
+  - Live probiotic cultures (Lactobacillus acidophilus LA-5, Lactobacillus paracasei subsp. paracasei
+    L. CASEI 01)
+
+- id: vitagen_orange
+  brand: Vitagen
+  name: Orange
+  category: cultured_milk
+  basis: 100ml
+  kcal: 49
+  protein_g: 0.9
+  fat_g: 0
+  sugar_g: 10.3
+  sodium_mg: 70
+  review_status: reviewed
+  market: MY
+  source: vitagen.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+
+- id: vitagen_apple
+  brand: Vitagen
+  name: Apple
+  category: cultured_milk
+  basis: 100ml
+  kcal: 50
+  protein_g: 0.9
+  fat_g: 0
+  sugar_g: 10.6
+  sodium_mg: 70
+  review_status: reviewed
+  market: MY
+  source: vitagen.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+
+- id: vitagen_less_sugar_lb
+  brand: Vitagen
+  name: Less Sugar LB
+  category: cultured_milk
+  basis: 100ml
+  kcal: 49
+  protein_g: 1.1
+  fat_g: 0
+  sugar_g: 7.2
+  sodium_mg: 85
+  review_status: reviewed
+  market: MY
+  source: vitagen.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+  lactose_g: 1.5
+  fructose_g: 5.7
+  ingredients:
+  - Fructose
+  - Non-fat milk solids
+  - Polydextrose
+  - Glucose
+  - Live probiotic cultures (Lactobacillus acidophilus LA-5, Lactobacillus paracasei subsp. paracasei
+    L. CASEI 01)
+  - Stabilisers
+  - Acidity regulators
+  - Flavouring
+
+- id: vitagen_less_sugar_grape
+  brand: Vitagen
+  name: Less Sugar Grape
+  category: cultured_milk
+  basis: 100ml
+  kcal: 47
+  protein_g: 0.8
+  fat_g: 0
+  sugar_g: 7.7
+  sodium_mg: 81
+  review_status: reviewed
+  market: MY
+  source: vitagen.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+  lactose_g: 1.8
+  fructose_g: 5.9
+
+- id: vitagen_less_sugar_pineapple
+  brand: Vitagen
+  name: Less Sugar Pineapple
+  category: cultured_milk
+  basis: 100ml
+  kcal: 44
+  protein_g: 0.8
+  fat_g: 0
+  sugar_g: 7.3
+  sodium_mg: 81
+  review_status: reviewed
+  market: MY
+  source: vitagen.com.my 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+  lactose_g: 1.4
+  fructose_g: 5.9
+
+- id: betagen_low_fat_original_85ml
+  brand: Betagen
+  name: Low Fat Original 85ml
+  category: cultured_milk
+  basis: 100ml
+  kcal: 71
+  fat_g: 0
+  sugar_g: 15.3
+  sodium_mg: 47
+  review_status: reviewed
+  market: MY
+  source: Lotus's 网店 6 支装背面泰文营养表（每瓶），2026-12-23 读图
+  last_verified: '2026-12-23'
+  ingredients:
+  - Reconstituted skimmed milk 50% (Skimmed milk powder 12%, Whey protein 1%)
+  - Sugar (12%)
+  - Stabilizer (INS440)
+  - Flavouring
+  - Lactobacillus paracasei
+
+- id: betagen_assorted_85ml
+  brand: Betagen
+  name: Assorted 85ml
+  category: cultured_milk
+  basis: 100ml
+  kcal: 71
+  fat_g: 1.2
+  sugar_g: 14.1
+  sodium_mg: 47
+  review_status: reviewed
+  market: MY
+  source: Lotus's 网店 6 支装背面泰文营养表（每瓶），2026-12-23 读图
+  last_verified: '2026-12-23'

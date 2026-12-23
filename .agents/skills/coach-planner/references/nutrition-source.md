@@ -8,7 +8,7 @@ this file only holds **query rules + private content that can't be extracted**.
 > **Update 2026-08-24**: The structured meal templates (`datasets/nutrition/meals/`, and the
 > `meal`/`search` subcommands of `nutrition.py`) have been removed — meal planning no longer
 > assembles fixed food combinations. Instead, pick from "known food ids" + reference technique/
-> pairing notes in `data/notes/health/nutrition/` (marinades, overnight-oats combos, etc.). `nutrition.py` now has only the `food` subcommand.
+> pairing notes in `data/notes/health/nutrition/` (marinades, overnight-oats combos, etc.). `nutrition.py` has no meal subcommands.
 
 ## Read priority (§10)
 
@@ -24,6 +24,8 @@ Meal planning **never reads the entire nutrition dataset** — only query the sp
 
 ```sh
 python3 scripts/nutrition.py food <food_id>
+python3 scripts/nutrition.py products [category]   # branded Malaysian packs
+python3 scripts/nutrition.py product <product_id>  # label, latest price per store, RM/10g protein
 ```
 
 Example output:

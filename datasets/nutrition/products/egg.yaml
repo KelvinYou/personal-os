@@ -1,0 +1,246 @@
+# datasets/nutrition/products/egg.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: ql_eggs_omega_3_dha
+  brand: QL
+  name: Eggs Omega-3 & DHA
+  category: egg
+  basis: 100g
+  kcal: 139
+  protein_g: 14.0
+  fat_g: 9.0
+  sat_fat_g: 3.0
+  carbs_g: 2.8
+  review_status: reviewed
+  market: MY
+  source: qleggs.com 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+
+- id: ql_eggs_organic_selenium
+  brand: QL
+  name: Eggs Organic Selenium
+  category: egg
+  basis: 100g
+  kcal: 139
+  protein_g: 14.0
+  fat_g: 9.0
+  carbs_g: 2.8
+  review_status: reviewed
+  market: MY
+  source: qleggs.com 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+
+- id: ql_deli_fresh_eggs
+  brand: QL
+  name: Deli Fresh Eggs
+  category: egg
+  basis: 100g
+  kcal: 138
+  protein_g: 12.5
+  fat_g: 9.6
+  carbs_g: 2.8
+  sugar_g: 0.3
+  review_status: reviewed
+  market: MY
+  source: qleggs.com 产品页营养表（2026-12-23 打开）
+  last_verified: '2026-12-23'
+
+- id: nutriplus_omega_3_eggs
+  brand: NutriPlus
+  name: Omega-3 Eggs
+  category: egg
+  basis: 100g
+  kcal: 135
+  protein_g: 13.0
+  fat_g: 8.0
+  sat_fat_g: 3.0
+  carbs_g: 2.8
+  review_status: reviewed
+  market: MY
+  source: Open Food Facts 包装照片（2026-12-23 读图，拍摄日期未知） 9555039201351
+  last_verified: '2026-12-23'
+
+- id: ms_eggs_omega_3
+  brand: MS Eggs
+  name: Omega 3
+  category: egg
+  basis: 100g
+  kcal: 128
+  protein_g: 12.5
+  review_status: reviewed
+  market: MY
+  source: Jaya Grocer 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: ms_eggs_pearly_telur_kampung
+  brand: MS Eggs
+  name: Pearly Telur Kampung
+  category: egg
+  basis: 100g
+  protein_g: 12.56
+  fat_g: 9.51
+  review_status: reviewed
+  market: MY
+  source: Jaya Grocer 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: ltk_omega_plus
+  brand: LTK
+  name: Omega Plus
+  category: egg
+  basis: 100g
+  review_status: reviewed
+  market: MY
+  source: Jaya Grocer 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: ql_eggs_dfresh
+  brand: QL
+  name: Eggs D'Fresh
+  category: egg
+  basis: 100g
+  kcal: 139
+  protein_g: 13.0
+  fat_g: 9.0
+  carbs_g: 2.8
+  review_status: reviewed
+  market: MY
+  source: Jaya Grocer 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: ql_eggs_sakura
+  brand: QL
+  name: Eggs Sakura
+  category: egg
+  basis: 100g
+  kcal: 139
+  protein_g: 13.0
+  fat_g: 9.0
+  carbs_g: 2.8
+  review_status: reviewed
+  market: MY
+  source: Jaya Grocer 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: nutriplus_organic_selenium_eggs
+  brand: NutriPlus
+  name: Organic Selenium Eggs
+  category: egg
+  basis: 100g
+  protein_g: 11.9
+  fat_g: 8.1
+  carbs_g: 2.9
+  review_status: reviewed
+  market: MY
+  source: Bites 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: nutriplus_lower_cholesterol_eggs
+  brand: NutriPlus
+  name: Lower Cholesterol Eggs
+  category: egg
+  basis: 100g
+  kcal: 140
+  protein_g: 12.7
+  fat_g: 8.6
+  carbs_g: 2.9
+  review_status: reviewed
+  market: MY
+  source: Bites 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: nutriplus_klasik_eggs
+  brand: NutriPlus
+  name: Klasik Eggs
+  category: egg
+  basis: 100g
+  protein_g: 11.9
+  fat_g: 8.1
+  carbs_g: 2.9
+  review_status: reviewed
+  market: MY
+  source: Jaya Grocer 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: nutrifresh_telur_kampung
+  brand: NutriFresh
+  name: Telur Kampung
+  category: egg
+  basis: 100g
+  kcal: 135
+  protein_g: 13.0
+  fat_g: 8.0
+  carbs_g: 2.8
+  review_status: reviewed
+  market: MY
+  source: Bites 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: zenxin_simply_awesome_omega_3_eggs
+  brand: Zenxin
+  name: Simply Awesome Omega 3 Eggs
+  category: egg
+  basis: 100g
+  kcal: 148
+  protein_g: 14.0
+  fat_g: 9.3
+  carbs_g: 2.0
+  review_status: reviewed
+  market: MY
+  source: zenxin.com.my 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: zenxin_simply_awesome_organic_selenium_eggs
+  brand: Zenxin
+  name: Simply Awesome Organic Selenium Eggs
+  category: egg
+  basis: 100g
+  kcal: 123
+  protein_g: 12.2
+  fat_g: 7.3
+  carbs_g: 2.0
+  review_status: reviewed
+  market: MY
+  source: zenxin.com.my 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: zenxin_a_little_cutie_first_born_eggs
+  brand: Zenxin
+  name: A Little Cutie First Born Eggs
+  category: egg
+  basis: 100g
+  kcal: 128
+  protein_g: 12.0
+  fat_g: 7.8
+  carbs_g: 2.5
+  review_status: reviewed
+  market: MY
+  source: zenxin.com.my 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: ql_eggs_sandy
+  brand: QL
+  name: Eggs Sandy
+  category: egg
+  basis: 100g
+  kcal: 139
+  protein_g: 13.0
+  fat_g: 9.0
+  carbs_g: 2.8
+  review_status: reviewed
+  market: MY
+  source: Jaya Grocer 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'
+
+- id: a1_king_lower_cholesterol_omega_3_enriched_eggs
+  brand: A1 King
+  name: Lower Cholesterol Omega-3 Enriched Eggs
+  category: egg
+  basis: 100g
+  kcal: 128
+  protein_g: 13.0
+  fat_g: 7.9
+  review_status: reviewed
+  market: MY
+  source: Sunshine Online 商品包装图（2026-12-23 读图）
+  last_verified: '2026-12-23'

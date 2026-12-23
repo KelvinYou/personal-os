@@ -1,0 +1,60 @@
+# datasets/nutrition/products/soy_milk.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: fn_seasons_soya_bean_1l
+  brand: F&N
+  name: Seasons Soya Bean 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 36
+  protein_g: 1.5
+  sugar_g: 4.9
+  market: MY
+  notes: Ingredient list not found.
+  source: pack label photo, Lazada F&N Official pdp-i2625397655
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: farm_fresh_uht_soy_original_1l
+  brand: Farm Fresh
+  name: UHT Soy Milk Original 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 58.2
+  protein_g: 3.9
+  sugar_g: 4.9
+  contains_added_sugar: true
+  ingredients:
+  - Canadian Soybean
+  - Brown Sugar (4.9%)
+  - Stabilisers (INS 418, 471, 410)
+  - Acidity Regulator (INS 500(ii))
+  ingredients_complete: true
+  market: MY
+  source: https://www.farmfresh.com.my/soymilk-original/
+  review_status: reviewed
+  last_verified: '2026-12-20'
+
+- id: nobo_original_soy_milk_1l
+  brand: Nobo
+  name: Original Soy Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 58
+  protein_g: 4.2
+  sugar_g: 4.8
+  contains_added_sugar: true
+  ingredients:
+  - Soy Bean Extract (>=95%)
+  - Sugar
+  - Calcium Carbonate
+  - Flavouring
+  - Salt
+  - Vitamin Premix (E, B3, B1, B6, B12)
+  - Vitamin D
+  ingredients_complete: true
+  market: MY
+  notes: Pack says Export and carries a Singapore Nutri-Grade mark; may be the export version.
+  source: pack label photo, Lazada pdp-i14867245370
+  review_status: reviewed
+  last_verified: '2026-12-20'

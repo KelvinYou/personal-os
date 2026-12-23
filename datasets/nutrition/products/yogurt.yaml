@@ -1,0 +1,413 @@
+# datasets/nutrition/products/yogurt.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: ff_original_farm_yogurt
+  brand: Farm Fresh
+  name: Original Farm Yogurt
+  category: yogurt_plain
+  basis: 100ml
+  kcal: 96.0
+  protein_g: 4.0
+  fat_g: 6.17
+  carbs_g: 6.0
+  sugar_g: 6.0
+  calcium_mg: 120.33
+  contains_added_sugar: false
+  ingredients:
+  - Cow’s milk
+  - live culture ( Bifidobacterium Lactis BB-12, L.acidophilus LA-5, L.bulgaricus, L.rhamnosus & S.thermophilus
+    ). & contains stabiliser (INS 1442 & INS 406) as permitted food conditioner.
+  ingredients_complete: true
+  market: MY
+  notes: 'Added-sugar evidence: 成分表完整：Cow''s milk、cultures、stabiliser Printed per 120 ml; converted to
+    per 100 ml.'
+  source: site:farmfresh.com.my/original-farm-yogurt/ (2026-12-21), 官网表是每 120ml，已换算每 100ml
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: ff_original_greek_yogurt
+  brand: Farm Fresh
+  name: Original Greek Yogurt
+  category: yogurt_greek
+  basis: 100ml
+  kcal: 105.67
+  protein_g: 5.0
+  fat_g: 5.5
+  carbs_g: 7.42
+  sugar_g: 5.83
+  sodium_mg: 20.83
+  calcium_mg: 338.33
+  contains_added_sugar: false
+  ingredients:
+  - Cow’s milk
+  - live culture ( Bifidobacterium Lactis BB-12, L.acidophilus LA-5, L.bulgaricus, L.rhamnosus & S.thermophilus
+    ) & contains stabiliser (INS 1442 & INS 406) as permitted food conditioner.
+  ingredients_complete: true
+  market: MY
+  notes: 'Added-sugar evidence: 成分表完整：Cow''s milk、cultures、stabiliser Printed per 120 ml; converted to
+    per 100 ml.'
+  source: site:farmfresh.com.my/original-greek-yogurt/ (2026-12-21), 官网表是每 120ml，已换算每 100ml
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: chobani_au_natural_light_500g
+  brand: Chobani
+  name: Greek Natural Light（澳洲官网 500g 桶）
+  category: yogurt_greek
+  basis: 100g
+  kcal: 56.0
+  protein_g: 9.3
+  fat_g: 0.2
+  carbs_g: 4.0
+  sugar_g: 3.3
+  contains_added_sugar: false
+  ingredients:
+  - Skim Milk
+  - Live Cultures (Milk)
+  ingredients_complete: true
+  market: AU
+  notes: 'Added-sugar evidence: 官网成分：Skim Milk, Live Cultures Australian panel; not confirmed as the same recipe
+    as the pack sold in Malaysia.'
+  source: site:chobani.com.au 500g 桶 Natural Light 每 100g（2026-12-21）；Jaya 卖 907g，是否同配方待核对；成分表读自官网产品页
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: chobani_au_natural
+  brand: Chobani
+  name: Greek Natural（澳洲官网 160g 杯）
+  category: yogurt_greek
+  basis: 100g
+  kcal: 86
+  protein_g: 8.6
+  fat_g: 4.0
+  carbs_g: 3.9
+  sugar_g: 2.7
+  contains_added_sugar: false
+  ingredients:
+  - Skim Milk
+  - Cream
+  - Live Yogurt Cultures
+  ingredients_complete: true
+  market: AU
+  notes: 'Added-sugar evidence: 官网成分：Skim Milk, Cream, Live Yogurt Cultures Australian panel; not confirmed as the
+    same recipe as the pack sold in Malaysia.'
+  source: site:chobani.com.au/?p=825 每 100g（2026-12-21）；Jaya Natural 907g 是否同配方待核对；成分表读自官网产品页
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: brownes_au_greek_natural
+  brand: Brownes
+  name: Greek Style Natural（澳洲官网）
+  category: yogurt_greek
+  basis: 100g
+  kcal: 107
+  protein_g: 4.8
+  fat_g: 9.0
+  carbs_g: 5.2
+  contains_added_sugar: false
+  market: AU
+  notes: 'Added-sugar evidence: 包装写 Unsweetened all natural yoghurt Australian panel; not confirmed as the same
+    recipe as the pack sold in Malaysia.'
+  source: site:brownesdairy.com.au 每 100g：448kJ，蛋白质 4.8、脂肪 9.0、碳水 8.8g/170g（2026-12-21）；成分表未读到
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: ff_greek_fruit
+  brand: Farm Fresh
+  name: Greek 水果款（3 款）
+  category: yogurt_fruit
+  basis: 100ml
+  kcal: 122.5
+  protein_g: 5.0
+  fat_g: 4.83
+  carbs_g: 12.92
+  sugar_g: 9.33
+  sodium_mg: 20.83
+  calcium_mg: 234.25
+  contains_added_sugar: true
+  ingredients:
+  - Cow’s milk
+  - fruit preparation (30%) [aloe vera (13%)
+  - peach (11%), sugar & flavour substance] live culture ( Bifidobacterium Lactis BB-12, L.acidophilus LA-5, L.bulgaricus,
+    L.rhamnosus & S.thermophilus ) & contains stabiliser (INS 1442 & INS 406) as permitted food conditioner
+  ingredients_complete: true
+  market: MY
+  notes: 'Added-sugar evidence: 成分表：sugar（果酱 fruit preparation） Printed per 120 ml; converted to per 100 ml.'
+  source: site:farmfresh.com.my 3 款水果 Greek，糖取最高 9.3g（3 款 9.0–9.3）
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: sunglo_natural_lf_greek
+  brand: Sunglo
+  name: Natural Low Fat Greek 900g
+  category: yogurt_greek
+  basis: 100g
+  kcal: 97
+  protein_g: 9
+  fat_g: 1.5
+  carbs_g: 11.6
+  sugar_g: 11.6
+  sodium_mg: 98
+  calcium_mg: 200
+  ingredients:
+  - Milk solids
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: 未核对完整成分表'
+  source: photo:Open Food Facts 9557337800090（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9557337800090
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: sunglo_probiotic_greek
+  brand: Sunglo
+  name: Probiotic Greek
+  category: yogurt_greek
+  basis: 100g
+  kcal: 116
+  protein_g: 7.5
+  fat_g: 5.3
+  carbs_g: 9.7
+  sugar_g: 9.7
+  sodium_mg: 79
+  calcium_mg: 200
+  contains_added_sugar: false
+  ingredients:
+  - Milk solids
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: OFF 9557337800083：Milk solids & live probiotic cultures'
+  source: photo:Open Food Facts 9557337800083（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9557337800083
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: sunglo_fresh
+  brand: Sunglo
+  name: Fresh Yoghurt
+  category: yogurt_plain
+  basis: 100g
+  kcal: 67
+  protein_g: 5
+  fat_g: 1.9
+  carbs_g: 7.3
+  sugar_g: 7
+  sodium_mg: 59
+  calcium_mg: 174
+  contains_added_sugar: false
+  ingredients:
+  - Milk solids & live probiotic cultures (Bifidobacterium, Lactobacillus acidophilus & Streptococcus thermophilus)
+  ingredients_complete: true
+  market: MY
+  notes: 'Added-sugar evidence: 标签照片：Milk solids & live probiotic cultures'
+  source: photo:Open Food Facts 9557337800007（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9557337800007
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: lactel_natural_set
+  brand: Lactel
+  name: Natural Set 1.4kg
+  category: yogurt_plain
+  basis: 100g
+  kcal: 56
+  protein_g: 4.0
+  fat_g: 1.6
+  carbs_g: 6.5
+  sugar_g: 5.2
+  sodium_mg: 60
+  calcium_mg: 142
+  ingredients:
+  - Milk Solids (Cow's Milk)
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: 未核对完整成分表'
+  source: photo:Open Food Facts 9555995800049（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9555995800049
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: lactel_greek
+  brand: Lactel
+  name: Greek Style 930g
+  category: yogurt_greek
+  basis: 100g
+  kcal: 102
+  protein_g: 5.0
+  fat_g: 5.3
+  carbs_g: 8.5
+  sugar_g: 8.5
+  sodium_mg: 61
+  calcium_mg: 180
+  ingredients:
+  - Milk Solids (Cow's Milk)
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: 未核对完整成分表'
+  source: photo:Open Food Facts 9555995800070（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9555995800070
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: lactel_fatfree_strawberry
+  brand: Lactel
+  name: Fat Free 草莓 135g
+  category: yogurt_fruit
+  basis: 100g
+  kcal: 78
+  protein_g: 3.1
+  fat_g: 0.1
+  carbs_g: 16.2
+  sugar_g: 14.0
+  sodium_mg: 57
+  calcium_mg: 117
+  ingredients:
+  - Campuran Buah 5% (Epal, Strawberi, Elderberi, Beri Hitam, Beri Biru, Boysenberi, Acai)
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: 未核对完整成分表'
+  source: photo:Open Food Facts 9555995800018（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9555995800018
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: fernleaf_berries
+  brand: Fernleaf
+  name: Beri Campuran
+  category: yogurt_fruit
+  basis: 100g
+  kcal: 82
+  protein_g: 3.4
+  fat_g: 1.6
+  carbs_g: 13.6
+  sugar_g: 10.7
+  sodium_mg: 45
+  calcium_mg: 240
+  ingredients:
+  - Pejal Susu Lembu
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: 未核对完整成分表'
+  source: photo:Open Food Facts 9415007044352（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9415007044352
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: emmi_natural
+  brand: Emmi
+  name: Swiss Natural 450g
+  category: yogurt_plain
+  basis: 100g
+  kcal: 46
+  protein_g: 5.3
+  fat_g: 0.1
+  carbs_g: 5.0
+  sugar_g: 5.0
+  sodium_mg: 52
+  market: MY
+  notes: 'Added-sugar evidence: 未核对完整成分表'
+  source: photo:Open Food Facts 7610900214457（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/7610900214457
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: emmi_mango
+  brand: Emmi
+  name: 芒果 1kg
+  category: yogurt_fruit
+  basis: 100g
+  kcal: 95
+  protein_g: 4.0
+  fat_g: 1.5
+  carbs_g: 16.0
+  sugar_g: 15.0
+  sodium_mg: 40.0
+  contains_added_sugar: true
+  market: MY
+  notes: 'Added-sugar evidence: 成分表（OFF 7610900007172）：fruit preparation 含 sugar，另加 sugar'
+  source: photo:Open Food Facts 7610900028436（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/7610900028436
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: farma_greek
+  brand: Farma
+  name: Authentic Greek 150g
+  category: yogurt_greek
+  basis: 100g
+  kcal: 133
+  protein_g: 6.6
+  fat_g: 10.0
+  carbs_g: 4.0
+  sugar_g: 4.0
+  sodium_mg: 52
+  calcium_mg: 110
+  contains_added_sugar: false
+  market: MY
+  notes: 'Added-sugar evidence: OFF 5200106871084：牛奶、乳蛋白、奶油、菌种'
+  source: photo:Open Food Facts 5200106871084（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/5200106871084
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: marigold_drink
+  brand: Marigold
+  name: 饮用酸奶 混合莓
+  category: yogurt_drink
+  basis: 100g
+  kcal: 36
+  protein_g: 0.6
+  fat_g: 0
+  carbs_g: 8.5
+  sugar_g: 7.9
+  sodium_mg: 60
+  calcium_mg: 24
+  contains_added_sugar: true
+  ingredients:
+  - Air
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: 成分表（OFF 9557305003492）：Fruktosa'
+  source: photo:Open Food Facts 9557305003492（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9557305003492
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: fernleaf_probiotic
+  brand: Fernleaf
+  name: Probiotic+ 饮用
+  category: yogurt_drink
+  basis: 100g
+  kcal: 35
+  protein_g: 0.7
+  fat_g: 0.0
+  carbs_g: 8.0
+  sugar_g: 7.8
+  sodium_mg: 58
+  calcium_mg: 60
+  contains_added_sugar: true
+  ingredients:
+  - Air
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: 成分表（OFF 9415007057062）：Sukrosa、Dekstrosa、Stevia'
+  source: photo:Open Food Facts 9415007057062（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/9415007057062
+  review_status: machine_checked
+  last_verified: '2026-12-21'
+
+- id: betagen_light
+  brand: Betagen
+  name: Light 饮用
+  category: yogurt_drink
+  basis: 100g
+  kcal: 38
+  protein_g: 1.5
+  fat_g: 0.1
+  carbs_g: 7.8
+  sugar_g: 4.8
+  sodium_mg: 47
+  calcium_mg: 56.0
+  contains_added_sugar: true
+  ingredients:
+  - Recombined milk lactose free (Skimmed milk powder, Whey powder, Lactase)
+  - Water
+  - Sugar
+  - Stabilizer
+  - Sweetener (955)
+  - Lactobacillus paracasei
+  - Flavouring
+  ingredients_complete: false
+  market: MY
+  notes: 'Added-sugar evidence: 成分表（OFF 8850393801096）：Sugar + Sweetener 955'
+  source: photo:Open Food Facts 8850393801096（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/8850393801096
+  review_status: reviewed
+  last_verified: '2026-12-21'
