@@ -8,6 +8,7 @@ what a unit is (a post folder, a game), which Bash calls were the agent driving 
 which were the repo's own scripts. Rows go to reports/agent-cost/<repo>.jsonl.
 
   python3 scripts/agent_cost.py record <repo> <unit> [--task post] [--policy …] [--sessions id,id] [--note …]
+  python3 scripts/agent_cost.py sync [<repo>]                    add a row for every finished session that wrote new test cases
   python3 scripts/agent_cost.py table [<repo>] [--unit <id>]
   python3 scripts/agent_cost.py session <id> [--repo <repo>]     metrics of one transcript, nothing written
 
@@ -24,6 +25,11 @@ Metrics per row:
                 tokens ≈ requests × base_ctx + requests² × (growth per step) / 2, so long sessions cost
                 quadratically: requests is the number to push down first
   mixed_sessions sessions that spent < mixed_share of their tokens on this unit (one unit per session)
+  new_cases     only for repos with a `case_pattern` (test repos): ids that Write/Edit calls added to files matching
+                `case_files`, minus ids already in git when the session started and ids an earlier row owns;
+                tokens_per_case and output_per_case divide by it. Debug and run time in the same session count too
+Private repos: rules in data/config/agent_cost.json (git-ignored here) are merged over the public config, and
+their rows go to data/reports/agent-cost/. This repo is public: never put a work repo in config/agent_cost.json.
 Budgets (config/agent_cost.json `budgets`, per-repo overrides): `record` prints one warning per broken budget.
 Start lab sessions lean with `scripts/claude-lab <repo>` (no MCP, no connectors, unused plugins off).
   run_errors    rows in the repo's runlog for this unit with an `error` (when the repo has one)
@@ -40,7 +46,9 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
@@ -48,13 +56,20 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CONFIG = PROJECT_ROOT / "config" / "agent_cost.json"
 OUT_DIR = PROJECT_ROOT / "reports" / "agent-cost"
+PRIVATE_CONFIG = PROJECT_ROOT / "data" / "config" / "agent_cost.json"
+PRIVATE_OUT_DIR = PROJECT_ROOT / "data" / "reports" / "agent-cost"
 PROJECTS = Path(os.environ.get("CLAUDE_PROJECTS_DIR") or Path.home() / ".claude" / "projects")
 USAGE_KEYS = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens", "output_tokens")
 SPLIT = ("tokens", "cache_read", "output", "tool_calls", "manual_phone", "script", "minutes", "requests", "images")
 
 
-def load_config(path: Path = CONFIG) -> dict:
-    return json.loads(path.read_text(encoding="utf-8"))
+def load_config(path: Path = CONFIG, private: Path | None = None) -> dict:
+    config = json.loads(path.read_text(encoding="utf-8"))
+    private = private or PRIVATE_CONFIG
+    if private.is_file():
+        for repo, rules in json.loads(private.read_text(encoding="utf-8")).get("repos", {}).items():
+            config["repos"][repo] = {**rules, "private": True}
+    return config
 
 
 def repo_rules(repo: str, config: dict | None = None) -> dict:
@@ -67,6 +82,9 @@ def repo_rules(repo: str, config: dict | None = None) -> dict:
 def session_metrics(path: Path, rules: dict) -> dict:
     """Tokens (once per request), tool calls by kind, wall time, and how often each unit is named."""
     unit_re, manual_re, script_re = (re.compile(rules[k]) for k in ("unit_pattern", "manual", "script"))
+    tool_re, case_re, files_re = (re.compile(rules[k]) if rules.get(k) else None
+                                  for k in ("manual_tools", "case_pattern", "case_files"))
+    cases: dict[str, set[str]] = {}
     seen: set[str] = set()
     contexts: list[int] = []
     images = 0
@@ -104,9 +122,20 @@ def session_metrics(path: Path, rules: dict) -> dict:
                 if not isinstance(block, dict) or block.get("type") != "tool_use":
                     continue
                 calls["tool_calls"] += 1
-                if block.get("name") != "Bash":
+                name, args = block.get("name") or "", block.get("input") or {}
+                if tool_re and tool_re.search(name):
+                    calls["manual_phone"] += 1
+                if case_re and name in ("Write", "Edit", "MultiEdit"):
+                    target = str(args.get("file_path") or "")
+                    unit = unit_re.search(target)
+                    if unit and (not files_re or files_re.search(target)):
+                        edits = args.get("edits") or [args]
+                        after = {i for e in edits for i in case_re.findall(e.get("new_string") or e.get("content") or "")}
+                        before = {i for e in edits for i in case_re.findall(e.get("old_string") or "")}
+                        cases.setdefault(unit.group(1), set()).update(after - before)
+                if name != "Bash":
                     continue
-                cmd = json.dumps(block.get("input") or {}, ensure_ascii=False)
+                cmd = json.dumps(args, ensure_ascii=False)
                 if script_re.search(cmd):
                     calls["script"] += 1
                 elif manual_re.search(cmd):
@@ -122,7 +151,8 @@ def session_metrics(path: Path, rules: dict) -> dict:
             "base_ctx": contexts[0] if contexts else 0,
             "mean_ctx": round(sum(contexts) / len(contexts)) if contexts else 0,
             "max_ctx": max(contexts, default=0),
-            "units": dict(units), "started": first}
+            "units": dict(units), "started": first,
+            **({"case_ids": {u: sorted(ids) for u, ids in cases.items() if ids}} if case_re else {})}
 
 
 def share(metrics: dict, unit: str, min_mentions: int) -> float:
@@ -223,13 +253,66 @@ def unit_row(repo: str, unit: str, sessions: list[Path], rules: dict, min_mentio
             "metrics": metrics, "note": note}
 
 
-def out_file(repo: str) -> Path:
-    return OUT_DIR / f"{repo}.jsonl"
+def ids_in_git(rules: dict, before: str) -> set[str]:
+    """Case ids already committed when a session started, so editing an old case never counts as a new one."""
+    path = Path(os.path.expanduser(rules.get("repo_path") or ""))
+    if not rules.get("repo_path") or not path.is_dir():
+        return set()
+    git = lambda *a: subprocess.run(["git", "-C", str(path), *a], capture_output=True, text=True, errors="replace").stdout
+    commit = git("rev-list", "-1", f"--before={before}", "HEAD").strip()
+    return set(re.findall(rules["case_pattern"], git("grep", "-hF", rules["case_grep"], commit))) if commit else set()
+
+
+def sync_rows(repo: str, rules: dict, rows: list[dict], root: Path | None = None, idle_minutes: float = 60,
+              known=ids_in_git, min_mentions: int = 20, mixed_share: float = 0.8) -> list[dict]:
+    """One row per finished session and unit that wrote new cases. Oldest first: the first session owns an id."""
+    done = {sid for r in rows for sid in r.get("sessions", [])}
+    owned = {i for r in rows for i in r.get("case_ids", [])}
+    found = []
+    for main in (root or PROJECTS).glob(f"{rules.get('projects', '*')}/*.jsonl"):
+        files = [main, *sorted(main.with_suffix("").glob("subagents/**/*.jsonl"))]
+        if main.stem in done or time.time() - max(f.stat().st_mtime for f in files) < idle_minutes * 60:
+            continue
+        per_file = [session_metrics(f, rules) for f in files]
+        ids: dict[str, set[str]] = {}
+        for m in per_file:
+            for unit, new in m["case_ids"].items():
+                ids.setdefault(unit, set()).update(new)
+        if ids and per_file[0]["started"]:
+            found.append((per_file[0]["started"], files, ids))
+    out = []
+    for started, files, ids in sorted(found, key=lambda x: x[0]):
+        committed = known(rules, started)
+        for unit, new in sorted(ids.items()):
+            fresh = sorted(new - committed - owned)
+            if not fresh:
+                continue
+            owned.update(fresh)
+            row = unit_row(repo, unit, files, rules, min_mentions, rules.get("task", "work"),
+                           rules.get("default_policy", ""), "", mixed_share)
+            x = row["metrics"]
+            x.update(new_cases=len(fresh), tokens_per_case=round(x["tokens"] / len(fresh)),
+                     output_per_case=round(x["output"] / len(fresh)))
+            out.append({**row, "at": started, "case_ids": fresh})
+    return out
+
+
+def out_file(repo: str, config: dict | None = None) -> Path:
+    private = (config or load_config())["repos"].get(repo, {}).get("private")
+    return (PRIVATE_OUT_DIR if private else OUT_DIR) / f"{repo}.jsonl"
+
+
+def append(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as out:
+        out.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
 
 
 def read_rows(repo: str | None = None, out_dir: Path | None = None) -> list[dict]:
-    out_dir = out_dir or OUT_DIR
-    files = [out_dir / f"{repo}.jsonl"] if repo else sorted(out_dir.glob("*.jsonl"))
+    if repo:
+        files = [out_dir / f"{repo}.jsonl" if out_dir else out_file(repo)]
+    else:
+        files = [f for d in ([out_dir] if out_dir else [OUT_DIR, PRIVATE_OUT_DIR]) for f in sorted(d.glob("*.jsonl"))]
     rows = []
     for f in files:
         if f.exists():
@@ -241,7 +324,7 @@ def render(rows: list[dict]) -> str:
     if not rows:
         return "No rows yet: `agent_cost.py record <repo> <unit>` after each unit of work."
     head = ["repo", "unit", "policy", "tokens", "req", "base", "mean", "max", "img", "mixed", "calls", "manual",
-            "script", "min", "date"]
+            "script", "min", "cases", "tok/case", "date"]
     m = lambda v: f"{v / 1e6:.1f}M" if v >= 1e6 else f"{v / 1e3:.0f}k"
     opt = lambda x, k, f=str: f(x[k]) if k in x else "-"
     body = []
@@ -249,7 +332,8 @@ def render(rows: list[dict]) -> str:
         x = r["metrics"]
         body.append([r["repo"], r["unit"][:30], r["policy"], m(x["tokens"]), opt(x, "requests"), opt(x, "base_ctx", m),
                      opt(x, "mean_ctx", m), opt(x, "max_ctx", m), opt(x, "images"), opt(x, "mixed_sessions"),
-                     str(x["tool_calls"]), str(x["manual_phone"]), str(x["script"]), str(x["minutes"]), r["at"][:10]])
+                     str(x["tool_calls"]), str(x["manual_phone"]), str(x["script"]), str(x["minutes"]), opt(x, "new_cases"),
+                     opt(x, "tokens_per_case", m), r["at"][:10]])
     w = [max(len(h), *(len(b[i]) for b in body)) for i, h in enumerate(head)]
     line = lambda r: "  ".join(c.ljust(w[i]) for i, c in enumerate(r)).rstrip()
     return "\n".join([line(head)] + [line(b) for b in body])
@@ -268,6 +352,9 @@ def main(argv: list[str] | None = None) -> int:
     t = sub.add_parser("table")
     t.add_argument("repo", nargs="?")
     t.add_argument("--unit")
+    y = sub.add_parser("sync")
+    y.add_argument("repo", nargs="?")
+    y.add_argument("--idle-minutes", type=float, default=60, help="skip sessions written to more recently than this")
     s = sub.add_parser("session")
     s.add_argument("id")
     s.add_argument("--repo", default="social-lab")
@@ -286,12 +373,20 @@ def main(argv: list[str] | None = None) -> int:
         limits = budgets(rules, config)
         row = unit_row(args.repo, unit, sessions, rules, min_mentions, args.task or rules.get("task", "work"),
                        args.policy or rules.get("default_policy", ""), args.note, limits.get("mixed_share", 0.8))
-        OUT_DIR.mkdir(parents=True, exist_ok=True)
-        with out_file(args.repo).open("a", encoding="utf-8") as out:
-            out.write(json.dumps(row, ensure_ascii=False) + "\n")
+        append(out_file(args.repo, config), [row])
         print(render([row]))
         for w in warnings(row, limits):
             print(f"over budget: {w}")
+    elif args.cmd == "sync":
+        for repo in [args.repo] if args.repo else [k for k, v in config["repos"].items() if v.get("case_pattern")]:
+            rules = repo_rules(repo, config)
+            if not rules.get("case_pattern"):
+                raise SystemExit(f"{repo} has no case_pattern, so there is nothing to sync; use `record`")
+            new = sync_rows(repo, rules, read_rows(repo), idle_minutes=args.idle_minutes,
+                            min_mentions=int(config.get("min_mentions", 20)),
+                            mixed_share=budgets(rules, config).get("mixed_share", 0.8))
+            append(out_file(repo, config), new)
+            print(f"{repo}: {len(new)} new row(s)")
     else:
         rows = [r for r in read_rows(args.repo) if not args.unit or r["unit"] == args.unit]
         print(render(rows))

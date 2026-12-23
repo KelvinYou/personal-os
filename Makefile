@@ -389,7 +389,9 @@ agent-cost:
 	@python3 $(SCRIPTS_DIR)/agent_cost.py record $(REPO) $(UNIT) $(if $(POLICY),--policy $(POLICY),) $(if $(TASK),--task $(TASK),) $(if $(NOTE),--note "$(NOTE)",)
 
 ## 所有 lab 的成本表 (REPO= 只看一个)
+## 先自动补上写了新 test case 的 session (只限有 case_pattern 的 repo)，再印表
 agent-costs:
+	@python3 $(SCRIPTS_DIR)/agent_cost.py sync
 	@python3 $(SCRIPTS_DIR)/agent_cost.py table $(REPO)
 
 .PHONY: skill-evals

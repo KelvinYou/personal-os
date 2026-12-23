@@ -108,5 +108,65 @@ class FindSessionsTest(unittest.TestCase):
             self.assertEqual(agent_cost.read_rows("b", out_dir=out), [{"repo": "b"}])
 
 
+def edit(path: str, new: str, old: str = "") -> dict:
+    return {"type": "tool_use", "name": "Edit", "input": {"file_path": path, "old_string": old, "new_string": new}}
+
+
+def turn(rid: str, at: str, *blocks: dict) -> dict:
+    return {"type": "assistant", "requestId": rid, "timestamp": at, "message": {"usage": USAGE, "content": list(blocks)}}
+
+
+CASES = {"unit_pattern": r"demo-tests/scenarios/([a-z-]+)/", "manual": r"adb\b[^|;&]*\binput\b",
+         "manual_tools": r"^mcp__playwright__browser_", "script": r"\bpnpm\s+e2e\b", "case_files": r"/scenarios/",
+         "case_pattern": r"\bTC_[A-Z0-9]+(?:_[A-Z0-9]+)+\b", "projects": "*work*", "task": "cases", "default_policy": "p"}
+PAY = "/w/demo-tests/scenarios/pay/a.spec.ts"
+
+
+class NewCaseTest(unittest.TestCase):
+    def test_new_ids_come_from_case_files_and_skip_ids_that_were_only_moved(self):
+        rows = [turn("r1", "2026-12-20T08:00:00Z", edit(PAY, "TC_PAY_ONE TC_PAY_OLD", "TC_PAY_OLD"),
+                     edit("/w/demo-tests/docs/notes.md", "TC_PAY_DOC"),
+                     {"type": "tool_use", "name": "mcp__playwright__browser_click", "input": {}})]
+        with tempfile.TemporaryDirectory() as tmp:
+            m = agent_cost.session_metrics(write(Path(tmp) / "s.jsonl", rows), CASES)
+        self.assertEqual(m["case_ids"], {"pay": ["TC_PAY_ONE"]})
+        self.assertEqual(m["manual_phone"], 1)
+
+    def test_sync_gives_each_case_to_its_first_session_and_is_repeatable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "projects"
+            write(root / "x-work" / "bbb.jsonl", [turn("r2", "2026-12-21T08:00:00Z", edit(PAY, "TC_PAY_ONE TC_PAY_TWO"))])
+            write(root / "x-work" / "aaa.jsonl", [turn("r1", "2026-12-20T08:00:00Z", edit(PAY, "TC_PAY_ONE TC_PAY_GIT"))])
+            write(root / "x-work" / "aaa" / "subagents" / "agent-1.jsonl",
+                  [turn("r3", "2026-12-20T08:05:00Z", edit(PAY, "TC_PAY_SUB"))])
+            write(root / "other" / "ccc.jsonl", [turn("r4", "2026-12-20T08:00:00Z", edit(PAY, "TC_PAY_ELSE"))])
+            known = lambda rules, before: {"TC_PAY_GIT"}
+            rows = agent_cost.sync_rows("demo", CASES, [], root, 0, known)
+            self.assertEqual([(r["sessions"][0], r["unit"], r["case_ids"]) for r in rows],
+                             [("aaa", "pay", ["TC_PAY_ONE", "TC_PAY_SUB"]), ("bbb", "pay", ["TC_PAY_TWO"])])
+            self.assertEqual(rows[0]["metrics"]["new_cases"], 2)
+            self.assertEqual(rows[0]["metrics"]["tokens_per_case"], 1112)
+            self.assertEqual(rows[0]["at"], "2026-12-20T08:00:00Z")
+            self.assertEqual(agent_cost.sync_rows("demo", CASES, rows, root, 0, known), [])
+
+    def test_a_session_still_being_written_waits_for_the_next_sync(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "projects"
+            write(root / "x-work" / "aaa.jsonl", [turn("r1", "2026-12-20T08:00:00Z", edit(PAY, "TC_PAY_ONE"))])
+            self.assertEqual(agent_cost.sync_rows("demo", CASES, [], root, 60, lambda *a: set()), [])
+
+
+class PrivateRepoTest(unittest.TestCase):
+    def test_private_rules_are_merged_and_their_rows_stay_in_the_private_folder(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            private = Path(tmp) / "agent_cost.json"
+            private.write_text(json.dumps({"repos": {"demo": CASES}}))
+            config = agent_cost.load_config(private=private)
+        self.assertIn("social-lab", config["repos"])
+        self.assertTrue(config["repos"]["demo"]["private"])
+        self.assertEqual(agent_cost.out_file("demo", config).parent, agent_cost.PRIVATE_OUT_DIR)
+        self.assertEqual(agent_cost.out_file("social-lab", config).parent, agent_cost.OUT_DIR)
+
+
 if __name__ == "__main__":
     unittest.main()
