@@ -67,6 +67,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /scripts/sculta_build.py — headless Sculta runner + glTF validation (`make sculta-build`); scene build scripts live in scripts/sculta/ (`.sculta`), outputs in ignored output/sculta/; `scripts/scene_assets.py import-built` ships an approved GLB into web/public/office-materials/ with its build script as provenance
 /.mcp.json                — project MCP registration for the Personal-OS server
 /scripts/delivery_ledger.py — AI delivery ledger (`make delivery`, weekly §4.7): outcome metrics from git log + Claude Code token use; parsing in scripts/lib/delivery.py
+/scripts/git_hours.py     — working-hours check for commits and pushes, installed into other repos' hooks (`make git-hours`, `make day-off`)
 /scripts/nutrition.py     — nutrition query adapter (reads datasets/nutrition)
 /scripts/nutrition_validate.py — nutrition dataset structure validator (`make nutrition-validate`)
 /scripts/lib/nutrition/   — shared implementation for the nutrition adapter (basis conversion, macro/cost derivation)
