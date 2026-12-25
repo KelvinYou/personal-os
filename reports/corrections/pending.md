@@ -391,3 +391,33 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** memory — repeat.
 
 **Status:** pending
+
+---
+
+### 2026-12-25: log every correction, silent edits included
+
+**Class:** `process` (extends "log corrections as pitfalls", 2026-12-23)
+
+**What I did:** Logged stated complaints on the noodle post, but had no rule for edits the owner makes directly to a draft.
+
+**Your correction:** 「我每次修正都记录，确保越来越了解我的preference」
+
+**Proposed change:** None to AGENTS.md. When the owner returns an edited draft, compare it with mine and record the preference in the same turn: wording in social-lab `data/posts/gr-goals.md` 语句记录, layout in `docs/gr-page-spec.md`, mistakes in `PITFALLS.md`.
+
+**Enforcement level:** memory + text.
+
+**Status:** pending
+
+## 2026-12-25 — Opened a private repository URL in the work Chrome profile
+
+**Class:** `browser-profile-selection`
+
+**What I did:** Opened the private Social Lab GitHub branches URL in the active work-managed Chrome profile before checking which profile was in use. Then switched to the personal Kelvin profile and completed the branch rename there.
+
+**Your correction:** 「记录起来以后要操作我personal的chrome来做private事情，保证下次不会再犯」
+
+**Proposed change:** Recorded the owner's preference in `data/reference/preferences.md` under Browser profiles. For private browser tasks, verify the active profile is personal Kelvin before opening the URL, signing in, or entering private information. Switch profiles first when the current profile is managed by work.
+
+**Enforcement level:** Browser preflight in the recorded owner preferences. The active Chrome profile is a runtime UI state, so a repository test cannot verify it.
+
+**Status:** pending
