@@ -235,3 +235,159 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** docs — the purpose of a page is a judgment call. Saved in the `interview-page-depth` memory for now.
 
 **Status:** pending
+
+- 2026-12-24 owner: 查公开资料太慢。先用搜索引擎一次并行查多项，几分钟内先给初步清单，再补细节。
+
+## 2026-12-24 — Interview script given in chat instead of in the page
+
+**Class:** `visual-explainer-quality` (repeat; earlier entries 2026-12-16 and 2026-12-23)
+
+**What I did:** While building `data/career/visuals/e2e-testing.html`, I kept writing the spoken script and follow-up answers in the chat reply.
+
+**Your correction:** 「别给我面试讲法，直接改到html中」
+
+**Proposed change:** None to AGENTS.md. Add to the same future visual-explainer skill: the spoken script and follow-up answers go in the page behind a notes toggle that is off by default; the chat reply only says what changed.
+
+**Enforcement level:** docs — a judgment call. Saved in the `interview-page-depth` memory for now.
+
+**Status:** pending
+
+## 2026-12-24 — Borrowed content when only the layout logic was asked for
+
+**Class:** `visual-explainer-quality` (repeat; earlier entries 2026-12-16, 2026-12-23 and 2026-12-24)
+
+**What I did:** Asked to learn from another project's pages, I proposed putting that project's numbers into the work page `data/career/visuals/e2e-testing.html` as evidence.
+
+**Your correction:** 「我是让你参考social lab的排版逻辑如何让别人容易理解而已，不需要把social lab内容写进来。这里的内容只和工作上的有关就好」
+
+**Proposed change:** None to AGENTS.md. Add to the same future visual-explainer skill: a reference page lends its form (one claim, one visual, one takeaway per section), never its content, unless the owner asks for it.
+
+**Enforcement level:** docs — a judgment call. Saved in the `interview-page-depth` memory for now.
+
+**Status:** pending
+
+## 2026-12-24 — Current progress presented as the standard
+
+**Class:** `visual-explainer-quality` (repeat; earlier entries 2026-12-16, 2026-12-23 and 2026-12-24)
+
+**What I did:** `data/career/visuals/e2e-testing.html` described the few automated modules as the chosen test scope, and showed phone tests as unnecessary for a payment change.
+
+**Your correction:** 「感觉你对目前的e2e的理解是目前的做法是我们的规范，其实只是还没完善……我们一般regression会跑完所有的功能包括正向和反向。web只是还没做，不是没有」
+
+**Proposed change:** None to AGENTS.md. Add to the same future visual-explainer skill: state the target, the current progress and the next step separately; never infer the standard from what the repo happens to contain.
+
+**Enforcement level:** docs — a judgment call. Saved in the `interview-page-depth` memory for now.
+
+**Status:** pending
+
+## 2026-12-24 — research too slow and incomplete (repeat)
+
+**Class:** `research-method`
+
+**What I did:** built the peanut butter brand list by hand from two shops' search boxes, widened it twice (13 → 20 → 30 brands), and sent agents after labels before the list was final. Yesterday's and today's coffee research had the same shape.
+
+**Your correction:** 「看看你找资料的方式需要做优化，昨天和今天找资料的时间都太长 + 无法找全，这是个大问题」
+
+**Proposed change:** None to AGENTS.md. social-lab now has `scripts/product_census.py` (whole shop shelves in one run) and PITFALLS P112.
+
+**Enforcement level:** code in social-lab. Label completeness is still not enforced.
+
+**Status:** pending
+
+## 2026-12-24 — Independent test runs drawn as one chain
+
+**Class:** `visual-explainer-quality` (repeat; earlier entries 2026-12-16, 2026-12-23 and 2026-12-24)
+
+**What I did:** `data/career/visuals/e2e-testing.html` drew web and phone tests as one 1 → 6 chain that stops at the first fail, with a leftover "payment logic change" option. I reviewed and polished that section twice without questioning the flow itself.
+
+**Your correction:** 「flow重新设计，web和手机是分开跑的，不是一个flow，所有事情可以并行做……不需要 改付款逻辑 这一块……重新思考该怎么设计，什么该vitualize，然后refactor」
+
+**Proposed change:** None to AGENTS.md. Add to the same future visual-explainer skill: before drawing an arrow between two steps, confirm that the second really waits for the first; independent work is drawn as parallel tracks. A review checks whether the diagram is true before its wording and layout.
+
+**Enforcement level:** docs — whether two steps depend on each other is a judgment call. Saved in the `interview-page-depth` memory for now.
+
+**Status:** pending
+
+## 2026-12-24 — Mined session logs when the page was about how AI should be used
+
+**Class:** `visual-explainer-quality` (repeat; earlier entries 2026-12-16, 2026-12-23 and 2026-12-24)
+
+**What I did:** For the refactor of `data/career/visuals/ai-dev-efficiency.html`, I started a scan of every session log so that each section could rest on past work.
+
+**Your correction:** 「也不用按照我目前的来讲，主要用来表达我多会用ai，可以是我的想法但还没做过的」「之后会这样做也行」
+
+**Proposed change:** None to AGENTS.md. Add to the same future visual-explainer skill: pages about skill or judgement may lead with the owner's ideas and planned methods. Tag them 会这样做, separate from 已做, and never attach made-up numbers.
+
+**Enforcement level:** docs — a judgment call. Saved in the `interview-page-depth` memory for now.
+
+**Status:** pending
+
+## 2026-12-24 — Shared agent docs kept inside `.claude/`
+
+**Class:** `agent-docs-location`
+
+**What I did:** Treated `.claude/docs/` in the work workspace as the home for on-demand agent guides, and offered to add only two lines to its `AGENTS.md`.
+
+**Your correction:** 「别写 .claude/docs/ ，应该做在 root 里的 docs/ 让codex / 其他ai也能读取」
+
+**Proposed change:** None to this repo's AGENTS.md; its guides already live in root `docs/`. Applied in the work workspace on your direct request: guides moved to `docs/agent-guides/`, and its `AGENTS.md` now states the location rule.
+
+**Enforcement level:** docs — first occurrence. If it repeats, a check that fails when `.claude/docs/` exists.
+
+**Status:** pending
+
+## 2026-12-24 — Five explainers far below the accepted page
+
+**Class:** `visual-explainer-quality` (repeat; earlier entries 2026-12-16, 2026-12-23 and 2026-12-24)
+
+**What I did:** Built five interview explainers through parallel agents. The brief told them not to copy an existing layout and only asked for an overflow check. The pages had no real diagrams or art, read as buttons and text boxes, led with code gaps, and I delivered them without looking at any of them.
+
+**Your correction:** 「这几个都做的很差，参考e2e testing的」
+
+**Proposed change:** None to AGENTS.md. For interview explainers, `data/career/visuals/e2e-testing.html` is the reference for structure and visual density. Screenshot every page and compare it with the reference before delivery; an overflow check is not a quality check.
+
+**Enforcement level:** memory — repeat. Next step is a visual-explainer skill that carries the reference and the screenshot gate.
+
+**Status:** pending
+
+## 2026-12-24 — Interview drafts credited bug discovery to the owner
+
+**Class:** `unconfirmed-claim`
+
+**What I did:** Interview answers said the owner found the fee-split bug ("I caught it myself"), marked only with a confirm note.
+
+**Your correction:** 「一般上bug都是qa发现的」
+
+**Proposed change:** None to AGENTS.md. In interview answers, do not say the owner found a bug unless the work ledger or the owner confirms that case.
+
+**Enforcement level:** memory — first occurrence.
+
+**Status:** pending
+
+## 2026-12-24 — Asked for interview examples the owner had already given
+
+**Class:** `search-before-asking` (repeat of an existing memory rule)
+
+**What I did:** Said the deadline and disagreement questions had no real example and asked the owner, without reading the story bank, which records the owner's 2026-11-25 answer (use the bulk-payment scope story). Also left the biggest-achievement result as unknown without checking the work repo docs.
+
+**Your correction:** 「我之前不是回答过类似的吗？」
+
+**Proposed change:** None to AGENTS.md. Search `data/career/` and the work repo docs before marking a career fact as missing.
+
+**Enforcement level:** memory — repeat.
+
+**Status:** pending
+
+## 2026-12-25 — XHS search went to the phone instead of the web (repeat)
+
+**Class:** `tool-route` (repeat of memory rule "XHS research: web first", social-lab P111)
+
+**What I did:** After the `xhs` CLI had no cookie, drove the owner's phone for a read-only search without trying a web route, then waited on other phone jobs.
+
+**Your correction:** 「用web看啊」
+
+**Proposed change:** None to AGENTS.md. The working route is the logged-in Chrome profile `~/.xhs-web-profile` on rednote.com (the one `social-lab/scripts/xhs_web.mjs` uses). The plain Playwright browser is blocked with "IP at risk".
+
+**Enforcement level:** memory — repeat.
+
+**Status:** pending
