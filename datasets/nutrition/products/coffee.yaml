@@ -237,3 +237,1814 @@
   market: MY
   source: 官网标签图，每100g 照印
   last_verified: '2026-12-22'
+
+- id: aik_cheong_coffeemix_regular
+  brand: Aik Cheong
+  name: CoffeeMix Regular
+  category: coffee_3in1
+  basis: 100g
+  kcal: 444
+  protein_g: 0.0
+  fat_g: 11.1
+  sat_fat_g: 11.1
+  sugar_g: 27.8
+  sodium_mg: 217
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Palm Kernel Oil, Sodium Caseinate, Emulsifier, Stabiliser, Anticaking
+    agent]
+  - Sugar
+  - Instant coffee
+  - Sweetener (sucralose)
+  review_status: reviewed
+  market: MY
+  source: 标签只印每条；每100g 为换算
+  last_verified: '2026-12-24'
+
+- id: aik_cheong
+  brand: Aik Cheong
+  name: 白咖啡 原味
+  category: coffee_3in1
+  basis: 100g
+  kcal: 447
+  protein_g: 5.3
+  fat_g: 15.8
+  sat_fat_g: 15.8
+  sugar_g: 31.6
+  sodium_mg: 145
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Palm Kernel Oil, Sodium Caseinate, Emulsifier, Stabiliser, Anticaking
+    agent]
+  - Sugar
+  - Instant white coffee
+  - Sweetener (sucralose)
+  review_status: reviewed
+  market: MY
+  source: 标签只印每条；每100g 为换算
+  last_verified: '2026-12-24'
+
+- id: indocafe_coffeemix
+  brand: Indocafe
+  name: Coffeemix
+  category: coffee_3in1
+  basis: 100g
+  kcal: 440
+  protein_g: 4
+  fat_g: 10.2
+  sat_fat_g: 9.6
+  sugar_g: 52
+  sodium_mg: 100
+  ingredients:
+  - Sugar
+  - Non-Dairy Creamer [Glucose Syrup, Hardened Vegetable Fat, Sodium Caseinate, Stabiliser, Emulsifier,
+    Anticaking Agent, Colour]
+  - Instant coffee
+  review_status: reviewed
+  market: MY
+  source: 官网店标签图，每100g 照印
+  last_verified: '2026-12-24'
+
+- id: kopiko_kaw_3_1
+  brand: Kopiko
+  name: Kaw 3合1
+  category: coffee_3in1
+  basis: 100g
+  kcal: 437
+  protein_g: 3
+  fat_g: 10.3
+  sugar_g: 65.4
+  sodium_mg: 226
+  ingredients:
+  - Sugar
+  - Non Dairy Creamer (Glucose Syrup, Hydrogenated Vegetable Fat, Sodium Caseinate, Stabilisers, Emulsifier,
+    Anticaking Agent)
+  - Instant coffee
+  - Palm sugar
+  - Flavour
+  review_status: reviewed
+  market: MY
+  source: 标签图每100g 照印
+  last_verified: '2026-12-24'
+  notes: 包装正面写新配方，背面标签图可能是旧版
+
+- id: zus_ngupi
+  brand: ZUS
+  name: Ngupi 白咖啡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 473
+  protein_g: 4.1
+  fat_g: 19
+  sugar_g: 30.5
+  sodium_mg: 406
+  ingredients:
+  - Creamer [Glucose Syrup, Fully Hydrogenated Palm Kernel Oil, Stabilisers, Sodium Caseinate, Emulsifiers,
+    Anticaking Agent]
+  - Sugar
+  - Instant coffee (12%)
+  - Maltodextrin
+  - Thickener (INS466)
+  - Salt
+  - Sweetener (acesulfame potassium)
+  review_status: reviewed
+  market: MY
+  source: 官网营养表图，每100g 照印
+  last_verified: '2026-12-24'
+
+- id: oriental_kopi_white_coffee_classic
+  brand: 华阳
+  name: 白咖啡 原味
+  category: coffee_3in1
+  basis: 100g
+  kcal: 460
+  protein_g: 4.5
+  fat_g: 17.7
+  sat_fat_g: 16.6
+  sugar_g: 37.7
+  sodium_mg: 122
+  ingredients:
+  - Creamer [Glucose Syrup, Vegetable Fat, Milk Protein, Stabiliser, Emulsifier, Anticaking Agent]
+  - Sugar
+  - Instant coffee
+  - Coffee flavour
+  review_status: reviewed
+  market: MY
+  source: orientalkopi.asia 产品页盒身图
+  last_verified: '2026-12-24'
+
+- id: oriental_kopi_white_coffee_charcoal_roast
+  brand: 华阳
+  name: 炭烧白咖啡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 431
+  protein_g: 5.1
+  fat_g: 12.5
+  sat_fat_g: 12.1
+  sugar_g: 50.6
+  sodium_mg: 40
+  ingredients:
+  - Creamer [Glucose Syrup, Vegetable Fat, Milk Protein, Stabiliser, Emulsifier, Anticaking Agent]
+  - Sugar
+  - Instant coffee
+  - Coffee flavour
+  review_status: reviewed
+  market: MY
+  source: orientalkopi.asia 产品页盒身图
+  last_verified: '2026-12-24'
+
+- id: oriental_kopi_mocha
+  brand: 华阳
+  name: 摩卡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 484
+  protein_g: 5.4
+  fat_g: 21.7
+  sugar_g: 36.4
+  sodium_mg: 207
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Palm Fat, Stabilisers, Sodium Caseinate]
+  - Sugar
+  - Dairy powder
+  - Foaming creamer
+  - Instant coffee (8.5%)
+  - Cocoa powder
+  - Malt extract
+  review_status: reviewed
+  market: MY
+  source: orientalkopi.asia 产品页盒身图
+  last_verified: '2026-12-24'
+
+- id: oriental_kopi_white_coffee_no_sugar_added
+  brand: 华阳
+  name: 无加糖白咖啡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 504
+  protein_g: 4.2
+  fat_g: 25.7
+  sugar_g: 5.5
+  sodium_mg: 204.1
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Fat, Stabilisers, Sodium Caseinate]
+  - Instant coffee (13%)
+  - Foaming creamer [with skim milk powder, whey powder]
+  - Flavouring
+  review_status: reviewed
+  market: MY
+  source: orientalkopi.asia 产品页盒身图
+  last_verified: '2026-12-24'
+
+- id: zus_ngupi_kopi_cham
+  brand: ZUS
+  name: Ngupi Kopi Cham
+  category: coffee_3in1
+  basis: 100g
+  kcal: 474
+  protein_g: 3.4
+  fat_g: 19.2
+  sugar_g: 30.5
+  sodium_mg: 344
+  ingredients:
+  - Creamer [Glucose Syrup, Fully Hydrogenated Palm Kernel Oil, Stabilisers, Sodium Caseinate, Emulsifiers,
+    Anticaking Agent]
+  - Sugar
+  - Maltodextrin
+  - Instant coffee (7%)
+  - Instant tea (3%)
+  - Salt
+  - Sweetener (acesulfame potassium)
+  review_status: reviewed
+  market: MY
+  source: 官网营养表图，每100g 照印
+  last_verified: '2026-12-24'
+
+- id: zus_ngupi_kopi_coklat
+  brand: ZUS
+  name: Ngupi Kopi Coklat
+  category: coffee_3in1
+  basis: 100g
+  kcal: 472
+  protein_g: 4.1
+  fat_g: 18.8
+  sugar_g: 31.0
+  sodium_mg: 386
+  ingredients:
+  - Creamer [Glucose Syrup, Fully Hydrogenated Palm Kernel Oil, Stabilisers, Sodium Caseinate, Emulsifiers,
+    Anticaking Agent]
+  - Sugar
+  - Instant coffee (10%)
+  - Maltodextrin
+  - Cocoa powder (2%)
+  - Malt extract
+  - Thickener
+  - Salt
+  - Sweetener (acesulfame potassium)
+  review_status: reviewed
+  market: MY
+  source: 官网营养表图，每100g 照印
+  last_verified: '2026-12-24'
+
+- id: nescafe_coffee_a00
+  brand: Nescafé
+  name: 金牌奶香拿铁
+  category: coffee_3in1
+  basis: 100g
+  kcal: 419
+  protein_g: 2.6
+  fat_g: 9.4
+  sugar_g: 29.0
+  sodium_mg: 323
+  ingredients:
+  - Creamer (contains Cow's Milk Protein)
+  - Sugar
+  - Maltodextrin
+  - Instant Coffee (10%)
+  - Malted Milk Powder (contains Barley, Cow's and Buffalo's Milk, Soya Lecithin)
+  - Flavourings
+  - Salt
+  - Sweetener (Acesulfame Potassium)
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.nescafe.com/my/coffees/nescafe-gold-creamy-latte
+  last_verified: '2026-12-24'
+
+- id: nescafe_coffee_a01
+  brand: Nescafé
+  name: 金牌黑拿铁
+  category: coffee_3in1
+  basis: 100g
+  kcal: 426
+  protein_g: 3.5
+  fat_g: 10.9
+  sugar_g: 27.6
+  sodium_mg: 300
+  ingredients:
+  - Creamer (contains Cow's Milk Protein)
+  - Sugar
+  - Maltodextrin
+  - Instant Coffee
+  - Malted Milk Powder (contains Barley, Cow's and Buffalo's Milk, Soya Lecithin)
+  - Flavourings
+  - Salt
+  - Sweetener (Acesulfame Potassium)
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.nescafe.com/my/coffees/nescafe-gold-dark-latte
+  last_verified: '2026-12-24'
+
+- id: nescafe_coffee_a02
+  brand: Nescafé
+  name: 焦糖拿铁
+  category: coffee_3in1
+  basis: 100g
+  kcal: 496
+  protein_g: 3.0
+  fat_g: 23.0
+  sugar_g: 30.0
+  sodium_mg: 426
+  ingredients:
+  - Creamer (contains Cow's Milk Protein)
+  - Sugar
+  - Instant Coffee (7%)
+  - Flavourings
+  - Salt
+  - Caramelised Sugar
+  - Sweetener (Acesulfame Potassium)
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.nescafe.com/my/coffees/nescafe-latte-caramel
+  last_verified: '2026-12-24'
+
+- id: nescafe_coffee_a03
+  brand: Nescafé
+  name: Kopi O
+  category: coffee_2in1
+  basis: 100g
+  kcal: 375
+  protein_g: 1.2
+  fat_g: 0.0
+  sugar_g: 31.9
+  sodium_mg: 150
+  ingredients:
+  - Maltodextrin
+  - Sugar
+  - Instant Coffee (18%)
+  - Salt
+  - Flavouring
+  - Anticaking Agent (INS170(i))
+  - Sweetener (Acesulfame Potassium)
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.nescafe.com/my/coffees/nescafe-kopi-0
+  last_verified: '2026-12-24'
+
+- id: nescafe_coffee_a05
+  brand: Nescafé
+  name: Gold 白咖啡 2合1
+  category: coffee_2in1
+  basis: 100g
+  kcal: 494
+  protein_g: 6.9
+  fat_g: 25.0
+  sugar_g: 11.2
+  sodium_mg: 231
+  ingredients:
+  - Creamer (contains Cow's Milk Protein)
+  - Instant Coffee (16%)
+  - Skimmed Milk Powder (Cow's Milk)
+  - Anticaking Agent (INS170(i))
+  - Flavouring
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.nescafe.com/my/coffees/nescafe-gold-cafe-white
+  last_verified: '2026-12-24'
+
+- id: oldtown_coffee_a07
+  brand: OldTown
+  name: 摩卡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 447
+  protein_g: 6.3
+  fat_g: 13.4
+  sat_fat_g: 12.0
+  sugar_g: 50.9
+  sodium_mg: 113
+  ingredients:
+  - Creamer [Glucose Syrup, Palm Kernel Oil, Sodium Caseinate (Milk Protein), Stabilizers (E340, E452i),
+    Anti-caking Agent (E551), Emulsifier (E471)]
+  - Sugar
+  - Malt Powder [Malt Extract, Milk Solid, Sugar, Cocoa Powder, Palm Oil, Emulsifier (E322)]
+  - Instant Coffee
+  - Skimmilk Powder & Cocoa Powder
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://world.openfoodfacts.org/product/9555076300598
+  last_verified: '2026-12-24'
+
+- id: indocafe_coffee_a09
+  brand: Indocafe
+  name: 白咖啡 2合1
+  category: coffee_2in1
+  basis: 100g
+  kcal: 492
+  protein_g: 5.0
+  fat_g: 25.0
+  sat_fat_g: 22.5
+  sugar_g: 5.8
+  sodium_mg: 100
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Sodium Caseinate (milk protein), Stabilizer
+    (E340ii, E452i), Emulsifier (E471), Anti-caking Agent (E551)]
+  - Indocafe Instant Coffee
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.mydin.my/indocafe-w-coffee-30sx12gm-10005876
+  last_verified: '2026-12-24'
+
+- id: oldtown_coffee_a12
+  brand: OldTown
+  name: 海盐焦糖
+  category: coffee_3in1
+  basis: 100g
+  kcal: 449
+  protein_g: 2.5
+  fat_g: 14.9
+  sat_fat_g: 6.0
+  sugar_g: 27.8
+  sodium_mg: 386
+  ingredients:
+  - Creamer [Glucose Syrup, Sunflower Oil, Coconut Oil, Stabilisers (INS 340(ii), 452(i)), Sodium Caseinate
+    (milk), Emulsifiers (INS 471, 481(i)), Anticaking Agent (INS 551)]
+  - Sugar
+  - Maltodextrin
+  - Instant Coffee (6%)
+  - Salt
+  - Flavourings
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/old-town-3-in-1-instant-white-coffee-salted-caramel-13-x-35g-13226290
+  last_verified: '2026-12-24'
+
+- id: oldtown_coffee_a13
+  brand: OldTown
+  name: 椰子
+  category: coffee_3in1
+  basis: 100g
+  kcal: 510
+  protein_g: 5.0
+  fat_g: 23.5
+  sat_fat_g: 23.0
+  sugar_g: 7.0
+  sodium_mg: 215
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (INS 340(ii), 452(i)), Sodium Caseinate
+    (milk), Emulsifiers (INS 471, 481(i)), Anticaking Agent (INS 551)]
+  - Instant Coffee (15%)
+  - Coconut Milk Powder (12.5%) [Coconut Extract, Maltodextrin, Sodium Caseinate]
+  - Maltodextrin
+  - Flavourings
+  - Salt
+  - Anticaking Agent (INS 551)
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/old-town-w-coffee-3n1-c-nt13s-20g-13265190
+  last_verified: '2026-12-24'
+
+- id: oldtown_coffee_a14
+  brand: OldTown
+  name: 2合1 咖啡+奶精
+  category: coffee_2in1
+  basis: 100g
+  kcal: 460
+  protein_g: 5.3
+  fat_g: 19.9
+  sat_fat_g: 9.3
+  sugar_g: 5.3
+  sodium_mg: 119
+  ingredients:
+  - Creamer [Glucose Syrup, Sunflower Oil, Coconut Oil, Stabilisers (INS 340(ii), 452(i)), Sodium Caseinate
+    (milk), Emulsifiers (INS 471, 481(i)), Anticaking Agent (INS 551)]
+  - Instant Coffee (17%)
+  - Maltodextrin
+  - Cocoa Powder
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/old-town-2-in-1-instant-white-coffee-coffee-creamer-13-x-35g-13225775
+  last_verified: '2026-12-24'
+
+- id: oldtown_coffee_a15
+  brand: OldTown
+  name: 班兰
+  category: coffee_3in1
+  basis: 100g
+  kcal: 447
+  protein_g: 2.3
+  fat_g: 15.7
+  sat_fat_g: 6.0
+  sugar_g: 29.3
+  sodium_mg: 200
+  ingredients:
+  - Creamer [Glucose Syrup, Sunflower Oil, Coconut Oil, Stabilisers (INS 340(ii), 452(i)), Sodium Caseinate
+    (milk), Emulsifiers (INS 471, 481(i)), Anticaking Agent (INS 551)]
+  - Sugar
+  - Maltodextrin
+  - Instant Coffee (7%)
+  - Flavourings
+  - Salt
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/o-wht-coffee-pd30x13-13277128
+  last_verified: '2026-12-24'
+
+- id: oldtown_coffee_a16
+  brand: OldTown
+  name: 南洋 Kopi O 加糖
+  category: coffee_2in1
+  basis: 100g
+  kcal: 350
+  protein_g: 7.0
+  fat_g: 3.5
+  sat_fat_g: 2.5
+  sugar_g: 30.5
+  sodium_mg: 95
+  ingredients:
+  - Coffee Mixture (Coffee Beans 54%, Sugar, Salt)
+  - Sugar
+  - Salt
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/old-town-nanyang-2in1-white-coffee-o-w-sugar-20sx30g-13002821
+  last_verified: '2026-12-24'
+
+- id: indocafe_coffee_a18
+  brand: Indocafe
+  name: 南洋白咖啡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 444
+  protein_g: 3.6
+  fat_g: 12.8
+  sat_fat_g: 12.8
+  sugar_g: 43.3
+  sodium_mg: 161
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Sodium Caseinate (milk), Stabilizers (E340ii,
+    E452ii), Emulsifier (E471), Anti-caking Agent (E551)]
+  - Sugar
+  - Maltodextrin
+  - Instant Coffee
+  - Modified Starch (E1412)
+  - Salt
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/indocafe-nanyang-3-in-1-instant-coffee-white-coffee-13-x-36g-13276599
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_a19
+  brand: Chek Hup
+  name: Rich
+  category: coffee_3in1
+  basis: 100g
+  kcal: 458
+  protein_g: 2.5
+  fat_g: 17.5
+  sat_fat_g: 17.5
+  sugar_g: 47.5
+  ingredients:
+  - Non-dairy creamer (glucose syrup, vegetable fat [palm, coconut], stabiliser [340ii, 452i], sodium
+    caseinate [milk protein], acidity regulator [332ii], emulsifier [471, 472e], anticaking agent [551])
+  - Rock sugar granules
+  - Instant coffee
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/chek-hup-3-in-1-white-coffee-rich-40g-13255810
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_a20
+  brand: Chek Hup
+  name: 2合1 咖啡+奶精
+  category: coffee_2in1
+  basis: 100g
+  kcal: 497
+  protein_g: 5.3
+  fat_g: 25.0
+  sat_fat_g: 24.7
+  sugar_g: 23.0
+  ingredients:
+  - Non-dairy creamer (glucose syrup, vegetable fat [palm, coconut], stabiliser [340ii, 452i], sodium
+    caseinate [milk protein], acidity regulator [332ii], emulsifier [471, 472e], anticaking agent [551])
+  - Instant white coffee
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/chek-hup-ipoh-white-coffee-2in1-15s-x-30g-13005758
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_a21
+  brand: Chek Hup
+  name: 拉茶咖啡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 482
+  protein_g: 4.6
+  fat_g: 21.8
+  sat_fat_g: 21.8
+  sugar_g: 46.8
+  ingredients:
+  - Non-dairy creamer (glucose syrup, vegetable fat [palm, coconut], whey permeate, buttermilk powder,
+    sodium caseinate [milk protein], stabiliser [340ii, 452i], acidity regulator [331iii, 332ii], emulsifier
+    [471, 472e, 481i], anticaking agent [551], milk flavoring)
+  - Brown sugar
+  - Instant coffee
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/chek-hup-3-in-1-instant-kopi-tarik-12-x-28g-90149037
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_a22
+  brand: Chek Hup
+  name: 鸳鸯
+  category: coffee_3in1
+  basis: 100g
+  kcal: 484
+  protein_g: 4.8
+  fat_g: 22.0
+  sat_fat_g: 22.0
+  sugar_g: 49.6
+  ingredients:
+  - Non-dairy creamer (glucose syrup, vegetable fat [palm, coconut], whey permeate, buttermilk powder,
+    sodium caseinate [milk protein], stabiliser [340ii, 452i], acidity regulator [331iii, 332ii], emulsifier
+    [471, 472e, 481i], anticaking agent [551], milk flavoring)
+  - Brown sugar
+  - Instant coffee
+  - Instant black tea
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/chek-hup-3-in-1-instant-cham-tarik-12-x-25g-90149036
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_a23
+  brand: Chek Hup
+  name: 卡布奇诺 糖另包
+  category: coffee_2in1
+  basis: 100g
+  kcal: 483
+  protein_g: 6.1
+  fat_g: 23.0
+  sat_fat_g: 23.0
+  sugar_g: 20.9
+  ingredients:
+  - Non-Dairy Creamer {Glucose Syrup, Fully-Hydrogenated Vegetable Oil (Palm, Coconut), Stabilizer [E340(ii),
+    E452(i)], Sodium Caseinate (milk), Acidity Regulator [E332(ii)], Emulsifier (E471, E472e), Anti-caking
+    Agent (E551)}
+  - Instant Coffee
+  - Colombian Coffee Beans
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/chek-hup-microground-colombian-cappuccino-1-x-115g-90116085
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_a24
+  brand: Chek Hup
+  name: 拿铁 糖另包
+  category: coffee_2in1
+  basis: 100g
+  kcal: 487
+  protein_g: 5.7
+  fat_g: 24.3
+  sat_fat_g: 23.9
+  sugar_g: 17.8
+  ingredients:
+  - Non-Dairy Creamer {Glucose Syrup, Fully-Hydrogenated Vegetable Oil (Palm, Coconut), Stabilizer [E340(ii),
+    E452(i)], Sodium Caseinate (milk), Acidity Regulator [E332(ii)], Emulsifier (E471, E472e), Anti-caking
+    Agent (E551)}
+  - Instant Coffee
+  - Colombian Coffee Beans
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/chek-hup-microground-colombian-latte-1-x-115g-90116084
+  last_verified: '2026-12-24'
+
+- id: aik_cheong_coffee_a26
+  brand: Aik Cheong
+  name: Kopi O 加糖
+  category: coffee_2in1
+  basis: 100g
+  kcal: 400
+  protein_g: 6.7
+  fat_g: 6.7
+  sat_fat_g: 2.7
+  sugar_g: 26.7
+  sodium_mg: 227
+  ingredients:
+  - Coffee Mixture (Coffee Beans, Sugar, Margarine, Salt)
+  - Fine Sugar
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.fairprice.com.sg/product/aik-cheong-2in1-kopi-o-coffee-sugar-added-20s-x-20g-11160317
+  last_verified: '2026-12-24'
+
+- id: aik_cheong_coffee_a27
+  brand: Aik Cheong
+  name: 白咖啡 拉茶少甜
+  category: coffee_3in1
+  basis: 100g
+  kcal: 450
+  protein_g: 5.0
+  fat_g: 17.5
+  sat_fat_g: 17.5
+  sugar_g: 37.5
+  sodium_mg: 325
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Vegetable Oils, Sodium Caseinate (milk), Emulsifier E471, Stabiliser
+    E340, Anti-Caking Agent E554, Beta-Carotene E160A]
+  - Sugar
+  - Instant Coffee
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/aik-cheong-3in1-white-coffee-tarik-15s-x-40g-11807854
+  last_verified: '2026-12-24'
+
+- id: zus_coffee_b03
+  brand: ZUS
+  name: 海盐焦糖拿铁
+  category: coffee_3in1
+  basis: 100g
+  kcal: 448
+  protein_g: 9.6
+  fat_g: 14.8
+  sugar_g: 49.1
+  sodium_mg: 465
+  ingredients:
+  - Dairy Powder [Skimmed Milk Powder, Vegetable Fat, Lactose, Emulsifier (INS 471), Stabiliser (INS 340ii),
+    Anti-caking Agent (INS 551)]
+  - Sugar
+  - Foaming Powder [Glucose Syrup Solids, Skimmed Milk Powder, Vegetable Fat, Whey Protein Concentrate,
+    Stabiliser (INS 340ii), Anti-caking Agent (INS 551)]
+  - Freeze Dried Coffee (7.7%)
+  - Salt
+  - Flavouring Substances
+  - Thickener (INS 466)
+  - Acidity Regulators (INS 501ii)
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://world.openfoodfacts.org/product/9551021620063
+  last_verified: '2026-12-24'
+
+- id: super_coffee_b17
+  brand: Super
+  name: 炭烧原味
+  category: coffee_3in1
+  basis: 100g
+  kcal: 433
+  protein_g: 7.6
+  fat_g: 13.8
+  sat_fat_g: 13.3
+  sugar_g: 24.8
+  sodium_mg: 276
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (INS 340(ii), INS 452(i)), Sodium Caseinate
+    (Cow's Milk), Emulsifiers (INS 471, INS 481(i)), Anticaking Agent (INS 551)]
+  - Sugar
+  - Instant Coffee (14%)
+  - Skimmed Milk Powder (12%)
+  - Stabiliser (INS 466)
+  - Salt
+  - Permitted Flavouring
+  - Permitted Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/super-3in1-roasted-white-coffee-classic-15s-x-40g-12444012
+  last_verified: '2026-12-24'
+
+- id: super_coffee_b18
+  brand: Super
+  name: 炭烧黑糖
+  category: coffee_3in1
+  basis: 100g
+  kcal: 433
+  protein_g: 6.2
+  fat_g: 13.3
+  sat_fat_g: 12.9
+  sugar_g: 32.4
+  sodium_mg: 262
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (INS 340(ii), INS 452(i)), Sodium Caseinate
+    (Cow's Milk), Emulsifiers (INS 471, INS 481(i)), Anticaking Agent (INS 551)]
+  - Brown Sugar (16%)
+  - Instant Coffee (14%)
+  - Skimmed Milk Powder (9%)
+  - Sugar
+  - Stabiliser (INS 466)
+  - Salt
+  - Permitted Flavourings
+  - Permitted Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/super-3-in-1-instant-charcoal-roasted-white-coffee-brownsugar-15-x-36g-13003673
+  last_verified: '2026-12-24'
+
+- id: super_coffee_b19
+  brand: Super
+  name: 炭烧 2合1
+  category: coffee_2in1
+  basis: 100g
+  kcal: 444
+  protein_g: 6.9
+  fat_g: 17.5
+  sat_fat_g: 16.9
+  sugar_g: 8.1
+  sodium_mg: 325
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (INS 340(ii), INS 452(i)), Sodium Caseinate
+    (Cow's Milk), Emulsifiers (INS 471, INS 481(i)), Anticaking Agent (INS 551)]
+  - Instant Coffee (17%)
+  - Skimmed Milk Powder (6%)
+  - Cocoa Powder
+  - Salt
+  - Stabiliser (INS 466)
+  - Permitted Flavouring
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/super-2-in-1-instant-charcoal-roasted-white-coffee-creamer-15-x-25g-13003674
+  last_verified: '2026-12-24'
+
+- id: super_coffee_b20
+  brand: Super
+  name: 炭烧榛果
+  category: coffee_3in1
+  basis: 100g
+  kcal: 429
+  protein_g: 7.1
+  fat_g: 12.4
+  sat_fat_g: 12.4
+  sugar_g: 32.9
+  sodium_mg: 295
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (INS 340(ii), INS 452(i)), Sodium Caseinate
+    (Cow's Milk), Emulsifiers (INS 471, INS 481(i)), Anticaking Agent (INS 551)]
+  - Sugar
+  - Skimmed Milk Powder (13%)
+  - Instant Coffee (9%)
+  - Permitted Flavourings
+  - Stabiliser (INS 466)
+  - Salt
+  - Permitted Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/super-3-in-1-instant-charcoal-roasted-white-coffee-hazelnut-15-x-36g-13035329
+  last_verified: '2026-12-24'
+
+- id: super_coffee_b21
+  brand: Super
+  name: Rich
+  category: coffee_3in1
+  basis: 100g
+  kcal: 427
+  protein_g: 2.7
+  fat_g: 11.3
+  sat_fat_g: 10.7
+  sugar_g: 30.0
+  sodium_mg: 93
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (Dipotassium Hydrogen Phosphate, Sodium
+    Polyphosphate), Sodium Caseinate (Cow's Milk), Emulsifiers (Mono- and Diglycerides of Fatty Acids,
+    Sodium Stearoyl Lactylate), Anticaking Agent (Silicon Dioxide)]
+  - Sugar
+  - Maltodextrin
+  - Instant Coffee (11%)
+  - Stabiliser (Sodium Carboxymethyl Cellulose)
+  - Anticaking Agent (Silicon Dioxide)
+  - Salt
+  - Permitted Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/super-3in1-coffee-rich-low-fat-30s-x-20g-13034141
+  last_verified: '2026-12-24'
+
+- id: super_coffee_b22
+  brand: Super
+  name: 原味
+  category: coffee_3in1
+  basis: 100g
+  kcal: 420
+  protein_g: 2.0
+  fat_g: 10.7
+  sat_fat_g: 10.7
+  sugar_g: 28.0
+  sodium_mg: 100
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (Dipotassium Hydrogen Phosphate, Sodium
+    Polyphosphate), Sodium Caseinate (Cow's Milk), Emulsifiers (Mono- and Diglycerides of Fatty Acids,
+    Sodium Stearoyl Lactylate), Anticaking Agent (Silicon Dioxide)]
+  - Sugar
+  - Maltodextrin
+  - Instant Coffee (9%)
+  - Anticaking Agents (Calcium Carbonate, Silicon Dioxide)
+  - Stabiliser (Sodium Carboxymethyl Cellulose)
+  - Permitted Flavourings
+  - Salt
+  - Permitted Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/super-original-3-in-1-coffee-700g-13185540
+  last_verified: '2026-12-24'
+
+- id: super_coffee_b23
+  brand: Super
+  name: 无加糖 2合1
+  category: coffee_2in1
+  basis: 100g
+  kcal: 450
+  protein_g: 5.0
+  fat_g: 18.0
+  sat_fat_g: 18.0
+  sugar_g: 6.0
+  sodium_mg: 50
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (Dipotassium Hydrogen Phosphate, Sodium
+    Polyphosphate), Sodium Caseinate (Cow's Milk), Emulsifiers (Mono- and Diglycerides of Fatty Acids,
+    Sodium Stearoyl Lactylate), Anticaking Agent (Silicon Dioxide)]
+  - Instant Coffee (21%)
+  - Skimmed Milk Powder
+  - Permitted Flavouring
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/super-2-in-1-instant-coffee-zero-sugar-420g-13185541
+  last_verified: '2026-12-24'
+
+- id: super_coffee_b24
+  brand: Super
+  name: 少糖低脂
+  category: coffee_3in1
+  basis: 100g
+  kcal: 433
+  protein_g: 3.3
+  fat_g: 13.3
+  sat_fat_g: 12.5
+  sugar_g: 19.2
+  sodium_mg: 92
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Stabilisers (Dipotassium Hydrogen Phosphate, Sodium
+    Polyphosphate), Sodium Caseinate (Cow's Milk), Emulsifiers (Mono- and Diglycerides of Fatty Acids,
+    Sodium Stearoyl Lactylate), Anticaking Agent (Silicon Dioxide)]
+  - Maltodextrin
+  - Sugar
+  - Instant Coffee (11%)
+  - Skimmed Milk Powder
+  - Stabiliser (Sodium Carboxymethyl Cellulose)
+  - Anticaking Agent (Silicon Dioxide)
+  - Permitted Flavourings and Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/super-3-in-1-instant-coffee-less-sugar-560g-13185542
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b25
+  brand: 亚发
+  name: 榛果蔗糖
+  category: coffee_3in1
+  basis: 100g
+  kcal: 447
+  protein_g: 2.5
+  fat_g: 15.0
+  sat_fat_g: 15.0
+  sugar_g: 31.4
+  sodium_mg: 194
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Sodium Caseinate (Milk Protein), Stabilizer,
+    Emulsifier, Anticaking Agent (E551)]
+  - Natural Cane Sugar
+  - Maltodextrin
+  - Instant Coffee Powder
+  - Salt
+  - Permitted Hazelnut Flavour
+  - Sucralose
+  - Anticaking Agent (E551)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/ah-huat-white-coffee-hazelnut-raw-sugar-15s-x-38g-13042271
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b26
+  brand: 亚发
+  name: 金牌
+  category: coffee_3in1
+  basis: 100g
+  kcal: 458
+  protein_g: 2.9
+  fat_g: 15.8
+  sat_fat_g: 15.8
+  sugar_g: 31.1
+  sodium_mg: 87
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Sodium Caseinate (Milk Protein), Stabilizer,
+    Emulsifier, Anticaking Agent (E551)]
+  - Sugar
+  - Maltodextrin
+  - Freeze-Dried Coffee
+  - Microground Coffee
+  - Instant Coffee Powder
+  - Anticaking Agent (E551)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/ah-huat-white-coffee-gold-medal-15-x-38g-13042272
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b27
+  brand: 亚发
+  name: 特浓
+  category: coffee_3in1
+  basis: 100g
+  kcal: 415
+  protein_g: 3.5
+  fat_g: 16.5
+  sat_fat_g: 15.2
+  sugar_g: 39.2
+  sodium_mg: 111
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Edible Vegetable Oil (Palm Kernel Oil), Sodium Caseinate (Contains
+    Milk Protein), Stabilizer (E340, E452(i)), Emulsifier (E471, E472e), Anticaking Agent (E551)]
+  - Sugar
+  - Instant Coffee Powder
+  - Maltodextrin
+  - Anticaking Agent (E551)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/ah-huat-white-coffee-extra-rich-600g-13032436
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b28
+  brand: 亚发
+  name: 经典
+  category: coffee_3in1
+  basis: 100g
+  kcal: 479
+  protein_g: 2.9
+  fat_g: 20.0
+  sat_fat_g: 19.6
+  sugar_g: 30.7
+  sodium_mg: 161
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Sodium Caseinate (Milk Protein), Stabilizer,
+    Emulsifier, Anticaking Agent (E551)]
+  - Sugar
+  - Instant Coffee Powder
+  - Maltodextrin
+  - Salt
+  - Sucralose
+  - Anticaking Agent (E551)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/ah-huat-white-coffee-classic-450g-13032438
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b30
+  brand: 亚发
+  name: Kopi O 加糖
+  category: coffee_2in1
+  basis: 100g
+  kcal: 395
+  protein_g: 6.5
+  fat_g: 3.0
+  sat_fat_g: 2.5
+  sugar_g: 72.0
+  sodium_mg: 126
+  ingredients:
+  - Coffee Mixture (Coffee Beans, Sugar and Salt)
+  - Sugar
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/13046062
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b31
+  brand: 亚发
+  name: 少甜 (GSD)
+  category: coffee_3in1
+  basis: 100g
+  kcal: 468
+  protein_g: 3.5
+  fat_g: 17.7
+  sat_fat_g: 17.7
+  sugar_g: 21.3
+  sodium_mg: 190
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Sodium Caseinate (Milk Protein), Stabilizer
+    (INS340ii), Emulsifier (INS471), Anticaking Agent (INS551)]
+  - Sugar
+  - Maltodextrin
+  - Freeze-Dried Coffee (6%)
+  - Instant Coffee Powder (6%)
+  - Microground Coffee (1%)
+  - Cocoa
+  - Salt
+  - Sucralose
+  - Anticaking Agent (INS551)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/ah-huat-white-coffee-gao-siew-dai-15-x-31g-13250797
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b32
+  brand: 亚发
+  name: Kopi O 少甜
+  category: coffee_2in1
+  basis: 100g
+  kcal: 400
+  protein_g: 5.6
+  fat_g: 2.5
+  sat_fat_g: 1.2
+  sugar_g: 46.2
+  sodium_mg: 112
+  ingredients:
+  - Coffee Mixture (Coffee Beans, Sugar, Margarine, Salt)
+  - Sugar
+  - Wheat (Contains Gluten)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/a-kopi-o-gs-dai16x15-13277126
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b33
+  brand: 亚发
+  name: 班兰
+  category: coffee_3in1
+  basis: 100g
+  kcal: 460
+  protein_g: 2.7
+  fat_g: 16.0
+  sat_fat_g: 16.0
+  sugar_g: 32.7
+  sodium_mg: 261
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Sodium Caseinate (Milk Protein), Stabilizer
+    (INS340ii), Emulsifier (INS471), Anticaking Agent (INS551)]
+  - Natural Cane Sugar (24%)
+  - Maltodextrin
+  - Instant Coffee Powder (10%)
+  - Salt
+  - Flavour (Pandan)
+  - Sucralose
+  - Anticaking Agent (INS551)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/a-whte-cfe-pndn30x15-13294665
+  last_verified: '2026-12-24'
+
+- id: ah_huat_coffee_b34
+  brand: 亚发
+  name: 炭烧 Kopitiam
+  category: coffee_3in1
+  basis: 100g
+  kcal: 430
+  protein_g: 2.3
+  fat_g: 11.3
+  sat_fat_g: 11.3
+  sugar_g: 56.0
+  sodium_mg: 106
+  ingredients:
+  - Non-Dairy Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Sodium Caseinate (Milk Protein), Stabilizer,
+    Emulsifier, Anticaking Agent (E551)]
+  - Sugar
+  - Instant Coffee Powder
+  - Freeze Dried Coffee
+  - Microground Coffee
+  - Anticaking Agent (E551)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/ah-huat-kopitiam-instant-white-coffee-450g-13188220
+  last_verified: '2026-12-24'
+
+- id: lor_coffee_b35
+  brand: L'OR
+  name: 2合1
+  category: coffee_2in1
+  basis: 100g
+  kcal: 506
+  protein_g: 6.2
+  fat_g: 27.5
+  sat_fat_g: 25.6
+  sugar_g: 15.0
+  sodium_mg: 319
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Whey Powder (from Milk), Sodium Caseinate (from
+    Milk), Skimmed Milk Powder, Stabilisers (Dipotassium Hydrogen Phosphate, Pentasodium Triphosphate),
+    Emulsifiers (Mono- and Diglycerides of Fatty Acid, Sodium Stearoyl Lactylate), Anticaking Agent (Silicon
+    Dioxide)]
+  - Instant Coffee (11%)
+  - Microground Coffee (1%)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/lor-essenso-2-in-1-instant-microground-coffee-creamer-20-x-16g-13225767
+  last_verified: '2026-12-24'
+
+- id: lor_coffee_b36
+  brand: L'OR
+  name: 哥伦比亚 2合1
+  category: coffee_2in1
+  basis: 100g
+  kcal: 500
+  protein_g: 6.9
+  fat_g: 27.5
+  sat_fat_g: 25.6
+  sugar_g: 13.1
+  sodium_mg: 312
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Whey Powder (from Milk), Sodium Caseinate (from
+    Milk), Skimmed Milk Powder, Stabilisers (Dipotassium Hydrogen Phosphate, Pentasodium Triphosphate),
+    Emulsifiers (Mono- and Diglycerides of Fatty Acid, Sodium Stearoyl Lactylate), Anticaking Agent (Silicon
+    Dioxide)]
+  - Instant Coffee (11%)
+  - Microground Coffee (1%)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/lor-essenso-2-in-1-instant-microground-coffee-colombian-mystique-20-per-pack-13225768
+  last_verified: '2026-12-24'
+
+- id: lor_coffee_b37
+  brand: L'OR
+  name: 巴西
+  category: coffee_3in1
+  basis: 100g
+  kcal: 460
+  protein_g: 4.8
+  fat_g: 16.8
+  sat_fat_g: 16.0
+  sugar_g: 44.4
+  sodium_mg: 216
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Coconut Oil, Whey Powder (from Milk), Sodium Caseinate (from
+    Milk), Skimmed Milk Powder, Stabilisers (Dipotassium Hydrogen Phosphate, Pentasodium Triphosphate),
+    Emulsifiers (Mono- and Diglycerides of Fatty Acid, Sodium Stearoyl Lactylate), Anticaking Agent (Silicon
+    Dioxide)]
+  - Sugar
+  - Instant Coffee (8%)
+  - Microground Coffee (1%)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/lor-essenso-3-in-1-instant-microground-coffee-brazilian-elegance-20-per-pack-13225769
+  last_verified: '2026-12-24'
+
+- id: lor_coffee_b38
+  brand: L'OR
+  name: 经典
+  category: coffee_3in1
+  basis: 100g
+  kcal: 448
+  protein_g: 4.4
+  fat_g: 14.8
+  sat_fat_g: 14.8
+  sugar_g: 32.0
+  sodium_mg: 144
+  ingredients:
+  - Creamer [Glucose Syrup, Fully Hydrogenated Coconut Oil, Whey Powder (Cow's Milk), Skimmed Milk Powder
+    (Cow's Milk), Sodium Caseinate (Cow's Milk), Stabilisers (Dipotassium Hydrogen Phosphate, Pentasodium
+    Triphosphate), Emulsifiers (Mono- and Diglycerides of Fatty Acids, Sodium Stearoyl Lactylate), Anticaking
+    Agent (Silicon Dioxide)]
+  - Sugar
+  - Maltodextrin
+  - Instant Coffee (8%)
+  - Microground Coffee (1%)
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/lor-essenso-3in1-20s-2s-25g-13256677
+  last_verified: '2026-12-24'
+
+- id: lor_coffee_b39
+  brand: L'OR
+  name: 少糖
+  category: coffee_3in1
+  basis: 100g
+  kcal: 447
+  protein_g: 4.9
+  fat_g: 15.5
+  sat_fat_g: 6.6
+  sugar_g: 18.6
+  sodium_mg: 257
+  ingredients:
+  - Creamer [Glucose Syrup, Sunflower Oil, Coconut Oil, Stabilisers (Dipotassium Hydrogen Phosphate, Sodium
+    Polyphosphate), Skimmed Milk Powder (Cow's Milk), Sodium Caseinate (Cow's Milk), Emulsifiers (Mono-
+    and Diglycerides of Fatty Acids, Sodium Stearoyl Lactylate), Anticaking Agent (Silicon Dioxide)]
+  - Maltodextrin
+  - Sugar
+  - Instant Coffee (11%)
+  - Skimmed Milk Powder (Cow's Milk)
+  - Microground Coffee (1%)
+  - Salt
+  - Flavouring
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/lor-essenso-less-sugar-20-per-pack-13273806
+  last_verified: '2026-12-24'
+
+- id: lor_coffee_b40
+  brand: L'OR
+  name: 开心果巧克力
+  category: coffee_3in1
+  basis: 100g
+  kcal: 454
+  protein_g: 4.9
+  fat_g: 17.1
+  sat_fat_g: 7.8
+  sugar_g: 28.8
+  sodium_mg: 112
+  ingredients:
+  - Creamer [Glucose Syrup, Sunflower Oil, Coconut Oil, Stabilisers (Dipotassium Hydrogen Phosphate, Sodium
+    Polyphosphate), Sodium Caseinate (Cow's Milk), Emulsifiers (Mono- and Diglycerides of Fatty Acids,
+    Sodium Stearoyl Lactylate), Anticaking Agent (Silicon Dioxide)]
+  - Sugar
+  - Instant Coffee (10%)
+  - Sweet Whey Powder (Cow's Milk)
+  - Maltodextrin
+  - Permitted Artificial Flavouring
+  - Emulsifier (Starch Sodium Octenyl Succinate)
+  - Anticaking Agent (Silicon Dioxide)
+  - Permitted Sweetener (Sucralose)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/lor-essenso-3-in-1-instant-coffee-pistachio-chocolate-18-x-20-5g-13296614
+  last_verified: '2026-12-24'
+
+- id: oriental_kopi_coffee_b41
+  brand: 华阳
+  name: Extra Kaw
+  category: coffee_3in1
+  basis: 100g
+  kcal: 470
+  protein_g: 3.8
+  fat_g: 18.5
+  sat_fat_g: 16.5
+  sugar_g: 22.0
+  sodium_mg: 302
+  ingredients:
+  - Non Dairy Creamer (Contains Milk) [Glucose Syrup Solids, Fully Hydrogenated Palm Fat, Stabilisers
+    (INS 340(ii), INS 451(i)), Sodium Caseinate (Milk Protein), Emulsifiers (INS 471, INS 472e), Anticaking
+    Agent (INS 551)]
+  - Sugar
+  - Instant Coffee (12.8%)
+  - Maltodextrin
+  - Foaming Creamer (Contains Milk) [Glucose Syrup Solids, Skim Milk Powder, Fully Hydrogenated Coconut
+    Fat, Stabiliser (INS 340(ii)), Anticaking Agent (INS 551)]
+  - Skim Milk Powder
+  - Stabiliser (INS 466)
+  - Salt
+  - Flavouring Substance
+  - Acesulfame Potassium
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/oriental-3-in-1-instant-coffee-kopi-extra-kaw-10-x-40g-13273926
+  last_verified: '2026-12-24'
+
+- id: ali_cafe_coffee_b42
+  brand: Ali Cafe
+  name: French Roast
+  category: coffee_3in1
+  basis: 100g
+  kcal: 470
+  protein_g: 3.2
+  fat_g: 17.8
+  sat_fat_g: 17.3
+  sugar_g: 54.6
+  sodium_mg: 163
+  ingredients:
+  - Sugar
+  - Non-Dairy Creamer [Glucose Syrup, Edible Vegetable Oil, Sodium Caseinate (contains Milk Protein),
+    Stabiliser (E340, E452i), Emulsifier (E471, E472e), Anticaking Agent (E551)]
+  - Instant Coffee Powder
+  - Microground Coffee
+  - Maltodextrin
+  - Anticaking Agent (E551)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/alicafe-3-in-1-coffee-bag-french-roast-36-x-18-5g-13097960
+  last_verified: '2026-12-24'
+
+- id: tealive_coffee_b62
+  brand: Tealive
+  name: 招牌咖啡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 472
+  protein_g: 2.8
+  fat_g: 19.2
+  sugar_g: 30.4
+  sodium_mg: 308
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Palm Kernel Oil, Sodium Caseinate (Contains Milk Protein), Emulsifier
+    (INS471), Stabilizer (INS340), Anti-Caking Agent (INS551)]
+  - Tealive Brown Sugar
+  - Instant Coffee (9%)
+  - Condensed Milk Powder
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.mydin.my
+  last_verified: '2026-12-24'
+
+- id: tealive_coffee_b63
+  brand: Tealive
+  name: 焦糖玛奇朵
+  category: coffee_3in1
+  basis: 100g
+  kcal: 488
+  protein_g: 4.4
+  fat_g: 24.0
+  sugar_g: 30.0
+  sodium_mg: 584
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Palm Kernel Oil, Sodium Caseinate (Contains Milk Protein), Emulsifier
+    (INS471), Stabilizer (INS340), Anti-Caking Agent (INS551)]
+  - Tealive Brown Sugar
+  - Instant Coffee (10%)
+  - Caramel Flavour (0.40%)
+  - Sweetener (Sucralose)
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.mydin.my
+  last_verified: '2026-12-24'
+
+- id: starbucks_coffee_b66
+  brand: Starbucks
+  name: 焦糖拿铁
+  category: coffee_3in1
+  basis: 100g
+  kcal: 417
+  protein_g: 9.1
+  fat_g: 10.9
+  sat_fat_g: 9.6
+  sugar_g: 53.0
+  sodium_mg: 357
+  ingredients:
+  - Sugar
+  - Skimmed Milk Powder (23.8%)
+  - Glucose Syrup (Wheat)
+  - Coconut Oil
+  - Coffee 6.7% (Instant Coffee 6.6%, Finely Ground Coffee)
+  - Lactose
+  - Acidity Regulators (INS500ii, INS330)
+  - Natural Flavouring
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/starbucks-instant-premium-mixes-caramel-latte-4-per-pack-13177020
+  last_verified: '2026-12-24'
+
+- id: starbucks_coffee_b67
+  brand: Starbucks
+  name: 卡布奇诺
+  category: coffee_3in1
+  basis: 100g
+  kcal: 406
+  protein_g: 12.2
+  fat_g: 11.7
+  sat_fat_g: 10.6
+  sugar_g: 40.0
+  sodium_mg: 411
+  ingredients:
+  - Skimmed Milk Powder (30.6%)
+  - Glucose Syrup (Wheat)
+  - Sugar
+  - Coffee 11.7% (Instant Coffee 11.5%, Finely Ground Coffee)
+  - Coconut Oil
+  - Lactose
+  - Acidity Regulators (INS500ii, INS330)
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/starbucks-instant-premium-mixes-cappucino-4-per-pack-13177023
+  last_verified: '2026-12-24'
+
+- id: starbucks_coffee_b68
+  brand: Starbucks
+  name: 拿铁
+  category: coffee_3in1
+  basis: 100g
+  kcal: 417
+  protein_g: 13.9
+  fat_g: 11.7
+  sat_fat_g: 11.7
+  sugar_g: 40.6
+  sodium_mg: 456
+  ingredients:
+  - Skimmed Milk Powder (36.7%)
+  - Glucose Syrup (Wheat)
+  - Sugar
+  - Coconut Oil
+  - Coffee 8.6% (Instant Coffee 8.4%, Finely Ground Coffee)
+  - Lactose
+  - Acidity Regulators (INS500ii, INS330)
+  - Natural Flavouring
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/starbucks-instant-premium-mixes-caffe-latte-4-per-pack-13177029
+  last_verified: '2026-12-24'
+
+- id: starbucks_coffee_b69
+  brand: Starbucks
+  name: 摩卡
+  category: coffee_3in1
+  basis: 100g
+  kcal: 400
+  protein_g: 14.5
+  fat_g: 11.4
+  sat_fat_g: 7.7
+  sugar_g: 52.7
+  sodium_mg: 330
+  ingredients:
+  - Semi-skimmed Milk Powder (41%)
+  - Sugar
+  - Reduced-fat Cocoa Powder (11%)
+  - Coffee (6%) (Instant Coffee, Finely Ground Roasted Coffee 0.1%)
+  - Glucose Syrup
+  - Lactose
+  - Stabilisers (Dipotassium Hydrogen Phosphate, Trisodium Citrate)
+  - Salt
+  review_status: reviewed
+  market: SG
+  source: 新加坡版包装标签 https://www.fairprice.com.sg/product/starbucks-instant-premium-mixes-caffe-mocha-4-per-pack-13177024
+  last_verified: '2026-12-24'
+
+- id: oriental_kopi_coffee_b71
+  brand: 华阳
+  name: 无加糖 2合1
+  category: coffee_2in1
+  basis: 100g
+  kcal: 488
+  protein_g: 3.4
+  fat_g: 22.5
+  sat_fat_g: 20.3
+  sugar_g: 5.0
+  sodium_mg: 194
+  ingredients:
+  - Non Dairy Creamer (Contains Milk) [Glucose Syrup Solids, Fully Hydrogenated Coconut Fat, Stabilisers
+    (INS 340(ii), INS 451(i)), Sodium Caseinate (Milk Protein), Emulsifiers (INS 471, INS 472c), Anticaking
+    Agent (INS 551), Colouring (INS 160a(i))]
+  - Maltodextrin
+  - Instant Coffee (12.5%)
+  - Foaming Creamer (Contains Milk) [Glucose Syrup Solids, Skim Milk Powder, Fully Hydrogenated Coconut
+    Fat, Stabiliser (INS 340(ii)), Anticaking Agent (INS 551)]
+  - Stabiliser (INS 466)
+  - Flavouring Substances
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.fairprice.com.sg/product/oriental-kno-a-sg-wht-cf10x32-320g-13273484
+  last_verified: '2026-12-24'
+
+- id: kapal_api_coffee_c02
+  brand: Kapal Api
+  name: Kaw Kopi O 加糖
+  category: coffee_2in1
+  basis: 100g
+  kcal: 410
+  protein_g: 5.0
+  fat_g: 3.0
+  sat_fat_g: 1.5
+  sugar_g: 56.0
+  sodium_mg: 62
+  ingredients:
+  - Coffee Mixture (Coffee Beans, Sugar and Salt)
+  - Sugar
+  review_status: reviewed
+  market: MY
+  source: 包装标签 https://www.mydin.my/kapal-api-2in1-kopi-o-16sx14g-kaw-15093529.html
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_d00
+  brand: Chek Hup
+  name: 摩卡 糖另包
+  category: coffee_2in1
+  basis: 100g
+  kcal: 496
+  protein_g: 5.9
+  fat_g: 25.7
+  sat_fat_g: 25.4
+  sugar_g: 25.0
+  sodium_mg: 75
+  ingredients:
+  - Non-dairy creamer (milk protein)
+  - Instant coffee
+  - Cocoa
+  - Colombian coffee beans
+  review_status: reviewed
+  market: MY
+  source: 包装标签/网店营养表 https://zhangvillage.com/chek-hup/chek-hup-microground-colombian-mocha-23g-x-6s
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_d01
+  brand: Chek Hup
+  name: 焦糖玛奇朵 糖另包
+  category: coffee_2in1
+  basis: 100g
+  kcal: 510
+  protein_g: 5.0
+  fat_g: 25.0
+  sat_fat_g: 25.0
+  sugar_g: 26.0
+  sodium_mg: 270
+  ingredients:
+  - Non-dairy creamer (milk protein, flavouring [milk & milk products])
+  - Instant coffee
+  - Rock sugar granules
+  - Colombian coffee beans
+  - Caramel flavouring
+  review_status: reviewed
+  market: MY
+  source: 包装标签/网店营养表 https://zhangvillage.com/chek-hup/chek-hup-microground-colombian-caramel-macchiato-23g-x-6s
+  last_verified: '2026-12-24'
+
+- id: chek_hup_coffee_d02
+  brand: Chek Hup
+  name: 白咖啡 少甜
+  category: coffee_3in1
+  basis: 100g
+  kcal: 480
+  protein_g: 4.3
+  fat_g: 20.0
+  sat_fat_g: 19.1
+  sugar_g: 35.7
+  ingredients:
+  - Non-dairy creamer (glucose syrup, palm kernel oil, sodium caseinate, stabilizer (E340, E452i), emulsifier
+    (E471, E472e), anticaking agent (E551))
+  - Sugar
+  - Instant white coffee
+  review_status: reviewed
+  market: SG
+  source: 海外版标签 https://www.fairprice.com.sg/product/chek-hup-3-in-1-instant-ipoh-white-coffee-less-sweet-12-x-35g-13089330
+  last_verified: '2026-12-24'
+
+- id: kopiko_coffee_d07
+  brand: Kopiko
+  name: L.A. 低酸
+  category: coffee_3in1
+  basis: 100g
+  kcal: 480
+  protein_g: 4.0
+  fat_g: 16.0
+  sugar_g: 56.0
+  sodium_mg: 220
+  ingredients:
+  - Non dairy creamer (glucose syrup, hydrogenated vegetable fat [coconut and/or palm kernel oil], sodium
+    caseinate, stabilizer [dipotassium phosphate], emulsifier [mono- and diglycerides of fatty acids,
+    sodium stearoyl lactylate], stabilizer [sodium polyphosphate], anticaking agent)
+  - Sugar
+  - Instant coffee
+  - Coffee flavor
+  review_status: reviewed
+  market: PH
+  source: 海外版标签 https://internationalsnacksshopmore.com/products/kopiko-l-a-coffee-10-sachet-25g
+  last_verified: '2026-12-24'
+
+- id: aik_cheong_coffee_d16
+  brand: Aik Cheong
+  name: 卡布奇诺
+  category: coffee_3in1
+  basis: 100g
+  kcal: 440
+  protein_g: 8.0
+  fat_g: 12.0
+  sat_fat_g: 12.0
+  sugar_g: 28.0
+  sodium_mg: 176
+  ingredients:
+  - Creamer (glucose syrup, hydrogenated palm kernel oil, sodium caseinate (milk protein), emulsifier
+    (INS471), stabilizer (INS340), anti-caking agent (INS551))
+  - Instant coffee
+  - Skimmed milk powder
+  - Sugar
+  - Microground coffee
+  - Sucralose
+  review_status: reviewed
+  market: US
+  source: 海外版标签 https://world.openfoodfacts.org/product/9556771000295
+  last_verified: '2026-12-24'
+
+- id: cafe21_coffee_e00
+  brand: Cafe21
+  name: 2合1 原味
+  category: coffee_2in1
+  basis: 100g
+  kcal: 492
+  protein_g: 5.0
+  fat_g: 27.5
+  sat_fat_g: 27.5
+  sugar_g: 14.2
+  sodium_mg: 67
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Stabilizers (INS340ii, INS452i), Skimmed Milk
+    Powder, Emulsifiers (INS471, INS481i, INS472e), Milk Protein, Anti-Caking Agent (INS551), Sodium Caseinate]
+  - Colombian Arabica Coffee (20%)
+  review_status: reviewed
+  market: SG
+  source: 海外版标签 https://www.fairprice.com.sg/product/cafe-21-2in1-instant-coffeemix-250ml-13218401
+  last_verified: '2026-12-24'
+
+- id: cafe21_coffee_e01
+  brand: Cafe21
+  name: 2合1 低脂
+  category: coffee_2in1
+  basis: 100g
+  kcal: 407
+  protein_g: 5.7
+  fat_g: 12.9
+  sat_fat_g: 12.9
+  sugar_g: 6.4
+  sodium_mg: 93
+  ingredients:
+  - Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Sodium Caseinate, Stabilizers (INS340ii, INS452i),
+    Fructooligosaccharides, Emulsifiers (INS471, INS481i), Anti-Caking Agent (INS551), Colourings (INS171,
+    INS160b)]
+  - Colombian Arabica Coffee (18%)
+  review_status: reviewed
+  market: SG
+  source: 海外版标签 https://www.fairprice.com.sg/product/cafe-21-low-fat-2-in-1-instant-coffee-mix-18-per-pack-13218030
+  last_verified: '2026-12-24'
+
+- id: gold_roast_coffee_e04
+  brand: Gold Roast
+  name: 原味
+  category: coffee_3in1
+  basis: 100g
+  kcal: 425
+  protein_g: 2.5
+  fat_g: 10.0
+  sat_fat_g: 10.0
+  sugar_g: 55.0
+  sodium_mg: 35
+  ingredients:
+  - Sugar
+  - Creamer [Glucose Syrup, Hydrogenated Vegetable Oil, Milk Protein, Stabilizers, Emulsifiers, Sodium
+    Caseinate, Silicon Dioxide, Colouring (INS160b)]
+  - Soluble Coffee Powder
+  - Maltodextrin
+  review_status: reviewed
+  market: SG
+  source: 海外版标签 https://www.fairprice.com.sg/product/gold-roast-3-in-1-coffee-mix-35-per-pack-13218402
+  last_verified: '2026-12-24'
+
+- id: gold_roast_coffee_e08
+  brand: Gold Roast
+  name: Kopi O 少糖
+  category: coffee_2in1
+  basis: 100g
+  kcal: 235
+  protein_g: 0.0
+  fat_g: 0.0
+  sat_fat_g: 0.0
+  sugar_g: 44.1
+  sodium_mg: 29
+  ingredients:
+  - Sugar
+  - Ground Coffee Powder
+  review_status: reviewed
+  market: SG
+  source: 海外版标签 https://www.fairprice.com.sg/product/gold-roast-kopi-o-reduced-sugar-20s-x-17g-10520691
+  last_verified: '2026-12-24'
+
+- id: gold_roast_coffee_e09
+  brand: Gold Roast
+  name: Kopi O 加糖
+  category: coffee_2in1
+  basis: 100g
+  kcal: 253
+  protein_g: 0.0
+  fat_g: 0.0
+  sat_fat_g: 0.0
+  sugar_g: 57.9
+  sodium_mg: 32
+  ingredients:
+  - Sugar
+  - Ground Coffee Powder
+  review_status: reviewed
+  market: SG
+  source: 海外版标签 https://www.fairprice.com.sg/product/gold-roast-kopi-o-sugar-20-x-19g-335217
+  last_verified: '2026-12-24'
+
+- id: g7_coffee_e10
+  brand: G7
+  name: 原味
+  category: coffee_3in1
+  basis: 100g
+  kcal: 456
+  protein_g: 4.4
+  fat_g: 14.4
+  sat_fat_g: 12.5
+  sugar_g: 43.8
+  sodium_mg: 288
+  ingredients:
+  - Sugar
+  - Non-dairy Creamer (Glucose Syrup, Hydrogenated Palm Kernel Oil, Sodium Caseinate, Dipotassium Phosphate,
+    Sodium Hexametaphosphate, Mono and Diglycerides, Silicon Dioxide, Salt)
+  - Soluble Coffee
+  - Maltodextrin
+  - Salt
+  review_status: reviewed
+  market: SG
+  source: 海外版标签 https://www.fairprice.com.sg/product/g7-coffee-3-in-1-instant-coffee-mix-20-x-16g-13214545
+  last_verified: '2026-12-24'
+
+- id: salute_penang_hailam_kopi_o_2_1
+  brand: 海军牌 Salute
+  name: Penang Hailam Kopi O 2合1
+  category: coffee
+  basis: 100g
+  kcal: 349
+  protein_g: 1.0
+  fat_g: 0.4
+  sat_fat_g: 0.2
+  carbs_g: 85.3
+  sugar_g: 53.3
+  sodium_mg: 50
+  ingredients:
+  - Sugar
+  - Coffee Mixture 40% (sugar, coffee bean, margarine, sesame, salt)
+  review_status: reviewed
+  market: MY
+  source: photos/labels/salute-kopi-o-2in1.jpg
+  last_verified: gr-replies

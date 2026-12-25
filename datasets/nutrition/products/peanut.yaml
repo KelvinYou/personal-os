@@ -1,0 +1,818 @@
+# datasets/nutrition/products/peanut.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: ladys_choice_creamy_500g
+  brand: Lady's Choice
+  name: Creamy 500g
+  category: peanut_butter
+  basis: 100g
+  kcal: 619
+  protein_g: 22.7
+  fat_g: 50.5
+  sat_fat_g: 11.4
+  carbs_g: 17.9
+  sugar_g: 12.6
+  fiber_g: 5.0
+  sodium_mg: 440
+  ingredients:
+  - Peanut (85%)
+  - Sugar
+  - Peanut Oil
+  - Fully Hydrogenated Vegetable Oil (Rapeseed, Cottonseed, Soybean)
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/ladyschoice-creamy-500g-my-off.jpg
+  last_verified: '2026-12-24'
+
+- id: ladys_choice_chunky
+  brand: Lady's Choice
+  name: Chunky
+  category: peanut_butter
+  basis: 100g
+  kcal: 608
+  protein_g: 23.4
+  fat_g: 48.5
+  sat_fat_g: 10.3
+  carbs_g: 18.3
+  sugar_g: 12.0
+  fiber_g: 6.1
+  sodium_mg: 433
+  ingredients:
+  - Peanut (87%)
+  - Sugar
+  - Peanut Oil
+  - Fully Hydrogenated Vegetable Oil (Rapeseed, Cottonseed, Soybean)
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/ladyschoice-chunky-my-55g-off.jpg
+  last_verified: '2026-12-24'
+
+- id: skippy_creamy_500g_china
+  brand: Skippy
+  name: Creamy 500g (China)
+  category: peanut_butter
+  basis: 100g
+  kcal: 625
+  protein_g: 22.8
+  fat_g: 51.6
+  sat_fat_g: 9.9
+  carbs_g: 16.9
+  sugar_g: 10.8
+  fiber_g: 5.2
+  sodium_mg: 449
+  ingredients:
+  - Roasted Peanuts
+  - Sugar
+  - Peanut Oil
+  - Vegetable Oil (Rapeseed, Cottonseed and Soya Bean)
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/skippy-creamy-500g-cn-fairprice.jpg
+  last_verified: '2026-12-24'
+
+- id: skippy_super_chunk_500g_china
+  brand: Skippy
+  name: Super Chunk 500g (China)
+  category: peanut_butter
+  basis: 100g
+  kcal: 625
+  protein_g: 21.1
+  fat_g: 51.5
+  sat_fat_g: 7.5
+  carbs_g: 18.6
+  sugar_g: 11.9
+  fiber_g: 5.4
+  sodium_mg: 455
+  ingredients:
+  - Roasted Peanuts
+  - Peanut Oil
+  - Sugar
+  - Vegetable Oil (Rapeseed, Cottonseed and Soya Bean)
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/skippy-superchunk-500g-cn-fairprice.jpg
+  last_verified: '2026-12-24'
+
+- id: skippy_creamy_462g_usa
+  brand: Skippy
+  name: Creamy 462g (USA)
+  category: peanut_butter
+  basis: 100g
+  kcal: 593.8
+  protein_g: 21.9
+  fat_g: 50.0
+  sat_fat_g: 9.4
+  carbs_g: 18.8
+  sugar_g: 9.4
+  fiber_g: 6.2
+  sodium_mg: 468.8
+  ingredients:
+  - Roasted Peanuts
+  - Sugar
+  - Hydrogenated Vegetable Oil (Cottonseed, Soybean and Rapeseed Oil) to prevent separation
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/skippy-creamy-462g-usa-fairprice.jpg
+  last_verified: '2026-12-24'
+
+- id: skippy_super_chunk_462g_usa
+  brand: Skippy
+  name: Super Chunk 462g (USA)
+  category: peanut_butter
+  basis: 100g
+  kcal: 593.8
+  protein_g: 21.9
+  fat_g: 50.0
+  sat_fat_g: 9.4
+  carbs_g: 18.8
+  sugar_g: 9.4
+  fiber_g: 6.2
+  sodium_mg: 390.6
+  ingredients:
+  - Roasted Peanuts
+  - Sugar
+  - Hydrogenated Vegetable Oil (Cottonseed, Soybean and Rapeseed Oil) to prevent separation
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/skippy-superchunk-462g-usa-fairprice.jpg
+  last_verified: '2026-12-24'
+
+- id: skippy_natural_creamy_444g
+  brand: Skippy
+  name: Natural Creamy 444g
+  category: peanut_butter
+  basis: 100g
+  kcal: 593.8
+  protein_g: 21.9
+  fat_g: 50.0
+  sat_fat_g: 10.9
+  carbs_g: 18.8
+  sugar_g: 9.4
+  fiber_g: 6.2
+  sodium_mg: 468.8
+  ingredients:
+  - Roasted Peanuts
+  - Sugar
+  - Palm Oil
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: https://www.peanutbutter.com/peanut-butter-spread/natural-creamy
+  last_verified: '2026-12-24'
+
+- id: jif_creamy_454g
+  brand: Jif
+  name: Creamy 454g
+  category: peanut_butter
+  basis: 100g
+  kcal: 575.8
+  protein_g: 21.2
+  fat_g: 48.5
+  sat_fat_g: 10.6
+  carbs_g: 24.2
+  sugar_g: 9.1
+  fiber_g: 6.1
+  sodium_mg: 424.2
+  ingredients:
+  - Roasted Peanuts
+  - Sugar
+  - 'Contains 2% or less of: Molasses, Fully Hydrogenated Vegetable Oils (Rapeseed and Soybean), Mono
+    and Diglycerides, Salt'
+  review_status: reviewed
+  market: MY
+  source: photos/labels/jif-creamy-454g-fairprice.jpg
+  last_verified: '2026-12-24'
+
+- id: jif_extra_crunchy_454g
+  brand: Jif
+  name: Extra Crunchy 454g
+  category: peanut_butter
+  basis: 100g
+  kcal: 575.8
+  protein_g: 21.2
+  fat_g: 48.5
+  sat_fat_g: 9.1
+  carbs_g: 24.2
+  sugar_g: 9.1
+  fiber_g: 9.1
+  sodium_mg: 333.3
+  ingredients:
+  - Roasted Peanuts
+  - Sugar
+  - 'Contains 2% or less of: Fully Hydrogenated Vegetable Oils (Rapeseed and Soybean), Salt, Molasses'
+  review_status: reviewed
+  market: MY
+  source: photos/labels/jif-extracrunchy-454g-off.jpg
+  last_verified: '2026-12-24'
+
+- id: jif_natural_creamy_454g
+  brand: Jif
+  name: Natural Creamy 454g
+  category: peanut_butter
+  basis: 100g
+  kcal: 575.8
+  protein_g: 21.2
+  fat_g: 48.5
+  sat_fat_g: 10.6
+  carbs_g: 24.2
+  sugar_g: 12.1
+  fiber_g: 9.1
+  sodium_mg: 242.4
+  ingredients:
+  - Peanuts
+  - Sugar
+  - Palm Oil
+  - 'Contains 2% or less of: Salt, Molasses'
+  review_status: reviewed
+  market: MY
+  source: photos/labels/jif-naturalcreamy-454g-off.jpg
+  last_verified: '2026-12-24'
+
+- id: jif_natural_crunchy_454g
+  brand: Jif
+  name: Natural Crunchy 454g
+  category: peanut_butter
+  basis: 100g
+  kcal: 575.8
+  protein_g: 21.2
+  fat_g: 48.5
+  sat_fat_g: 10.6
+  carbs_g: 24.2
+  sugar_g: 9.1
+  fiber_g: 9.1
+  sodium_mg: 197.0
+  ingredients:
+  - Peanuts
+  - Sugar
+  - Palm Oil
+  - 'Contains 2% or less of: Salt, Molasses'
+  review_status: reviewed
+  market: MY
+  source: photos/labels/jif-naturalcrunchy-off.jpg
+  last_verified: '2026-12-24'
+
+- id: jobbie_classic_creamy
+  brand: Jobbie
+  name: Classic Creamy
+  category: peanut_butter
+  basis: 100g
+  kcal: 608
+  protein_g: 23.0
+  fat_g: 49.4
+  sat_fat_g: 17.0
+  carbs_g: 11.1
+  sugar_g: 11.0
+  fiber_g: 13.6
+  sodium_mg: 45.4
+  ingredients:
+  - Roasted Peanuts
+  - Sugar
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/jobbie-creamy-classic.jpg
+  last_verified: '2026-12-24'
+
+- id: jobbie_classic_chunky
+  brand: Jobbie
+  name: Classic Chunky
+  category: peanut_butter
+  basis: 100g
+  kcal: 589
+  protein_g: 21.5
+  fat_g: 48.0
+  sat_fat_g: 14.7
+  carbs_g: 8.0
+  sugar_g: 7.6
+  fiber_g: 19.3
+  sodium_mg: 52.2
+  ingredients:
+  - Roasted Peanuts
+  - Sugar
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/jobbie-chunky-classic.jpg
+  last_verified: '2026-12-24'
+
+- id: jobbie_pure_creamy
+  brand: Jobbie
+  name: Pure Creamy
+  category: peanut_butter
+  basis: 100g
+  kcal: 657
+  protein_g: 23.5
+  fat_g: 55.3
+  sat_fat_g: 18.2
+  carbs_g: 6.7
+  sugar_g: 4.3
+  fiber_g: 9.5
+  sodium_mg: 14.0
+  ingredients:
+  - Roasted Peanuts
+  review_status: reviewed
+  market: MY
+  source: photos/labels/jobbie-creamy-pure.jpg
+  last_verified: '2026-12-24'
+
+- id: jobbie_pure_chunky
+  brand: Jobbie
+  name: Pure Chunky
+  category: peanut_butter
+  basis: 100g
+  kcal: 590
+  protein_g: 25.3
+  fat_g: 40.8
+  sat_fat_g: 7.7
+  carbs_g: 7.4
+  sugar_g: 4.4
+  fiber_g: 22.9
+  sodium_mg: 9.4
+  ingredients:
+  - Roasted Peanuts
+  review_status: reviewed
+  market: MY
+  source: photos/labels/jobbie-chunky-pure.jpg
+  last_verified: '2026-12-24'
+
+- id: cavenut_zero_smooth
+  brand: CaveNut
+  name: Zero Smooth
+  category: peanut_butter
+  basis: 100g
+  kcal: 633
+  protein_g: 24.6
+  fat_g: 48.0
+  sat_fat_g: 11.3
+  carbs_g: 25.7
+  sugar_g: 5.8
+  fiber_g: 7.6
+  sodium_mg: 14
+  ingredients:
+  - Peanuts
+  review_status: reviewed
+  market: MY
+  source: photos/labels/cavenut-zero.png
+  last_verified: '2026-12-24'
+
+- id: forty_thieves_crunchy_a_lil_pink_salt
+  brand: Forty Thieves
+  name: Crunchy (A Lil Pink Salt)
+  category: peanut_butter
+  basis: 100g
+  kcal: 596
+  protein_g: 27.9
+  fat_g: 52.3
+  sat_fat_g: 8.6
+  carbs_g: 5.8
+  sugar_g: 4.2
+  fiber_g: 9.4
+  sodium_mg: 177
+  ingredients:
+  - Hi-Oleic Non-GMO Peanuts
+  - Himalayan Pink Salt
+  review_status: reviewed
+  market: MY
+  source: https://fairprice.com.sg/product/forty-thieves-peanut-butter-crunchy-500-g-90129112
+  last_verified: '2026-12-24'
+
+- id: signature_market_original_smooth
+  brand: Signature Market
+  name: Original Smooth
+  category: peanut_butter
+  basis: 100g
+  kcal: 609
+  protein_g: 22.7
+  fat_g: 45.9
+  sat_fat_g: 6.3
+  carbs_g: 26.2
+  sugar_g: 8.3
+  fiber_g: 7.3
+  sodium_mg: 296
+  ingredients:
+  - Peanut
+  - Sugar
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/signature-original-smooth.jpg
+  last_verified: '2026-12-24'
+
+- id: signature_market_no_added_sugar_salt_smooth
+  brand: Signature Market
+  name: No Added Sugar & Salt Smooth
+  category: peanut_butter
+  basis: 100g
+  kcal: 669
+  protein_g: 24.8
+  fat_g: 52.3
+  sat_fat_g: 6.3
+  carbs_g: 24.7
+  sugar_g: 3.8
+  fiber_g: 7.3
+  sodium_mg: 6
+  ingredients:
+  - Peanut
+  review_status: reviewed
+  market: MY
+  source: photos/labels/signature-nosugar-smooth.jpg
+  last_verified: '2026-12-24'
+
+- id: country_farm_organics_smooth
+  brand: Country Farm Organics
+  name: Smooth
+  category: peanut_butter
+  basis: 100g
+  kcal: 638
+  protein_g: 28.4
+  fat_g: 51.0
+  sat_fat_g: 10.0
+  carbs_g: 18.0
+  sugar_g: 5.5
+  fiber_g: 8.0
+  sodium_mg: 1
+  ingredients:
+  - Just Organic Peanuts
+  review_status: reviewed
+  market: MY
+  source: photos/labels/countryfarm-smooth-nutrition-off.jpg
+  last_verified: '2026-12-24'
+
+- id: yogood_smooth_no_added_sugar_salt
+  brand: Yogood
+  name: Smooth, no added sugar & salt
+  category: peanut_butter
+  basis: 100g
+  kcal: 591
+  protein_g: 24.1
+  fat_g: 50.3
+  sat_fat_g: 8.9
+  carbs_g: 21.0
+  sugar_g: 3.9
+  fiber_g: 8.3
+  sodium_mg: 0
+  ingredients:
+  - Peanuts
+  - fully hydrogenated vegetable oils (cottonseed, soybean, rapeseed)
+  review_status: reviewed
+  market: MY
+  source: photos/labels/yogood-smooth-nas-off.jpg
+  last_verified: '2026-12-24'
+
+- id: daisy_creamy
+  brand: Daisy
+  name: Creamy
+  category: peanut_butter
+  basis: 100g
+  kcal: 622
+  protein_g: 23.6
+  fat_g: 48.0
+  sat_fat_g: 10.8
+  carbs_g: 18.6
+  sugar_g: 14.2
+  fiber_g: 4.9
+  sodium_mg: 477
+  ingredients:
+  - Roasted peanuts (90%)
+  - sugar
+  - peanut oil
+  - salt
+  - permitted emulsifier (INS471)
+  - antioxidant (INS319)
+  review_status: reviewed
+  market: MY
+  source: photos/labels/daisy-creamy-nutrition-off.jpg
+  last_verified: '2026-12-24'
+
+- id: smuckers_goober_grape_pb_grape_jelly_stripes
+  brand: Smucker's
+  name: Goober Grape (PB & grape jelly stripes)
+  category: peanut_butter
+  basis: 100g
+  kcal: 393
+  protein_g: 8.9
+  fat_g: 19.6
+  sat_fat_g: 4.5
+  carbs_g: 53.6
+  sugar_g: 37.5
+  fiber_g: 3.6
+  sodium_mg: 223
+  ingredients:
+  - ground roasted peanuts
+  - grape juice
+  - high fructose corn syrup
+  - corn syrup
+  - dextrose
+  - 'contains 2% or less of: distilled monoglycerides'
+  - salt
+  - pectin
+  - citric acid
+  - potassium sorbate (preservative)
+  - sodium citrate
+  review_status: reviewed
+  market: MY
+  source: photos/labels/smuckers-goober-grape-nutrition-off.jpg
+  last_verified: '2026-12-24'
+
+- id: ced_peanut_butter_blueberry_stripes
+  brand: CED
+  name: Peanut Butter Blueberry Stripes
+  category: peanut_butter
+  basis: 100g
+  kcal: 435
+  protein_g: 15.9
+  fat_g: 20.3
+  sat_fat_g: 8.2
+  carbs_g: 47.1
+  sugar_g: 40.7
+  sodium_mg: 88.8
+  ingredients:
+  - Peanut
+  - Sugar
+  - Blueberry
+  - Glucose Syrup
+  - Dextrose
+  - Pectin
+  - Citric Acid
+  - Hydrogenated Palm Oil
+  - Salt
+  - Flavour
+  - Colour CI 14720 & CI 42090
+  review_status: reviewed
+  market: MY
+  source: photos/raw/mydin-10129482001-1.jpg
+  last_verified: '2026-12-24'
+
+- id: ced_peanut_butter_strawberry_stripes
+  brand: CED
+  name: Peanut Butter Strawberry Stripes
+  category: peanut_butter
+  basis: 100g
+  kcal: 448
+  protein_g: 15.4
+  fat_g: 22.7
+  sat_fat_g: 10.6
+  carbs_g: 45.6
+  sugar_g: 39.2
+  sodium_mg: 191.0
+  ingredients:
+  - Peanut
+  - Sugar
+  - Strawberry
+  - Glucose Syrup
+  - Dextrose
+  - Pectin
+  - Citric Acid
+  - Salt
+  - Hydrogenated Palm Oil
+  - Flavour
+  - Colour CI 16255
+  review_status: reviewed
+  market: MY
+  source: photos/raw/mydin-10129482003-1.jpg
+  last_verified: '2026-12-24'
+
+- id: ced_ced_creamy
+  brand: CED
+  name: CED Creamy
+  category: peanut_butter
+  basis: 100g
+  kcal: 563
+  protein_g: 23.3
+  fat_g: 35.5
+  sat_fat_g: 6.8
+  carbs_g: 37.5
+  sugar_g: 13.6
+  sodium_mg: 138.0
+  ingredients:
+  - Roasted Peanut
+  - Sugar
+  - Hydrogenated Palm Oil
+  - Peanut Oil
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/ced-creamy-500g-nutrition-off.jpg
+  last_verified: '2026-12-24'
+
+- id: ced_ced_high_protein_crunchy
+  brand: CED
+  name: CED High Protein Crunchy
+  category: peanut_butter
+  basis: 100g
+  kcal: 562
+  protein_g: 22.3
+  fat_g: 37.2
+  sat_fat_g: 7.9
+  carbs_g: 34.6
+  sugar_g: 6.4
+  fiber_g: 4.5
+  sodium_mg: 139
+  ingredients:
+  - Roasted Peanut (92%)
+  - Sugar
+  - Vegetable Fat (Palm Kernel)
+  - Peanut Oil
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/ced-hp-crunchy-250g-off.jpg
+  last_verified: '2026-12-24'
+
+- id: forty_thieves_smooth
+  brand: Forty Thieves
+  name: Smooth
+  category: peanut_butter
+  basis: 100g
+  kcal: 599
+  protein_g: 28.0
+  fat_g: 52.5
+  sat_fat_g: 8.7
+  carbs_g: 5.9
+  sugar_g: 4.2
+  fiber_g: 9.4
+  sodium_mg: 6.0
+  ingredients:
+  - Hi-Oleic Peanuts (100%)
+  review_status: reviewed
+  market: MY
+  source: https://fairprice.com.sg/product/forty-thieves-peanut-butter-smooth-500-g-90129111
+  last_verified: '2026-12-24'
+
+- id: ladys_choice_choco_peanut_stripe_500g
+  brand: Lady's Choice
+  name: Choco Peanut stripe 500g
+  category: peanut_butter
+  basis: 100g
+  kcal: 590
+  protein_g: 18.3
+  fat_g: 44.8
+  sat_fat_g: 12.0
+  carbs_g: 27.3
+  sugar_g: 25.3
+  fiber_g: 6.0
+  sodium_mg: 360
+  ingredients:
+  - 'Peanut butter: peanut (85%), sugar, peanut oil, fully hydrogenated vegetable oil (rapeseed, cottonseed,
+    soybean), salt'
+  - 'Chocolate milk stripes: sugar, vegetable oil (palm, soy, fully hydrogenated rapeseed, soy lecithin,
+    tocopherol), cocoa (14%), palm oil, skimmed milk, soy lecithin, mono- and diglycerides, flavouring'
+  review_status: reviewed
+  market: MY
+  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/ladyschoice-chocostripe-500g-nutrition-lazada.jpg
+  last_verified: '2026-12-24'
+
+- id: ladys_choice_grape_peanut_stripe_500g
+  brand: Lady's Choice
+  name: Grape Peanut stripe 500g
+  category: peanut_butter
+  basis: 100g
+  kcal: 468
+  protein_g: 13.9
+  fat_g: 26.5
+  sat_fat_g: 6.9
+  carbs_g: 41.4
+  sugar_g: 22.5
+  fiber_g: 5.7
+  sodium_mg: 308
+  ingredients:
+  - 'Peanut butter: peanut (85%), sugar, peanut oil, fully hydrogenated vegetable oil (rapeseed, cottonseed,
+    soybean), salt'
+  - 'Grape stripes: glucose, sugar, glycerine, flavourings, pectin, citric acid, sodium citrate, colouring'
+  review_status: reviewed
+  market: MY
+  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/ladyschoice-grapestripe-500g-nutrition-lazada.jpg
+  last_verified: '2026-12-24'
+
+- id: oriental_creamy
+  brand: Oriental
+  name: Creamy 华阳
+  category: peanut_butter
+  basis: 100g
+  kcal: 562
+  protein_g: 22.3
+  fat_g: 37.2
+  carbs_g: 34.6
+  sugar_g: 6.4
+  fiber_g: 4.5
+  sodium_mg: 139
+  ingredients:
+  - Roasted Peanut (87%)
+  - Sugar
+  - Vegetable Fat (Palm Kernel)
+  - Peanut Oil
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: photos/labels/oriental-creamy-lazada-app.png
+  last_verified: '2026-12-24'
+
+- id: tong_garden_creamy
+  brand: Tong Garden
+  name: Creamy 340g
+  category: peanut_butter
+  basis: 100g
+  kcal: 600
+  protein_g: 27
+  fat_g: 47
+  carbs_g: 20
+  ingredients:
+  - Peanuts (including roasted peanuts split)
+  - Sugar
+  - Vegetable Oil (Rapeseed, Cottonseed, Soybean)
+  - Iodised Salt
+  review_status: reviewed
+  market: MY
+  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-creamy-340g-lazada.jpg
+  last_verified: '2026-12-24'
+  sugar_g: 13.5
+  sodium_mg: 171
+
+- id: tong_garden_crunchy
+  brand: Tong Garden
+  name: Crunchy 340g
+  category: peanut_butter
+  basis: 100g
+  kcal: 600
+  protein_g: 27
+  fat_g: 40
+  carbs_g: 33
+  ingredients:
+  - Peanuts (including roasted peanuts split)
+  - Sugar
+  - Vegetable Oil (Rapeseed, Cottonseed, Soybean)
+  - Iodised Salt
+  review_status: reviewed
+  market: MY
+  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-crunchy-340g-lazada.jpg
+  last_verified: '2026-12-24'
+  sugar_g: 5.0
+  sodium_mg: 171
+
+- id: tong_garden_unsweetened_crunchy
+  brand: Tong Garden
+  name: Unsweetened Crunchy 340g
+  category: peanut_butter
+  basis: 100g
+  kcal: 670
+  protein_g: 27
+  fat_g: 53
+  carbs_g: 20
+  ingredients:
+  - Peanuts (including roasted peanuts split)
+  - Vegetable Oil (Rapeseed, Cottonseed, Soybean)
+  - Iodised Salt
+  review_status: reviewed
+  market: MY
+  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-unsweetened-crunchy-340g-my.jpg
+  last_verified: '2026-12-24'
+  sugar_g: 6.8
+  sodium_mg: 203
+
+- id: mayvers_smooth_375g
+  brand: Mayver's
+  name: Smooth 375g
+  category: peanut_butter
+  basis: 100g
+  kcal: 581
+  protein_g: 25
+  fat_g: 49.3
+  sat_fat_g: 6.8
+  carbs_g: 13.4
+  sugar_g: 4.1
+  fiber_g: 7.9
+  sodium_mg: 255
+  ingredients:
+  - Roasted Peanuts (99.3%)
+  - Sea Salt
+  review_status: reviewed
+  market: MY
+  source: https://www.choice.com.au/products/food-and-drink/nuts-and-oils/nuts/mayvers-peanut-butter-smooth
+  last_verified: '2026-12-25'
+
+- id: mayvers_crunchy_375g
+  brand: Mayver's
+  name: Crunchy 375g
+  category: peanut_butter
+  basis: 100g
+  kcal: 581
+  protein_g: 25
+  fat_g: 49.3
+  sat_fat_g: 6.8
+  carbs_g: 13.4
+  sugar_g: 4.1
+  fiber_g: 7.9
+  sodium_mg: 255
+  ingredients:
+  - Roasted Peanuts (99.3%)
+  - Sea Salt
+  review_status: reviewed
+  market: MY
+  source: https://www.choice.com.au/products/food-and-drink/nuts-and-oils/nuts/mayvers-peanut-butter-crunchy
+  last_verified: '2026-12-25'

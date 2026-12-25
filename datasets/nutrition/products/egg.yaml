@@ -244,3 +244,33 @@
   market: MY
   source: Sunshine Online 商品包装图（2026-12-23 读图）
   last_verified: '2026-12-23'
+
+- id: sa_macao_macao_egg
+  brand: SA Macao
+  name: Macao Egg
+  category: egg
+  basis: 100g
+  review_status: reviewed
+  market: MY
+  source: Open Food Facts 1800092010906 包装照片（2024-11 上传，2026-12-24 读图）；标签按一粒 60g 连壳蛋标示，没有每 100g
+  last_verified: '2026-12-24'
+
+- id: im_macao_egg
+  brand: IM
+  name: Macao Egg
+  category: egg
+  basis: 100g
+  review_status: reviewed
+  market: MY
+  source: Open Food Facts 0726684790272 包装正面照片（2026-12-24 读图）；正面没有营养表
+  last_verified: '2026-12-24'
+
+- id: healthy_plus_ma_cao_eggs
+  brand: Healthy Plus
+  name: Ma Cao Eggs
+  category: egg
+  basis: 100g
+  review_status: reviewed
+  market: MY
+  source: lollipop.com.my、veramarket.com.my 商品图（2026-12-24 读图）；没有营养表
+  last_verified: '2026-12-24'

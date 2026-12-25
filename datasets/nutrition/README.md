@@ -114,3 +114,15 @@ foods page is rebuilt with `npm run generate:nutrition`.
 - **Oat processing and GI (Tosh & Chu 2015, Br J Nutr 114:1256, PubMed 26330200, abstract read 2026-12-23).**
   Pooled GI: steel-cut 55, large-flake 53, quick-cooking 71, instant 75. Study averages, not tests of a
   particular Malaysian pack.
+- **ZUS Coffee menu (2026-12-24, social-lab `gr-zus-menu-compare-2026-12-24/menu/drinks.json`).** zuscoffee.com
+  (Malaysia) publishes no nutrition table; its menu page shows only five hero drinks. BBTea.sg copies the Singapore
+  ZUS menu: 76 drinks with kcal per 100 ml and per M cup (480 ml) and the Singapore Nutri-Grade letter (A 3, B 6, C 46,
+  D 21). Its kcal match the ZUS Malaysia and zuscoffee.ph figures (Spanish Latte 289 cold / 298 hot, Java Chip Frappe
+  572). No sugar grams are published; third-party sugar numbers (MyNetDiary 42 g, a refractometer test of ~50 g added
+  sugar for a 500 ml Iced Spanish Latte) are not official. BBTea scales every drink to 480 ml, so the two Espresso
+  entries are not comparable cups. Menu rows are not packs, so they stay out of `products/`.
+- **马草蛋 / Ma Cao / Napier eggs (2026-12-24, social-lab `gr-macao-eggs-2026-12-24`).** A feed claim, not a breed. SA Macao
+  is the only pack found with a panel, per 60 g egg with shell: 77.6 kcal, protein 6.8 g, fat 5.5 g, vitamin E 2.8 mg,
+  vitamin A 101 mcg, selenium 40 mcg (2024 pack photo). It has no per-100 g column, so `products/egg.yaml` carries no
+  macros for it. 5% Napier powder raised yolk lutein and beta-carotene (畜產研究 52(2), 2019); a cassava-Napier mix did not
+  change yolk cholesterol against control (PMID 34890021). Abstracts only.

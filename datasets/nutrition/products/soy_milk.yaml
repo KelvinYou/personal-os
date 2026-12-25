@@ -14,6 +14,8 @@
   source: pack label photo, Lazada F&N Official pdp-i2625397655
   review_status: reviewed
   last_verified: '2026-12-20'
+  fat_g: 1.0
+  sodium_mg: 9
 
 - id: farm_fresh_uht_soy_original_1l
   brand: Farm Fresh
@@ -34,6 +36,9 @@
   source: https://www.farmfresh.com.my/soymilk-original/
   review_status: reviewed
   last_verified: '2026-12-20'
+  fat_g: 1.8
+  sodium_mg: 15.1
+  calcium_mg: 22.2
 
 - id: nobo_original_soy_milk_1l
   brand: Nobo
@@ -58,3 +63,951 @@
   source: pack label photo, Lazada pdp-i14867245370
   review_status: reviewed
   last_verified: '2026-12-20'
+  fat_g: 2.2
+  sodium_mg: 40
+  calcium_mg: 120
+
+- id: homesoy_original_soya_milk_1l
+  brand: Homesoy
+  name: Original Soya Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 44
+  protein_g: 2.3
+  fat_g: 1.5
+  sugar_g: 4.5
+  sodium_mg: 10
+  ingredients:
+  - Soya Bean Extract (75%)
+  - Water
+  - Cane Sugar
+  - Flavour
+  - Acidity Regulator (501)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/homesoy-ori.jpg
+  last_verified: '2026-12-25'
+  notes: Label from an export carton; MY shelf pack not read.
+
+- id: homesoy_no_sugar_added_soya_milk_1l
+  brand: Homesoy
+  name: No Sugar Added Soya Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 30
+  protein_g: 2.5
+  fat_g: 1.6
+  sugar_g: 0.5
+  sodium_mg: 15
+  ingredients:
+  - Soya Bean Extract (82%)
+  - Water
+  - Salt
+  - Acidity Regulator (INS 501)
+  - Flavouring Substance
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/homesoy-nsa.jpg
+  last_verified: '2026-12-25'
+  notes: Label from an export carton; MY shelf pack not read.
+
+- id: v_soy_original_1l
+  brand: V-Soy
+  name: Original 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 64
+  protein_g: 3.1
+  fat_g: 3.1
+  sugar_g: 4.7
+  sodium_mg: 22
+  ingredients:
+  - Water
+  - Whole Soybeans
+  - Barley Milk
+  - Sugar
+  - Blended Soybean Oil and Palm Oil
+  - Vitamin Complex and Minerals
+  - Permitted Natural Flavour
+  - Emulsifier E471
+  - Stabilizer E407
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/vsoy-ori.jpg
+  last_verified: '2026-12-25'
+  notes: Label from an export carton; MY shelf pack not read.
+
+- id: v_soy_multi_grain_1l
+  brand: V-Soy
+  name: Multi-Grain 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 61
+  protein_g: 2.6
+  fat_g: 3.1
+  sugar_g: 4.4
+  sodium_mg: 48
+  ingredients:
+  - Water
+  - Whole Soybeans
+  - Brown Rice Milk
+  - Sugar
+  - Barley Milk
+  - Palm Oil
+  - Purple Brown Rice Milk
+  - Malt Extract
+  - Black Sesame
+  - Permitted Nature Identical Flavour
+  - Emulsifier E471
+  - Stabilizer E407
+  - Vitamin Complex and Minerals
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/vsoy-mg.jpg
+  last_verified: '2026-12-25'
+
+- id: v_soy_golden_grain_1l
+  brand: V-Soy
+  name: Golden Grain 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 63
+  protein_g: 2.7
+  fat_g: 1.6
+  sugar_g: 5.0
+  sodium_mg: 40
+  ingredients:
+  - Water
+  - Whole Soya Beans
+  - Sugar
+  - Oats
+  - Almond
+  - Vitamin Complex and Minerals
+  - Natural Flavouring Substance
+  - Emulsifier (E471)
+  - Stabilizer (E407)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/vsoy-gg.jpg
+  last_verified: '2026-12-25'
+
+- id: v_soy_low_sugar_1l
+  brand: V-Soy
+  name: Low Sugar 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 56
+  protein_g: 2.7
+  fat_g: 2.7
+  sugar_g: 2.2
+  sodium_mg: 67
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/vsoy-ls.jpg
+  last_verified: '2026-12-25'
+  notes: Label from an export carton; MY shelf pack not read.
+
+- id: yeos_soya_bean_less_sugar_1l
+  brand: Yeo's
+  name: Soya Bean Less Sugar 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 39
+  protein_g: 2.0
+  fat_g: 1.0
+  sugar_g: 4.9
+  sodium_mg: 2
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/yeos-ls.jpg
+  last_verified: '2026-12-25'
+
+- id: yeos_brown_sugar_soy_milk_1l
+  brand: Yeo's
+  name: Brown Sugar Soy Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 39
+  protein_g: 2.0
+  fat_g: 1.2
+  sugar_g: 4.9
+  sodium_mg: 7
+  ingredients:
+  - Soy Bean Extract (62%)
+  - Water
+  - Brown Sugar (4%)
+  - Emulsifier (INS471)
+  - Stabilisers (INS407, INS401, INS412)
+  - Flavouring
+  - Sweetener (Steviol Glycosides)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/yeos-bs.jpg
+  last_verified: '2026-12-25'
+  notes: Singapore-market label, made in Malaysia.
+
+- id: yeos_immuno_soy_milk_1l
+  brand: Yeo's
+  name: Immuno Soy Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 43
+  protein_g: 2.5
+  fat_g: 1.3
+  sugar_g: 4.9
+  sodium_mg: 13
+  calcium_mg: 75
+  ingredients:
+  - Soy Bean Extract
+  - Water
+  - Sugar
+  - Tricalcium Phosphate
+  - Emulsifier
+  - Flavourings
+  - Stabilisers
+  - Sodium Bicarbonate
+  - Salt
+  - Zinc Sulphate
+  - Vitamin B6
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/yeos-immuno.jpg
+  last_verified: '2026-12-25'
+  notes: Singapore-market label, made in Malaysia.
+
+- id: drinho_soya_bean_250ml
+  brand: Drinho
+  name: Soya Bean 250ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 38
+  protein_g: 1.8
+  fat_g: 1.2
+  sugar_g: 4.7
+  sodium_mg: 29
+  ingredients:
+  - Soya Bean Extract (60%)
+  - Water
+  - Cane Sugar
+  - Acidity Regulator (INS 500)
+  - Salt
+  - Steviol Glycosides
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/drinho.jpg
+  last_verified: '2026-12-25'
+
+- id: farm_fresh_fresh_soy_milk_original_1000g
+  brand: Farm Fresh
+  name: Fresh Soy Milk Original 1000g
+  category: soy_milk
+  basis: 100ml
+  kcal: 56.4
+  protein_g: 3.1
+  fat_g: 1.6
+  sugar_g: 4.9
+  sodium_mg: 15.1
+  calcium_mg: 34
+  ingredients:
+  - Canadian Soybean
+  - Brown Sugar (4.9%)
+  - Sea Salt
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/ff-ori.png
+  last_verified: '2026-12-25'
+
+- id: farm_fresh_fresh_soy_milk_unsweetened_1000g
+  brand: Farm Fresh
+  name: Fresh Soy Milk Unsweetened 1000g
+  category: soy_milk
+  basis: 100ml
+  kcal: 39
+  protein_g: 3.1
+  fat_g: 1.8
+  sugar_g: 0
+  calcium_mg: 35
+  ingredients:
+  - Canadian Soy Beans
+  - Sea Salt
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/ff-un.png
+  last_verified: '2026-12-25'
+
+- id: nobo_almond_soy_milk_1l
+  brand: Nobo
+  name: Almond Soy Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 65
+  protein_g: 4.2
+  fat_g: 2.7
+  sugar_g: 4.9
+  sodium_mg: 40
+  calcium_mg: 120
+  ingredients:
+  - Soy Bean Extract (>=50%)
+  - Almond Extract (>=45%)
+  - Sugar
+  - Calcium Carbonate
+  - Salt
+  - Flavouring
+  - Vitamin Premix (E, B3, B1, B6, B12)
+  - Sweetener (Sucralose)
+  - Vitamin D
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/nobo-almond.jpg
+  last_verified: '2026-12-25'
+  notes: Label from an export carton; MY shelf pack not read.
+
+- id: vitasoy_soya_bean_drink_125ml
+  brand: Vitasoy
+  name: Soya Bean Drink 125ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 36
+  protein_g: 1.4
+  fat_g: 1.2
+  sugar_g: 4.7
+  sodium_mg: 17
+  calcium_mg: 60
+  ingredients:
+  - Water
+  - Non-GM Soya Bean (5%)
+  - Sugar
+  - Soya Bean Oil
+  - Mineral (Calcium Phosphate)
+  - Synthetic Flavouring
+  - Salt
+  - Stabiliser (418)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/vitasoy.jpg
+  last_verified: '2026-12-25'
+
+- id: so_good_regular_soy_milk_1l
+  brand: So Good
+  name: Regular Soy Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 65
+  protein_g: 3.2
+  fat_g: 3.5
+  sugar_g: 2.0
+  sodium_mg: 40
+  calcium_mg: 160
+  ingredients:
+  - Filtered water
+  - soy protein (3.5%)
+  - corn maltodextrin
+  - vegetable oils (sunflower, canola)
+  - cane sugar
+  - minerals (calcium, phosphorus, magnesium)
+  - acidity regulators (332, 450)
+  - antioxidant (ascorbic acid)
+  - vitamins (B12, D2, A, B2, B1)
+  - natural flavour
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sogood.jpg
+  last_verified: '2026-12-25'
+  notes: Australian label.
+
+- id: so_good_high_protein_soy_milk_1l
+  brand: So Good
+  name: High Protein Soy Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 63
+  protein_g: 4.0
+  fat_g: 3.4
+  sugar_g: 0.7
+  sodium_mg: 65
+  calcium_mg: 160
+  ingredients:
+  - Filtered water
+  - soy protein (4.5%)
+  - corn maltodextrin
+  - vegetable oils (sunflower, canola)
+  - minerals (calcium, phosphorus, magnesium)
+  - acidity regulators (332, 450)
+  - cane sugar
+  - antioxidant (ascorbic acid)
+  - natural flavours
+  - vitamins (B12, D, A, B2, B1)
+  - monk fruit extract
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sogood-hp.jpg
+  last_verified: '2026-12-25'
+  notes: Australian label.
+
+- id: marigold_soya_bean_drink_30_less_sugar_1l
+  brand: Marigold
+  name: Soya Bean Drink 30% Less Sugar 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 38
+  protein_g: 1.8
+  fat_g: 1.2
+  sugar_g: 4.6
+  sodium_mg: 9
+  ingredients:
+  - Water
+  - Soya Bean Extract
+  - Fructose
+  - Cane Sugar
+  - Stabiliser and Emulsifier
+  - Flavouring
+  - Salt
+  - Sodium Bicarbonate
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/marigold.jpg
+  last_verified: '2026-12-25'
+  notes: Singapore-market label, made in Malaysia.
+
+- id: v_soy_multi_grain_no_sugar_added_1l
+  brand: V-Soy
+  name: Multi-Grain No Sugar Added 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 47
+  protein_g: 2.8
+  fat_g: 1.6
+  sugar_g: 0.8
+  sodium_mg: 41
+  ingredients:
+  - Water
+  - Whole Soybeans (10%)
+  - Polydextrose
+  - Barley Milk (3%)
+  - Brown Rice Milk (2%)
+  - Purple Brown Rice Milk (1%)
+  - Malt Extract (0.5%)
+  - Black Sesame (0.3%)
+  - Flavour
+  - Emulsifier INS 471
+  - Stabilizer INS 407
+  - Vitamin Complex and Minerals
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/vsoy-mg-nsa.jpg
+  last_verified: '2026-12-25'
+  notes: Label from an export carton; MY shelf pack not read.
+
+- id: drinho_soya_milk_corn_1l
+  brand: Drinho
+  name: Soya Milk Corn 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 44
+  protein_g: 2.0
+  fat_g: 1.4
+  sugar_g: 4.8
+  sodium_mg: 30
+  calcium_mg: 67
+  ingredients:
+  - Soya Bean Extract
+  - Water
+  - Cane Sugar
+  - Maltodextrin
+  - Flavour
+  - Calcium Carbonate
+  - Corn Oil
+  - Emulsifier (471)
+  - Stabiliser (407, 401, 412)
+  - Salt
+  - Acidity Regulator (340, 501)
+  - Colouring (102)
+  - Vitamins (B2, B1, A, D, B12)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/drinho-corn.jpg
+  last_verified: '2026-12-25'
+
+- id: homesoy_brown_sugar_soya_milk_1l
+  brand: Homesoy
+  name: Brown Sugar Soya Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 47
+  protein_g: 2.3
+  fat_g: 1.5
+  sugar_g: 4.5
+  sodium_mg: 10
+  ingredients:
+  - Soya Bean Extract (75%)
+  - Water
+  - Brown Sugar (4%)
+  - Maltodextrin
+  - Flavouring
+  - Acidity Regulator (501)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/homesoy-bs.jpg
+  last_verified: '2026-12-25'
+  notes: Label or photo from an export pack; MY shelf pack not read.
+
+- id: homesoy_honey_melon_soya_milk_1l
+  brand: Homesoy
+  name: Honey Melon Soya Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 42
+  protein_g: 2.0
+  fat_g: 1.3
+  sugar_g: 4.6
+  sodium_mg: 30
+  ingredients:
+  - Soya Bean Extract (65%)
+  - Water
+  - Cane Sugar
+  - Maltodextrin
+  - Melon Juice Concentrate (1%)
+  - Flavour
+  - Salt
+  - Acidity Regulator (340, 501)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/homesoy-hm.jpg
+  last_verified: '2026-12-25'
+
+- id: homesoy_multigrain_soya_milk_1l
+  brand: Homesoy
+  name: Multigrain Soya Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 56
+  protein_g: 2.2
+  fat_g: 2.3
+  sugar_g: 4.9
+  sodium_mg: 51
+  ingredients:
+  - Soya Bean Extract
+  - Water
+  - Cane Sugar
+  - Maltodextrin
+  - Coconut Cream
+  - Oat
+  - Palm Oil
+  - Malt Extract (Barley)
+  - Brown Rice
+  - Black Sesame
+  - Corn
+  - Emulsifier
+  - Stabiliser
+  - Flavour
+  - Almond
+  - Barley
+  - Salt
+  - Acidity Regulator
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/homesoy-mg.jpg
+  last_verified: '2026-12-25'
+
+- id: homesoy_no_sugar_added_3_0_soya_milk_946ml
+  brand: Homesoy
+  name: No Sugar Added 3.0 Soya Milk 946ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 39
+  protein_g: 3.0
+  fat_g: 1.6
+  sugar_g: 0.7
+  sodium_mg: 17
+  calcium_mg: 120
+  ingredients:
+  - Soya Bean Extract (90%)
+  - Water
+  - Inulin
+  - Calcium Carbonate
+  - Acidity Regulator (INS 501)
+  - Salt
+  - Flavouring Substance
+  - Vitamins (A, D)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/homesoy-30.jpg
+  last_verified: '2026-12-25'
+  notes: Numbers match a Malaysian back label photographed in an XHS note (read 2026-12-25, not reused).
+
+- id: v_soy_original_no_sugar_added_200ml
+  brand: V-Soy
+  name: Original No Sugar Added 200ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 53
+  protein_g: 2.5
+  fat_g: 2.3
+  sugar_g: 0.4
+  sodium_mg: 55
+  ingredients:
+  - Water
+  - Whole soybeans
+  - Maltitol syrup
+  - Maltodextrin
+  - Palm oil
+  - Nature identical flavor
+  - Emulsifier E471
+  - Stabilizer E407
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/vsoy-ori-nsa.jpg
+  last_verified: '2026-12-25'
+
+- id: v_soy_cocoa_soya_bean_milk_200ml
+  brand: V-Soy
+  name: Cocoa Soya Bean Milk 200ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 60
+  protein_g: 3.3
+  fat_g: 1.8
+  sugar_g: 4.4
+  sodium_mg: 61
+  ingredients:
+  - Water
+  - Whole soybean (10%)
+  - Sugar
+  - Maltitol syrup (INS 965(ii))
+  - Cocoa powder (1.0%)
+  - Nature identical flavour
+  - Salt
+  - Emulsifier (INS 471)
+  - Sodium bicarbonate (INS 500(ii))
+  - Stabilizer (INS 407)
+  - Steviol glycosides (INS 960a)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/vsoy-cocoa.jpg
+  last_verified: '2026-12-25'
+  notes: Label or photo from an export pack; MY shelf pack not read.
+
+- id: so_good_soy_lite_1l
+  brand: So Good
+  name: Soy Lite 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 45
+  protein_g: 3.4
+  fat_g: 1.3
+  sugar_g: 2.0
+  sodium_mg: 45
+  calcium_mg: 120
+  ingredients:
+  - Filtered water
+  - Soy protein (3.5%)
+  - Corn maltodextrin
+  - Cane sugar
+  - Vegetable oils (sunflower, canola)
+  - Acidity regulators (332, 450)
+  - Minerals (calcium, phosphorus, magnesium)
+  - Antioxidant (ascorbic acid)
+  - Vitamins (B12, A, B2, D2, B1)
+  - Natural flavour
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sogood-lite.jpg
+  last_verified: '2026-12-25'
+  notes: Australia/New Zealand label; MY pack not read.
+
+- id: soyfresh_hersheys_chocolate_soya_milk_946ml
+  brand: Soyfresh
+  name: Hershey's Chocolate Soya Milk 946ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 47
+  protein_g: 2.3
+  fat_g: 1.7
+  sugar_g: 4.5
+  sodium_mg: 46
+  ingredients:
+  - Soya bean extract (65%)
+  - Water
+  - Cane sugar
+  - Hershey's cocoa powder (1%)
+  - Corn oil
+  - Chocolate flavour
+  - Emulsifier (471)
+  - Stabiliser (407, 401, 412)
+  - Maltodextrin
+  - Salt
+  - Acidity regulator (340, 501)
+  - Steviol glycosides
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sf-choc.jpg
+  last_verified: '2026-12-25'
+
+- id: soyfresh_hersheys_mocha_soya_milk_946ml
+  brand: Soyfresh
+  name: Hershey's Mocha Soya Milk 946ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 48
+  protein_g: 2.2
+  fat_g: 1.7
+  sugar_g: 4.9
+  sodium_mg: 50
+  ingredients:
+  - Soya bean extract (65%)
+  - Water
+  - Cane sugar
+  - Hershey's cocoa powder (0.5%)
+  - Instant coffee powder (0.5%)
+  - Corn oil
+  - Emulsifier (471)
+  - Stabiliser (407, 401, 412)
+  - Salt
+  - Maltodextrin
+  - Acidity regulator (340, 501)
+  - Coffee flavour
+  - Steviol glycosides
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sf-mocha.jpg
+  last_verified: '2026-12-25'
+
+- id: soyfresh_soya_milk_original_1l
+  brand: Soyfresh
+  name: Soya Milk Original 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 43
+  protein_g: 2.6
+  fat_g: 2.0
+  sugar_g: 2.6
+  sodium_mg: 52
+  calcium_mg: 75
+  ingredients:
+  - Soya bean extract (85%)
+  - Water
+  - Cane sugar
+  - Corn oil
+  - Calcium carbonate
+  - Maltodextrin
+  - Emulsifier (mono & diglycerides of fatty acids)
+  - Stabiliser (carrageenan, sodium alginate, guar gum)
+  - Salt
+  - Vanilla flavour
+  - Acidity regulator (potassium phosphate, potassium carbonate)
+  - Vitamins (B2, B1, A, D, B12)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sf-ori.jpg
+  last_verified: '2026-12-25'
+  notes: Label or photo from an export pack; MY shelf pack not read.
+
+- id: soyfresh_soya_milk_malt_1l
+  brand: Soyfresh
+  name: Soya Milk Malt 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 61
+  protein_g: 2.6
+  fat_g: 1.7
+  sugar_g: 6.1
+  sodium_mg: 51
+  calcium_mg: 67
+  ingredients:
+  - Soya bean extract
+  - Water
+  - Cane sugar
+  - Malt extract (barley)
+  - Maltodextrin
+  - Calcium
+  - Corn oil
+  - Salt
+  - Vitamins (B2, B1, A, D, B12)
+  - Flavouring
+  - Colouring 150
+  - Emulsifier 471
+  - Stabiliser 407, 401, 412
+  - Acidity regulator 340, 501
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sf-malt.jpg
+  last_verified: '2026-12-25'
+
+- id: yeos_black_soy_milk_1l
+  brand: Yeo's
+  name: Black Soy Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 44
+  protein_g: 2.0
+  fat_g: 1.5
+  sugar_g: 5.0
+  sodium_mg: 35
+  calcium_mg: 67
+  ingredients:
+  - Soy Bean & Black Soy Bean Extract
+  - Water
+  - Sugar
+  - Soy Bean Oil
+  - Stabilisers
+  - Calcium Carbonate
+  - Flavours
+  - Sodium Bicarbonate
+  - Emulsifier
+  - Sodium Hexametaphosphate
+  - Salt
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/yeos-black.jpg
+  last_verified: '2026-12-25'
+  notes: Singapore-market label.
+
+- id: yeos_immuno_chocolate_soy_milk_1l
+  brand: Yeo's
+  name: Immuno Chocolate Soy Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 44
+  protein_g: 2.5
+  fat_g: 1.2
+  sugar_g: 4.9
+  sodium_mg: 30
+  calcium_mg: 75
+  ingredients:
+  - Soy Bean Extract
+  - Water
+  - Sugar
+  - Cocoa Powder
+  - Flavourings
+  - Tricalcium Phosphate
+  - Emulsifier
+  - Stabilisers
+  - Sodium Bicarbonate
+  - Salt
+  - Zinc Sulphate
+  - Vitamin B6
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/yeos-immuno-choc.jpg
+  last_verified: '2026-12-25'
+  notes: Singapore-market label.
+
+- id: yeos_supersprouts_soy_milk_original_200ml
+  brand: Yeo's
+  name: SuperSprouts Soy Milk Original 200ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 43
+  protein_g: 2.5
+  fat_g: 1.3
+  sugar_g: 4.9
+  sodium_mg: 13
+  calcium_mg: 150
+  ingredients:
+  - Soy Bean Extract
+  - Water
+  - Sugar
+  - Tricalcium Phosphate
+  - Emulsifier
+  - Flavourings
+  - Stabilisers
+  - Sodium Bicarbonate
+  - Zinc Sulphate
+  - Vitamin B6
+  - Vitamin D
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/yeos-ss.jpg
+  last_verified: '2026-12-25'
+  notes: Singapore-market label.
+
+- id: yeos_supersprouts_soy_milk_chocolate_200ml
+  brand: Yeo's
+  name: SuperSprouts Soy Milk Chocolate 200ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 44
+  protein_g: 2.5
+  fat_g: 1.2
+  sugar_g: 4.9
+  sodium_mg: 30
+  calcium_mg: 150
+  ingredients:
+  - Soy Bean Extract
+  - Water
+  - Sugar
+  - Cocoa Powder
+  - Flavourings
+  - Tricalcium Phosphate
+  - Emulsifier
+  - Stabilisers
+  - Sodium Bicarbonate
+  - Salt
+  - Zinc Sulphate
+  - Vitamin B6
+  - Vitamin D
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/yeos-ss-choc.jpg
+  last_verified: '2026-12-25'
+  notes: Singapore-market label.
+
+- id: soyfresh_soya_wellness_low_sugar_soya_milk_1l
+  brand: Soyfresh
+  name: Soya Wellness Low Sugar Soya Milk 1L
+  category: soy_milk
+  basis: 100ml
+  kcal: 35
+  protein_g: 2.5
+  fat_g: 1.6
+  sugar_g: 2.2
+  sodium_mg: 10
+  calcium_mg: 67
+  ingredients:
+  - Soya Bean Extract
+  - Water
+  - Cane Sugar
+  - Inulin
+  - Modified Tapioca Starch
+  - Calcium Carbonate
+  - Emulsifier (471)
+  - Stabiliser (407, 401, 412)
+  - Acidity Regulator (340, 501)
+  - Vitamins (B2, B1, A, D, B12)
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sf-ls.jpg
+  last_verified: '2026-12-25'
+
+- id: soyfresh_hersheys_cookies_n_creme_soya_milk_236ml
+  brand: Soyfresh
+  name: Hershey's Cookies 'n' Creme Soya Milk 236ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 51
+  protein_g: 2.5
+  fat_g: 2.1
+  sugar_g: 5.1
+  sodium_mg: 59
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sf-cookie.jpg
+  last_verified: '2026-12-25'
+  notes: Per 100ml computed from the per-236ml panel on the ID/EN 6-pack render; protein digit is blurred,
+    2.5 agrees with a second figure the owner supplied. Older 2017 carton figures not used.
+
+- id: soyfresh_hersheys_chocolate_malt_soya_milk_236ml
+  brand: Soyfresh
+  name: Hershey's Chocolate Malt Soya Milk 236ml
+  category: soy_milk
+  basis: 100ml
+  kcal: 49
+  protein_g: 2.0
+  fat_g: 1.5
+  sugar_g: 4.9
+  sodium_mg: 47
+  review_status: machine_checked
+  market: MY
+  source: photos/labels/sf-choc-malt.jpg
+  last_verified: '2026-12-25'
+  notes: Panel read from the Malaysian pack photo; ingredient list is cut off after the stabiliser.
