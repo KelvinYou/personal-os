@@ -81,6 +81,12 @@ foods page is rebuilt with `npm run generate:nutrition`.
   white and wholemeal loaves to Gardenia and the other two to High 5. Recipes may have changed since, so no
   `products/bread.yaml` row carries a GI. 82 and 85 overlap within error; across that database (name filter)
   the medians are white 71 (56 rows) and wholemeal 68.5 (30 rows). Source: <https://pubmed.ncbi.nlm.nih.gov/18785052/>.
+- **Cooking oils (Malaysian Dietary Guidelines 2020, table 9.1, read 2026-12-25).** Saturated fat in g per
+  100 g edible fat: canola 7.4, sunflower 9.1, corn 14.2, soybean 14.8, olive 18.8, palm olein 42.4.
+  These are oil-type reference values. Use the nutrition label for a specific pack or blend.
+  WHO recommends replacing some dietary saturated fat with polyunsaturated fat.
+  Sources: [Malaysia MOH, table 9.1](https://hq.moh.gov.my/nutrition/wp-content/uploads/2024/03/latest-01.Buku-MDG-2020_12Mac2024.pdf#page=175)
+  and [WHO 2023, saturated fat recommendation 3](https://www.who.int/publications/i/item/9789240073630).
 
 ## Branded packs and dated prices (added 2026-12-22)
 

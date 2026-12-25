@@ -1,0 +1,183 @@
+# datasets/nutrition/products/oil.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: naturel_pure_canola_oil_1kg
+  brand: Naturel
+  name: Naturel Pure Canola Oil 1kg
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 7.7008
+  ingredients:
+  - Canola oil
+  review_status: reviewed
+  market: MY
+  source: https://naturelliving.com/product/naturel-dha-canola-oil-2l/
+  last_verified: '2026-12-25'
+  notes: 品牌地区站，100ml 栏。马来西亚产，区域／包装版本可能有差异。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: naturel_blend_cooking_oil_1kg
+  brand: Naturel
+  name: Naturel Blend Cooking Oil 1kg
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 9.3205
+  ingredients:
+  - Canola oil
+  - Sunflower seed oil
+  review_status: reviewed
+  market: MY
+  source: https://myaeon2go.com/product/2240/blend-oil
+  last_verified: '2026-12-25'
+  notes: 大马 AEON 同规格 100ml 栏。每份列有出入，统一用 100ml 栏。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: daisy_corn_oil_1kg
+  brand: Daisy
+  name: Daisy Corn Oil 1kg
+  category: cooking_oil
+  basis: 100g
+  ingredients:
+  - Corn oil
+  review_status: reviewed
+  market: MY
+  source: https://lamsoon.com.my/prodDaisy_CornOil.asp
+  last_verified: '2026-12-25'
+  notes: Mydin 背面字太小，未纳入数字排名。
+
+- id: mazola_corn_oil_1kg
+  brand: Mazola
+  name: Mazola Corn Oil 1kg
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 14.2857
+  ingredients:
+  - Corn oil
+  review_status: reviewed
+  market: MY
+  source: https://myaeon2go.com/product/11806/corn-oil
+  last_verified: '2026-12-25'
+  notes: 大马 AEON 3kg 同名称纯玉米油，每份含总脂肪 14g。跨包装参考。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: borges_olive_oil_1l
+  brand: Borges
+  name: Borges Olive Oil 1L
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 14.2857
+  ingredients:
+  - Refined olive oil
+  - Virgin olive oil
+  review_status: reviewed
+  market: MY
+  source: https://www.fairprice.com.sg/product/borges-olive-oil-1lt-10173087
+  last_verified: '2026-12-25'
+  notes: 新加坡 FairPrice 同款 Classic 玻璃瓶 1L，每份 14g。配料名称以 Borges Classic 官网为准。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: vesawit_cooking_oil_1kg
+  brand: Vesawit
+  name: Vesawit Cooking Oil 1kg
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 43.0
+  ingredients:
+  - Refined palm olein
+  review_status: reviewed
+  market: MY
+  source: https://myaeon2go.com/product/2272/cooking-oil
+  last_verified: '2026-12-25'
+  notes: 大马 AEON 5kg 同名称棕榈液油，100g 栏。跨包装参考。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: seri_murni_pure_vegetable_oil_2kg
+  brand: Seri Murni
+  name: Seri Murni Oil 2kg
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 44.3
+  ingredients:
+  - Palm olein
+  review_status: reviewed
+  market: MY
+  source: https://myaeon2go.com/product/2263/cooking-oil
+  last_verified: '2026-12-25'
+  notes: 大马 AEON 同规格 100g 栏。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: knife_cooking_oil_2kg
+  brand: Knife
+  name: Knife Blended Oil 2kg
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 43.5841
+  ingredients:
+  - Palm olein
+  - Soybean oil
+  - Peanut oil
+  - Sesame oil
+  review_status: reviewed
+  market: MY
+  source: https://myaeon2go.com/product/2229/cooking-oil
+  last_verified: '2026-12-25'
+  notes: 大马 AEON 同规格 100ml 栏。四种配料由马来西亚厂商／新加坡 FairPrice 同品名加以确认。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: red_eagle_cooking_oil_1kg
+  brand: Red Eagle
+  name: Red Eagle Cooking Oil 1kg
+  category: cooking_oil
+  basis: 100g
+  ingredients:
+  - Palm olein
+  - Sesame oil
+  - Peanut oil
+  review_status: reviewed
+  market: MY
+  source: https://redeagle.com.my/cooking-oil-malaysia/
+  last_verified: '2026-12-25'
+  notes: 品牌官网确认油种。Mydin 图无法核实饱和脂肪数字。
+
+- id: naturel_sunflower_cooking_oil_2kg
+  brand: Naturel
+  name: Naturel Pure Sunflower Oil 2kg
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 11.8812
+  ingredients:
+  - Sunflower seed oil
+  review_status: reviewed
+  market: MY
+  source: https://naturelliving.com/product/naturel-sunflower-oil-2l/
+  last_verified: '2026-12-25'
+  notes: 品牌地区站，100ml 栏。马来西亚产，区域／包装版本可能有差异。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: medella_coconut_cooking_oil_1_9l
+  brand: Medella
+  name: Medella Coconut Cooking Oil 1.9L
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 92.0
+  ingredients:
+  - Refined coconut oil
+  review_status: reviewed
+  market: MY
+  source: https://medellamy.easy.co/collections/coconut-oil/products/medella-coconut-cooking-oil
+  last_verified: '2026-12-25'
+  notes: 大马品牌官网产品图、配料和营养表。每份 15g。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+
+- id: buruh_refined_cooking_oil_3kg
+  brand: Buruh
+  name: Buruh Refined Cooking Oil 3kg
+  category: cooking_oil
+  basis: 100g
+  ingredients:
+  - Palm olein
+  review_status: reviewed
+  market: MY
+  source: https://www.lamsoon.com.my/prodburuh.asp
+  last_verified: '2026-12-25'
+  notes: 品牌官网确认油种。未核实同款饱和脂肪数字。
