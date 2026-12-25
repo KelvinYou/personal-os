@@ -1,0 +1,405 @@
+# datasets/nutrition/products/noodle.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: maggi_pedas_giler_cheezy_berapi_bag
+  brand: Maggi
+  name: Pedas Giler Cheezy Berapi (bag)
+  category: noodle
+  basis: 100g
+  kcal: 419.0
+  protein_g: 10.7
+  sodium_mg: 1103.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-pedas-giler-cheezy-berapi-bag.jpg
+  last_verified: '2026-12-25'
+
+- id: indomie_mi_goreng_special_bag
+  brand: Indomie
+  name: Mi Goreng Special (bag)
+  category: noodle
+  basis: 100g
+  kcal: 482
+  protein_g: 9.4
+  sodium_mg: 1022
+  review_status: reviewed
+  market: MY
+  source: photos/labels/indomie-mi-goreng-special-bag.jpg
+  last_verified: '2026-12-25'
+  notes: MY pack (Malaysian maker address). Photo age unknown; SG shop label reads 833 mg
+
+- id: maggi_syiok_cili_ala_kampung_goreng_bag
+  brand: Maggi
+  name: Syiok Cili Ala Kampung Goreng (bag)
+  category: noodle
+  basis: 100g
+  kcal: 461
+  protein_g: 8.3
+  sodium_mg: 995
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-syiok-cili-ala-kampung-goreng-bag.jpg
+  last_verified: '2026-12-25'
+  notes: Mydin name says 78 g
+
+- id: maggi_goreng_asli_cup
+  brand: Maggi
+  name: Goreng Asli (cup)
+  category: noodle
+  basis: 100g
+  kcal: 473.0
+  protein_g: 7.3
+  sodium_mg: 1398.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-goreng-asli-cup.jpg
+  last_verified: '2026-12-25'
+
+- id: indomie_mi_goreng_asli_bag
+  brand: Indomie
+  name: Mi Goreng Asli (bag)
+  category: noodle
+  basis: 100g
+  kcal: 483.0
+  protein_g: 9.7
+  sodium_mg: 1225.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/indomie-mi-goreng-asli-bag.jpg
+  last_verified: '2026-12-25'
+  notes: same table on FairPrice SG
+
+- id: mamee_premium_duck_bag
+  brand: Mamee
+  name: Premium Duck (bag)
+  category: noodle
+  basis: 100g
+  kcal: 452.0
+  protein_g: 10.0
+  sat_fat_g: 9.1
+  sodium_mg: 1388.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/mamee-premium-duck-bag.jpg
+  last_verified: '2026-12-25'
+  notes: shop name says 76 g
+
+- id: mi_sedaap_goreng_asli_bag
+  brand: Mi Sedaap
+  name: Goreng Asli (bag)
+  category: noodle
+  basis: 100g
+  kcal: 460.0
+  protein_g: 10.0
+  sat_fat_g: 9.0
+  sodium_mg: 1300.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/mi-sedaap-goreng-asli-bag.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_pedas_giler_tom_yummz_bag
+  brand: Maggi
+  name: Pedas Giler Tom Yummz (bag)
+  category: noodle
+  basis: 100g
+  kcal: 480
+  protein_g: 8.5
+  sodium_mg: 1544
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-pedas-giler-tom-yummz-bag.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_pedas_giler_ayam_bakar_bowl
+  brand: Maggi
+  name: Pedas Giler Ayam Bakar (bowl)
+  category: noodle
+  basis: 100g
+  kcal: 473
+  protein_g: 8.2
+  sodium_mg: 1262
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-pedas-giler-ayam-bakar-bowl.jpg
+  last_verified: '2026-12-25'
+  notes: label leaves serving weight blank; Mydin name says 98 g
+
+- id: maggi_kari_cup
+  brand: Maggi
+  name: Kari (cup)
+  category: noodle
+  basis: 100g
+  kcal: 454.0
+  protein_g: 8.0
+  sodium_mg: 2036.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-kari-cup.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_syiok_tom_yam_kaw_bag
+  brand: Maggi
+  name: Syiok Tom Yam Kaw (bag)
+  category: noodle
+  basis: 100g
+  kcal: 423
+  protein_g: 9.0
+  sodium_mg: 1398
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-syiok-tom-yam-kaw-bag.jpg
+  last_verified: '2026-12-25'
+  notes: Mydin name says 89 g
+
+- id: maggi_pedas_giler_cheezy_berapi_bowl
+  brand: Maggi
+  name: Pedas Giler Cheezy Berapi (bowl)
+  category: noodle
+  basis: 100g
+  kcal: 480
+  protein_g: 9.6
+  sodium_mg: 1325
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-pedas-giler-cheezy-berapi-bowl.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_kari_bag
+  brand: Maggi
+  name: Kari (bag)
+  category: noodle
+  basis: 100g
+  kcal: 434.0
+  protein_g: 9.4
+  sodium_mg: 1587.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-kari-bag.jpg
+  last_verified: '2026-12-25'
+  notes: SG pack 1319 mg; older lazada MY photo 1339 mg
+
+- id: mamee_premium_vegetarian_bag
+  brand: Mamee
+  name: Premium Vegetarian (bag)
+  category: noodle
+  basis: 100g
+  kcal: 457.0
+  protein_g: 10.5
+  sat_fat_g: 9.8
+  sodium_mg: 1592.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/mamee-premium-vegetarian-bag.jpg
+  last_verified: '2026-12-25'
+  notes: shop name says 75 g
+
+- id: maggi_sup_ayam_berempah_cup
+  brand: Maggi
+  name: Sup Ayam Berempah (cup)
+  category: noodle
+  basis: 100g
+  kcal: 442.0
+  protein_g: 9.3
+  sodium_mg: 2167.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-sup-ayam-berempah-cup.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_pedas_giler_tom_yummz_bowl
+  brand: Maggi
+  name: Pedas Giler Tom Yummz (bowl)
+  category: noodle
+  basis: 100g
+  kcal: 476
+  protein_g: 7.7
+  sodium_mg: 1399
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-pedas-giler-tom-yummz-bowl.jpg
+  last_verified: '2026-12-25'
+  notes: label leaves serving weight blank; Mydin name says 97 g. Lazada "cup" listing counted here
+
+- id: maggi_ayam_cup
+  brand: Maggi
+  name: Ayam (cup)
+  category: noodle
+  basis: 100g
+  kcal: 446.0
+  protein_g: 7.7
+  sodium_mg: 2260.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-ayam-cup.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_tom_yam_cup
+  brand: Maggi
+  name: Tom Yam (cup)
+  category: noodle
+  basis: 100g
+  kcal: 439.0
+  protein_g: 9.1
+  sodium_mg: 2165.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-tom-yam-cup.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_asam_laksa_cup
+  brand: Maggi
+  name: Asam Laksa (cup)
+  category: noodle
+  basis: 100g
+  kcal: 438.0
+  protein_g: 7.7
+  sodium_mg: 2312.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-asam-laksa-cup.jpg
+  last_verified: '2026-12-25'
+
+- id: mamee_premium_ayam_bag
+  brand: Mamee
+  name: Premium Ayam (bag)
+  category: noodle
+  basis: 100g
+  kcal: 464.0
+  protein_g: 10.6
+  sat_fat_g: 10.4
+  sodium_mg: 1745.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/mamee-premium-ayam-bag.jpg
+  last_verified: '2026-12-25'
+  notes: shop name says 73 g
+
+- id: maggi_asam_laksa_bag
+  brand: Maggi
+  name: Asam Laksa (bag)
+  category: noodle
+  basis: 100g
+  kcal: 427.0
+  protein_g: 8.0
+  sat_fat_g: 7.3
+  sodium_mg: 1868.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-asam-laksa-bag.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_ayam_bag
+  brand: Maggi
+  name: Ayam (bag)
+  category: noodle
+  basis: 100g
+  kcal: 448.0
+  protein_g: 9.1
+  sodium_mg: 1919.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-ayam-bag.jpg
+  last_verified: '2026-12-25'
+
+- id: mamee_chef_creamy_tom_yam_cup
+  brand: Mamee
+  name: Chef Creamy Tom Yam (cup)
+  category: noodle
+  basis: 100g
+  kcal: 470.0
+  protein_g: 9.5
+  sat_fat_g: 10.8
+  sodium_mg: 2055.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/mamee-chef-creamy-tom-yam-cup.jpg
+  last_verified: '2026-12-25'
+  notes: shop name says 70 g
+
+- id: maggi_tom_yam_bag
+  brand: Maggi
+  name: Tom Yam (bag)
+  category: noodle
+  basis: 100g
+  kcal: 430.0
+  protein_g: 10.2
+  sat_fat_g: 7.5
+  sodium_mg: 1893.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-tom-yam-bag.jpg
+  last_verified: '2026-12-25'
+
+- id: maggi_big_kari_bag
+  brand: Maggi
+  name: Big Kari (bag)
+  category: noodle
+  basis: 100g
+  kcal: 444.0
+  protein_g: 9.8
+  sodium_mg: 1490.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-big-kari-bag.jpg
+  last_verified: '2026-12-25'
+  notes: label serving is HALF a cake (53 g, 790 mg); pack = 2 servings, computed. Shop name still says
+    111 g
+
+- id: mamee_chef_spicy_chicken_shiitake_cup
+  brand: Mamee
+  name: Chef Spicy Chicken Shiitake (cup)
+  category: noodle
+  basis: 100g
+  kcal: 457.0
+  protein_g: 10.9
+  sat_fat_g: 9.7
+  sodium_mg: 2559.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/mamee-chef-spicy-chicken-shiitake-cup.jpg
+  last_verified: '2026-12-25'
+
+- id: mamee_chef_curry_laksa_cup
+  brand: Mamee
+  name: Chef Curry Laksa (cup)
+  category: noodle
+  basis: 100g
+  kcal: 484.0
+  protein_g: 9.0
+  sat_fat_g: 13.7
+  sodium_mg: 2297.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/mamee-chef-curry-laksa-cup.jpg
+  last_verified: '2026-12-25'
+  notes: shop name says 70 g
+
+- id: maggi_big_ayam_bag
+  brand: Maggi
+  name: Big Ayam (bag)
+  category: noodle
+  basis: 100g
+  kcal: 440.0
+  protein_g: 9.6
+  sodium_mg: 1612.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-big-ayam-bag.jpg
+  last_verified: '2026-12-25'
+  notes: label serving is half a cake (54 g, 870 mg); x2 computed
+
+- id: maggi_big_tom_yam_bag
+  brand: Maggi
+  name: Big Tom Yam (bag)
+  category: noodle
+  basis: 100g
+  kcal: 432.0
+  protein_g: 10.1
+  sat_fat_g: 7.7
+  sodium_mg: 1662.0
+  review_status: reviewed
+  market: MY
+  source: photos/labels/maggi-big-tom-yam-bag.jpg
+  last_verified: '2026-12-25'
+  notes: label serving is half a cake (53.5 g, 889 mg); x2 computed. Shop name says 112 g
