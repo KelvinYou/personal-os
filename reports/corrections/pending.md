@@ -392,6 +392,20 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 
 **Status:** pending
 
+## 2026-12-25 — "Sync" must cover every project in config/projects.yaml
+
+**Class:** `scope-gap`
+
+**What I did:** Asked to "git pull + push", I synced only personal-os and its submodules, skipping the sibling projects registered in `config/projects.yaml`.
+
+**Your correction:** 「include all projects」「每次说同步时也要看这个 projects.yaml 里的」「有新的 repo 也是要 pull 下来的」
+
+**Proposed change:** In the sync flow (repo-orchestrator skill / docs/commands.md), whenever the owner says sync / pull / push, read `config/projects.yaml` and, for every `kind: own` project: clone it if its `path` is missing locally (remote: `github.com/KelvinYou/<name>`), otherwise `pull --rebase --autostash` and `push`. Then commit the parent's submodule pointer bumps as separate atomic commits.
+
+**Enforcement level:** skill/doc.
+
+**Status:** pending
+
 ---
 
 ### 2026-12-25: log every correction, silent edits included
