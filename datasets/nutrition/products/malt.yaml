@@ -1,0 +1,286 @@
+# datasets/nutrition/products/malt.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: milo_activ_go
+  brand: Milo
+  name: Activ-Go 原味粉
+  category: malt_drink
+  basis: 100g
+  sugar_g: 31.7
+  review_status: unreviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: milo_less_sugar
+  brand: Milo
+  name: Less Sugar 少糖粉
+  category: malt_drink
+  basis: 100g
+  sugar_g: 30.0
+  ingredients:
+  - Extract of malt barley and starch
+  - Soluble corn fibre
+  - Cocoa powder
+  - Skimmed milk powder
+  - Sugar
+  - Palm oil
+  - Malted milk powder
+  - Soya lecithin
+  - Minerals
+  - Vitamins
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: milo_hi_fibre
+  brand: Milo
+  name: Hi-Fibre 高纤粉
+  category: malt_drink
+  basis: 100g
+  sugar_g: 29.7
+  review_status: unreviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: milo_intense
+  brand: Milo
+  name: Intense 黑巧 条装
+  category: malt_drink
+  basis: 100g
+  sugar_g: 30.0
+  ingredients:
+  - Extract of malt barley and starch (32%)
+  - Cocoa (24%)
+  - Skimmed milk powder (18%)
+  - Sugar
+  - Glucose syrup
+  - Palm oil
+  - Soluble corn fibre
+  - Minerals
+  - Vitamins
+  - Salt
+  - Flavourings
+  - Steviol glycosides
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: milo_3in1
+  brand: Milo
+  name: 3in1 条装
+  category: malt_drink
+  basis: 100g
+  sugar_g: 31.5
+  review_status: unreviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: milo_uht
+  brand: Milo
+  name: UHT 盒装
+  category: malt_drink
+  basis: 100ml
+  sugar_g: 5.0
+  review_status: unreviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: milo_boost_up
+  brand: Milo
+  name: Boost Up 咖啡瓶装
+  category: malt_drink
+  basis: 100ml
+  sugar_g: 5.0
+  ingredients:
+  - Skimmed milk powder (4.6%)
+  - Extract of malt barley and starch (4.2%)
+  - Sugar
+  - Cocoa powder (1.2%)
+  - Palm olein
+  - Minerals
+  - Instant coffee (0.1%)
+  - Flavouring
+  - Acidity regulators
+  - Stabiliser (INS418)
+  - Vitamins
+  - Emulsifier (soya lecithin)
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: vico_3in1
+  brand: Vico
+  name: 3in1 原味条装
+  category: malt_drink
+  basis: 100g
+  sugar_g: 33.1
+  ingredients:
+  - Malt extract (28%)
+  - Glucose syrup solid
+  - Non-dairy creamer
+  - Whey powder
+  - Cocoa (11%)
+  - Maltodextrin
+  - Sugar
+  - Non-hydrogenated palm oil
+  - Minerals
+  - Emulsifier
+  - Vitamins
+  - Artificial flavouring
+  - Stabiliser
+  - Acidity regulator
+  - Sucralose
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: vico_uht
+  brand: Vico
+  name: UHT 盒装
+  category: malt_drink
+  basis: 100ml
+  sugar_g: 11.0
+  review_status: unreviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ovaltine_3in1
+  brand: Ovaltine
+  name: 3in1 条装
+  category: malt_drink
+  basis: 100g
+  sugar_g: 62.3
+  ingredients:
+  - Sugar
+  - Extract of barley and malt (17%)
+  - Non-dairy creamer
+  - Whey powder
+  - Cocoa powder
+  - Glucose syrup
+  - Minerals
+  - Palm oil
+  - Flavours
+  - Vitamins
+  - Maltodextrin
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ovaltine_xtra_3in1
+  brand: Ovaltine
+  name: Xtra 3in1 条装
+  category: malt_drink
+  basis: 100g
+  sugar_g: 49.0
+  ingredients:
+  - Extract of cereal and malt (40%)
+  - Sugar
+  - Whey powder (11%)
+  - Full cream milk powder (10%)
+  - Palm oil
+  - Cocoa powder (5%)
+  - Vitamins and minerals
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ovaltine
+  brand: Ovaltine
+  name: 巧克力麦芽粉 罐装
+  category: malt_drink
+  basis: 100g
+  sugar_g: 45.6
+  ingredients:
+  - Extract of cereal and malt (24%)
+  - Sugar
+  - Glucose
+  - Fat-reduced cocoa (10%)
+  - Palm oil
+  - Milk solids
+  - Minerals
+  - Emulsifiers
+  - Stabilizers
+  - Flavours
+  - Vitamins
+  - Salt
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: farm_fresh_moola
+  brand: Farm Fresh
+  name: Moola 冲泡包
+  category: malt_drink
+  basis: 100g
+  sugar_g: 31.4
+  review_status: unreviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: farm_fresh_moola_kaw_uht
+  brand: Farm Fresh
+  name: Moola Kaw UHT 小盒
+  category: malt_drink
+  basis: 100ml
+  sugar_g: 6.9
+  review_status: unreviewed
+  ingredients:
+  - Milk solid
+  - Malt barley extract (3.6%)
+  - Polydextrose fibre (3.2%)
+  - Cocoa (1.8%)
+  - Coconut oil
+  - Sugar
+  - Stabilisers
+  - Acidity regulator
+  - Vitamins
+  - Minerals
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: mosha_coklat_3in1
+  brand: Mosha
+  name: Coklat 3in1 高纤
+  category: malt_drink
+  basis: 100g
+  sugar_g: 52.3
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: oatside
+  brand: Oatside
+  name: 巧克力麦芽燕麦奶
+  category: malt_drink
+  basis: 100ml
+  sugar_g: 4.9
+  ingredients:
+  - Oat base (water, oats)
+  - Canola oil
+  - Sugar
+  - Cocoa powder
+  - Malt extract (barley)
+  - Calcium carbonate
+  - Flavouring
+  - Salt
+  - Vitamins
+  review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
