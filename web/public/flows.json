@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T09:49:09.678725+00:00",
-  "input_hash": "1719ae552a900c3bf49d0d6718e636cb3ddb188d7f5d95198054ed7e599831e8",
+  "generated_at": "2026-12-26T08:00:52.730998+00:00",
+  "input_hash": "ac73114322c9eedcc494d5837d40030e8f64e58b18cc16b0ce0a08d30572f83f",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -456,6 +456,22 @@
     {
       "id": "make:nutrition-validate",
       "label": "nutrition-validate",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
+    },
+    {
+      "id": "make:git-hours",
+      "label": "git-hours",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
+    },
+    {
+      "id": "make:day-off",
+      "label": "day-off",
       "kind": "make-target",
       "meta": {},
       "group": null,
@@ -1260,6 +1276,14 @@
       "group": "flows",
       "meta": {},
       "rank": 2
+    },
+    {
+      "id": "script:git_hours.py",
+      "label": "git_hours.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 1
     },
     {
       "id": "script:idea_pipeline.py",
@@ -2748,6 +2772,16 @@
       "kind": "invokes"
     },
     {
+      "from": "make:git-hours",
+      "to": "script:git_hours.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:day-off",
+      "to": "script:git_hours.py",
+      "kind": "invokes"
+    },
+    {
       "from": "make:projects",
       "to": "script:projects.py",
       "kind": "invokes"
@@ -3084,6 +3118,11 @@
     },
     {
       "from": "make:agent-cost",
+      "to": "script:agent_cost.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:agent-costs",
       "to": "script:agent_cost.py",
       "kind": "invokes"
     },
@@ -3525,6 +3564,16 @@
     {
       "from": "script:flow_graph.py",
       "to": "path:/scripts/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:git_hours.py",
+      "to": "path:/data/config/",
+      "kind": "writes"
+    },
+    {
+      "from": "script:git_hours.py",
+      "to": "path:/data/config/",
       "kind": "reads"
     },
     {
