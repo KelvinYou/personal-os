@@ -524,7 +524,7 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 
 **Enforcement level:** text rule only.
 
-**Status:** applied to Social Lab; other repos not yet checked.
+**Status:** applied to Social Lab and Game Script Lab; other repos not yet checked.
 
 ## 2026-12-26 — Commit and push scope omitted registered projects
 
@@ -539,3 +539,27 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** Skill instruction for interpreting the requested scope. A registry-driven inventory can verify coverage once the scope is selected.
 
 **Status:** pending
+
+## 2026-12-26 — TFT Ranked should review before each requeue
+
+**What I did:** Ended the previous task after the first Ranked queue started.
+
+**Your correction:** 「你每次玩完后，都看这把有什么问题，修复完就开下一把rank」
+
+**Target:** `../game-script-lab/games/teamfight-tactics/README.md`. Proposed wording: “For an ongoing Ranked run, review the completed match, fix reproducible defects, and pass the tests before requeueing.”
+
+**Enforcement level:** Code and regression tests gate requeueing on a completed match, a ready review, and a passing test run.
+
+**Status:** pending
+
+## 2026-12-26 — Restart TFT when the Ranked lobby reports Player already in game
+
+**What I did:** Identified the disabled Start button after a recorded result. The owner restarted the TFT client.
+
+**Your correction:** 「我重开了游戏，不确定是不是什么原因卡住了，记录起来之后遇到这个情况这样做」
+
+**Target:** `../game-script-lab/games/teamfight-tactics/PITFALLS.md` P105, linked from the TFT README. Verify the previous result and the lobby error, restart the client once, then handle any reconnect screen and confirm queue or match progress.
+
+**Enforcement level:** Manual recovery documented with its observed result. The root cause remains unconfirmed, and restarting during an active match can interrupt play.
+
+**Status:** applied to the TFT troubleshooting notes as requested.
