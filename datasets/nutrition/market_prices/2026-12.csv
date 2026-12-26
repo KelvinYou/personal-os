@@ -401,3 +401,7 @@ date,store,store_item_id,product_id,food_id,title,price_myr,regular_price_myr,pa
 2026-12-26,village_grocer_bites,rustic-sourdough-350g,,,RUSTIC SOURDOUGH - 350G,12.5,,350,g,gr-sourdough-2026-12-26,"in-store loaf, no ingredient list online"
 2026-12-26,village_grocer_bites,le-rustique-seeds-grains-sourdough-350g,,,LE RUSTIQUE SEEDS & GRAINS SOURDOUGH 350G,14.3,,350,g,gr-sourdough-2026-12-26,"in-store loaf, no ingredient list online"
 2026-12-26,village_grocer_bites,le-rustique-olive-spices-sourdough-350g,,,LE RUSTIQUE OLIVE & SPICES SOURDOUGH 350G,16.5,,350,g,gr-sourdough-2026-12-26,"in-store loaf, no ingredient list online"
+2026-12-26,pricecatcher,,,egg,"Egg grade A, 30 pcs",13.8,,30,piece,gr-rm6-protein-2026-12-26,"national median 1-24 Dec 2026, n=15191"
+2026-12-26,jaya,aqina-farm-skinless-boneless-breast-500g,,chicken_breast_raw,Aqina skinless boneless chicken breast 500g,12.4,,500,g,gr-rm6-protein-2026-12-26,
+2026-12-26,jaya,norwegian-atlantic-salmon-fillet-200g,,salmon_raw,Norwegian Atlantic Salmon Fillet 200g,26.5,,200,g,gr-rm6-protein-2026-12-26,small-pack price
+2026-12-26,jaya,cf-traditional-tofu-250g,cheong_fatt_traditional_tofu_250g,,Cheong Fatt Traditional Tofu 250g,2.6,,250,g,gr-rm6-protein-2026-12-26,
