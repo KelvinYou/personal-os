@@ -11,6 +11,7 @@
   market: MY
   source: gr-choc-malt-2026-12-25 research/labels.json
   last_verified: '2026-12-25'
+  sucrose_g: 19.3
 
 - id: milo_less_sugar
   brand: Milo
@@ -33,6 +34,10 @@
   market: MY
   source: gr-choc-malt-2026-12-25 research/labels.json
   last_verified: '2026-12-25'
+  carbs_g: 70.0
+  lactose_g: 9.0
+  sucrose_g: 12.0
+  maltose_g: 9.0
 
 - id: milo_hi_fibre
   brand: Milo
@@ -44,6 +49,7 @@
   market: MY
   source: gr-choc-malt-2026-12-25 research/labels.json
   last_verified: '2026-12-25'
+  sucrose_g: 9.7
 
 - id: milo_intense
   brand: Milo
@@ -68,6 +74,10 @@
   market: MY
   source: gr-choc-malt-2026-12-25 research/labels.json
   last_verified: '2026-12-25'
+  carbs_g: 62.0
+  lactose_g: 9.0
+  sucrose_g: 15.0
+  maltose_g: 6.0
 
 - id: milo_3in1
   brand: Milo
@@ -114,6 +124,11 @@
   market: MY
   source: gr-choc-malt-2026-12-25 research/labels.json
   last_verified: '2026-12-25'
+  carbs_g: 9.0
+  lactose_g: 0.4
+  sucrose_g: 2.6
+  glucose_g: 0.9
+  maltose_g: 1.1
 
 - id: vico_3in1
   brand: Vico
@@ -230,6 +245,10 @@
   market: MY
   source: gr-choc-malt-2026-12-25 research/labels.json
   last_verified: '2026-12-25'
+  carbs_g: 53.7
+  lactose_g: 11.5
+  sucrose_g: 11.3
+  maltose_g: 8.6
 
 - id: farm_fresh_moola_kaw_uht
   brand: Farm Fresh
@@ -252,6 +271,9 @@
   market: MY
   source: gr-choc-malt-2026-12-25 research/labels.json
   last_verified: '2026-12-25'
+  lactose_g: 4.1
+  sucrose_g: 1.5
+  maltose_g: 1.3
 
 - id: mosha_coklat_3in1
   brand: Mosha
@@ -281,6 +303,17 @@
   - Salt
   - Vitamins
   review_status: reviewed
+  market: MY
+  source: gr-choc-malt-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: milo_whole_grain
+  brand: Milo
+  name: Whole Grain 全谷条装
+  category: malt_drink
+  basis: 100g
+  sugar_g: 26.1
+  review_status: unreviewed
   market: MY
   source: gr-choc-malt-2026-12-25 research/labels.json
   last_verified: '2026-12-25'

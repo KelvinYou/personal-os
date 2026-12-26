@@ -15,6 +15,10 @@
   source: https://naturelliving.com/product/naturel-dha-canola-oil-2l/
   last_verified: '2026-12-25'
   notes: 品牌地区站，100ml 栏。马来西亚产，区域／包装版本可能有差异。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  mono_fat_g: 64.4664
+  poly_fat_g: 27.0627
+  trans_fat_g: 0.8801
+  oil_type: Canola 油
 
 - id: naturel_blend_cooking_oil_1kg
   brand: Naturel
@@ -31,6 +35,8 @@
   source: https://myaeon2go.com/product/2240/blend-oil
   last_verified: '2026-12-25'
   notes: 大马 AEON 同规格 100ml 栏。每份列有出入，统一用 100ml 栏。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  poly_fat_g: 36.4475
+  oil_type: Canola＋葵花籽
 
 - id: daisy_corn_oil_1kg
   brand: Daisy
@@ -44,6 +50,12 @@
   source: https://lamsoon.com.my/prodDaisy_CornOil.asp
   last_verified: '2026-12-25'
   notes: Mydin 背面字太小，未纳入数字排名。
+  oil_type: 玉米油
+  fat_g: 100
+  sat_fat_g: 12.9771
+  mono_fat_g: 29.9891
+  poly_fat_g: 56.0523
+  trans_fat_g: 0.9815
 
 - id: mazola_corn_oil_1kg
   brand: Mazola
@@ -59,6 +71,9 @@
   source: https://myaeon2go.com/product/11806/corn-oil
   last_verified: '2026-12-25'
   notes: 大马 AEON 3kg 同名称纯玉米油，每份含总脂肪 14g。跨包装参考。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  mono_fat_g: 28.5714
+  poly_fat_g: 50.0
+  oil_type: 玉米油
 
 - id: borges_olive_oil_1l
   brand: Borges
@@ -75,6 +90,10 @@
   source: https://www.fairprice.com.sg/product/borges-olive-oil-1lt-10173087
   last_verified: '2026-12-25'
   notes: 新加坡 FairPrice 同款 Classic 玻璃瓶 1L，每份 14g。配料名称以 Borges Classic 官网为准。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  mono_fat_g: 71.4286
+  poly_fat_g: 14.2857
+  trans_fat_g: 0.0
+  oil_type: Classic 橄榄油
 
 - id: vesawit_cooking_oil_1kg
   brand: Vesawit
@@ -90,6 +109,10 @@
   source: https://myaeon2go.com/product/2272/cooking-oil
   last_verified: '2026-12-25'
   notes: 大马 AEON 5kg 同名称棕榈液油，100g 栏。跨包装参考。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  mono_fat_g: 43.0
+  poly_fat_g: 14.0
+  trans_fat_g: 0.0
+  oil_type: 棕榈液油
 
 - id: seri_murni_pure_vegetable_oil_2kg
   brand: Seri Murni
@@ -105,6 +128,9 @@
   source: https://myaeon2go.com/product/2263/cooking-oil
   last_verified: '2026-12-25'
   notes: 大马 AEON 同规格 100g 栏。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  mono_fat_g: 43.6
+  poly_fat_g: 12.1
+  oil_type: 棕榈液油
 
 - id: knife_cooking_oil_2kg
   brand: Knife
@@ -115,14 +141,17 @@
   sat_fat_g: 43.5841
   ingredients:
   - Palm olein
-  - Soybean oil
   - Peanut oil
   - Sesame oil
   review_status: reviewed
   market: MY
   source: https://myaeon2go.com/product/2229/cooking-oil
   last_verified: '2026-12-25'
-  notes: 大马 AEON 同规格 100ml 栏。四种配料由马来西亚厂商／新加坡 FairPrice 同品名加以确认。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  notes: 大马 AEON 同规格 100ml 营养栏。配料来自马来西亚 Lotus’s 同规格资料。各脂肪数值以该项 / 总脂肪换算至 100g 油。
+  mono_fat_g: 45.0221
+  poly_fat_g: 11.3938
+  trans_fat_g: 0.0
+  oil_type: 棕榈液油调和
 
 - id: red_eagle_cooking_oil_1kg
   brand: Red Eagle
@@ -138,6 +167,12 @@
   source: https://redeagle.com.my/cooking-oil-malaysia/
   last_verified: '2026-12-25'
   notes: 品牌官网确认油种。Mydin 图无法核实饱和脂肪数字。
+  oil_type: 棕榈液油调和
+  fat_g: 100
+  sat_fat_g: 43
+  mono_fat_g: 43
+  poly_fat_g: 14
+  trans_fat_g: 0
 
 - id: naturel_sunflower_cooking_oil_2kg
   brand: Naturel
@@ -153,6 +188,10 @@
   source: https://naturelliving.com/product/naturel-sunflower-oil-2l/
   last_verified: '2026-12-25'
   notes: 品牌地区站，100ml 栏。马来西亚产，区域／包装版本可能有差异。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  mono_fat_g: 29.923
+  poly_fat_g: 57.5358
+  trans_fat_g: 0.5501
+  oil_type: 葵花籽油
 
 - id: medella_coconut_cooking_oil_1_9l
   brand: Medella
@@ -168,6 +207,10 @@
   source: https://medellamy.easy.co/collections/coconut-oil/products/medella-coconut-cooking-oil
   last_verified: '2026-12-25'
   notes: 大马品牌官网产品图、配料和营养表。每份 15g。 每 100g 油的饱和脂肪按同栏饱和脂肪 / 总脂肪换算，视样本食用油的重量为脂肪。
+  mono_fat_g: 6.0
+  poly_fat_g: 2.2
+  trans_fat_g: 0.0
+  oil_type: 精炼椰子油
 
 - id: buruh_refined_cooking_oil_3kg
   brand: Buruh
@@ -178,6 +221,160 @@
   - Palm olein
   review_status: reviewed
   market: MY
-  source: https://www.lamsoon.com.my/prodburuh.asp
+  source: https://myaeon2go.com/product/2236/labour-cooking-oil
   last_verified: '2026-12-25'
-  notes: 品牌官网确认油种。未核实同款饱和脂肪数字。
+  notes: 大马 AEON 同名称 5kg 精炼棕榈液油营养资料，跨包装参考。Lotus’s 同规格确认 3kg 为棕榈液油。
+  oil_type: 棕榈液油
+  fat_g: 100
+  sat_fat_g: 42.8571
+  mono_fat_g: 45.0
+  poly_fat_g: 12.1429
+  trans_fat_g: 0.0
+
+- id: basso_extra_virgin_olive_oil_1l
+  brand: Basso
+  name: Basso Extra Virgin Olive Oil 1L
+  category: cooking_oil
+  basis: 100g
+  fat_g: 99.9
+  sat_fat_g: 15.4
+  mono_fat_g: 74.5
+  poly_fat_g: 10
+  trans_fat_g: 0
+  ingredients:
+  - Extra virgin olive oil
+  oil_type: 特级初榨橄榄油
+  review_status: reviewed
+  market: MY
+  source: https://bansan.my/products/basso-extra-virgin-olive-oil
+  last_verified: '2026-12-25'
+  notes: Bansan Penang 所列同系列 500ml，取每 100g 栏。
+
+- id: borges_extra_virgin_olive_oil_original_1l
+  brand: Borges
+  name: Borges Extra Virgin Olive Oil Original 1L
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 12.0
+  mono_fat_g: 80.0
+  poly_fat_g: 8.0
+  ingredients:
+  - Extra virgin olive oil
+  oil_type: 特级初榨橄榄油
+  review_status: reviewed
+  market: MY
+  source: https://www.fairprice.com.sg/product/borges-extra-virgin-olive-oil-2lt-11412158
+  last_verified: '2026-12-25'
+  notes: 配料据 Borges 官网 Original；营养参考 FairPrice SG 同系列 2L 页面所列每 100ml 栏。
+
+- id: naturel_extra_virgin_olive_oil_500ml
+  brand: Naturel
+  name: Naturel Extra Virgin Olive Oil 500ml
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 15.1747
+  mono_fat_g: 75.7642
+  poly_fat_g: 9.0611
+  trans_fat_g: 0.1092
+  ingredients:
+  - Extra virgin olive oil
+  oil_type: 特级初榨橄榄油
+  review_status: reviewed
+  market: MY
+  source: https://www.groceryowl.com.sg/products/extra-virgin-olive-oil
+  last_verified: '2026-12-25'
+  notes: Grocery Owl 新加坡 500ml 背标（EAN 8410660306251），取每 100ml 栏。
+
+- id: grove_extra_virgin_avocado_oil_250ml
+  brand: Grove
+  name: Grove Extra Virgin Avocado Oil 250ml
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 12.8617
+  mono_fat_g: 73.5263
+  poly_fat_g: 13.5048
+  ingredients:
+  - Extra virgin avocado oil
+  oil_type: 冷压牛油果油
+  review_status: reviewed
+  market: MY
+  source: https://nourishandthrive.co.nz/products/grove-extra-virgin-avocado-oil
+  last_verified: '2026-12-25'
+  notes: 新西兰零售商同规格原味版产品营养表，取每 100ml 栏。
+
+- id: good_by_grove_everyday_avocado_oil_500ml
+  brand: Good by Grove
+  name: Good by Grove Everyday Avocado Oil 500ml
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 14.2857
+  mono_fat_g: 75.8242
+  poly_fat_g: 9.8901
+  trans_fat_g: 0.0
+  ingredients:
+  - Refined avocado oil
+  oil_type: 精炼牛油果油
+  review_status: reviewed
+  market: MY
+  source: https://world.openfoodfacts.org/product/9421906106084/avocado-oil-good-by-grove
+  last_verified: '2026-12-25'
+  notes: 品牌官网确认精炼；参考 Open Food Facts 背标（EAN 9421906106084）的每 100ml 栏。
+
+- id: laleli_virgin_olive_oil_for_cooking_1l
+  brand: Laleli
+  name: Laleli Virgin Olive Oil For Cooking 1L
+  category: cooking_oil
+  basis: 100g
+  ingredients:
+  - Virgin olive oil
+  oil_type: 初榨橄榄油
+  review_status: reviewed
+  market: MY
+  source: https://laleli.com.my/product/laleli-virgin-olive-oil-for-cooking-co60-co/
+  last_verified: '2026-12-25'
+  notes: Laleli 马来西亚经销商官网，货号 CO60。四面包装照确认标示 Virgin；官网及包装照未列可核实的脂肪数值。
+  fat_g: 100
+  sat_fat_g: 17.1429
+  mono_fat_g: 73.5714
+  poly_fat_g: 9.2857
+  trans_fat_g: 0.0
+
+- id: filippo_berio_extra_virgin_olive_oil_1l
+  brand: Filippo Berio
+  name: Filippo Berio Extra Virgin Olive Oil 1L
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 15.2245
+  mono_fat_g: 77.1084
+  poly_fat_g: 7.667
+  ingredients:
+  - Extra virgin olive oil
+  oil_type: 特级初榨橄榄油
+  review_status: reviewed
+  market: MY
+  source: https://world.openfoodfacts.org/product/8002210500303
+  last_verified: '2026-12-25'
+  notes: Open Food Facts 同条码 1L 背标照片（EAN 8002210500303，与 Lotus’s 马来西亚图片条码相同；照片来自欧洲市场）。取每 100ml 栏。标签没有列反式脂肪。
+
+- id: king_rice_bran_oil_1l
+  brand: King
+  name: King Rice Bran Oil 1L
+  category: cooking_oil
+  basis: 100g
+  fat_g: 100
+  sat_fat_g: 23.913
+  mono_fat_g: 41.3043
+  poly_fat_g: 33.6957
+  ingredients:
+  - Rice bran oil
+  oil_type: 米糠油
+  review_status: reviewed
+  market: MY
+  source: https://publish-p35803-e190640.adobeaemcloud.com/content/dam/aem-cplotusonlinecommerce-project/my/images/magento/catalog/product/l/o/lotus_s_12_may_201652409967.png
+  last_verified: '2026-12-25'
+  notes: Lotus’s 马来西亚同款 1L 背标照片，取每 100ml 栏。标签没有列反式脂肪。

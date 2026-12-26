@@ -1,0 +1,372 @@
+# datasets/nutrition/products/canned.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: ayam_chilli_tuna_160g
+  brand: Ayam Brand
+  name: Chilli Tuna
+  category: canned_tuna
+  basis: 100g
+  kcal: 199.0
+  protein_g: 13.9
+  fat_g: 12.8
+  sugar_g: 5.0
+  sodium_mg: 543.0
+  ingredients: Minced wild caught tuna fish (55%), soya bean oil, chilli (5%), sugar, fish sauce ( fish
+    extract, salt), coriander leaves, thickener (modified tapioca starch), salt
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_chilli_tuna_fire_hot_160g
+  brand: Ayam Brand
+  name: Chilli Fire Hot
+  category: canned_tuna
+  basis: 100g
+  kcal: 179.0
+  protein_g: 13.6
+  fat_g: 11.3
+  sugar_g: 4.2
+  sodium_mg: 453.0
+  ingredients: Minced wild caught tuna fish (55%), soya bean oil, chilli (8%), fish sauce ( fish extract,
+    salt), sugar, coriander leaves, thickener (modified tapioca starch), salt, spice extract (capsicum
+    oleoresin)
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_chilli_tuna_light_160g
+  brand: Ayam Brand
+  name: Chilli Light
+  category: canned_tuna
+  basis: 100g
+  kcal: 168.0
+  protein_g: 15.5
+  fat_g: 8.4
+  sugar_g: 4.8
+  sodium_mg: 613.0
+  ingredients: Minced wild caught tuna fish (55%), soya bean oil, sugar, chilli (3%), coriander leaves,
+    fish sauce ( fish extract, salt), thickener (modified tapioca starch), salt
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_deli_tuna_mayonnaise_160g
+  brand: Ayam Brand
+  name: Mayonnaise
+  category: canned_tuna
+  basis: 100g
+  kcal: 159.0
+  protein_g: 12.1
+  fat_g: 11.0
+  sugar_g: 1.0
+  sodium_mg: 296.0
+  ingredients: Minced wild caught tuna fish (43%), mayonnaise (39%) ( soya bean oil, vinegar, thickener
+    (modified tapioca starch), sugar, egg powder, salt, natural flavour extract (onion, garlic, clove),
+    stabiliser (xanthan gum), white pepper), waterchesnut, onion, pickled cucumber (cucumber, salt)
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_tuna_chunks_in_mineral_water_150g
+  brand: Ayam Brand
+  name: Chunks 矿泉水
+  category: canned_tuna
+  basis: 100g
+  kcal: 107.0
+  protein_g: 24.0
+  fat_g: 0.9
+  sugar_g: 0.1
+  sodium_mg: 130.0
+  ingredients: Minced wild caught tuna fish (73%), mineral water (27%)
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_tuna_chunks_in_sunflower_oil_150g
+  brand: Ayam Brand
+  name: Chunks 葵花油
+  category: canned_tuna
+  basis: 100g
+  kcal: 212.0
+  protein_g: 25.3
+  fat_g: 11.8
+  sugar_g: 0.0
+  sodium_mg: 248.0
+  ingredients: Minced wild caught tuna fish (73%), sunflower oil (24%), water, salt
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_tuna_chunks_in_water_150g_mysite
+  brand: Ayam Brand
+  name: Chunks 水浸
+  category: canned_tuna
+  basis: 100g
+  kcal: 108.0
+  protein_g: 22.9
+  fat_g: 1.5
+  sugar_g: 0.1
+  sodium_mg: 296.0
+  ingredients: Minced wild caught tuna fish (73%), water (25%), salt
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_tuna_flakes_in_sunflower_oil_150g
+  brand: Ayam Brand
+  name: Flakes 葵花油
+  category: canned_tuna
+  basis: 100g
+  kcal: 174.0
+  protein_g: 19.1
+  fat_g: 8.8
+  sugar_g: 0.0
+  sodium_mg: 294.0
+  ingredients: Minced wild caught tuna fish in pieces (67%), sunflower oil (27%), water, salt
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_tuna_light_chunks_in_olive_oil_150g
+  brand: Ayam Brand
+  name: Light Chunks 橄榄油
+  category: canned_tuna
+  basis: 100g
+  kcal: 183.0
+  protein_g: 27.6
+  fat_g: 7.5
+  sugar_g: 0.0
+  sodium_mg: 212.0
+  ingredients: Minced wild caught tuna fish (77%), extra virgin olive oil (11%), water, salt
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_tuna_light_flakes_in_water_150g
+  brand: Ayam Brand
+  name: Light Flakes 水浸
+  category: canned_tuna
+  basis: 100g
+  kcal: 98.0
+  protein_g: 21.5
+  fat_g: 1.0
+  sugar_g: 0.1
+  sodium_mg: 95.0
+  ingredients: Minced wild caught tuna fish (73%), water (24%), vegetable broth (onion, carrot, cauliflower),
+    salt
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_tuna_omega_3_flakes_in_extra_virgin_olive_oil_150g
+  brand: Ayam Brand
+  name: Omega 3 橄榄油
+  category: canned_tuna
+  basis: 100g
+  kcal: 182.0
+  protein_g: 22.7
+  fat_g: 9.8
+  sugar_g: 0.0
+  sodium_mg: 292.0
+  ingredients: Minced wild caught tuna fish (80%), extra virgin olive oil (12%), water, salt, tuna fish
+    oil (0.2%)
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: ayam_tuna_spicy_flakes_in_olive_oil_150g
+  brand: Ayam Brand
+  name: Spicy 橄榄油
+  category: canned_tuna
+  basis: 100g
+  kcal: 183.0
+  protein_g: 25.0
+  fat_g: 9.2
+  sugar_g: 0.0
+  sodium_mg: 275.0
+  ingredients: Minced wild caught tuna fish (63%), extra virgin olive oil (25%), water, chilli (1%), salt
+  review_status: reviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: tc_boy_choice_white_meat_solid_in_extra_virgin_olive_oil_tuna_180g_bansan
+  brand: TC Boy
+  name: White Meat 橄榄油
+  category: canned_tuna
+  basis: 100g
+  kcal: 207.0
+  protein_g: 17.1
+  fat_g: 14.5
+  ingredients: White Meat Tuna ( Fish ), Extra Virgin Olive Oil, Water, Salt
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: tc_boy_choice_solid_white_meat_tuna_spring_in_water_180g_bansan
+  brand: TC Boy
+  name: White Meat 水浸
+  category: canned_tuna
+  basis: 100g
+  kcal: 77.0
+  protein_g: 17.0
+  fat_g: 0.6
+  ingredients: White Meat Tuna ( Fish ), Spring Water
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: tc_boy_lemon_and_pepper_tuna_150g_bansan
+  brand: TC Boy
+  name: Lemon & Pepper
+  category: canned_tuna
+  basis: 100g
+  kcal: 116.0
+  protein_g: 16.5
+  fat_g: 4.8
+  sugar_g: 0.0
+  sodium_mg: 528.0
+  ingredients: Tuna (Fish) , Water, Soybean Oil, Salt, Sugar, Black Pepper, Lemon Concentrate, Modified
+    Tapioca Starch, Vegetable Broth, Citric Acid, Guar Gum as Permitted Food Conditioner, Lemon Oil
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: tc_boy_sweet_chilli_tuna_150g_bansan
+  brand: TC Boy
+  name: Sweet Chilli
+  category: canned_tuna
+  basis: 100g
+  kcal: 139.0
+  protein_g: 16.2
+  fat_g: 4.5
+  sugar_g: 5.7
+  sodium_mg: 473.0
+  ingredients: Tuna (Fish) , Water, Sugar, Sunflower Oil, Tomato Paste, Vinegar, Salt, Garlic, Chili,
+    Onion, Modified Tapioca Starch, Paprika Oleoresin, Chili Powder, Guar Gum as Permitted Food Conditioner
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: tc_boy_thai_red_curry_tuna_150g_bansan
+  brand: TC Boy
+  name: Thai Red Curry
+  category: canned_tuna
+  basis: 100g
+  kcal: 116.0
+  protein_g: 11.7
+  fat_g: 3.8
+  sugar_g: 1.4
+  sodium_mg: 428.0
+  ingredients: Tuna (Fish) , Coconut Milk, Water, Potato, Sugar, Salt, Chili, Garlic, Shallot, Red Spur
+    Pepper, Modified Tapioca Starch, Lemon Grass, Yeast Extract, Cumin Powder, Kaffir Lime Leaves, Paprika
+    Oleoresin, Guar Gum as Permitted Food Conditioner, Galangal
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: tc_boy_choice_tuna_with_chilli_padi_180g_bansan
+  brand: TC Boy
+  name: Chilli Padi
+  category: canned_tuna
+  basis: 100g
+  kcal: 196.0
+  protein_g: 14.3
+  fat_g: 11.9
+  ingredients: Tuna ( Fish ), Soybean Oil, Sugar, Chilli Padi, Celery, Salt
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: tc_boy_choice_real_mayonnaise_tuna_180g_bansan
+  brand: TC Boy
+  name: Real Mayonnaise
+  category: canned_tuna
+  basis: 100g
+  kcal: 112.0
+  protein_g: 13.3
+  fat_g: 4.0
+  ingredients: Tuna (Fish) , Mayonnaise (Sunflower Oil, Salt, Whole Egg Powder, contains Vinegar, Modified
+    Starch & Xanthan Gum as Permitted Food Conditioner)
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: tc_boy_mayonnaise_sandwich_delite_tuna_180g_bansan
+  brand: TC Boy
+  name: Sandwich Delite
+  category: canned_tuna
+  basis: 100g
+  kcal: 83.0
+  protein_g: 11.9
+  fat_g: 1.0
+  ingredients: Tuna ( Fish ), Mayonnaise (Soybean Oil, contains Wheat Flour, Modified Starch & Xanthan
+    Gum as Permitted Food Conditioner, Salt, Vinegar, Whole Egg Powder), Water Chestnut, Corn Kernel,
+    Carrot, Onion
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: king_cup_brand_tuna_flakes_in_sunflower_oil_3_x_70g_bansan
+  brand: King Cup
+  name: Flakes 葵花油
+  category: canned_tuna
+  basis: 100g
+  kcal: 257.0
+  protein_g: 17.0
+  fat_g: 20.8
+  sodium_mg: 417.0
+  ingredients: Tuna, Sunflower Oil, Water, Vegetable Broth, Salt
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: bumble_bee_chunk_light_tuna_soybean_oil_185g_bansan
+  brand: Bumble Bee
+  name: Chunk Light 大豆油
+  category: canned_tuna
+  basis: 100g
+  kcal: 187.0
+  protein_g: 24.0
+  fat_g: 9.9
+  sodium_mg: 357.0
+  ingredients: Tuna, Soybean Oil, Salt
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'
+
+- id: bumble_bee_chilli_tuna_185g_bansan
+  brand: Bumble Bee
+  name: Chilli Tuna
+  category: canned_tuna
+  basis: 100g
+  kcal: 215.0
+  protein_g: 14.0
+  fat_g: 15.0
+  sodium_mg: 620.0
+  ingredients: Tuna, Soybean Oil, Sugar, Chilli, Celery, Salt, Paprika Oleoresin,
+  review_status: unreviewed
+  market: MY
+  source: gr-canned-tuna-2026-12-25 research/labels.json
+  last_verified: '2026-12-25'

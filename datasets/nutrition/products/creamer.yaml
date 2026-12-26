@@ -1,0 +1,40 @@
+# datasets/nutrition/products/creamer.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: teapot_krimer_manis
+  brand: Teapot
+  name: Krimer Manis
+  category: sweetened_creamer
+  basis: 100g
+  sugar_g: 54.5
+  ingredients:
+  - Sugar
+  - Water
+  - Milk solids
+  - Refined palm oil
+  - Extract of starch
+  - Stabilisers
+  - Emulsifier
+  review_status: reviewed
+  market: MY
+  source: photos/labels/teapot.jpg
+  last_verified: '2026-12-25'
+
+- id: f_n_sweetened_creamer_rich_creamy
+  brand: F&N
+  name: Sweetened Creamer Rich & Creamy
+  category: sweetened_creamer
+  basis: 100g
+  sugar_g: 55.5
+  ingredients:
+  - Sugar
+  - Water
+  - Milk solids
+  - Refined palm oil
+  - Extract of starch
+  - Stabilisers
+  - Emulsifier
+  review_status: reviewed
+  market: MY
+  source: photos/labels/fn-creamer.jpg
+  last_verified: '2026-12-25'

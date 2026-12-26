@@ -87,6 +87,13 @@ foods page is rebuilt with `npm run generate:nutrition`.
   WHO recommends replacing some dietary saturated fat with polyunsaturated fat.
   Sources: [Malaysia MOH, table 9.1](https://hq.moh.gov.my/nutrition/wp-content/uploads/2024/03/latest-01.Buku-MDG-2020_12Mac2024.pdf#page=175)
   and [WHO 2023, saturated fat recommendation 3](https://www.who.int/publications/i/item/9789240073630).
+- **Olive oil grades (read 2026-12-25).** The International Olive Council defines extra virgin and virgin
+  olive oils as mechanically or physically extracted oils. Their free acidity limits are 0.8 g and 2 g
+  per 100 g respectively, alongside sensory and other criteria. The Council also defines the retail
+  category made by blending refined olive oil with edible virgin olive oils. [IOC definitions](https://www.internationaloliveoil.org/olive-world/olive-oil/)
+- **Nutri-Score for fats and oils (2023 update, read 2026-12-25).** The fats-and-oils algorithm uses energy from
+  saturated fat and the ratio of saturated fat to total fat. Eligible olive and avocado oils contribute to
+  the fruit, vegetable and legume component. [Santé publique France, tables 7–8](https://www.santepubliquefrance.fr/sites/default/files/rdd/document/FAQ-updatedAlgo-FR_V11.pdf#page=31)
 
 ## Branded packs and dated prices (added 2026-12-22)
 

@@ -108,13 +108,13 @@ product:
   required: [id, brand, name, category, basis, source, review_status, last_verified]
   basis_enum: [100g, 100ml]
   review_status_enum: [reviewed, machine_checked, unreviewed]
-  number_fields: [kcal, protein_g, fat_g, sat_fat_g, carbs_g, sugar_g, added_sugar_g, lactose_g, sucrose_g,
-    fructose_g, glucose_g, fiber_g,
+  number_fields: [kcal, protein_g, fat_g, sat_fat_g, mono_fat_g, poly_fat_g, trans_fat_g, carbs_g, sugar_g, added_sugar_g, lactose_g, sucrose_g,
+    fructose_g, glucose_g, maltose_g, fiber_g,
                   sodium_mg, calcium_mg, drained_weight_g]
   # An omitted field means "not on the label or not read", never zero.
   # ingredients_complete: false = only the first items were read.
   optional_fields: [contains_added_sugar, contains_sweetener, ingredients,
-                    ingredients_complete, market, notes]
+                    ingredients_complete, oil_type, market, notes]
 
 # market_prices/YYYY-MM.csv — dated shelf-price observations, append-only. product_id
 # and food_id are optional links; an empty one means the row is not matched yet.
