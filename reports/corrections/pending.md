@@ -525,3 +525,17 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** text rule only.
 
 **Status:** applied to Social Lab; other repos not yet checked.
+
+## 2026-12-26 — Commit and push scope omitted registered projects
+
+**Class:** `repository-scope`
+
+**What I did:** Committed and pushed the Personal-OS checkout in GitHub Desktop without checking the registered projects or independent private data repositories.
+
+**Your correction:** 「all repo & projects, record pitfall」
+
+**Target:** `.agents/skills/git-commit/SKILL.md`. Proposed wording: “For an all-repositories or all-projects commit and push, inventory Personal-OS, its initialized submodules, its independent private data repo, and the owner’s repositories in `config/projects.yaml`, including separately registered data repos. Verify the result for each checkout and report unavailable paths.”
+
+**Enforcement level:** Skill instruction for interpreting the requested scope. A registry-driven inventory can verify coverage once the scope is selected.
+
+**Status:** pending
