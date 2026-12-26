@@ -530,3 +530,165 @@
   source: 标签照
   last_verified: '2026-12-22'
   notes: 不放面粉，用发芽谷物和豆类；条码库 2026-04 更新
+
+- id: alpro_low_gi_flaxseed_oat_sourdough
+  brand: Alpro
+  name: Low GI Flaxseed Oat Sourdough
+  category: bread_unverified
+  basis: 100g
+  kcal: 255
+  protein_g: 18.7
+  fat_g: 5.7
+  sat_fat_g: 2.8
+  carbs_g: 37.6
+  sugar_g: 2.8
+  fiber_g: 10.8
+  sodium_mg: 330
+  review_status: reviewed
+  market: MY
+  source: 包装背面照，Open Food Facts 9551007492257（2026-12-26 看）
+  last_verified: '2026-12-26'
+
+- id: nova_healthy_joy_wholegrain_sourdough_with_country_herbs
+  brand: Nova
+  name: Healthy Joy Wholegrain Sourdough With Country Herbs
+  category: bread_unverified
+  basis: 100g
+  kcal: 258.52
+  protein_g: 12.46
+  fat_g: 3.9
+  sat_fat_g: 0.58
+  mono_fat_g: 2.74
+  poly_fat_g: 0.58
+  carbs_g: 40.24
+  sugar_g: 1.7
+  fiber_g: 6.36
+  sodium_mg: 215
+  review_status: reviewed
+  market: MY
+  source: 营养标签图，healthybuds4u.com 商品页（2026-12-26 看）；photos/brand/nova-label.png
+  last_verified: '2026-12-26'
+
+- id: massimo_sprouted_rye_sourdough_with_citrus
+  brand: Massimo
+  name: Sprouted Rye Sourdough with Citrus
+  category: bread_unverified
+  basis: 100g
+  kcal: 276
+  protein_g: 10.2
+  fat_g: 4.5
+  sat_fat_g: 2.1
+  sugar_g: 10.2
+  fiber_g: 5.5
+  sodium_mg: 452
+  review_status: reviewed
+  market: MY
+  source: 二手：小红书 Karen 食疗师 2026-06-27 抄录的每 100g 表，没看到标签原图；同表 Gardenia Breakthru 的热量、纤维、糖跟我们数据集一致
+  last_verified: '2026-12-26'
+  mono_fat_g: 1.5
+  poly_fat_g: 0.9
+  trans_fat_g: 0
+  carbs_g: 48.7
+
+- id: roti_roti_kampung_france_fusion_sourdough
+  brand: Roti Roti
+  name: Kampung France Fusion Sourdough
+  category: bread_unverified
+  basis: 100g
+  kcal: 280
+  protein_g: 10.0
+  fat_g: 6.0
+  sat_fat_g: 1.5
+  mono_fat_g: 4.0
+  poly_fat_g: 1.0
+  trans_fat_g: 0
+  carbs_g: 45.0
+  sugar_g: 1.0
+  fiber_g: 6.0
+  sodium_mg: 270
+  calcium_mg: 90
+  review_status: reviewed
+  market: MY
+  source: 品牌营养表，Lazada 商品图 i3985009259（2026-12-26 看）；photos/labels/roti-kampung.jpg
+  last_verified: '2026-12-26'
+
+- id: mighty_white_golden_6_softgrain_cranberry_sourdough
+  brand: Mighty White
+  name: Golden 6 Softgrain Cranberry Sourdough
+  category: bread_unverified
+  basis: 100g
+  kcal: 276
+  protein_g: 9.4
+  fat_g: 5.7
+  carbs_g: 45.4
+  sugar_g: 13.1
+  sodium_mg: 439.6
+  review_status: reviewed
+  market: MY
+  source: 包装标签实拍（小红书笔记照片，2026-12-26 看）；photos/labels/mighty-both.jpg 右边
+  last_verified: '2026-12-26'
+
+- id: mighty_white_golden_6_softgrain_chocolate_chips_sourdough_with_orange_peels
+  brand: Mighty White
+  name: Golden 6 Softgrain Chocolate Chips Sourdough with Orange Peels
+  category: bread_unverified
+  basis: 100g
+  kcal: 281
+  protein_g: 10.7
+  fat_g: 6.8
+  carbs_g: 42.4
+  sugar_g: 9.7
+  sodium_mg: 446.9
+  review_status: reviewed
+  market: MY
+  source: 包装标签实拍（小红书笔记照片，2026-12-26 看）；photos/labels/mighty-both.jpg 左边
+  last_verified: '2026-12-26'
+
+- id: lotuss_loti_sourdough
+  brand: Lotus's
+  name: LOTI Sourdough
+  category: bread_unverified
+  basis: 100g
+  kcal: 194
+  protein_g: 6.0
+  fat_g: 0.4
+  carbs_g: 39.6
+  sugar_g: 0.38
+  sodium_mg: 424.7
+  review_status: reviewed
+  market: MY
+  source: 包装标签实拍（小红书笔记照片，2026-12-26 看）；photos/labels/lotus-plain.jpg，2026-06-23 标签
+  last_verified: '2026-12-26'
+
+- id: lotuss_loti_sourdough_pelbagai_bijirin_alpine
+  brand: Lotus's
+  name: LOTI Sourdough Pelbagai Bijirin Alpine
+  category: bread_unverified
+  basis: 100g
+  kcal: 266
+  protein_g: 8.4
+  fat_g: 2.3
+  carbs_g: 47.4
+  sugar_g: 1.58
+  sodium_mg: 219.1
+  review_status: reviewed
+  market: MY
+  source: 包装标签实拍（小红书笔记照片，2026-12-26 看）；photos/labels/lotus-multi.jpg，2026-06-23 标签
+  last_verified: '2026-12-26'
+
+- id: lotuss_loti_sourdough_walnut_kranberi
+  brand: Lotus's
+  name: LOTI Sourdough Walnut Kranberi
+  category: bread_unverified
+  basis: 100g
+  kcal: 193
+  protein_g: 5.0
+  fat_g: 5.0
+  carbs_g: 30.8
+  sugar_g: 4.7
+  sodium_mg: 274.2
+  review_status: reviewed
+  market: MY
+  source: 包装标签实拍（小红书笔记照片，2026-12-26 看）；photos/labels/lotus-walnut.jpg，2026-06-23 标签；Taiping 店 2026-12-11
+    标签一样
+  last_verified: '2026-12-26'
