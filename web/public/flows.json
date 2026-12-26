@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T08:17:58.561249+00:00",
-  "input_hash": "32eabbac6935d2245529b15768a9ac86b0cb88c1a46c51104e68c6b58cc682a6",
+  "generated_at": "2026-12-26T12:53:07.011309+00:00",
+  "input_hash": "1eb731aef65fc1ca472ded53a47cbef2e562075fe07e1e71c421e1d4f7b7ae99",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -1076,6 +1076,14 @@
       "group": "archive",
       "meta": {},
       "rank": 2
+    },
+    {
+      "id": "script:budget_hook.py",
+      "label": "budget_hook.py",
+      "kind": "script",
+      "group": "eval",
+      "meta": {},
+      "rank": 0
     },
     {
       "id": "script:build_kenney_characters.py",

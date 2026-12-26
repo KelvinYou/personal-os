@@ -66,6 +66,14 @@ class SessionMetricsTest(unittest.TestCase):
             m = agent_cost.session_metrics(write(Path(tmp) / "s.jsonl", rows), GAMES)
         self.assertEqual((m["manual_phone"], m["script"]), (1, 1))
 
+    def test_every_post_account_and_web_script_is_recognised(self):
+        rows = [{"type": "assistant", "requestId": "r1", "message": {"usage": USAGE, "content": [
+            bash("node scripts/xhs_web_publish.mjs data/posts/dagong-a-2026-12-26"),
+            bash("python3 scripts/prereview.py data/posts/dagong-a-2026-12-26")]}}]
+        with tempfile.TemporaryDirectory() as tmp:
+            m = agent_cost.session_metrics(write(Path(tmp) / "s.jsonl", rows), SOCIAL)
+        self.assertEqual((m["script"], m["units"]), (2, {"dagong-a-2026-12-26": 2}))
+
     def test_share_follows_mentions_among_worked_units(self):
         m = {"units": {"gr-a-2026-12-18": 60, "gr-b-2026-12-18": 20, "gr-c-2026-12-18": 2}}
         self.assertAlmostEqual(agent_cost.share(m, "gr-a-2026-12-18", 20), .75)
