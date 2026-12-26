@@ -435,3 +435,93 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** Browser preflight in the recorded owner preferences. The active Chrome profile is a runtime UI state, so a repository test cannot verify it.
 
 **Status:** pending
+
+## 2026-12-25 — The cooking-oil comparison omitted the Tier List
+
+**Class:** `missing-deliverable`
+
+**What I did:** The comparison draft showed prices and a saturated-fat chart but omitted the Tier List before review.
+
+**Your correction:** 「tier list不见了，记录pitfall」「是什么类型的油也改记录，tier list要用标准来计算」「区分saturated fat，unsaturated，tran fat」
+
+**Target:** Social Lab `PITFALLS.md` P136. Before showing a comparison draft, check that its Tier List follows the cover and uses the named category-specific standard when requested. For oil comparisons, identify each oil type or blend and distinguish saturated, cis-unsaturated and trans fat.
+
+**Enforcement level:** Recorded under P136 as requested. Confirm the Tier List on the rendered draft, in addition to the existing publish-time filename check.
+
+**Status:** pending
+
+## 2026-12-25 — Sugar shown as one total, and explainer pages without pictures
+
+**Class:** `missing-deliverable`
+
+**What I did:** The chocolate malt draft ranked total sugar only, had text-row explainer pages, and no page for a reader's own situation.
+
+**Your correction:** 「适量做点virtualize」「糖需要分蔗糖代糖乳糖等」「看看怎么优化才能帮到需要的人」
+
+**Target:** Social Lab `PITFALLS.md` P140 (repeat of P89 and P118).
+
+**Enforcement level:** `maltose` added to `research_sync.py` and the nutrition schema; the rest is a reading check.
+
+**Status:** pending
+
+## 2026-12-25 — Answered a topic comparison with opinion instead of searching XHS
+
+**Class:** `unverified-claim`
+
+**What I did:** Asked whether a tech account would go viral more easily than the nutrition one, I gave a judgement and topic suggestions without an XHS search.
+
+**Your correction:** 「不用觉得，直接用xhs web去搜索对比看看就懂」
+
+**Target:** Social Lab `PITFALLS.md` P149 (repeat of P111).
+
+**Enforcement level:** text rule only.
+
+**Status:** pending
+
+## 2026-12-25 — Profile images for the career account looked like AI art
+
+**Class:** `design-mismatch`
+
+**What I did:** Reused the nutrition account's cinematic mascot style (visor, glow, coin stacks) for the GR 打工笔记 avatar and background.
+
+**Your correction:** 「再换个看起来比较专业的头像，背景也太ai感觉了，带入一些真的 理财，职场 打工 上班 的样式」
+
+**Target:** Social Lab `PITFALLS.md` P150.
+
+**Enforcement level:** text rule only.
+
+**Status:** pending
+
+## 2026-12-25 — Collage cover followed the style but had no strong design
+
+**Class:** `design-mismatch`
+
+**What I did:** Put the approved cat and colours into the old cover layout with plain blocks and system type.
+
+**Your correction:** 「不够fancy，设计感不够强，需要设计感很强的」
+
+**Target:** Social Lab `PITFALLS.md` P151.
+
+**Enforcement level:** text rule only.
+
+**Status:** pending
+
+## 2026-12-26: XHS runs on web only
+
+**Your correction:** 「之后所有都跑web，不再跑mobile」
+
+**Target:** Social Lab `AGENTS.md` (phone publish / collect / reply flows) and the XHS skills that call them.
+
+**Enforcement level:** text rule only; no test blocks the phone commands.
+
+**Status:** applied to Social Lab `AGENTS.md`; skills not yet updated
+
+## 2026-12-26: AGENTS.md stays short
+
+**Your correction:** 「之后我的agents.md 都不要有一大堆东西，我只要干净的，把资料都放到docs folder当中，有需要时才去读」
+
+**Target:** every repo's `AGENTS.md`.
+
+**Enforcement level:** text rule only.
+
+**Status:** applied to Social Lab; other repos not yet checked.
