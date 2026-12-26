@@ -22,7 +22,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /data/runtime/ai-office/  — private, disposable Codex observation projection; source records remain in the client's own directory
 /data/reports/            — saved reviews, plans, and explicitly requested Calendar projections
 /data/notes/              — personal notes (tech-notes / thinking / health / investing-trading-notes), migrated from the retired notes Docusaurus site; plain Markdown, no site build
-/data/research/social-lab/ — dated text snapshot of social-lab research (2026-12-26); checked product numbers stay in /datasets/nutrition
+/data/research/social-lab/ — one-way text mirror of social-lab research, written by its scripts/retention.py; checked product numbers stay in /datasets/nutrition
 /data/travel/             — private trip plans (city-YYYY-MM.md)
 /data/user_profile.md     — global user profile (routine/diet/training preferences)
 /docs/                    — long-form docs; route through INDEX.md; VISION / ROADMAP / DECISIONS remain their named owners
