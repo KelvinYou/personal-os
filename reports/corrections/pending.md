@@ -563,3 +563,113 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** Manual recovery documented with its observed result. The root cause remains unconfirmed, and restarting during an active match can interrupt play.
 
 **Status:** applied to the TFT troubleshooting notes as requested.
+
+## 2026-12-27 — Route TFT Ranked requests to Game Script Lab
+
+**What I did:** Looked for a native Mac TFT client and asked which device the owner was playing on. The project registry and prior Ranked notes already pointed to Game Script Lab's Android runner.
+
+**Your correction:** 「看game script，下次别再犯」
+
+**Target:** `config/projects.yaml`, in the existing `game-script-lab` entry. Proposed wording: “TFT and Ranked follow-ups use the Android runner under `games/teamfight-tactics/`. Read its README and check the current supervisor and last match report before deciding how to resume.”
+
+**Enforcement level:** Project registry routing. A local check can confirm runner availability after the checkout is selected, while routing a chat request to that checkout depends on interpreting the game and prior session context.
+
+**Status:** pending
+
+## 2026-12-27 — Interview pages read as fake and blog-like
+
+**What I did:** Proposed story-style headlines and kept AI cartoon illustrations for the interview explainer pages.
+
+**Your correction:** 「目前这些html我看着觉得很假，而且标题都不是直奔主题，像blog的感觉」「这里的每一个我都要让interviewer直接觉得我很强的感觉」
+
+**Target:** interview pages under `data/career/visuals/`. Headings name the topic, each section opens with the strongest verifiable result, then ownership and facts; gaps go last. No cartoon illustrations or slogan lines.
+
+**Enforcement level:** Agent memory (`feedback_interview_page_depth.md`). Tone and strength are judgment calls, so no automatic check.
+
+**Follow-up the same day:** plain tables were 太难看; then 「很多页面都有各种卡通图，我觉得没必要的，我需要更能一眼看懂的visualize，而不是摆设」「重新全部梳理一遍」. A visual must carry the explanation by itself (flow, lanes, comparison, chart, real screenshot).
+
+**Status:** applied to all 23 pages.
+
+## 2026-12-28 — XHS reply drafts sounded odd or sarcastic
+
+**What I did:** Closed replies with an either/or question, 「喜欢就继续吃」, and a question back about a brand I had not looked up.
+
+**Your correction:** 「这些反问太奇怪了」「这句听着也很嘲讽」「这个留言的correction也是需要记录下来方便知道问题，让留言越来越专业越来越好」
+
+**Target:** social-lab `docs/rules.md` and the 「回复修改记录」 table in `data/posts/brand-gr-antiinflammatory.md`: read before drafting, one new row per owner edit.
+
+**Enforcement level:** Text rule (social-lab P185). Tone is a judgment call; the owner approves every reply.
+
+**Status:** applied in social-lab.
+
+## 2026-12-28 — Three XHS accounts were published in different ways
+
+**What I did:** GR 营养笔记 was published by script; for GR 打工笔记 and 小云很爱吃 a window opened and the owner had to press 发布. Replies and likes opened a window too.
+
+**Your correction:** 「之后确认发布了你就自己发，不需要我确认」「留言 / 点赞 / 发布 任何操作都直接走headless，除非真的需要我来操作才show出来比如扫码」
+
+**Target:** social-lab `scripts/lib/xhs_profile.mjs` (`openSession()`), every `xhs_web_*.mjs` that sends, `docs/web.md`, `docs/rules.md`.
+
+**Enforcement level:** Code and tests (social-lab P187): only the login script may show a window; every account needs the recorded approval before publishing.
+
+**Status:** applied in social-lab.
+
+## 2026-12-28 — Shared career pages mentioned game bots
+
+**What I did:** `share/ai-automation-map.html` listed game bots under side projects, with a Game Script Lab card.
+
+**Your correction:** 「任何game bot相关的东西别提」
+
+**Target:** `data/career/visuals/build_index.py` `BANNED`: `game(s)`, `游戏` and `2048` now fail the check on `share/`.
+
+**Enforcement level:** Code. The index build fails if a shared page mentions them.
+
+**Status:** applied.
+
+## 2026-12-28 — AI output quality page read like a blog (repeat)
+
+**What I did:** `share/ai-output-quality.html` was titled 怎样确保 AI 做对、不出事, used sayings as section claims and closed each section with a slogan.
+
+**Your correction:** 「这篇写的也很像blog，改成对标题怎样控制ai output quality」
+
+**Target:** `data/career/visuals/share/ai-output-quality.html`, `build_index.py`, `talk/ai-output-quality.md`.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Tone is a judgment call.
+
+**Status:** applied to this page; other pages in `share/` still have closing slogan lines.
+
+## 2026-12-28 — Bulk payment demo looked too simple
+
+**What I did:** the clickable demo in `share/bulk-payment.html` was a plain table with buttons, and the steps were a text table.
+
+**Your correction:** 「prototype看着很蠢，优化」 and 「需要一些flow来表达整个东西怎样works的」
+
+**Target:** `data/career/visuals/share/bulk-payment.html`.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Visual quality is a judgment call.
+
+**Status:** applied to this page.
+
+## 2026-12-28 — AI rules and cost page read like a blog (repeat)
+
+**What I did:** `share/ai-working-principles.html` used sayings as section claims, closed sections with a slogan, and had an unclear button label ("Start lighter").
+
+**Your correction:** 「这篇读着像blog而不是note，看看如何优化」 and 「start lighter是什么意思？」
+
+**Target:** `data/career/visuals/share/ai-working-principles.html`, `talk/ai-working-principles.md`, `build_index.py`.
+
+**Enforcement level:** Code for closing slogans: the index build fails if a page outside `SLOGANS_LEFT` has `class="take"` (proved on the old version of this page). Claim wording stays a text rule (memory `interview-page-depth`), because tone is a judgment call.
+
+**Status:** applied to this page; nine pages remain in `SLOGANS_LEFT`.
+
+## 2026-12-28 — E2E page claimed a human review that did not happen, and read like a blog (repeat)
+
+**What I did:** `share/e2e-testing.html` and its talk notes said a person reviews the AI-written scripts, steps and checks. Each section also had a claim line and an intro paragraph, like an article.
+
+**Your correction:** 「I didnt review the code, I only review the output video」 and 「it looks like a blogs instead of a notes, refactor it into a better one」
+
+**Target:** `data/career/visuals/share/e2e-testing.html`, `talk/e2e-testing.md`, `build_index.py`. Proposed rule for the career pages: never write that the owner reviewed something unless the owner confirmed it; pages are notes (heading, then a table, diagram or bullets), without claim lines or intro paragraphs.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). A script cannot know what the owner really reviewed. Missing `.claim` and `.lead` lines could be checked in `build_index.py` once the other pages are converted.
+
+**Status:** applied to this page; the rule for other pages is pending.
