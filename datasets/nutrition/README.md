@@ -134,6 +134,10 @@ foods page is rebuilt with `npm run generate:nutrition`.
   572). No sugar grams are published; third-party sugar numbers (MyNetDiary 42 g, a refractometer test of ~50 g added
   sugar for a 500 ml Iced Spanish Latte) are not official. BBTea scales every drink to 480 ml, so the two Espresso
   entries are not comparable cups. Menu rows are not packs, so they stay out of `products/`.
+- **Congee and noodle soup, per bowl (2026-12-27, social-lab `gr-light-diet-2026-12-27`).** Hong Kong Centre for Food Safety
+  lab values, Hong Kong samples, Annex V of <https://www.cfs.gov.hk/english/programme/programme_rafs/files/congee_rice_and_noodles_e.pdf>:
+  plain congee 450 g has 140 kcal, 3.2 g protein, 130 mg sodium; congee with toppings 13-22 g protein but 1,100-1,500 mg sodium;
+  wheat noodles in soup with beef or fish balls, wonton or brisket 2,500-3,100 mg with all the soup. Malaysian stalls were not measured.
 - **马草蛋 / Ma Cao / Napier eggs (2026-12-24, social-lab `gr-macao-eggs-2026-12-24`).** A feed claim, not a breed. SA Macao
   is the only pack found with a panel, per 60 g egg with shell: 77.6 kcal, protein 6.8 g, fat 5.5 g, vitamin E 2.8 mg,
   vitamin A 101 mcg, selenium 40 mcg (2024 pack photo). It has no per-100 g column, so `products/egg.yaml` carries no

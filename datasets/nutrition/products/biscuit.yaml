@@ -1,0 +1,429 @@
+# datasets/nutrition/products/biscuit.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: jacobs_weetameal
+  brand: Jacob's
+  name: Weetameal
+  category: biscuit
+  basis: 100g
+  kcal: 437.0
+  protein_g: 8.3
+  fat_g: 17.6
+  sat_fat_g: 6.9
+  sugar_g: 13.9
+  fiber_g: 4.4
+  sodium_mg: 644.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13241039 (418.5g, printed 2019)
+  last_verified: '2026-12-28'
+
+- id: munchys_wheat
+  brand: Munchy's
+  name: Wheat Crackers
+  category: biscuit
+  basis: 100g
+  kcal: 470.0
+  protein_g: 8.0
+  fat_g: 19.0
+  sat_fat_g: 9.0
+  sugar_g: 14.0
+  fiber_g: 5.0
+  sodium_mg: 560.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13215265
+  last_verified: '2026-12-28'
+
+- id: munchys_plus_fibre
+  brand: Munchy's
+  name: Crackers Plus High Fibre
+  category: biscuit
+  basis: 100g
+  kcal: 461.0
+  protein_g: 11.5
+  fat_g: 16.4
+  sat_fat_g: 8.6
+  sugar_g: 1.1
+  fiber_g: 6.0
+  sodium_mg: 510.0
+  review_status: machine_checked
+  market: MY
+  source: Lotus's pack back photo 74874527
+  last_verified: '2026-12-28'
+
+- id: munchys_plus_protein
+  brand: Munchy's
+  name: Crackers Plus High Protein
+  category: biscuit
+  basis: 100g
+  kcal: 470.0
+  protein_g: 11.7
+  fat_g: 17.1
+  sat_fat_g: 7.9
+  sugar_g: 5.2
+  fiber_g: 1.0
+  sodium_mg: 553.0
+  review_status: machine_checked
+  market: MY
+  source: Lotus's pack back photo 74874519
+  last_verified: '2026-12-28'
+
+- id: munchys_plus_calcium
+  brand: Munchy's
+  name: Crackers Plus High Calcium
+  category: biscuit
+  basis: 100g
+  kcal: 457.0
+  protein_g: 10.9
+  fat_g: 15.5
+  sat_fat_g: 9.7
+  sugar_g: 1.1
+  fiber_g: 3.4
+  sodium_mg: 531.0
+  review_status: machine_checked
+  market: MY
+  source: Lotus's pack back photo 74874500
+  last_verified: '2026-12-28'
+
+- id: meiji_oat
+  brand: Meiji
+  name: Plain Crackers with Oat
+  category: biscuit
+  basis: 100g
+  kcal: 446.0
+  protein_g: 9.7
+  fat_g: 12.9
+  sat_fat_g: 6.5
+  sugar_g: 1.3
+  fiber_g: 1.8
+  sodium_mg: 488.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13228021
+  last_verified: '2026-12-28'
+
+- id: lexus_vegetable
+  brand: Munchy's
+  name: Lexus Vegetable Calcium
+  category: biscuit
+  basis: 100g
+  kcal: 480.0
+  protein_g: 7.0
+  fat_g: 20.4
+  sat_fat_g: 10.0
+  sugar_g: 16.0
+  fiber_g: 3.0
+  sodium_mg: 580.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13013282 (fat 20 in one table, 20.4 in the other)
+  last_verified: '2026-12-28'
+
+- id: misura_wholewheat_cracker
+  brand: Misura
+  name: Fibrextra Whole Wheat Crackers
+  category: biscuit
+  basis: 100g
+  kcal: 402.0
+  protein_g: 11.0
+  fat_g: 9.6
+  sat_fat_g: 1.1
+  sugar_g: 6.1
+  fiber_g: 14.0
+  sodium_mg: 680.0
+  review_status: machine_checked
+  market: MY
+  source: Open Food Facts pack photo 8002590057541 (salt 1.7g)
+  last_verified: '2026-12-28'
+
+- id: julies_oat25_grains
+  brand: Julie's
+  name: Oat 25 Ten Grains
+  category: biscuit
+  basis: 100g
+  kcal: 486.0
+  protein_g: 7.2
+  fat_g: 21.9
+  sat_fat_g: 11.3
+  sugar_g: 15.9
+  fiber_g: 5.4
+  sodium_mg: 314.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13009924
+  last_verified: '2026-12-28'
+
+- id: julies_oat25_choc
+  brand: Julie's
+  name: Oat 25 Chocolate Hazelnut
+  category: biscuit
+  basis: 100g
+  kcal: 496.0
+  protein_g: 6.6
+  fat_g: 25.3
+  sat_fat_g: 15.3
+  sugar_g: 26.0
+  fiber_g: 7.2
+  sodium_mg: 297.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13054342; older Mydin pack (best before 2021) says 514 kcal, fat 24.4
+  last_verified: '2026-12-28'
+
+- id: julies_oat25_strawberry
+  brand: Julie's
+  name: Oat 25 Strawberry
+  category: biscuit
+  basis: 100g
+  kcal: 478.0
+  protein_g: 7.5
+  fat_g: 19.9
+  sat_fat_g: 10.3
+  sugar_g: 16.8
+  fiber_g: 4.8
+  sodium_mg: 328.0
+  review_status: machine_checked
+  market: MY
+  source: Mydin pack back photo 10030161 (best before 2022) and FairPrice SG pack photo 12599620
+  last_verified: '2026-12-28'
+
+- id: oatkrunch_dark
+  brand: Munchy's
+  name: Oat Krunch Dark Chocolate
+  category: biscuit
+  basis: 100g
+  kcal: 465.0
+  protein_g: 8.0
+  fat_g: 17.0
+  sat_fat_g: 8.8
+  sugar_g: 26.4
+  fiber_g: 5.0
+  sodium_mg: 249.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13084525
+  last_verified: '2026-12-28'
+
+- id: oatkrunch_nutty
+  brand: Munchy's
+  name: Oat Krunch Nutty Chocolate
+  category: biscuit
+  basis: 100g
+  kcal: 479.0
+  protein_g: 7.4
+  fat_g: 19.7
+  sat_fat_g: 8.5
+  sugar_g: 22.2
+  fiber_g: 4.2
+  sodium_mg: 258.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13099445
+  last_verified: '2026-12-28'
+
+- id: oatkrunch_strawberry
+  brand: Munchy's
+  name: Oat Krunch Strawberry
+  category: biscuit
+  basis: 100g
+  kcal: 462.0
+  protein_g: 7.6
+  fat_g: 20.4
+  sat_fat_g: 8.2
+  sugar_g: 19.8
+  fiber_g: 5.4
+  sodium_mg: 237.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13084526; Open Food Facts 9556439885158 agrees on fat
+  last_verified: '2026-12-28'
+
+- id: oatkrunch_breakfast_chia
+  brand: Munchy's
+  name: Oat Krunch Breakfast Chia & Milk
+  category: biscuit
+  basis: 100g
+  kcal: 468.0
+  protein_g: 9.5
+  fat_g: 17.3
+  sat_fat_g: 7.1
+  sugar_g: 24.3
+  fiber_g: 3.8
+  sodium_mg: 391.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo pack photo, Oat Krunch Breakfast Chia Seed & Milk
+  last_verified: '2026-12-28'
+
+- id: quaker_choc
+  brand: Quaker
+  name: Oat Cookies Chocolate Chips
+  category: biscuit
+  basis: 100g
+  kcal: 485.0
+  protein_g: 6.7
+  fat_g: 22.3
+  sat_fat_g: 11.1
+  sugar_g: 30.2
+  fiber_g: 4.6
+  sodium_mg: 502.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13040299 (same New Tastier Formulation front)
+  last_verified: '2026-12-28'
+
+- id: quaker_honey
+  brand: Quaker
+  name: Oat Cookies Honey Nuts
+  category: biscuit
+  basis: 100g
+  kcal: 481.0
+  protein_g: 7.2
+  fat_g: 21.9
+  sat_fat_g: 8.8
+  sugar_g: 26.4
+  fiber_g: 5.3
+  sodium_mg: 502.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13090343
+  last_verified: '2026-12-28'
+
+- id: quaker_raisin
+  brand: Quaker
+  name: Oat Cookies Raisins
+  category: biscuit
+  basis: 100g
+  kcal: 465.0
+  protein_g: 6.6
+  fat_g: 19.6
+  sat_fat_g: 7.8
+  sugar_g: 28.4
+  fiber_g: 5.1
+  sodium_mg: 532.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13090352
+  last_verified: '2026-12-28'
+
+- id: gullon_oaty
+  brand: Gullón
+  name: No Sugar Added Oaty
+  category: biscuit
+  basis: 100g
+  kcal: 438.0
+  protein_g: 7.7
+  fat_g: 18.0
+  sat_fat_g: 1.8
+  sugar_g: 0.7
+  fiber_g: 5.5
+  sodium_mg: 300.0
+  review_status: machine_checked
+  market: MY
+  source: Open Food Facts pack photo 8410376033267 (salt 0.75g)
+  last_verified: '2026-12-28'
+
+- id: mcvities_original
+  brand: McVitie's
+  name: Digestives Original
+  category: biscuit
+  basis: 100g
+  kcal: 474.0
+  protein_g: 7.0
+  fat_g: 21.3
+  sat_fat_g: 10.1
+  sugar_g: 15.1
+  fiber_g: 3.7
+  sodium_mg: 500.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13240318; fibre not on that label, 3.7 from Open Food Facts 5000168036793
+  last_verified: '2026-12-28'
+
+- id: mcvities_light
+  brand: McVitie's
+  name: Digestives Light
+  category: biscuit
+  basis: 100g
+  kcal: 450.0
+  protein_g: 7.2
+  fat_g: 14.5
+  sat_fat_g: 1.5
+  sugar_g: 19.6
+  fiber_g: 3.7
+  sodium_mg: 388.0
+  review_status: machine_checked
+  market: MY
+  source: 'Open Food Facts pack photo 5000396037227: same front as the Jaya pack, 62% wheat and wholewheat
+    (salt 0.97g)'
+  last_verified: '2026-12-28'
+
+- id: mybizcuit_malted
+  brand: MyBizcuit
+  name: Digestive Malted
+  category: biscuit
+  basis: 100g
+  kcal: 482.0
+  protein_g: 7.9
+  fat_g: 18.7
+  sat_fat_g: 9.3
+  sugar_g: 18.5
+  fiber_g: 4.3
+  sodium_mg: 546.0
+  review_status: machine_checked
+  market: MY
+  source: FairPrice SG pack photo 13226823
+  last_verified: '2026-12-28'
+
+- id: gullon_digestive
+  brand: Gullón
+  name: Sugar Free Digestive
+  category: biscuit
+  basis: 100g
+  kcal: 430.0
+  protein_g: 6.2
+  fat_g: 16.0
+  sat_fat_g: 1.5
+  sugar_g: 0.5
+  fiber_g: 6.5
+  sodium_mg: 352.0
+  review_status: machine_checked
+  market: MY
+  source: Open Food Facts pack photo 8410376040913 (salt 0.88g, sugar <0.5g)
+  last_verified: '2026-12-28'
+
+- id: gullon_maria
+  brand: Gullón
+  name: Sugar Free Maria
+  category: biscuit
+  basis: 100g
+  kcal: 408.0
+  protein_g: 7.0
+  fat_g: 11.0
+  sat_fat_g: 1.3
+  sugar_g: 0.5
+  fiber_g: 4.5
+  sodium_mg: 400.0
+  review_status: machine_checked
+  market: MY
+  source: Open Food Facts pack photo 8410376040739 and FairPrice SG pack photo 13234500 (salt 1.0g, sugar
+    <0.5g)
+  last_verified: '2026-12-28'
+
+- id: gullon_fibre
+  brand: Gullón
+  name: Sugar Free Fibre
+  category: biscuit
+  basis: 100g
+  kcal: 431.0
+  protein_g: 6.1
+  fat_g: 17.0
+  sat_fat_g: 1.7
+  sugar_g: 0.5
+  fiber_g: 9.3
+  sodium_mg: 260.0
+  review_status: machine_checked
+  market: MY
+  source: Dunnes Stores and SuperValu listings (salt 0.65g), no label photo seen
+  last_verified: '2026-12-28'

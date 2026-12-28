@@ -151,6 +151,8 @@
   ingredients:
   - Full Cream Milk Powder
   - Fresh Milk (5%)
+  - Stabilisers (INS 471, 407, 412)
+  - Acidity Regulator (INS 500(ii))
   ingredients_complete: false
   market: MY
   source: https://www.farmfresh.com.my/yarra-by-farm-fresh-uht-full-cream-milk/
@@ -208,6 +210,10 @@
   - Milk Solids
   - Fresh Milk (5%)
   - Sugar
+  - Strawberry Puree (1%)
+  - Stabilisers
+  - Natural Flavouring & Colouring (Radish, Apple & Blackcurrant)
+  - Acidity Regulator (INS 500(ii))
   ingredients_complete: false
   market: MY
   source: https://www.farmfresh.com.my/yarra-by-farm-fresh-uht-strawberry-milk/
@@ -745,3 +751,165 @@
   source: pack label photo gd-strawb-np.jpg (Lazada Etika store)
   review_status: unreviewed
   last_verified: '2026-12-20'
+
+- id: magnolia_uht_100_fresh_milk_1l
+  brand: Magnolia
+  name: UHT 100% Fresh Milk 1L
+  category: milk
+  basis: 100ml
+  kcal: 64
+  ingredients:
+  - 100% Fresh Milk
+  review_status: machine_checked
+  market: MY
+  source: 'front of pack: 160 kcal per 250 ml; ingredient line: fairprice.com.sg 13268800 (200 ml pack)'
+  last_verified: '2026-12-27'
+
+- id: farm_fresh_uht_fresh_milk
+  brand: Farm Fresh
+  name: UHT Fresh Milk 200ml
+  category: milk
+  basis: 100ml
+  kcal: 65
+  protein_g: 3.4
+  fat_g: 3.8
+  sugar_g: 4.3
+  sodium_mg: 34.5
+  calcium_mg: 122
+  ingredients:
+  - Fresh Milk
+  review_status: machine_checked
+  market: MY
+  source: https://www.farmfresh.com.my/uht-fresh-milk/
+  last_verified: '2026-12-27'
+
+- id: emborg_low_fat_uht_1l
+  brand: Emborg
+  name: Low Fat UHT Milk 1L
+  category: milk
+  basis: 100ml
+  kcal: 47.2
+  protein_g: 3.32
+  fat_g: 1.52
+  sat_fat_g: 0.92
+  sugar_g: 5.2
+  sodium_mg: 50
+  review_status: machine_checked
+  market: MY
+  source: https://world.openfoodfacts.org/product/5704025017405
+  last_verified: '2026-12-27'
+
+- id: farmhouse_fresh_milk_uht_1l
+  brand: Farmhouse
+  name: Fresh Milk UHT 1L
+  category: milk
+  basis: 100ml
+  kcal: 64
+  protein_g: 3.2
+  fat_g: 3.4
+  sat_fat_g: 2.2
+  sugar_g: 4.7
+  sodium_mg: 40
+  review_status: machine_checked
+  market: MY
+  source: https://world.openfoodfacts.org/product/8888200081515
+  last_verified: '2026-12-27'
+
+- id: pauls_pure_milk_uht_1l
+  brand: Pauls
+  name: Pure Milk UHT 1L
+  category: milk
+  basis: 100ml
+  protein_g: 3.3
+  fat_g: 3.4
+  sat_fat_g: 2.2
+  sugar_g: 5.0
+  sodium_mg: 42
+  ingredients:
+  - Whole Milk
+  review_status: machine_checked
+  market: MY
+  source: https://world.openfoodfacts.org/product/9310036017028
+  last_verified: '2026-12-27'
+  notes: Hong Kong pack; energy not printed in the source.
+
+- id: pauls_skimmed_milk_uht_1l
+  brand: Pauls
+  name: Skimmed Milk UHT 1L
+  category: milk
+  basis: 100ml
+  review_status: machine_checked
+  market: MY
+  source: front of pack, jaya
+  last_verified: '2026-12-27'
+
+- id: australias_own_a2_full_cream_uht_1l
+  brand: Australia's Own
+  name: A2 Full Cream Milk 1L
+  category: milk
+  basis: 100ml
+  kcal: 63
+  protein_g: 3.3
+  fat_g: 3.4
+  sat_fat_g: 2.3
+  sugar_g: 4.8
+  sodium_mg: 40
+  ingredients:
+  - Full Cream Milk
+  review_status: machine_checked
+  market: MY
+  source: brand nutrition panel, read 2026-12-27
+  last_verified: '2026-12-27'
+
+- id: al_maheera_low_fat_pure_milk_1l
+  brand: Al-Maheera
+  name: Low Fat Pure Milk 1L
+  category: milk
+  basis: 100ml
+  review_status: machine_checked
+  market: MY
+  source: front of pack, mydin
+  last_verified: '2026-12-27'
+
+- id: fernleaf_uht_full_cream_1l
+  brand: Fernleaf
+  name: UHT Full Cream Milk 1L
+  category: milk
+  basis: 100ml
+  kcal: 67
+  review_status: machine_checked
+  market: MY
+  source: 'front of pack: 134 kcal per 200 ml, mydin; the jaya pack prints 131'
+  last_verified: '2026-12-27'
+
+- id: fernleaf_uht_low_fat_1l
+  brand: Fernleaf
+  name: UHT Low Fat Milk 1L
+  category: milk
+  basis: 100ml
+  kcal: 46
+  review_status: machine_checked
+  market: MY
+  source: 'front of pack: 92 kcal per 200 ml'
+  last_verified: '2026-12-27'
+
+- id: lotuss_uht_full_cream_1l
+  brand: Lotus's
+  name: Full Cream Milk UHT 1L
+  category: milk
+  basis: 100ml
+  kcal: 64
+  review_status: machine_checked
+  market: MY
+  source: 'front of pack: 160 kcal per 250 ml'
+  last_verified: '2026-12-27'
+
+- id: nestle_just_milk_low_fat_1l
+  brand: Nestlé
+  name: Just Milk Low Fat 1L
+  category: milk
+  basis: 100ml
+  review_status: machine_checked
+  market: MY
+  source: front of pack, lotuss carton of 12, RM58.10
+  last_verified: '2026-12-27'
