@@ -22,6 +22,7 @@ projects:
   - {name: game-script-lab, path: ../game-script-lab, kind: own, status: active, stack: [nodejs, python], notes: AI-written game scripts with a run-review-revise loop}
   - {name: site-scout, path: ../site-scout, kind: own, status: incubating, stack: [python], notes: finds local businesses (KL) whose websites most need a refactor; OSM discover + PageSpeed audit, ranked leads}
   - {name: recon-assistant, path: ../recon-assistant, kind: own, status: active, stack: [python], notes: recon assistant with evals}
+  - {name: case-review-demo, path: ../case-review-demo, kind: own, status: incubating, stack: [nodejs, postgres], notes: small maker/checker review API with an audit log; personal demo, no remote}
   - {name: agent-toolkit, path: ../agent-toolkit, kind: own, status: dormant, stack: [skills], notes: shared agent skills and CLI}
   - {name: hydration-tracking, path: ../hydration-tracking, kind: own, status: dormant, stack: [nextjs], notes: hydration tracker}
   - {name: cclearning, path: ../cclearning, kind: own, status: dormant, stack: [nextjs], notes: learning app}
