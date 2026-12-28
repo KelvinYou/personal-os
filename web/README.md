@@ -41,6 +41,12 @@ Finance renders report v4: gross tracked assets, known outstanding MYR debt, rec
 
 Optional private `data/finance/travel-cash.yaml` wallets are shown in CNY without conversion and excluded from MYR totals. History and allocation retain their gross-asset basis. The nav toggle switches light/dark mode; the setting is local to the browser.
 
+## Social accounts
+
+`/social` lists the XHS accounts of the sibling repo `../social-lab` (`SOCIAL_LAB_DIR` overrides the path). States and
+numbers come from its `scripts/accounts_report.py`; this app does not recompute them. Pass / send back writes one row to
+social-lab's review record, only for the exact pages on screen. The page never publishes, replies or likes.
+
 ## Interface design
 
 The UI uses [Astryx](https://github.com/meta/astryx) (Meta's open-source design system,
