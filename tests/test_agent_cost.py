@@ -79,6 +79,28 @@ class SessionMetricsTest(unittest.TestCase):
         self.assertAlmostEqual(agent_cost.share(m, "gr-a-2026-12-18", 20), .75)
         self.assertAlmostEqual(agent_cost.share(m, "gr-b-2026-12-18", 20), .25)
 
+    def test_a_request_belongs_to_the_unit_its_calls_work_on(self):
+        listing = {"type": "user", "message": {"content": "gr-old-2026-12-18 " * 500}}
+        rows = [listing, *(turn(f"a{i}", "2026-12-18T08:00:00Z") for i in range(10)),
+                *(turn(f"b{i}", "2026-12-18T09:00:00Z", bash("python3 scripts/gate.py data/posts/gr-a-2026-12-18")) for i in range(15)),
+                *(turn(f"c{i}", "2026-12-18T10:00:00Z", bash("cat data/posts/gr-old-2026-12-18/post.md")) for i in range(7))]
+        with tempfile.TemporaryDirectory() as tmp:
+            m = agent_cost.session_metrics(write(Path(tmp) / "s.jsonl", rows), SOCIAL)
+        self.assertEqual(m["spent"], {"gr-a-2026-12-18": 27 * 1112})   # not the talk long before it; reading an old post is part of the work
+        self.assertEqual(agent_cost.share(m, "gr-old-2026-12-18", 20), 0)
+
+    def test_a_pinned_codex_session_is_counted_once_per_new_total(self):
+        def usage(total, last):
+            use = lambda n: {"input_tokens": n, "cached_input_tokens": n // 2, "output_tokens": 10, "total_tokens": n + 10}
+            return {"type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": use(total), "last_token_usage": use(last)}}}
+        rows = [{"type": "session_meta", "payload": {}},
+                {"type": "response_item", "payload": {"type": "custom_tool_call", "name": "exec", "input": "ls"}},
+                usage(100, 100), usage(100, 100), usage(300, 200)]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = write(Path(tmp) / "rollout-x.jsonl", rows)
+            x = agent_cost.unit_row("social-lab", "hook-training", [path], SOCIAL, 20, "training", "p", "", pinned=True)["metrics"]
+        self.assertEqual((x["tokens"], x["cache_read"], x["requests"], x["tool_calls"]), (320, 150, 2, 1))
+
 
 class BudgetTest(unittest.TestCase):
     def test_repo_budget_overrides_the_default_and_each_breach_warns(self):

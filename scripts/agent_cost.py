@@ -14,8 +14,10 @@ which were the repo's own scripts. Rows go to reports/agent-cost/<repo>.jsonl.
 
 Metrics per row:
   tokens        input + cache read + cache write + output, counted once per API request; a session that
-                worked on several units is split by how often it names each (a unit named fewer than
-                min_mentions times is a passing reference, not work)
+                worked on several units is split by request: each belongs to the unit the agent's own tool calls
+                name most around it. Units named in under half as many requests as the main one are examples it
+                read, not work, and requests before the first unit belong to none. Without such calls the
+                split falls back to mentions (fewer than min_mentions is a passing reference)
   tool_calls    all agent tool calls; manual_phone = Bash calls matching the repo's `manual` rule and not
                 its `script` rule; script = Bash calls matching `script`
   minutes       first to last message of each session, split the same way
@@ -36,6 +38,8 @@ Start lab sessions lean with `scripts/claude-lab <repo>` (no MCP, no connectors,
 
 Sessions are found by searching every transcript under ~/.claude/projects (subagents included) for the
 unit id, because most lab work is started from the personal-os folder. Pass --sessions to pin them.
+Codex sessions (~/.codex/sessions) are read only when pinned by id. Pinned sessions that never name the unit count
+in full, for work that is not a post: record social-lab hook-training --task training --sessions <id>
 A flow change that does not lower tokens or manual_phone per unit is not an improvement.
 
 Stdlib only, like session_eval.py: this has to run when the venv is broken.
@@ -58,6 +62,8 @@ CONFIG = PROJECT_ROOT / "config" / "agent_cost.json"
 OUT_DIR = PROJECT_ROOT / "reports" / "agent-cost"
 PRIVATE_CONFIG = PROJECT_ROOT / "data" / "config" / "agent_cost.json"
 PRIVATE_OUT_DIR = PROJECT_ROOT / "data" / "reports" / "agent-cost"
+CODEX = Path.home() / ".codex" / "sessions"
+NEAR = 5   # requests before and after that vote on which unit a request worked on
 PROJECTS = Path(os.environ.get("CLAUDE_PROJECTS_DIR") or Path.home() / ".claude" / "projects")
 USAGE_KEYS = ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens", "output_tokens")
 SPLIT = ("tokens", "cache_read", "output", "tool_calls", "manual_phone", "script", "minutes", "requests", "images")
@@ -79,6 +85,42 @@ def repo_rules(repo: str, config: dict | None = None) -> dict:
     return config["repos"][repo]
 
 
+def codex_row(row: dict, state: dict) -> dict:
+    """A Codex transcript line in the shape of a Claude Code one; one token_count with a new total = one request."""
+    p = row.get("payload") or {}
+    kind, out = p.get("type"), {"timestamp": row.get("timestamp")}
+    if kind in ("function_call", "custom_tool_call"):
+        state.setdefault("calls", []).append(
+            {"type": "tool_use", "name": "Bash", "input": {"command": str(p.get("input") or p.get("arguments") or "")}})
+    elif kind in ("function_call_output", "custom_tool_call_output") and isinstance(p.get("output"), list):
+        shown = [{"type": "image"} for x in p["output"] if isinstance(x, dict) and x.get("type") == "input_image"]
+        out |= {"type": "user", "message": {"content": [{"type": "tool_result", "content": shown}]}}
+    elif kind == "token_count" and p.get("info") and p["info"]["total_token_usage"] != state.get("total"):
+        state["total"], u = p["info"]["total_token_usage"], p["info"]["last_token_usage"]
+        state["n"] = state.get("n", 0) + 1
+        cached, written = u.get("cached_input_tokens", 0), u.get("cache_write_input_tokens", 0)
+        out |= {"type": "assistant", "requestId": f"codex-{state['n']}", "message": {"content": state.pop("calls", []), "usage": {
+            "input_tokens": u["input_tokens"] - cached - written, "cache_read_input_tokens": cached,
+            "cache_creation_input_tokens": written, "output_tokens": u["output_tokens"]}}}
+    return out
+
+
+def spent_by_unit(tokens: dict[str, int], votes: dict[str, Counter]) -> dict[str, int]:
+    """Tokens per unit: a request goes to the unit named most in the tool calls around it, else to the one before."""
+    keys, out, owner = list(tokens), Counter(), None
+    requests = Counter(u for c in votes.values() for u in c)
+    main = max(requests.values(), default=0)
+    votes = {k: Counter({u: n for u, n in c.items() if requests[u] * 2 >= main}) for k, c in votes.items()}
+    for i, key in enumerate(keys):
+        near = sum((votes.get(k, Counter()) for k in keys[max(0, i - NEAR):i + NEAR + 1]), Counter())
+        if near:
+            top = max(near.values())
+            owner = owner if near.get(owner) == top else next(u for u, n in near.items() if n == top)
+        if owner:
+            out[owner] += tokens[key]
+    return dict(out)
+
+
 def session_metrics(path: Path, rules: dict) -> dict:
     """Tokens (once per request), tool calls by kind, wall time, and how often each unit is named."""
     unit_re, manual_re, script_re = (re.compile(rules[k]) for k in ("unit_pattern", "manual", "script"))
@@ -91,6 +133,9 @@ def session_metrics(path: Path, rules: dict) -> dict:
     usage: Counter = Counter()
     calls: Counter = Counter()
     units: Counter = Counter()
+    tokens: dict[str, int] = {}
+    votes: dict[str, Counter] = {}
+    codex: dict | None = None
     first = last = None
     with path.open(encoding="utf-8", errors="replace") as f:
         for line in f:
@@ -100,6 +145,10 @@ def session_metrics(path: Path, rules: dict) -> dict:
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
+            if row.get("type") == "session_meta":
+                codex = {}
+            if codex is not None:
+                row = codex_row(row, codex)
             ts = row.get("timestamp")
             if ts:
                 first = first or ts
@@ -118,11 +167,14 @@ def session_metrics(path: Path, rules: dict) -> dict:
                 for k in USAGE_KEYS:
                     usage[k] += int(u.get(k) or 0)
                 contexts.append(sum(int(u.get(k) or 0) for k in USAGE_KEYS[:3]))
+                tokens[key] = sum(int(u.get(k) or 0) for k in USAGE_KEYS)
             for block in msg.get("content") or []:
                 if not isinstance(block, dict) or block.get("type") != "tool_use":
                     continue
                 calls["tool_calls"] += 1
                 name, args = block.get("name") or "", block.get("input") or {}
+                for unit in unit_re.findall(json.dumps(args, ensure_ascii=False)):
+                    votes.setdefault(key, Counter())[unit if isinstance(unit, str) else unit[0]] += 1
                 if tool_re and tool_re.search(name):
                     calls["manual_phone"] += 1
                 if case_re and name in ("Write", "Edit", "MultiEdit"):
@@ -151,12 +203,14 @@ def session_metrics(path: Path, rules: dict) -> dict:
             "base_ctx": contexts[0] if contexts else 0,
             "mean_ctx": round(sum(contexts) / len(contexts)) if contexts else 0,
             "max_ctx": max(contexts, default=0),
-            "units": dict(units), "started": first,
+            "units": dict(units), "spent": spent_by_unit(tokens, votes), "started": first,
             **({"case_ids": {u: sorted(ids) for u, ids in cases.items() if ids}} if case_re else {})}
 
 
 def share(metrics: dict, unit: str, min_mentions: int) -> float:
-    """This unit's share of a session, by how often the session names it among the units it worked on."""
+    """This unit's share of a session: its requests, or how often it is named when no tool call names any unit."""
+    if metrics.get("spent"):
+        return metrics["spent"].get(unit, 0) / metrics["tokens"]
     worked = {u: n for u, n in metrics["units"].items() if n >= min_mentions}
     worked.setdefault(unit, metrics["units"].get(unit, 0))
     total = sum(worked.values())
@@ -184,6 +238,8 @@ def find_sessions(unit: str, rules: dict, min_mentions: int, root: Path = PROJEC
 
 def session_path(sid: str, root: Path = PROJECTS) -> Path:
     hits = [p for p in transcripts(root) if p.stem == sid or p.stem.startswith(sid)]
+    if not hits and root == PROJECTS:
+        hits = list(CODEX.rglob(f"rollout-*{sid}*.jsonl"))
     if len(hits) != 1:
         raise SystemExit(f"{len(hits)} transcripts match {sid!r} under {root}")
     return hits[0]
@@ -229,12 +285,12 @@ def warnings(row: dict, limits: dict) -> list[str]:
 
 
 def unit_row(repo: str, unit: str, sessions: list[Path], rules: dict, min_mentions: int,
-             task: str, policy: str, note: str, mixed_share: float = 0.8) -> dict:
+             task: str, policy: str, note: str, mixed_share: float = 0.8, pinned: bool = False) -> dict:
     totals: Counter = Counter()
     bases, ctx_weight, mixed = [], 0.0, 0
     for path in sessions:
         m = session_metrics(path, rules)
-        part = share(m, unit, min_mentions)
+        part = 1.0 if pinned and unit not in m["units"] else share(m, unit, min_mentions)
         for k in SPLIT:
             totals[k] += m[k] * part
         if m["requests"] and "subagents" not in path.parts:
@@ -372,7 +428,7 @@ def main(argv: list[str] | None = None) -> int:
             raise SystemExit(f"no transcript names {unit} {min_mentions}+ times; pass --sessions")
         limits = budgets(rules, config)
         row = unit_row(args.repo, unit, sessions, rules, min_mentions, args.task or rules.get("task", "work"),
-                       args.policy or rules.get("default_policy", ""), args.note, limits.get("mixed_share", 0.8))
+                       args.policy or rules.get("default_policy", ""), args.note, limits.get("mixed_share", 0.8), pinned=bool(args.sessions))
         append(out_file(args.repo, config), [row])
         print(render([row]))
         for w in warnings(row, limits):
