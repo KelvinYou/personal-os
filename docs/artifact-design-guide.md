@@ -3,7 +3,7 @@
 Use these examples when they suit the brief. Choose language, layout, style, and delivery format based on the task and audience.
 
 - [Status: OK]
-- Updated: 2026-11-06
+- Updated: 2026-12-28
 - Scope: shared visual and delivery conventions for presentations, social posts and other explanatory artifacts.
 - Canonical owner: this document owns the shared contract; the owner's selected visual style lives in private `data/reference/artifact-style.md`.
 
@@ -31,6 +31,22 @@ These conventions cover authored artifacts. Runtime web interfaces use Astryx; i
 - Recompose for the destination canvas. Keep text and evidence readable at the actual viewing size; do not stretch an existing export.
 - Keep text, diagrams and recurring components editable where supported, and include the artwork required by the selected style. Generate or reuse suitable illustrations; do not claim rasterized text is editable. Editability does not waive an illustration requirement.
 - Keep conceptual interfaces visibly distinguishable from real screenshots. Check factual names, quantities, arithmetic and process order against sources.
+
+## Interactive states and colour
+
+For HTML artifacts with controls. Added 2026-12-28 after a selected Yes/No button went white on pale blue on hover (contrast 1.25:1): the hover rule was more specific than the selected rule, so it replaced the background and left the white text.
+
+- Set background and text colour together in every state. A rule that changes only one can leave unreadable text.
+- Keep plain hover off selected and disabled controls, and give the selected control its own hover:
+
+  ```css
+  .opt:not(:disabled, [aria-pressed="true"]):hover { background: #dce4f4; color: var(--ink); }
+  .opt[aria-pressed="true"] { background: var(--act); color: #fff; }
+  .opt[aria-pressed="true"]:not(:disabled):hover { background: var(--act-dark); color: #fff; }
+  ```
+
+- Check five states for each control: rest, hover, selected, selected + hover, disabled. Text needs at least 4.5:1 against its actual background in all of them. A screenshot at rest does not show hover faults.
+- Give each colour one meaning. If blue means "you can act on this", charts use neutral or status colours instead.
 
 ## Shared production and delivery
 
