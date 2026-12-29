@@ -673,3 +673,87 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** Text rule (memory `interview-page-depth`). A script cannot know what the owner really reviewed. Missing `.claim` and `.lead` lines could be checked in `build_index.py` once the other pages are converted.
 
 **Status:** applied to this page; the rule for other pages is pending.
+
+## 2026-12-29 — LLM reliability page was hard to follow
+
+**What I did:** `share/llm-reliability.html` opened with abstract principles, had 12 sections, mixed two projects, and used terms such as agreement and neutral before explaining them.
+
+**Your correction:** 「这个我依然很难读懂，参考看看其他页面更好读懂的来重新design一般，做好理解的flow，出图用codex等的方式」
+
+**Target:** `data/career/visuals/share/llm-reliability.html`, `talk/llm-reliability.md`. Proposed rule: explain a concept page through one real example from start to end, define each term where it is first used, and keep the rest in closed blocks. Codex images are fine when they show the mechanism.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Whether a page is easy to follow is a judgment call.
+
+**Status:** applied to this page.
+
+## 2026-12-29 — Bug section diagrams were hard to read
+
+**What I did:** drew each bug in `share/bulk-payment.html` as two rows of three process boxes (before and after).
+
+**Your correction:** 「Bugs I fixed 的样式依然很难看懂」
+
+**Target:** feature pages in `data/career/visuals/share/`. Proposed rule: show a bug as the screen the user sees, before and after side by side, with real-looking rows and the wrong value in red; no process-box chains.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`).
+
+**Status:** applied to this page; `lucky-draw.html` not changed.
+
+## 2026-12-29 — AI quality page explained checking, not controlling
+
+**What I did:** `share/ai-output-quality.html` was mostly gates, payment safety and test results. It barely covered what happens before and while the AI writes.
+
+**Your correction:** 「我为啥觉得没有提到我要的重点，比如怎样去control他的quality」
+
+**Target:** method pages in `data/career/visuals/share/`. Proposed rule: a "how to control X" page first defines X, then walks through the method in order (before, during, after, preventing repeats). Side topics such as AI permissions go in closed blocks.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Whether a page answers its title is a judgment call.
+
+**Status:** applied to this page.
+
+## 2026-12-29 — AI quality page: weak flow diagram, no record of mistakes (repeat)
+
+**What I did:** used a five-box strip and a five-box loop as the main diagrams. Section 5 did not say where corrections and pitfalls are recorded.
+
+**Your correction:** 「visualization太差，flow表达的不够清楚」「5. Prevent repeats 记录pitfalls / corrections呢」
+
+**Target:** method pages in `data/career/visuals/share/`. Proposed rule: the main diagram uses role lanes and stage bands, and shows where each mistake is stopped and where it goes back. Same rule as the 2026-12-28 note that an 8-box flow is too simple.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`).
+
+**Status:** applied to this page.
+
+## 2026-12-29 — GR 打工笔记 topics were all pay and labour law
+
+**What I did:** suggested labour law, free courses and retrenchment as the top 3 topics for GR 打工笔记.
+
+**Your correction:** 「换一批，广一点，不用一定要围绕着钱/ot，这个留给hr」
+
+**Target:** topic picks for the XHS accounts. Proposed rule: pay, OT and labour-law topics go to the HR account; GR 打工笔记 covers wider working life. `brand-dagong.md` still says about 60% pay and savings.
+
+**Enforcement level:** Text rule (memory `project_dagong_account`).
+
+**Status:** pending; brand file not changed.
+
+## 2026-12-29 — AI quality page showed a full prompt the owner does not use
+
+**What I did:** section 1 presented a 30-line prompt template (files, tests, limits, output format) as how the owner briefs the AI.
+
+**Your correction:** 「我一般不会丢整个full prompt的，这样会限制强大的ai model发挥」
+
+**Target:** AI-use pages in `data/career/visuals/share/`. Proposed rule: show a short opening message (goal, original sources, hard limit, where to stop) and leave the method to the AI. Never present a long template as the owner's practice. Examples of messages come from the owner's real text, with an English version.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Whether a prompt matches the owner's habit is a judgment call.
+
+**Status:** applied to this page.
+
+## 2026-12-29 — PM question example had no suggestion
+
+**What I did:** the example question gave options only.
+
+**Your correction:** 「这边我一般会加个建议的」「然后 + evidence，比如prd里section xx 字段xxx」「你先参考我真实的题目」
+
+**Target:** PM questions on pages and in drafts. Proposed rule: options, evidence (PRD section, field, quote; current behaviour), then a suggestion with a short reason.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Wording is a judgment call.
+
+**Status:** applied to this page.
