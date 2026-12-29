@@ -150,7 +150,8 @@
   sodium_mg: 98
   calcium_mg: 200
   ingredients:
-  - Milk solids
+  - Milk solids and live probiotic cultures (Bifidobacterium, Lactobacillus acidophilus and Streptococcus
+    thermophilus)
   ingredients_complete: false
   market: MY
   notes: 'Added-sugar evidence: 未核对完整成分表'
@@ -411,3 +412,24 @@
   source: photo:Open Food Facts 8850393801096（标签照片，读数与 OFF 登记一致）; https://world.openfoodfacts.org/product/8850393801096
   review_status: reviewed
   last_verified: '2026-12-21'
+
+- id: farmers_union_greek_style_natural
+  brand: Farmers Union
+  name: Greek Style All Natural Yogurt
+  category: yogurt
+  basis: 100g
+  kcal: 119
+  protein_g: 4.24
+  sugar_g: 4.8
+  ingredients:
+  - Milk
+  - Milk Solids
+  - Cream
+  - 'Yogurt Cultures: S. thermophilus & L. bulgaricus'
+  review_status: machine_checked
+  market: MY
+  source: https://world.openfoodfacts.org/product/9300658228537 (AU / SG label; sodium entry there is
+    unusable)
+  last_verified: '2026-12-29'
+  sat_fat_g: 6.2
+  sodium_mg: 57

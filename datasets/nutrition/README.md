@@ -99,13 +99,15 @@ foods page is rebuilt with `npm run generate:nutrition`.
 
 - `products/*.yaml`: one record per branded pack, copied from its label. `market_prices/YYYY-MM.csv`:
   append-only shelf prices with store and date. Both came from the GR nutrition posts in
-  `~/Documents/dev/social-lab`, which now keeps only the finished images and captions of published posts.
-- **Bound to the post research, zero drift** (owner, 2026-12-22). `products/` and `market_prices/` must equal
-  `research/labels.json` and `research/prices.csv` in social-lab `data/posts/`. Change the research, then run
-  social-lab `scripts/research_sync.py sync`; do not edit these files by hand. `make test` fails on a difference.
+  `~/Documents/dev/social-lab`, which keeps each post's research, label photos and finished pages.
+- **This dataset is the source, zero drift** (owner, 2026-12-22 and 2026-12-29). A new post pulls known packs from here
+  with social-lab `scripts/research_sync.py pull` and adds new ones with `sync`; `sync <post> --correct` is the only way a
+  post changes a number already here. Posts keep a copy in `research/labels.json` and `research/prices.csv`, and
+  `make test` fails when a copy differs.
 - Query: `scripts/nutrition.py product <id>`, `scripts/nutrition.py products [category]`.
 - **`review_status` decides what may be quoted.** `unreviewed` and `machine_checked` rows need a look at
-  the label or page before a public post uses them. The label photos were not kept.
+  the label or page before a public post uses them. Label photos that were
+  kept: social-lab `data/posts/<post>/photos/labels/` and `data/research/library/`.
 - `prices/` still feeds `nutrition.py food`; the newer generic prices in `market_prices/` (egg, chicken,
   tempeh, salmon, dory, kembung) have not replaced it.
 

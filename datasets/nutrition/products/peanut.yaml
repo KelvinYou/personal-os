@@ -598,7 +598,7 @@
   - Salt
   review_status: reviewed
   market: MY
-  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/ced-creamy-500g-nutrition-off.jpg
+  source: social-lab data/posts/gr-peanut-butter-2026-12-24/photos/labels/ced-creamy-500g-nutrition-off.jpg
   last_verified: '2026-12-24'
 
 - id: ced_ced_high_protein_crunchy
@@ -622,7 +622,7 @@
   - Salt
   review_status: reviewed
   market: MY
-  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/ced-hp-crunchy-250g-off.jpg
+  source: social-lab data/posts/gr-peanut-butter-2026-12-24/photos/labels/ced-hp-crunchy-250g-off.jpg
   last_verified: '2026-12-24'
 
 - id: forty_thieves_smooth
@@ -665,7 +665,7 @@
     tocopherol), cocoa (14%), palm oil, skimmed milk, soy lecithin, mono- and diglycerides, flavouring'
   review_status: reviewed
   market: MY
-  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/ladyschoice-chocostripe-500g-nutrition-lazada.jpg
+  source: social-lab data/posts/gr-peanut-butter-2026-12-24/photos/labels/ladyschoice-chocostripe-500g-nutrition-lazada.jpg
   last_verified: '2026-12-24'
 
 - id: ladys_choice_grape_peanut_stripe_500g
@@ -687,7 +687,7 @@
   - 'Grape stripes: glucose, sugar, glycerine, flavourings, pectin, citric acid, sodium citrate, colouring'
   review_status: reviewed
   market: MY
-  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/ladyschoice-grapestripe-500g-nutrition-lazada.jpg
+  source: social-lab data/posts/gr-peanut-butter-2026-12-24/photos/labels/ladyschoice-grapestripe-500g-nutrition-lazada.jpg
   last_verified: '2026-12-24'
 
 - id: oriental_creamy
@@ -729,7 +729,7 @@
   - Iodised Salt
   review_status: reviewed
   market: MY
-  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-creamy-340g-lazada.jpg
+  source: social-lab data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-creamy-340g-lazada.jpg
   last_verified: '2026-12-24'
   sugar_g: 13.5
   sodium_mg: 171
@@ -750,7 +750,7 @@
   - Iodised Salt
   review_status: reviewed
   market: MY
-  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-crunchy-340g-lazada.jpg
+  source: social-lab data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-crunchy-340g-lazada.jpg
   last_verified: '2026-12-24'
   sugar_g: 5.0
   sodium_mg: 171
@@ -770,7 +770,7 @@
   - Iodised Salt
   review_status: reviewed
   market: MY
-  source: /Users/kelvin.you/Documents/dev/social-lab/data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-unsweetened-crunchy-340g-my.jpg
+  source: social-lab data/posts/gr-peanut-butter-2026-12-24/photos/labels/tonggarden-unsweetened-crunchy-340g-my.jpg
   last_verified: '2026-12-24'
   sugar_g: 6.8
   sodium_mg: 203

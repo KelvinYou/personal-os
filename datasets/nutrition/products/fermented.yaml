@@ -1,0 +1,99 @@
+# datasets/nutrition/products/fermented.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: jongga_mat_kimchi_200g
+  brand: Jongga
+  name: Mat Kimchi 200g
+  category: fermented_kimchi
+  basis: 100g
+  kcal: 43
+  protein_g: 2.2
+  sugar_g: 4.5
+  fiber_g: 2.5
+  sodium_mg: 1040
+  review_status: machine_checked
+  market: MY
+  source: https://world.openfoodfacts.org/product/8801024190225 (EU label; the Malaysian pack may differ)
+  last_verified: '2026-12-29'
+  sat_fat_g: 0
+  ingredients:
+  - Napa cabbage 70.9%
+  - Radish 7%
+  - Glucose-fructose syrup
+  - Rice paste
+  - Red pepper powder 2.2%
+  - Onion
+  - Garlic
+  - Salt
+  - Fermented anchovy sauce
+  - E621
+  - E415
+  - Fermented shrimp sauce
+  - Vinegar
+  - E355
+  - Lactic acid bacteria
+
+- id: vanda_tempe_150g
+  brand: Vandatempe
+  name: Tempe 150g
+  category: fermented_tempeh
+  basis: 100g
+  kcal: 192.8
+  protein_g: 18.6
+  fat_g: 10.8
+  carbs_g: 9.4
+  sodium_mg: 9.0
+  ingredients:
+  - Soyabean
+  - Water
+  - Rhizopus
+  review_status: machine_checked
+  market: MY
+  source: 'Jaya Grocer pack photo, jayagrocer.com/products/tempeh-150g: per 166 g 320 kcal, protein 30.8
+    g, fat 17.9 g, carbohydrate 15.6 g, sodium 15 mg'
+  last_verified: '2026-12-29'
+  sat_fat_g: 2.2
+
+- id: remedy_kombucha_mango_passion
+  brand: Remedy
+  name: Organic Kombucha Mango Passion
+  category: fermented_kombucha
+  basis: 100ml
+  kcal: 2.9
+  protein_g: 0.0
+  sugar_g: 0
+  sodium_mg: 1.2
+  review_status: machine_checked
+  market: MY
+  source: 'https://world.openfoodfacts.org/product/9350271001871 (AU label); remedydrinks.com: raw and
+    unpasteurised'
+  last_verified: '2026-12-29'
+  ingredients:
+  - sparkling water
+  - kombucha culture
+  - black tea
+  - green tea
+  - erythritol
+  - steviol glycosides
+
+- id: hengstenberg_bavarian_sauerkraut_680g
+  brand: Hengstenberg
+  name: Bavarian Style Sauerkraut 680g
+  category: fermented_sauerkraut
+  basis: 100g
+  kcal: 22
+  sugar_g: 1.7
+  sodium_mg: 440
+  review_status: machine_checked
+  market: MY
+  source: 'Third-party listings: Fitatu 22 kcal, sugar 1.7 g; NutritionValue (US) sodium 560 mg per 130
+    g'
+  last_verified: '2026-12-29'
+  protein_g: 1.5
+  fat_g: 0.1
+  sat_fat_g: 0
+  ingredients:
+  - White cabbage
+  - White wine
+  - Salt
+  - Ascorbic acid

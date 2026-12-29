@@ -913,3 +913,70 @@
   market: MY
   source: front of pack, lotuss carton of 12, RM58.10
   last_verified: '2026-12-27'
+
+- id: farm_fresh_lactose_free_skinny_1000g
+  brand: Farm Fresh
+  name: Lactose Free Skinny 1000g
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 44.3
+  protein_g: 3.4
+  fat_g: 1.5
+  sugar_g: 4.3
+  sodium_mg: 34.5
+  calcium_mg: 122
+  ingredients:
+  - Cow's Milk
+  - Lactase
+  review_status: machine_checked
+  market: MY
+  source: https://www.farmfresh.com.my/lactose-free-skinny-milk/
+  last_verified: '2026-12-29'
+
+- id: yarra_farm_fat_free_skimmed_1000g
+  brand: Yarra
+  name: Farm Fat Free Skimmed 1000g
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 45
+  protein_g: 4.0
+  fat_g: 0.1
+  sugar_g: 6.9
+  sodium_mg: 22.6
+  calcium_mg: 142
+  ingredients:
+  - Skimmed Milk Powder
+  review_status: machine_checked
+  market: MY
+  source: side panel in the pack picture on farmfresh.com.my/yarra-farm-fat-free-skimmed-milk/
+  last_verified: '2026-12-29'
+  notes: The page text differs (43.3 kcal, protein 4.1, sugar 6.5, calcium 239.5); the pack is used. Not
+    seen in Lotus's or Jaya web shops 2026-12-27.
+
+- id: farmhouse_low_fat_high_calcium_1l
+  brand: Farmhouse
+  name: Low Fat High Calcium 1L
+  category: milk_low_fat
+  basis: 100ml
+  kcal: 51
+  protein_g: 3.7
+  fat_g: 1.5
+  calcium_mg: 180
+  review_status: machine_checked
+  market: MY
+  source: side panel in the Jaya pack photo 000297-1-1.jpg
+  last_verified: '2026-12-29'
+  notes: Small print, read by eye; energy adds up with carbohydrate 5.6 g. Sugar is not printed. Not the
+    Singapore UHT pack (3.3 g).
+
+- id: marigold_hl_advance_946ml
+  brand: Marigold
+  name: HL Advance 946ml
+  category: milk_low_fat
+  basis: 100ml
+  protein_g: 5.0
+  review_status: machine_checked
+  market: MY
+  source: 'https://www.marigold.com.my/hl-low-fat-milk/ : 25 g protein from 2 servings'
+  last_verified: '2026-12-29'
+  notes: Per 100 ml worked out with a 250 ml serving; the page does not state the serving size.
