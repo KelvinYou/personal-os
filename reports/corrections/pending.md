@@ -757,3 +757,39 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** Text rule (memory `interview-page-depth`). Wording is a judgment call.
 
 **Status:** applied to this page.
+
+## 2026-12-30 — LLM reliability page read as a list of current gaps
+
+**What I did:** the page showed the current project, its past mistakes and a "what is missing" table.
+
+**Your correction:** 「用最best的设计去设计就好，不用写明错误，这个主要表达我自己的design，而不是现有的和现有的问题」
+
+**Target:** design pages in `data/career/visuals/share/`. Proposed rule: show the best design; turn a real mistake into a design rule; keep one line saying it is a design and parts are built; put built-or-not in the last table of the matching `talk/*.md`.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Whether a page reads as a design is a judgment call.
+
+**Status:** applied to this page.
+
+## 2026-12-30 — Cross-currency page did not follow the KYT model (repeat)
+
+**What I did:** the page was rows of boxes, buttons, cards and tables, all with the same weight. Repeat of the 2026-12-28 bulk payment feedback on a table-with-buttons demo.
+
+**Your correction:** 「这份呈现太笨了，参考看看kyt的」
+
+**Target:** pages in `data/career/visuals/share/`. Proposed rule: follow `kyt-case-management.html`: one short diagram, one working screen with one strong graphic where the reader makes the hard decision, before/after screens, then a few tables; everything else in closed blocks.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Whether a demo shows the hard part is a judgment call.
+
+**Status:** applied to this page.
+
+## 2026-12-30 — Lucky draw admin demo was a page of form fields (repeat)
+
+**What I did:** the admin demo showed every field of every prize at once, with a Save button that went live immediately. My first redraft kept that layout and only styled it. Repeat of the "tables with buttons" feedback on bulk payment and cross-currency.
+
+**Your correction:** 「太丑了」, then 「按最best practice的操作系统来，这个方案其实很土」
+
+**Target:** admin demos in `data/career/visuals/share/`. Proposed rule: start from how a mature operations console works (read-only list, edit in a side panel, draft separate from live, before/after review with checks, version history), then style it.
+
+**Enforcement level:** Text rule (memory `interview-page-depth`). Whether a screen follows it is a judgment call.
+
+**Status:** applied to this page.
