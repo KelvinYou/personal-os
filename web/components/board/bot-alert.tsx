@@ -1,13 +1,37 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Button } from "@/components/ui/button";
 import type { BotStop } from "@/lib/bot-stop";
 
 const PREFIX = "⚠️ Bot stopped · ";
+const DISMISSED = "bot-alert-dismissed";
+
+/** One id per stop, so the next stop of the same bot shows again. */
+const stopId = (stop: BotStop) => `${stop.name}@${stop.at}`;
+
+function readDismissed(): string[] {
+  try { return JSON.parse(localStorage.getItem(DISMISSED) ?? "[]"); } catch { return []; }
+}
+
+function when(at: string) {
+  const date = new Date(at);
+  const days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86_400_000);
+  const day = days === 0 ? "今天" : days === 1 ? "昨天" : `${date.getMonth() + 1}月${date.getDate()}日（${days} 天前）`;
+  return `${day} ${date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+}
 
 /** Banner and tab-title mark while a bot is stopped; polls in hidden tabs too, so the title can change there. */
 export function BotAlert() {
-  const [stops, setStops] = useState<BotStop[]>([]);
+  const [all, setStops] = useState<BotStop[]>([]);
+  const [dismissed, setDismissed] = useState<string[]>([]);
+  const stops = useMemo(() => all.filter(stop => !dismissed.includes(stopId(stop))), [all, dismissed]);
+  useEffect(() => setDismissed(readDismissed()), []);
+  const dismiss = (stop: BotStop) => {
+    const next = [...readDismissed(), stopId(stop)].slice(-20);
+    localStorage.setItem(DISMISSED, JSON.stringify(next));
+    setDismissed(next);
+  };
   useEffect(() => {
     let disposed = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -34,7 +58,8 @@ export function BotAlert() {
     <div className="board-notice" role="alert" key={stop.name}>
       <strong>{stop.name} 停了</strong>
       <span>{stop.reason}</span>
-      <span className="num">{new Date(stop.at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+      <span className="num">{when(stop.at)}</span>
+      <Button size="sm" onClick={() => dismiss(stop)}>知道了</Button>
     </div>
   ));
 }
