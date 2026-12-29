@@ -1,0 +1,9 @@
+# Contract for datasets/malaysia-work/*.yaml, checked by tests/test_malaysia_work.py.
+required: [id, title, value, from, confidence, source, checked]
+optional: [to, unit, page, recheck, notes]
+confidence: [official, secondary, announced]
+# id + from is unique; records of one id never overlap in time. Dates are ISO. `page` = page of the source PDF.
+holiday:
+  required: [date, name_ms, name_zh, states]
+  optional: [may_move]
+  states: [KUL, LBN, PJY, JHR, KDH, KTN, MLK, NSN, PHG, PRK, PLS, PNG, SBH, SWK, SGR, TRG]

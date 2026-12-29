@@ -1,0 +1,62 @@
+# Public holidays as the Cabinet Division lists them, every state column read on the page (2026-12-29).
+# Replacement days are not listed: work them out per state from ea_holiday_on_rest_day and that state's rest day.
+- id: public_holidays
+  title: Public holidays 2027, federal and state tables
+  from: 2027-01-01
+  to: 2027-12-31
+  confidence: official
+  source: https://www.kabinet.gov.my/storage/2026/08/HKA_2027.pdf
+  page: 1-3
+  checked: 2026-12-29
+  notes: "may_move: marked * in the table, subject to change."
+  value:
+    - {date: 2027-01-01, name_ms: "Tahun Baharu", name_zh: 元旦, states: [KUL, LBN, PJY, MLK, NSN, PHG, PRK, PNG, SBH, SWK, SGR]}
+    - {date: 2027-01-06, name_ms: "Israk dan Mikraj", name_zh: 登霄节, states: [KDH, NSN, PLS, TRG]}
+    - {date: 2027-01-14, name_ms: "Hari Keputeraan Yang di-Pertuan Besar Negeri Sembilan", name_zh: 森美兰严端诞辰, states: [NSN]}
+    - {date: 2027-01-22, name_ms: "Hari Thaipusam", name_zh: 大宝森节, states: [KUL, PJY, JHR, NSN, PRK, PNG, SGR]}
+    - {date: 2027-02-01, name_ms: "Hari Wilayah Persekutuan", name_zh: 联邦直辖区日, states: [KUL, LBN, PJY]}
+    - {date: 2027-02-06, name_ms: "Tahun Baharu Cina", name_zh: 农历新年, states: all}
+    - {date: 2027-02-07, name_ms: "Tahun Baharu Cina (Hari Kedua)", name_zh: 农历新年第二天, states: all}
+    - {date: 2027-02-08, name_ms: "Awal Ramadan", name_zh: 斋戒月首日, states: [JHR, KDH], may_move: true}
+    - {date: 2027-02-20, name_ms: "Hari Pengisytiharan Tarikh Kemerdekaan", name_zh: 宣布独立日期纪念日, states: [MLK]}
+    - {date: 2027-02-24, name_ms: "Hari Nuzul Al-Quran", name_zh: 可兰经降世日, states: [KUL, LBN, PJY, KTN, PHG, PRK, PLS, PNG, SGR, TRG]}
+    - {date: 2027-03-04, name_ms: "Hari Ulang Tahun Pertabalan Sultan Terengganu", name_zh: 登嘉楼苏丹登基纪念日, states: [TRG]}
+    - {date: 2027-03-10, name_ms: "Hari Raya Puasa", name_zh: 开斋节, states: all, may_move: true}
+    - {date: 2027-03-11, name_ms: "Hari Raya Puasa (Hari Kedua)", name_zh: 开斋节第二天, states: all, may_move: true}
+    - {date: 2027-03-12, name_ms: "Hari Raya Puasa (Hari Ketiga)", name_zh: 开斋节第三天, states: [MLK]}
+    - {date: 2027-03-23, name_ms: "Hari Keputeraan Sultan Johor", name_zh: 柔佛苏丹诞辰, states: [JHR]}
+    - {date: 2027-03-26, name_ms: "Good Friday", name_zh: 耶稣受难日, states: [SBH, SWK]}
+    - {date: 2027-03-30, name_ms: "Hari Jadi Yang di-Pertua Negeri Sabah", name_zh: 沙巴州元首诞辰, states: [SBH]}
+    - {date: 2027-04-26, name_ms: "Hari Keputeraan Sultan Terengganu", name_zh: 登嘉楼苏丹诞辰, states: [TRG]}
+    - {date: 2027-05-01, name_ms: "Hari Pekerja", name_zh: 劳动节, states: all}
+    - {date: 2027-05-16, name_ms: "Hari Arafah", name_zh: 阿拉法特日, states: [KTN, TRG]}
+    - {date: 2027-05-17, name_ms: "Hari Raya Qurban", name_zh: 哈芝节, states: all, may_move: true}
+    - {date: 2027-05-17, name_ms: "Hari Ulang Tahun Keputeraan Raja Perlis", name_zh: 玻璃市拉惹诞辰, states: [PLS]}
+    - {date: 2027-05-18, name_ms: "Hari Raya Qurban (Hari Kedua)", name_zh: 哈芝节第二天, states: [KDH, KTN, PLS, TRG], may_move: true}
+    - {date: 2027-05-20, name_ms: "Hari Wesak", name_zh: 卫塞节, states: all}
+    - {date: 2027-05-22, name_ms: "Hari Hol Almarhum Sultan Ahmad Shah", name_zh: 彭亨已故苏丹忌日, states: [PHG]}
+    - {date: 2027-05-30, name_ms: "Pesta Kaamatan", name_zh: 丰收节, states: [LBN, SBH]}
+    - {date: 2027-05-31, name_ms: "Pesta Kaamatan (Hari Kedua)", name_zh: 丰收节第二天, states: [LBN, SBH]}
+    - {date: 2027-06-01, name_ms: "Perayaan Hari Gawai Dayak", name_zh: 达雅节, states: [SWK]}
+    - {date: 2027-06-02, name_ms: "Perayaan Hari Gawai Dayak (Hari Kedua)", name_zh: 达雅节第二天, states: [SWK]}
+    - {date: 2027-06-06, name_ms: "Awal Muharam (Maal Hijrah)", name_zh: 回历新年, states: all}
+    - {date: 2027-06-07, name_ms: "Hari Keputeraan Rasmi Seri Paduka Baginda Yang di-Pertuan Agong", name_zh: 国家元首诞辰, states: all}
+    - {date: 2027-06-20, name_ms: "Hari Keputeraan Sultan Kedah", name_zh: 吉打苏丹诞辰, states: [KDH]}
+    - {date: 2027-07-07, name_ms: "Hari Ulang Tahun Perisytiharan Tapak Warisan Dunia", name_zh: 世界遗产日, states: [PNG]}
+    - {date: 2027-07-10, name_ms: "Hari Jadi Yang di-Pertua Negeri Pulau Pinang", name_zh: 槟州元首诞辰, states: [PNG]}
+    - {date: 2027-07-11, name_ms: "Hari Hol Almarhum Sultan Iskandar", name_zh: 柔佛已故苏丹忌日, states: [JHR]}
+    - {date: 2027-07-22, name_ms: "Hari Kemerdekaan Sarawak", name_zh: 砂拉越独立日, states: [SWK]}
+    - {date: 2027-07-30, name_ms: "Hari Keputeraan Sultan Pahang", name_zh: 彭亨苏丹诞辰, states: [PHG]}
+    - {date: 2027-08-15, name_ms: "Hari Keputeraan Nabi Muhammad S.A.W. (Maulidur Rasul)", name_zh: 先知诞辰, states: all}
+    - {date: 2027-08-24, name_ms: "Hari Jadi Yang di-Pertua Negeri Melaka", name_zh: 马六甲州元首诞辰, states: [MLK]}
+    - {date: 2027-08-31, name_ms: "Hari Kebangsaan", name_zh: 国庆日, states: all}
+    - {date: 2027-09-16, name_ms: "Hari Malaysia", name_zh: 马来西亚日, states: all}
+    - {date: 2027-09-29, name_ms: "Hari Keputeraan Sultan Kelantan", name_zh: 吉兰丹苏丹诞辰, states: [KTN]}
+    - {date: 2027-09-30, name_ms: "Hari Keputeraan Sultan Kelantan (Hari Kedua)", name_zh: 吉兰丹苏丹诞辰第二天, states: [KTN]}
+    - {date: 2027-10-09, name_ms: "Hari Jadi Yang di-Pertua Negeri Sarawak", name_zh: 砂拉越州元首诞辰, states: [SWK]}
+    - {date: 2027-10-28, name_ms: "Hari Deepavali", name_zh: 屠妖节, states: [KUL, LBN, PJY, JHR, KDH, KTN, MLK, NSN, PHG, PRK, PLS, PNG, SBH, SGR, TRG], may_move: true}
+    - {date: 2027-11-05, name_ms: "Hari Keputeraan Sultan Perak", name_zh: 霹雳苏丹诞辰, states: [PRK]}
+    - {date: 2027-12-11, name_ms: "Hari Keputeraan Sultan Selangor", name_zh: 雪兰莪苏丹诞辰, states: [SGR]}
+    - {date: 2027-12-24, name_ms: "Christmas Eve", name_zh: 平安夜, states: [SBH]}
+    - {date: 2027-12-25, name_ms: "Hari Krismas", name_zh: 圣诞节, states: all}
+    - {date: 2027-12-26, name_ms: "Israk dan Mikraj", name_zh: 登霄节, states: [KDH, NSN, PLS, TRG]}

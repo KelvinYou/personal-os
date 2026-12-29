@@ -1,0 +1,105 @@
+# Resident individual income tax. YA = year of assessment; from/to are the income year.
+- id: tax_personal_relief
+  title: Individual relief
+  unit: RM
+  from: 2026-01-01
+  to: 2026-12-31
+  value: 9000
+  confidence: official
+  source: https://www.hasil.gov.my/wp-content/uploads/navigasi-hasil-2026.pdf
+  page: 21
+  checked: 2026-12-28
+- id: tax_personal_relief
+  title: Individual relief
+  unit: RM
+  from: 2027-01-01
+  value: 12000
+  confidence: official
+  source: https://www.hasil.gov.my/wp-content/uploads/Spesifikasi-Kaedah-Pengiraan-Berkomputer-PCB-2027.pdf
+  checked: 2026-12-25
+  recheck: 2027-01-15
+  notes: PCB 2027 specification, updated 2027-01-01. The Finance Bill passed the Senate on 2026-12-22; royal assent was not found.
+- id: tax_bands
+  title: "Chargeable income above `over`: tax = `base` + `rate`% of the part above it, before the RM400 rebate"
+  unit: RM
+  from: 2026-01-01
+  to: 2026-12-31
+  value:
+    - {over: 5000, rate: 1, base: 0}
+    - {over: 20000, rate: 3, base: 150}
+    - {over: 35000, rate: 6, base: 600}
+    - {over: 50000, rate: 11, base: 1500}
+    - {over: 70000, rate: 19, base: 3700}
+    - {over: 100000, rate: 25, base: 9400}
+  confidence: official
+  source: https://www.hasil.gov.my/wp-content/uploads/navigasi-hasil-2026.pdf
+  page: 25-26
+  checked: 2026-12-28
+  notes: Handbook states the YA2025 rates. Bands above the 25% one were not copied.
+- id: tax_bands
+  title: "Chargeable income above `over`: tax = `base` + `rate`% of the part above it, before the RM400 rebate"
+  unit: RM
+  from: 2027-01-01
+  value:
+    - {over: 5000, rate: 1, base: 0}
+    - {over: 20000, rate: 3, base: 150}
+    - {over: 35000, rate: 6, base: 600}
+    - {over: 50000, rate: 11, base: 1500}
+    - {over: 70000, rate: 18, base: 3700}
+    - {over: 100000, rate: 24, base: 9100}
+  confidence: official
+  source: https://www.hasil.gov.my/wp-content/uploads/Spesifikasi-Kaedah-Pengiraan-Berkomputer-PCB-2027.pdf
+  checked: 2026-12-25
+  recheck: 2027-01-15
+  notes: The 24% band ends at RM150,000; higher bands were not copied. Assent of the Finance Bill, see tax_personal_relief.
+- id: tax_rebate
+  title: Rebate when chargeable income is at most RM35,000
+  unit: RM
+  from: 2025-01-01
+  value: 400
+  confidence: official
+  source: https://www.hasil.gov.my/wp-content/uploads/navigasi-hasil-2026.pdf
+  page: 22
+  checked: 2026-12-28
+  notes: YA2025 handbook. The YA2026 chart does not list it.
+- id: tax_record_years
+  title: Keep receipts and records
+  unit: years
+  from: 2025-01-01
+  value: 7
+  confidence: official
+  source: https://www.hasil.gov.my/wp-content/uploads/navigasi-hasil-2026.pdf
+  page: 25
+  checked: 2026-12-28
+- id: tax_relief_caps
+  title: Relief caps, YA2026
+  unit: RM
+  from: 2026-01-01
+  to: 2026-12-31
+  value:
+    lifestyle: {cap: 2500, covers: books, computer or phone or tablet, internet in own name, skill courses}
+    sports: {cap: 1000, covers: "equipment, venue, competition fee, gym or training"}
+    attractions: {cap: 1000, covers: local attraction tickets and cultural programmes, new_2026: true}
+    medical_serious: {cap: 10000, covers: "shared cap for check-up, dental and vaccination"}
+    checkup: {cap: 1000, within: medical_serious, covers: "check-up, mental health, self-test devices"}
+    dental: {cap: 1000, within: medical_serious}
+    vaccination: {cap: 1000, within: medical_serious, covers: every vaccine registered with KKM, new_2026: true}
+    parents_medical: {cap: 8000, covers: parents and grandparents; check-up and vaccines at most 1000 of it}
+    education_medical_insurance: {cap: 4000}
+    life_insurance: {cap: 3000, covers: own; children's added, new_2026: true}
+    epf: {cap: 4000}
+    socso_eis: {cap: 350}
+    prs: {cap: 3000, covers: PRS and deferred annuity}
+    sspn: {cap: 8000, covers: "for a child, deposits minus withdrawals of the year"}
+    childcare: {cap: 3000, covers: "nursery up to 6, day care or transit up to 12"}
+    breastfeeding: {cap: 1000, covers: "child up to 2, every second year, women"}
+    own_study: {cap: 7000, covers: skill courses at most 2000 of it}
+    green_home: {cap: 2500, covers: "EV charging, CCTV, food waste machine, composter"}
+    first_home_interest: {cap: 7000, covers: "home up to RM500,000, S&P 2025-01-01 to 2027-12-31; RM500,001 to 750,000 gets 5000"}
+    child_tertiary: {cap: 8000, covers: "each child over 18 in diploma or degree"}
+    spouse: {cap: 4000, covers: no income or joint assessment}
+  confidence: official
+  source: LHDN chart "Pelepasan Cukai Individu Pemastautin Tahun Taksiran 2026", updated 2026-12-01
+  checked: 2026-12-28
+  recheck: 2027-03-01
+  notes: Read in the copy at https://ecentral.my/senarai-pelepasan-cukai-2026/. The split of life insurance 3,000 and EPF 4,000 is not in the chart and comes from the YA2025 handbook, navigasi-hasil-2026.pdf p. 21-26.

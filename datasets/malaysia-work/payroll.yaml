@@ -1,0 +1,47 @@
+# Salary deductions other than EPF and tax, and the minimum wage.
+- id: socso_employee
+  title: SOCSO, employee share, first category
+  unit: RM per month, by monthly salary
+  from: 2026-01-01
+  value: {3000: 14.75, 4000: 19.75, 5000: 24.75, 6000: 29.75}
+  confidence: official
+  source: PERKESO SoalanLazimLindung24Jam.pdf
+  checked: 2026-12-25
+  notes: Flat above RM6,000. Only these four rows were compared with the table; other salaries sit in other bands.
+- id: lindung_24_jam_employee
+  title: LINDUNG 24 Jam (SKBBK), employee share
+  unit: RM per month, by monthly salary
+  from: 2026-01-01
+  value: {3000: 22.15, 4000: 29.65, 5000: 37.15, 6000: 44.65}
+  confidence: official
+  source: PERKESO SoalanLazimLindung24Jam.pdf
+  checked: 2026-12-25
+  notes: Local employees could opt out before 2026-08-31, otherwise they joined. Whether anyone can still leave after that date was not found. The start date of the scheme was not recorded.
+- id: eis_employee
+  title: EIS, employee share
+  unit: RM per month, by monthly salary
+  from: 2026-01-01
+  value: {3000: 5.90, 4000: 7.90, 5000: 9.90, 6000: 11.90}
+  confidence: secondary
+  source: https://payroll.autocountcloud.com/socso-eis-rates
+  checked: 2026-12-25
+  notes: Same numbers on aniday.com. Official table not read. Flat above RM6,000.
+- id: minimum_wage
+  title: Minimum wage
+  unit: RM per month
+  from: 2025-02-01
+  value: 1700
+  confidence: secondary
+  source: https://www.imoney.my/articles/minimum-wage-2027-malaysia-employer
+  checked: 2026-12-26
+  recheck: 2027-06-01
+- id: minimum_wage_2027_plan
+  title: Minimum wage announced in the 2027 Budget
+  unit: RM per month
+  from: 2027-06-01
+  value: 2000
+  confidence: announced
+  source: https://www.imoney.my/articles/minimum-wage-2027-malaysia-employer
+  checked: 2026-12-26
+  recheck: 2027-06-01
+  notes: Not gazetted at the end of 2026-11.

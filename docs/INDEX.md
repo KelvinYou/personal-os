@@ -30,7 +30,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 - Time-bound evidence: [`analysis/`](analysis/); check each document's re-verification date before citing it
 - Evergreen, cross-project notes: [`knowledge/`](knowledge/)
 - Agent automation: [session cost](knowledge/agent-context-budget.md), [unattended loops](knowledge/unattended-agent-loops.md), [checks at the single exit](knowledge/checks-at-the-single-exit.md)
-- Personal study notes (tech / thinking / health), migrated from the retired notes site: private `data/notes/`; nutrition data itself stays in `datasets/nutrition/`. Use `make kb-notes Q="<question>"` to retrieve relevant owner notes and consider them alongside current evidence
+- Personal study notes (tech / thinking / health), migrated from the retired notes site: private `data/notes/`; nutrition data itself stays in `datasets/nutrition/`, Malaysian work rules (EPF, tax, leave, holidays) in `datasets/malaysia-work/`. Use `make kb-notes Q="<question>"` to retrieve relevant owner notes and consider them alongside current evidence
 - Solo startup engineering: [database and Git practices from prototype to production](knowledge/solo-startup-database-and-git.md)
 - Release and deploy: [cross-repo standard](release-standard.md) — tags, version scheme by repository kind, rollback, per-repo gaps; each repo's own release doc keeps the mechanics
 - 3D construction: [fast world workflow](design/3d-world-workflow.md) — local asset catalog/import, warm previews, scoped final checks and the world-builder skill

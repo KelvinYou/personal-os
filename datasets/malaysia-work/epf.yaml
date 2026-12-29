@@ -1,0 +1,78 @@
+# EPF (KWSP). Read `confidence` before quoting; see README.md.
+- id: epf_basic_savings_by_age
+  title: Basic Savings by age, all accounts together
+  unit: RM
+  from: 2026-01-01
+  to: 2026-12-31
+  value: {18: 900, 19: 1100, 20: 1500, 21: 1900, 22: 4000, 23: 6200, 24: 8500, 25: 11000, 26: 13700, 27: 16600, 28: 19600,
+          29: 22900, 30: 26300, 31: 30000, 32: 33900, 33: 38100, 34: 42400, 35: 47000, 36: 51900, 37: 57000, 38: 62400,
+          39: 68100, 40: 74000, 41: 80200, 42: 86700, 43: 93600, 44: 100000, 45: 108000, 46: 115000, 47: 124000, 48: 132000,
+          49: 141000, 50: 150000, 51: 160000, 52: 170000, 53: 181000, 54: 192000, 55: 203000, 56: 216000, 57: 228000,
+          58: 241000, 59: 255000, 60: 270000}
+  confidence: secondary
+  source: https://calculatormalaysia.com/calculator/simpanan-asas-kwsp-mengikut-umur/
+  checked: 2026-12-26
+  recheck: 2027-01-01
+  notes: The site cites the KWSP i-Invest page. Eight ages match RinggitPlus 2026-12-04.
+- id: epf_basic_savings_age_60
+  title: Basic Savings at age 60, by calendar year
+  unit: RM
+  from: 2025-01-01
+  to: 2030-12-31
+  value: {2025: 240000, 2026: 270000, 2027: 300000, 2028: 330000, 2029: 360000, 2030: 390000}
+  confidence: secondary
+  source: https://www.malaymail.com/news/malaysia/2026/02/28/for-the-first-time-over-40pc-of-malaysias-epf-members-hit-basic-target-for-retirement-savings/210764
+  checked: 2026-12-26
+  recheck: 2027-01-01
+  notes: Replaces the 290,000 / 340,000 / 390,000 schedule in EPF's 2024-12-12 announcement. No EPF notice of the change was read.
+- id: epf_ria_savings_by_age
+  title: Retirement Income Adequacy targets by age
+  unit: RM
+  from: 2024-12-12
+  value:
+    basic: {25: 15900, 30: 38000, 35: 68100, 40: 107000, 45: 156000, 50: 217000, 55: 294000, 60: 390000}
+    adequate: {25: 19000, 30: 47500, 35: 90000, 40: 149000, 45: 231000, 50: 339000, 55: 476000, 60: 650000}
+    enhanced: {25: 30700, 30: 85400, 35: 165000, 40: 279000, 45: 438000, 50: 652000, 55: 935000, 60: 1300000}
+  confidence: official
+  source: https://www.maicsa.org.my/media/9802/technical_announcements_241213_1_1.pdf
+  checked: 2026-12-26
+  notes: EPF announcement of 2024-12-12, Table 1, in a copy hosted by MAICSA. The table has every age from 18 to 60; only these rows were copied. A target, not the Basic Savings line.
+- id: epf_contribution_rate
+  title: Statutory contribution, salary up to RM5,000, under 60
+  unit: percent of wages
+  from: 2026-01-01
+  value: {employee: 11, employer: 13}
+  confidence: secondary
+  source: https://aniday.com/en/malaysia/epf-socso-eis
+  checked: 2026-12-26
+  notes: Employer 13% also in the Ministry of Finance article 25-000-employers-up-epf-contribution-beyond-statutory-rates. The Third Schedule uses fixed amounts per wage band, a few RM off the percentage.
+- id: epf_dividend
+  title: Dividend, conventional savings
+  unit: percent
+  from: 2021-01-01
+  to: 2025-12-31
+  value: {2021: 6.10, 2022: 5.35, 2023: 5.50, 2024: 6.30, 2025: 6.15}
+  confidence: secondary
+  source: The Star 2026-02-28
+  checked: 2026-12-26
+- id: epf_members_at_basic_savings
+  title: Share of members who reached Basic Savings for their age
+  unit: percent
+  from: 2022-01-01
+  to: 2026-12-31
+  value: {"2022": 25.9, "2026-09": 40.7}
+  confidence: secondary
+  source: The Star 2026-12-02, a minister's answer in parliament
+  checked: 2026-12-26
+  notes: The report does not say which members are counted.
+- id: epf_voluntary_cap
+  title: Voluntary contributions per year
+  unit: RM
+  from: 2026-01-01
+  to: 2026-12-31
+  value: 100000
+  confidence: secondary
+  source: https://www.stashaway.my/r/epf-voluntary-contribution-malaysia
+  checked: 2026-12-26
+  recheck: 2027-01-01
+  notes: i-Topup through salary does not count towards it. New money is split 75 / 15 / 10 over the three accounts.

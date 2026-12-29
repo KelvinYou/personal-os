@@ -56,6 +56,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /repos/portfolio-website  — personal website (unified entry point for career-related content)
 /repos/ai-stock-analysis  — stock analysis tool; sole owner of stock price data, ticker research snapshots, and pipeline/backtest analysis docs
 /datasets/nutrition/    — nutrition dataset (foods / prices / branded products / dated market_prices / schema / rda_reference); sole owner of food macros and prices, structure checked by `make nutrition-validate`
+/datasets/malaysia-work/ — EPF, payroll, tax, Employment Act and public-holiday facts with source, validity and re-check dates; sole owner, read by social-lab `scripts/lib/facts.py`, checked by tests/test_malaysia_work.py
 /.agents/skills/travel-plan/ — trip-plan skill; owns the verification gate that must run BEFORE a plan is drafted (verify-class defects outnumber lint-class 26:17 and no review pass finds them)
 /scripts/travel_lint.py   — travel-plan consistency linter (`make travel-lint`); only checks what needs no external source
 /scripts/lib/travel/      — lint rules; each rule maps to a defect in tests/fixtures/travel_known_defects.yaml
