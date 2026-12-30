@@ -793,3 +793,33 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** Text rule (memory `interview-page-depth`). Whether a screen follows it is a judgment call.
 
 **Status:** applied to this page.
+
+## 2026-12-30 — Shared skill change started in personal-os instead of agent-toolkit
+
+**Class:** `shared-skill-toolkit-first`
+
+**What I did:** started adding the new diagram features directly in `scripts/diagram/`, while the shared copy lives in `~/Documents/dev/agent-toolkit`.
+
+**Your correction:** 「用agentic toolkit里fetch最新的来加」, 「然后再同步过来」, 「以后都用这个规矩」
+
+**Proposed AGENTS.md change:** none. The rule sits in the diagram-flow skill ("Changing the kit") and in `scripts/sync_toolkit.py`: update agent-toolkit, change it there, then sync. For skills outside that script (contract-guardian, design-doc, git-commit, repo-orchestrator) it is a text rule in memory `shared-skills-toolkit-first`.
+
+**Enforcement level:** test. `tests/test_sync_toolkit.py` fails when a shared diagram file differs from agent-toolkit. Without a toolkit checkout it prints a warning that nothing was compared. Files with personal-os wording (SKILL.md, evals) stay a text rule.
+
+**Note:** `scripts/diagram/interactive/check-page.mjs` is the promoted overlap check that the 2026-12-16 entry proposed.
+
+**Status:** applied; pending review
+
+## 2026-12-30 — LinkedIn draft was built on the owner's own story
+
+**Class:** `linkedin-topic-not-self`
+
+**What I did:** the owner picked a hot topic; I turned it into a first-person post about their repos and wrote three personal commitments for them.
+
+**Your correction:** 「重新做篇关于分析别人热门话题的，别involve自己的先」
+
+**Proposed AGENTS.md change:** none. Target: social-lab `data/posts/brand-kelvinyou-dev.md`: "LinkedIn: analyse the hot topic from outside; no first-person story unless the owner asks for one."
+
+**Enforcement level:** docs. Whether a post is about the owner is a judgment call; memory `linkedin-hot-topic-analysis` holds it meanwhile.
+
+**Status:** pending
