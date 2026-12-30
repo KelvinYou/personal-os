@@ -92,6 +92,7 @@ that the owner does not want. Do not implement E1–E4 or `scripts/apply_schedul
 | Go ledger & payment API | Planned: design → double-entry + idempotent API → concurrency → outbox/recovery → optional AI consumer; does not replace §1 P0 | [plans/go-ledger-payment-api.md](plans/go-ledger-payment-api.md) |
 | Public mirror | 3 项发布前检查；阈值泄漏核对与 [合并计划 Phase 1](plans/telemetry-and-definition-consolidation.md#phase-1--fix-live-instructions-and-make-telemetry-records-possible) 联动，完成公开路径扫描后再勾选 | [drafts/personal-os-public-readme.md](drafts/personal-os-public-readme.md) |
 | Malaysian folklore party game | Planned: XHS hook + tester recruitment → solo prologue → paper test + multiplayer slice → full night → launch → licence pilot; weekend-only P2 | private `data/plans/malaysian-folklore-web-game.md` |
+| Portfolio architecture refactor | Planned: new hero + LLM gate page → LinkedIn posts → payment design backed by the Go ledger → static publishing page | private `data/plans/portfolio-architecture-refactor.md` |
 | LinkedIn / JobStreet | headline · About · DTCPay bullets · skills 排序，外加 4 项数字核实 | [drafts/profile-updates-2026-08-14.md](drafts/profile-updates-2026-08-14.md) |
 
 > These tracks maintain their detailed checklists only in the linked documents. Duplicating a checklist here creates competing owners —
