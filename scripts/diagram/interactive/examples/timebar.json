@@ -1,0 +1,54 @@
+{
+ "type": "timebar",
+ "alt": ["10:05 停用后，JWT 还能用到 11:00，session 马上失效", "After disabling at 10:05 the JWT works until 11:00; the session stops at once"],
+ "from": 0,
+ "to": 60,
+ "ticks": [
+  {
+   "at": 0,
+   "label": "10:00"
+  },
+  {
+   "at": 60,
+   "label": "11:00"
+  }
+ ],
+ "mark": {
+  "at": 5,
+  "label": ["10:05 停用账号", "10:05 account disabled"]
+ },
+ "rows": [
+  {
+   "label": ["JWT，只查签名", "JWT, signature only"],
+   "sub": ["有效一小时", "Valid for an hour"],
+   "bars": [
+    {
+     "from": 0,
+     "to": 5
+    },
+    {
+     "from": 5,
+     "to": 60,
+     "tone": "fail",
+     "label": ["还能用 55 分钟", "Still works for 55 minutes"]
+    }
+   ]
+  },
+  {
+   "label": "Session",
+   "sub": ["每次查 database", "Checked every time"],
+   "bars": [
+    {
+     "from": 0,
+     "to": 5
+    },
+    {
+     "from": 5,
+     "to": 60,
+     "tone": "plain",
+     "label": ["下一个请求就是 401", "The next request gets 401"]
+    }
+   ]
+  }
+ ]
+}

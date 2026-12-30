@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recover a diagram-kit spec from a baked SVG (bake-svg.mjs output) whose spec was lost.
 
-    python3 scripts/diagram/extract-svg.py <baked.svg> [out.spec.json] [--alt=...] [--desc=...]
+    python3 <kit>/extract-svg.py <baked.svg> [out.spec.json] [--alt=...] [--desc=...]
 
 The baked SVG keeps the kit's own geometry: panels (rect rx=30 + ribbon/heading/pill title),
 nodes (<g data-x data-y><use href="#…i-<icon>">) followed by their label and sub-line texts,
@@ -9,7 +9,7 @@ edges (path.arrow id="…edge-<id>") with explicit paths, edge labels, and step 
 is a free-form spec (explicit paths, label positions) that re-renders the same picture; it does not
 recover the original lanes/grid shorthand, animation phases beyond badge order, or stickies
 (bare figures have none). Edge `kind`s are not recoverable either: every edge comes back as the
-default (solid), so review kinds, icons and badges against the article before re-baking.
+default (solid), so review kinds, icons and badges against the source before re-baking.
 """
 import json
 import math

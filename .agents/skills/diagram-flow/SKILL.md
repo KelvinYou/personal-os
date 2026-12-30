@@ -12,7 +12,10 @@ description: >
   diagram rendering is broken", "add a flowchart", "why doesn't this mermaid
   diagram show up", "the arrows are wrong", "let's unify how we draw diagrams",
   and on any request to change a file that contains a ```mermaid fence, even when
-  the user does not use the word "diagram". Diagram correctness and portability
+  the user does not use the word "diagram". Also use it to build an interactive
+  diagram for an HTML page (clickable swimlane flow, pick-an-answer demo, validity
+  timeline), and to check any HTML page for overflowing or overlapping text.
+  Diagram correctness and portability
   only — it does not own commit writing or submodule integration.
 allowed-tools: Bash, Read, Glob, Grep, Edit, Write
 ---
@@ -202,6 +205,18 @@ For a polished still or animated GIF (blog figure, README hero, post page, slide
 4. Embed: blog figures follow `docs/blog.md` "Figures and review" (1000 px canvas, GIF ≲400 KB, alt + one-line caption). Keep spec and outputs together.
 
 Rules and spec fields: `docs/diagram-visual-guide.md`. Do not copy them here.
+
+## Interactive diagrams (HTML pages)
+
+When the reader should click through it (career pages, study pages, walkthroughs), use `scripts/diagram/interactive/`. Read `docs/diagram-interactive.md` first: it has the spec fields and page rules.
+
+1. Pick the type: `lane-flow` (who does what, with filters and details), `choice` (pick an answer, see why it fails) or `timebar` (how long something stays valid).
+2. Copy its spec from `scripts/diagram/interactive/examples/`, edit the content, then build: `node scripts/diagram/interactive/build.mjs <spec.json> <out.html> [--fragment]`.
+3. Check every HTML page you hand over, whether or not this kit built it: `node scripts/diagram/interactive/check-page.mjs <page.html> [--langs=zh,en] [--shots=<dir>]`. Fix every Critical finding, then look at the screenshots yourself.
+
+## Changing the kit
+
+`scripts/diagram/` code is shared with agent-toolkit. Never edit it here: update `../agent-toolkit` to its latest, change it there, then run `python3 scripts/sync_toolkit.py`. `make test` fails when the copies differ.
 
 ## Step 5 — Review output
 

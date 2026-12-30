@@ -49,7 +49,7 @@
 | 新 UI 的视觉方向、字体、不要模板感 | `/frontend-design` |  |
 | 说 web/ 改好之前先跑一遍并留证据；页面坏了 / 卡住 | `/verify-web` |  |
 | 给 3D office / 世界加房间、家具、角色 | `/world-builder` | [`3d-scene-standard.md`](design/3d-scene-standard.md)<br>[`3d-world-workflow.md`](design/3d-world-workflow.md) |
-| Mermaid / 流程图 / 架构图新增、修复、渲染不一致 | `/diagram-flow` | [`diagram-visual-guide.md`](diagram-visual-guide.md)<br>[`diagram-components.md`](diagram-components.md) |
+| Mermaid / 流程图 / 架构图新增、修复、渲染不一致；网页里可点的流程图、选择题 demo；检查网页文字有没有溢出或重叠 | `/diagram-flow` | [`diagram-visual-guide.md`](diagram-visual-guide.md)<br>[`diagram-components.md`](diagram-components.md)<br>[`diagram-interactive.md`](diagram-interactive.md) |
 | 难查的 bug、性能退化 | `/diagnose` ¹ |  |
 | 测试先行写功能 / 修 bug | `/tdd` ¹ |  |
 | 让 AI 追问、压力测试一个方案 | `/grill-me` ¹ |  |

@@ -1,0 +1,397 @@
+{
+ "type": "lane-flow",
+ "alt": ["从登录到停用的完整流程", "The full flow from login to a disabled account"],
+ "lanes": [
+  {
+   "id": "u",
+   "title": ["用户", "User"]
+  },
+  {
+   "id": "b",
+   "title": ["浏览器", "Browser"]
+  },
+  {
+   "id": "s",
+   "title": ["我们的 server", "Our server"]
+  },
+  {
+   "id": "i",
+   "title": ["登录服务", "Login service"]
+  }
+ ],
+ "stages": [
+  {
+   "title": ["登录", "Log in"],
+   "rows": 4
+  },
+  {
+   "title": ["每个请求", "Every request"],
+   "rows": 2
+  },
+  {
+   "title": ["转账", "Transfer"],
+   "rows": 2
+  },
+  {
+   "title": ["停用账号", "Account disabled"],
+   "rows": 2
+  }
+ ],
+ "kinds": [
+  {
+   "id": "l",
+   "label": ["登录", "Log in"],
+   "why": ["难在：code 会经过浏览器", "Hard part: the code passes through the browser"]
+  },
+  {
+   "id": "r",
+   "label": ["看资料", "View data"],
+   "why": ["难在：登录和权限要分开查", "Hard part: login and permission are separate checks"]
+  },
+  {
+   "id": "p",
+   "label": ["转账", "Transfer"],
+   "why": ["难在：登录还有效，不代表是本人", "Hard part: a valid login may not be the owner"]
+  },
+  {
+   "id": "x",
+   "label": ["停用账号", "Disable account"],
+   "why": ["难在：已登录的设备也要停", "Hard part: devices already logged in must stop"]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "press",
+   "lane": "u",
+   "row": 0,
+   "kinds": [
+    "l"
+   ],
+   "tone": "person",
+   "label": ["按“登录”", "Presses “Log in”"],
+   "detail": [
+    ["不在我们的页面输入密码", "No password is typed on our page"],
+    ["整页跳去登录服务", "The browser goes to the login service"]
+   ]
+  },
+  {
+   "id": "prepare",
+   "lane": "s",
+   "row": 0,
+   "kinds": [
+    "l"
+   ],
+   "tone": "system",
+   "label": ["准备一次登录", "Prepare a login"],
+   "detail": [
+    ["state 认回应，nonce 认 ID token", "state ties the reply to this browser, nonce ties the ID token"],
+    ["PKCE 让偷到 code 的人也换不到 token", "PKCE makes a stolen code useless"]
+   ]
+  },
+  {
+   "id": "login-page",
+   "lane": "i",
+   "row": 0,
+   "kinds": [
+    "l"
+   ],
+   "tone": "service",
+   "label": ["显示登录画面", "Show the login page"],
+   "detail": [
+    ["只接受登记过的回跳网址", "Only registered return addresses are accepted"],
+    ["多一个字都不行", "They must match exactly"]
+   ]
+  },
+  {
+   "id": "confirm",
+   "lane": "u",
+   "row": 1,
+   "kinds": [
+    "l"
+   ],
+   "tone": "person",
+   "label": ["用 passkey 确认", "Confirm with a passkey"],
+   "detail": [
+    ["指纹、脸或设备 PIN", "Fingerprint, face or device PIN"],
+    ["指纹不会离开设备", "The fingerprint never leaves the device"]
+   ]
+  },
+  {
+   "id": "code",
+   "lane": "i",
+   "row": 1,
+   "kinds": [
+    "l"
+   ],
+   "tone": "service",
+   "label": ["发一次性 code", "Issue a one-time code"],
+   "detail": [
+    ["经过浏览器带回我们的 server", "It returns to our server through the browser"],
+    ["只能用一次，很快过期", "It works once and expires quickly"]
+   ]
+  },
+  {
+   "id": "swap",
+   "lane": "s",
+   "row": 2,
+   "kinds": [
+    "l"
+   ],
+   "tone": "system",
+   "label": ["换 token，逐项查", "Swap it, check it"],
+   "detail": [
+    ["查签名、发给谁、过期没有、nonce", "Check signature, audience, expiry and nonce"],
+    ["用现成的 library，不自己写", "Use a proven library, never our own"]
+   ]
+  },
+  {
+   "id": "session",
+   "lane": "s",
+   "row": 3,
+   "kinds": [
+    "l"
+   ],
+   "tone": "system",
+   "label": ["建一个新 session", "Create a new session"],
+   "detail": [
+    ["Token 留在 server，不给浏览器", "Tokens stay on the server, not in the browser"],
+    ["每次登录都换新 ID", "Every login gets a new ID"]
+   ]
+  },
+  {
+   "id": "cookie",
+   "lane": "b",
+   "row": 3,
+   "kinds": [
+    "l"
+   ],
+   "tone": "system",
+   "label": ["收下 cookie", "Store the cookie"],
+   "detail": [
+    ["里面是随机 ID，没有资料", "It is a random ID with no data"],
+    ["页面的 script 读不到", "Scripts on the page cannot read it"]
+   ]
+  },
+  {
+   "id": "send",
+   "lane": "b",
+   "row": 4,
+   "kinds": ["r", "p"],
+   "tone": "system",
+   "label": ["带 cookie 发请求", "Send with the cookie"],
+   "detail": [
+    ["浏览器自动带上 cookie", "The browser adds the cookie itself"],
+    ["会改资料的请求，另外查来自哪个网站", "Requests that change data also have their origin checked"]
+   ]
+  },
+  {
+   "id": "check",
+   "lane": "s",
+   "row": 4,
+   "kinds": ["r", "p"],
+   "tone": "system",
+   "label": ["查 session", "Check the session"],
+   "detail": [
+    ["还在不在、有没有过期", "Does it exist, has it expired"],
+    ["查不到就回 401", "If not found, reply 401"]
+   ]
+  },
+  {
+   "id": "permission",
+   "lane": "s",
+   "row": 5,
+   "kinds": ["r", "p"],
+   "tone": "service",
+   "label": ["查权限", "Check permission"],
+   "detail": [
+    ["登录只说明你是谁", "Login only says who you are"],
+    ["没有权限回 403，不登出", "No permission replies 403 and does not log out"]
+   ]
+  },
+  {
+   "id": "show",
+   "lane": "b",
+   "row": 5,
+   "kinds": [
+    "r"
+   ],
+   "tone": "system",
+   "label": ["显示资料", "Show the data"],
+   "detail": [
+    ["只收到这个人可以看的部分", "Only what this person may see is sent"],
+    ["画面隐藏不算保护", "Hiding it on screen is not protection"]
+   ]
+  },
+  {
+   "id": "hold",
+   "lane": "s",
+   "row": 6,
+   "kinds": [
+    "p"
+   ],
+   "tone": "system",
+   "label": ["先不转，要再确认", "Hold, ask again"],
+   "detail": [
+    ["金额和收款人定下来", "Amount and recipient are fixed"],
+    ["确认只对这一笔有效", "The confirmation is valid for this one only"]
+   ]
+  },
+  {
+   "id": "reconfirm",
+   "lane": "u",
+   "row": 6,
+   "kinds": [
+    "p"
+   ],
+   "tone": "person",
+   "label": ["看金额，再确认", "Check and confirm"],
+   "detail": [
+    ["看清金额和收款人", "Reads the amount and recipient"],
+    ["再用一次 passkey", "Uses the passkey once more"]
+   ]
+  },
+  {
+   "id": "run",
+   "lane": "s",
+   "row": 7,
+   "kinds": [
+    "p"
+   ],
+   "tone": "system",
+   "label": ["对得上才执行", "Run only if it matches"],
+   "detail": [
+    ["金额或收款人改过，就要重新确认", "If the amount or recipient changed, ask again"],
+    ["同一个确认不能用两次", "One confirmation cannot be used twice"]
+   ]
+  },
+  {
+   "id": "disable",
+   "lane": "i",
+   "row": 8,
+   "kinds": [
+    "x"
+   ],
+   "tone": "service",
+   "label": ["停用账号", "Disable the account"],
+   "detail": [
+    ["离职、报失或发现异常", "Someone left, reported a loss or looks suspicious"],
+    ["登录服务通知我们的 server", "The login service tells our server"]
+   ]
+  },
+  {
+   "id": "delete",
+   "lane": "s",
+   "row": 8,
+   "kinds": [
+    "x"
+   ],
+   "tone": "system",
+   "label": ["删掉全部 session", "Delete all sessions"],
+   "detail": [
+    ["所有设备一起", "On every device"],
+    ["不用等 token 过期", "No waiting for a token to expire"]
+   ]
+  },
+  {
+   "id": "next",
+   "lane": "b",
+   "row": 9,
+   "kinds": [
+    "x"
+   ],
+   "tone": "system",
+   "label": ["下一个请求", "Next request"],
+   "detail": [
+    ["照样送出", "It is sent as usual"],
+    ["但 ID 已经查不到", "But its ID no longer exists"]
+   ]
+  },
+  {
+   "id": "refused",
+   "lane": "s",
+   "row": 9,
+   "kinds": [
+    "x"
+   ],
+   "tone": "fail",
+   "label": ["查不到：401", "Not found: 401"],
+   "detail": [
+    ["画面回到登录", "The screen returns to login"],
+    ["没存的内容先留在本机", "Unsaved input is kept locally"]
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "from": "press",
+   "to": "prepare"
+  },
+  {
+   "from": "prepare",
+   "to": "login-page"
+  },
+  {
+   "from": "login-page",
+   "to": "confirm"
+  },
+  {
+   "from": "confirm",
+   "to": "code"
+  },
+  {
+   "from": "code",
+   "to": "swap"
+  },
+  {
+   "from": "swap",
+   "to": "session"
+  },
+  {
+   "from": "session",
+   "to": "cookie"
+  },
+  {
+   "from": "send",
+   "to": "check"
+  },
+  {
+   "from": "check",
+   "to": "permission"
+  },
+  {
+   "from": "permission",
+   "to": "show"
+  },
+  {
+   "from": "permission",
+   "to": "hold"
+  },
+  {
+   "from": "hold",
+   "to": "reconfirm"
+  },
+  {
+   "from": "reconfirm",
+   "to": "run"
+  },
+  {
+   "from": "disable",
+   "to": "delete"
+  },
+  {
+   "from": "delete",
+   "to": "refused"
+  },
+  {
+   "from": "next",
+   "to": "refused",
+   "fail": true
+  }
+ ],
+ "legend": {
+  "person": ["人", "Person"],
+  "system": ["我们的系统", "Our system"],
+  "service": ["登录服务和权限", "Login service and permissions"],
+  "fail": ["拒绝", "Refused"]
+ }
+}

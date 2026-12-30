@@ -66,8 +66,8 @@ groups:
         when: 给 3D office / 世界加房间、家具、角色
         see: [docs/design/3d-scene-standard.md, docs/design/3d-world-workflow.md]
       - skill: diagram-flow
-        when: Mermaid / 流程图 / 架构图新增、修复、渲染不一致
-        see: [docs/diagram-visual-guide.md, docs/diagram-components.md]
+        when: Mermaid / 流程图 / 架构图新增、修复、渲染不一致；网页里可点的流程图、选择题 demo；检查网页文字有没有溢出或重叠
+        see: [docs/diagram-visual-guide.md, docs/diagram-components.md, docs/diagram-interactive.md]
       - skill: diagnose
         global: true
         when: 难查的 bug、性能退化

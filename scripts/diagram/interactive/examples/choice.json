@@ -1,0 +1,203 @@
+{
+ "type": "choice",
+ "title": ["谁进得来？", "Who gets in?"],
+ "question": ["怎样挡？", "How do you stop it?"],
+ "cases": [
+  {
+   "name": ["密码外泄", "Leaked password"],
+   "scene": ["客户在另一个网站用同一组密码，那边外泄了", "The customer used the same password on another site, and it leaked"],
+   "me": {
+    "title": ["客户 A", "Customer A"],
+    "sub": ["知道密码，手机在身边", "Knows the password, has the phone"]
+   },
+   "foe": {
+    "title": ["攻击者", "Attacker"],
+    "sub": ["有正确的密码", "Has the correct password"]
+   },
+   "target": {
+    "title": ["客户的账户", "The account"],
+    "sub": ["余额 8,000", "Balance 8,000"]
+   },
+   "ok": 2,
+   "options": [
+    {
+     "name": ["要求更复杂的密码", "Demand a more complex password"],
+     "hint": ["大小写、数字、符号", "Capitals, digits and symbols"],
+     "steps": [
+      ["拿到外泄的密码", "Gets the leaked password"],
+      ["照样输入，一字不差", "Types it, exactly right"],
+      ["登录成功", "Logged in"]
+     ],
+     "why": ["密码再复杂，外泄的就是那一组。", "However complex, the leaked one is the right one."]
+    },
+    {
+     "name": ["每 90 天换一次", "Change it every 90 days"],
+     "hint": ["到期就要求新密码", "Ask for a new one when due"],
+     "steps": [
+      ["拿到外泄的密码", "Gets the leaked password"],
+      ["当天就用，还没到期", "Uses it the same day"],
+      ["登录成功", "Logged in"]
+     ],
+     "why": ["外泄当天就会被用。定期换也让人选更简单的密码。", "It is used the same day. Scheduled changes also push people to simpler passwords."]
+    },
+    {
+     "name": ["再加一关：手上的设备", "Add a second check: the device"],
+     "hint": ["密码对了，还要设备确认", "A correct password still needs the device"],
+     "steps": [
+      ["拿到外泄的密码", "Gets the leaked password"],
+      ["系统要设备确认", "The system asks for the device"],
+      ["没有设备，进不来", "No device, no entry"]
+     ],
+     "why": ["知道密码不够，还要拿着设备。", "Knowing the password is not enough without the device."]
+    }
+   ]
+  },
+  {
+   "name": ["假网站", "Fake site"],
+   "scene": ["客户点了假链接，画面和真的一样", "The customer opened a fake link that looks real"],
+   "me": {
+    "title": ["客户 A", "Customer A"],
+    "sub": ["在真网站登录", "Logs in on the real site"]
+   },
+   "foe": {
+    "title": ["假网站", "Fake site"],
+    "sub": ["客户输入什么，它就转交什么", "Forwards whatever is typed"]
+   },
+   "target": {
+    "title": ["客户的账户", "The account"],
+    "sub": ["余额 8,000", "Balance 8,000"]
+   },
+   "ok": 2,
+   "options": [
+    {
+     "name": ["短信验证码", "SMS code"],
+     "hint": ["登录时送 6 位数到手机", "A 6-digit code sent to the phone"],
+     "steps": [
+      ["客户在假网站输入密码", "Password typed on the fake site"],
+      ["验证码也输入了，马上被转交", "The code is typed and forwarded"],
+      ["登录成功", "Logged in"]
+     ],
+     "why": ["验证码不知道自己被输入在哪个网站。", "A code does not know which site it was typed into."]
+    },
+    {
+     "name": ["验证 app 的 6 位数", "Authenticator app code"],
+     "hint": ["每 30 秒换一次", "Changes every 30 seconds"],
+     "steps": [
+      ["客户在假网站输入密码", "Password typed on the fake site"],
+      ["几秒内转交，还没过期", "Forwarded in seconds, still valid"],
+      ["登录成功", "Logged in"]
+     ],
+     "why": ["不经过短信，但一样是人手输入，一样能转交。", "No SMS involved, but it is still typed by hand and still forwarded."]
+    },
+    {
+     "name": ["Passkey", "Passkey"],
+     "hint": ["设备按域名找钥匙", "The device finds the key by domain"],
+     "steps": [
+      ["假网站要求 passkey", "The fake site asks for a passkey"],
+      ["域名不同，设备找不到钥匙", "Different domain, no key found"],
+      ["没有东西可以转交", "Nothing to forward"]
+     ],
+     "why": ["由设备核对域名，不靠人看出假网站。", "The device checks the domain, so nobody has to spot the fake."]
+    }
+   ]
+  },
+  {
+   "name": ["登录后被偷", "Stolen after login"],
+   "scene": ["电脑中毒，登录后的 cookie 被复制到另一台电脑", "Malware copied the logged-in cookie to another computer"],
+   "me": {
+    "title": ["客户 A", "Customer A"],
+    "sub": ["已登录，手机在身边", "Logged in, has the phone"]
+   },
+   "foe": {
+    "title": ["攻击者", "Attacker"],
+    "sub": ["有 cookie，看起来已登录", "Has the cookie, looks logged in"]
+   },
+   "target": {
+    "title": ["转出 8,000", "Transfer 8,000"],
+    "sub": ["转走就难追回", "Hard to get back"]
+   },
+   "ok": 2,
+   "options": [
+    {
+     "name": ["登录过就放行", "Trust the login"],
+     "hint": ["登录时已经验证过了", "Identity was checked at login"],
+     "steps": [
+      ["送出偷来的 cookie", "Sends the stolen cookie"],
+      ["Session 有效", "The session is valid"],
+      ["8,000 转走了", "8,000 is gone"]
+     ],
+     "why": ["Session 有效，只说明有人拿着 cookie，不说明是本人。", "A valid session proves someone holds the cookie, not who."]
+    },
+    {
+     "name": ["Cookie 设 httpOnly", "Make the cookie httpOnly"],
+     "hint": ["网页的 script 读不到", "Page scripts cannot read it"],
+     "steps": [
+      ["病毒直接复制浏览器的资料", "Malware copies the browser’s files"],
+      ["Session 有效", "The session is valid"],
+      ["8,000 转走了", "8,000 is gone"]
+     ],
+     "why": ["一定要设，但只挡网页的 script，挡不住电脑里的病毒。", "Always set it, but it stops page scripts, not malware on the computer."]
+    },
+    {
+     "name": ["转账前再确认一次", "Confirm again before a transfer"],
+     "hint": ["用 passkey，绑定金额和收款人", "With a passkey, tied to amount and recipient"],
+     "steps": [
+      ["送出偷来的 cookie", "Sends the stolen cookie"],
+      ["转账要 passkey 确认", "The transfer needs a passkey"],
+      ["没有钥匙，转不出", "No key, no transfer"]
+     ],
+     "why": ["Cookie 可以复制，passkey 不在里面。", "The cookie can be copied. The passkey is not in it."]
+    }
+   ]
+  },
+  {
+   "name": ["员工离职", "Staff member leaves"],
+   "scene": ["10:05 停用账号，他家里的电脑还登录着", "Disabled at 10:05, but the home computer is still logged in"],
+   "me": {
+    "title": ["其他同事", "Colleagues"],
+    "sub": ["照常工作", "Working as usual"]
+   },
+   "foe": {
+    "title": ["离职员工", "Former employee"],
+    "sub": ["10:00 登录，还没登出", "Logged in at 10:00, never logged out"]
+   },
+   "target": {
+    "title": ["客户资料", "Customer records"],
+    "sub": ["只给在职员工", "Current staff only"]
+   },
+   "ok": 2,
+   "options": [
+    {
+     "name": ["等 token 自己过期", "Wait for the token to expire"],
+     "hint": ["JWT 有效一小时，只查签名", "JWT valid one hour, signature only"],
+     "steps": [
+      ["10:05 账号停用", "10:05 account disabled"],
+      ["签名没错，也没过期", "Signature fine, not expired"],
+      ["看得到资料，直到 11:00", "Can read records until 11:00"]
+     ],
+     "why": ["只查签名，server 不知道账号已经停了。", "With only a signature check, the server does not know the account is disabled."]
+    },
+    {
+     "name": ["叫浏览器删掉登录", "Tell the browser to forget it"],
+     "hint": ["画面跳回登录页", "The screen returns to login"],
+     "steps": [
+      ["家里的电脑没有打开画面", "The home computer has no page open"],
+      ["收不到，cookie 还在", "Gets no message, keeps the cookie"],
+      ["再打开，照样进去", "Opens it later and is still in"]
+     ],
+     "why": ["不能靠对方的电脑帮忙停。", "You cannot rely on their computer to stop them."]
+    },
+    {
+     "name": ["在 server 删掉 session", "Delete the session on the server"],
+     "hint": ["每个请求都查一次", "Checked on every request"],
+     "steps": [
+      ["10:05 停用，session 一起删", "10:05 disabled, sessions deleted"],
+      ["Cookie 还在，但查不到", "The cookie remains but matches nothing"],
+      ["401，进不来", "401, no entry"]
+     ],
+     "why": ["停不停由 server 决定，下一个请求就生效。", "The server decides, and it applies from the next request."]
+    }
+   ]
+  }
+ ]
+}

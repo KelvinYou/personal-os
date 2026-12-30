@@ -61,6 +61,8 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /scripts/travel_lint.py   — travel-plan consistency linter (`make travel-lint`); only checks what needs no external source
 /scripts/lib/travel/      — lint rules; each rule maps to a defect in tests/fixtures/travel_known_defects.yaml
 /scripts/diagram/         — flat explainer-diagram kit (tokens.json style source, kit.js icons/layout/animation, render.mjs → PNG/HTML/GIF/MP4, examples/ specs, components/ reusable layouts); rules in docs/diagram-visual-guide.md
+/scripts/diagram/interactive/ — clickable diagrams for HTML pages (lane-flow, choice, timebar specs → build.mjs) and check-page.mjs, the overflow/overlap check for any HTML page; rules in docs/diagram-interactive.md
+/scripts/sync_toolkit.py  — copies shared skill files from ../agent-toolkit; edit them there, never here
 /docs/diagram-components.md — which component to pick for which content shape
 /docs/diagram-visual-guide.md — diagram and live-diagram rules, spec reference and workflow; style values live in scripts/diagram/tokens.json
 /scripts/deck_lint.py     — PPTX visual-acceptance lint (`make deck-lint`): cover artwork, dominant element, geometry-derived layout rhythm; rules in scripts/lib/deck.py; scripts/deck_hook.py gates delivery as a Claude Code Stop hook

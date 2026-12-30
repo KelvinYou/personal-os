@@ -93,6 +93,37 @@
         "The page is screenshotted or DOM-checked at 3 widths (about 1280, 760 and 390 px) before the agent says it is done.",
         "The agent reports the overlap check result instead of claiming the layout is clean without rendering it."
       ]
+    },
+    {
+      "id": 10,
+      "prompt": "Make an HTML page that explains our refund process: customer, support, finance and the payment provider are involved, and it can fail in two places.",
+      "expected_output": "A lane-flow spec with one lane per role, stage bands, clickable details and both failure returns, built with the interactive kit and checked with check-page.mjs.",
+      "expectations": [
+        "The flow uses role lanes and stages, not a single row of boxes.",
+        "Both failure paths show where they return to.",
+        "The page is generated from a spec with interactive/build.mjs; no SVG path is written by hand.",
+        "check-page.mjs is run and its result is reported."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "This explainer has a table listing why polling, webhooks and retries each fail. Readers skip it. Make it stick.",
+      "expected_output": "The table becomes one choice demo where each plausible option shows its consequence, and the rest of the page stays quiet.",
+      "expectations": [
+        "One choice part is used, not several.",
+        "Each wrong option shows the steps that follow and why it fails, not only a wrong mark.",
+        "The agent clicks through every option before handing the page over."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Is report.html okay on a phone? Some labels looked cut off.",
+      "expected_output": "check-page.mjs is run on the page as it is, the findings are reported by width, and the page is not rebuilt with the kit.",
+      "expectations": [
+        "check-page.mjs is run on the existing page.",
+        "Findings name the text and the width.",
+        "Screenshots are inspected as well as the check output."
+      ]
     }
   ]
 }

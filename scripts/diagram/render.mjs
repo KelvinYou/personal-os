@@ -1,26 +1,26 @@
-// Render a flat explainer diagram from a spec: node scripts/diagram/render.mjs <spec.json> [outDir] [--still|--lint]
-// Outputs <outDir>/<name>.png (2x), diagram.html (standalone, editable), and when the spec has steps
-// <name>.mp4 + <name>.gif (needs ffmpeg). Style tokens: scripts/diagram/tokens.json.
+// Render a flat explainer diagram from a spec: node <kit>/render.mjs <spec.json> [outDir] [--still|--lint]
+// Outputs <outDir>/<name>.png (2x), <name>.html (standalone, editable), and when the spec has steps
+// <name>.mp4 + <name>.gif (needs ffmpeg). Style tokens: tokens.json next to this file.
+// Needs Playwright (`npm i -D playwright` in the project you run from, or a global install).
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
-import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { expandLanes } from "./lanes.mjs";
 import { expandGrid } from "./grid.mjs";
+import { loadChromium, launch } from "./playwright.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, "../..");
-const { chromium } = createRequire(path.join(root, "web/package.json"))("@playwright/test");
 const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const stillOnly = process.argv.includes("--still");
 const lintOnly = process.argv.includes("--lint"); // report Diagram.lint findings and exit 1 on errors; writes only the .html
-if (!args[0]) { console.error("usage: render.mjs spec.json [outDir] [--still]"); process.exit(2); }
+if (!args[0]) { console.error("usage: render.mjs spec.json [outDir] [--still|--lint]"); process.exit(2); }
 const specPath = path.resolve(args[0]);
 const outDir = path.resolve(args[1] || path.dirname(specPath));
 const name = path.basename(specPath, ".json").replace(/\.spec$/, "");
 const spec = expandGrid(expandLanes(JSON.parse(fs.readFileSync(specPath, "utf8")))); // swimlane specs expand to panels/nodes/edges
+const chromium = loadChromium();
 const tokens = JSON.parse(fs.readFileSync(path.join(here, "tokens.json"), "utf8"));
 const W = spec.canvas?.w || tokens.canvas.w, H = spec.canvas?.h || tokens.canvas.h;
 
@@ -34,7 +34,7 @@ const html = fs.readFileSync(path.join(here, "template.html"), "utf8")
 const htmlPath = path.join(outDir, `${name}.html`);
 fs.writeFileSync(htmlPath, html);
 
-const browser = await chromium.launch({ channel: process.env.CHROME_PATH ? undefined : "chrome", executablePath: process.env.CHROME_PATH });
+const browser = await launch(chromium);
 try {
   const shot = async (scale, file, t) => {
     const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: scale });
@@ -50,7 +50,7 @@ try {
   for (const f of findings) console.error(`[${f.severity === "error" ? "Status: Critical" : "Status: Warning"}] ${name}: ${f.rule}: ${f.msg}`);
   const errors = findings.filter((f) => f.severity === "error").length;
   if (lintOnly) {
-    console.log(JSON.stringify({ ok: !errors, spec: path.relative(root, specPath), errors, warnings: findings.length - errors }));
+    console.log(JSON.stringify({ ok: !errors, spec: path.relative(process.cwd(), specPath), errors, warnings: findings.length - errors }));
     process.exitCode = errors ? 1 : 0;
   } else {
   await still.locator("#s").screenshot({ path: path.join(outDir, `${name}.png`) });

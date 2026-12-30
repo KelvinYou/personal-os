@@ -13,6 +13,8 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make test-browser [SUITES=...]` — real-browser Playwright regressions (`web/tests/browser/*.spec.ts`) on an isolated dev server; not part of `make test`; run it before and after any 3D movement/camera change
 - `make kb-check` / `make kb-index` / `make kb-eval` / `make kb-graph` — knowledge-note contract, compact catalog, retrieval checks, and disposable Mermaid view
 - `make skills-cheatsheet` — regenerate `docs/skills-cheatsheet.md` from `config/skills-cheatsheet.yaml`; `make test` fails when it is stale or misses a skill
+- `make toolkit-sync` / `make toolkit-check` — copy shared skill files from the latest `../agent-toolkit`, or only compare them; `make test` fails when they differ
+- `make page-check PAGE=x.html [LANGS=zh,en] [SHOTS=dir]` — text overflow and overlap check at 1360/760/390 px for any HTML page
 - `make kb-notes Q="question"` — search the private personal notes in `data/notes/` (notes with frontmatter only, `archive/` excluded); without `Q` it prints their catalog
 - `make kb-notes-eval` — run the private golden queries in `data/notes/_queries.yaml` against `data/notes/`; a no-op when the private repo is absent
 - `make today` — create today's row in the daily observations CSV

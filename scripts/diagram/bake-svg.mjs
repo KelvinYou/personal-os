@@ -1,20 +1,19 @@
 // Bake a diagram's animation into one self-contained animated SVG (CSS keyframes, no JS).
-//   node scripts/diagram/bake-svg.mjs <name>.html [out.svg] [--fps=30]
+//   node <kit>/bake-svg.mjs <name>.html [out.svg] [--fps=30]
 // Input is the <name>.html that render.mjs writes. Text stays real <text>, so it is selectable
 // when the SVG is inlined or opened directly (an <img> embed animates but is not selectable).
 import fs from "node:fs";
 import path from "node:path";
-import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { loadChromium, launch } from "./playwright.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, "../..");
-const { chromium } = createRequire(path.join(root, "web/package.json"))("@playwright/test");
 const args = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const fps = Number((process.argv.find((a) => a.startsWith("--fps=")) || "--fps=30").slice(6));
 if (!args[0]) { console.error("usage: bake-svg.mjs <name>.html [out.svg] [--fps=30]"); process.exit(2); }
 const htmlPath = path.resolve(args[0]);
 const uid = (process.argv.find((a) => a.startsWith("--id=")) || "").slice(5) || path.basename(htmlPath, ".html").replace(/[^a-z0-9]+/gi, "-");
+const chromium = loadChromium();
 const tokens = JSON.parse(fs.readFileSync(path.join(here, "tokens.json"), "utf8"));
 const outPath = path.resolve(args[1] || htmlPath.replace(/\.html$/, ".animated.svg"));
 
@@ -52,7 +51,7 @@ function finish(svg) {
   return svg.replace("</style>", `${themeRules(`${P}root`)}</style>`);
 }
 
-const browser = await chromium.launch({ channel: process.env.CHROME_PATH ? undefined : "chrome", executablePath: process.env.CHROME_PATH });
+const browser = await launch(chromium);
 try {
   const page = await browser.newPage({ viewport: { width: 1600, height: 1200 } });
   await page.goto(pathToFileURL(htmlPath).href);

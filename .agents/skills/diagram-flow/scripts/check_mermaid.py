@@ -63,7 +63,7 @@ HTML_TAG = re.compile(r"<\s*/?\s*([A-Za-z][A-Za-z0-9]*)\b[^>]*>")
 
 # Mermaid ships `default`; nodes may also be assigned it without a classDef.
 BUILTIN_CLASSES = {"default"}
-# securityLevel: "strict" (portfolio-website) strips HTML from labels; GitHub is
+# securityLevel: "strict" (e.g. a docs site) strips HTML from labels; GitHub is
 # similarly conservative. `<br/>` is the one tag both honour.
 ALLOWED_LABEL_TAGS = {"br"}
 

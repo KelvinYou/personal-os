@@ -99,6 +99,24 @@ diagram-lint:
 	@fail=0; for f in $(if $(SPEC),$(SPEC),scripts/diagram/examples/*.spec.json scripts/diagram/components/*.spec.json); do node scripts/diagram/render.mjs "$$f" output/diagram-lint --lint >/dev/null || fail=1; done; \
 	if [ $$fail = 0 ]; then echo "[Status: OK] diagram lint clean"; else echo "[Status: Critical] diagram lint found errors (see above)"; exit 1; fi
 
+.PHONY: diagram-interactive page-check toolkit-sync toolkit-check
+## Build a clickable diagram for an HTML page: make diagram-interactive SPEC=x.json OUT=x.html [FRAGMENT=1]; rules in docs/diagram-interactive.md
+diagram-interactive:
+	@test -n "$(SPEC)" -a -n "$(OUT)" || (echo "usage: make diagram-interactive SPEC=x.json OUT=x.html [FRAGMENT=1]" && exit 2)
+	@node scripts/diagram/interactive/build.mjs "$(SPEC)" "$(OUT)" $(if $(FRAGMENT),--fragment,)
+
+## Check any HTML page for text overflow and overlap: make page-check PAGE=x.html [LANGS=zh,en] [SHOTS=dir]
+page-check:
+	@test -n "$(PAGE)" || (echo "usage: make page-check PAGE=x.html [LANGS=zh,en] [SHOTS=dir]" && exit 2)
+	@node scripts/diagram/interactive/check-page.mjs $(PAGE) $(if $(LANGS),--langs=$(LANGS),) $(if $(SHOTS),--shots=$(SHOTS),)
+
+## Copy shared skill files from the latest ../agent-toolkit (edit them there, never here)
+toolkit-sync:
+	@$(PYTHON) $(SCRIPTS_DIR)/sync_toolkit.py
+
+toolkit-check:
+	@$(PYTHON) $(SCRIPTS_DIR)/sync_toolkit.py --check
+
 # Social media targets (post-chart, gr-stats, gr-reply, posts-check, content-run) moved to ~/Documents/dev/social-lab (2026-12-18).
 
 ## 真实浏览器回归 (@playwright/test + 系统 Chrome, 自动起隔离的 Next dev server); 不在 make test 里
