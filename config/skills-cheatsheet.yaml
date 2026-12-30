@@ -56,6 +56,8 @@ groups:
       - skill: design-doc
         when: 需求或想法 → 实施计划 / 技术设计 / ADR
         see: [docs/dev-sop.md]
+      - skill: doc-writing
+        when: 写 / 改技术文档、说明页、README；文档难懂、像 blog；记录文档类 correction
       - skill: astryx-project
         when: 改 web/ 的任何页面或 UI 组件
       - skill: frontend-design

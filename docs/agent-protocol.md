@@ -9,7 +9,7 @@ Owner of the detailed collaboration conventions for all harnesses (Claude Code /
 - Before saying a `web/` change works, drive it with `.agents/skills/verify-web/` (isolated launch → doctor → journey → evidence → cleanup) and cite the evidence folder; when a route, control or entry point changes, update its `features/` file in the same change
 - Before creating or changing any 3D scene, asset, camera or movement control (`/office`, `/home-design`, or new), read [`design/3d-scene-standard.md`](design/3d-scene-standard.md); office and home follow the same standard, and only §4 per-scene parameters may differ
 - Before extending a custom external-service integration, check whether an official connector or MCP meets the required capabilities. Verify coverage and affected consumers before retiring the existing integration.
-- Git: approval to do the work is not approval to commit. Leave changes uncommitted until the owner explicitly asks to commit, sibling repos (e.g. `interview-cue`) included. A pull request I open for requested work is merged into `main` once CI is green, without asking; a failing or flaky check blocks the merge.
+- Git: approval to do the work is not approval to commit. Leave changes uncommitted until the owner explicitly asks to commit, sibling repos (e.g. `interview-cue`) included. A pull request I open for requested work is merged into `main` once CI is green, without asking; a failing or flaky check blocks the merge. `scripts/toolkit_sync.py` may commit and push the files it syncs to `agent-toolkit` without asking (owner decision 2026-12-30).
 - Git identity: before any commit, verify author and committer email are `ykekelvin0220@gmail.com` in the main repo, every initialized submodule and the private `data/` repo (repo-local config); leave company-wide Git settings untouched.
 - Done means checked: `make test` (Python + web typecheck + Vitest, ~30 s) passes; the Stop hook `scripts/verify_hook.py` enforces it for code changed this session. Session rules: [Agent session discipline](dev-sop.md#agent-session-discipline).
 
@@ -75,6 +75,10 @@ records above: the party being corrected can't be the one deciding its own instr
   entry to `reports/corrections/archive.md` with the outcome and the file it landed in.
   Exception: when you directly ask for the file change in the same message (e.g. "delete the
   playbook"), I make it at once and the entry records it as already applied.
+- A correction about a document or explainer page also gets a general, public-safe row in
+  [the doc-writing log](../.agents/skills/doc-writing/references/corrections.md) in the same turn
+  (owner request 2026-12-30). Give its queue entry `**Class:** doc-writing`; `make test` fails when the
+  log has no row with that date.
 - Low volume is fine — this isn't meant to fire every session. If it's firing constantly, that's
   itself a signal the underlying instructions are wrong often enough to need a bigger rewrite, not
   a queue of patches.

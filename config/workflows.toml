@@ -173,6 +173,21 @@ event = "Stop"
 scripts = ["deck_hook.py", "verify_hook.py"]
 
 [[workflow]]
+id = "toolkit-sync-stop"
+title = "Copy reusable files to agent-toolkit, ask for ports the copy cannot do, then commit and push them"
+area = "dev"
+trigger = "hook"
+event = "Stop"
+scripts = ["toolkit_sync.py"]
+
+[[workflow]]
+id = "toolkit-sync"
+title = "Sync or check the public agent-toolkit plugin by hand"
+area = "dev"
+trigger = "manual"
+make = ["toolkit-sync"]
+
+[[workflow]]
 id = "office-signal"
 title = "Office attention signal at session start and on notifications"
 area = "dev"
@@ -239,6 +254,13 @@ title = "Implementation plan, design doc or ADR sized to the change"
 area = "dev"
 trigger = "manual"
 skill = "design-doc"
+
+[[workflow]]
+id = "doc-writing"
+title = "Write or fix a document using the rules from past corrections"
+area = "dev"
+trigger = "manual"
+skill = "doc-writing"
 
 [[workflow]]
 id = "diagrams"

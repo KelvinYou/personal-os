@@ -62,6 +62,11 @@ day-off:
 projects:
 	@$(PYTHON) $(SCRIPTS_DIR)/projects.py $(if $(STATUS),--status $(STATUS)) $(if $(KIND),--kind $(KIND))
 
+.PHONY: toolkit-sync
+## Copy reusable files (diagram style, doc-writing, design-doc) to ../agent-toolkit, commit and push them, and list what needs porting by hand; CHECK=1 writes nothing (config/toolkit_sync.yaml)
+toolkit-sync:
+	@$(PYTHON) $(SCRIPTS_DIR)/toolkit_sync.py $(if $(CHECK),--check,)
+
 ## 跑 Python 测试 + mermaid 渲染检查 + web typecheck
 test:
 	@$(PYTHON) -m unittest discover -s tests -t . -v
@@ -99,7 +104,7 @@ diagram-lint:
 	@fail=0; for f in $(if $(SPEC),$(SPEC),scripts/diagram/examples/*.spec.json scripts/diagram/components/*.spec.json); do node scripts/diagram/render.mjs "$$f" output/diagram-lint --lint >/dev/null || fail=1; done; \
 	if [ $$fail = 0 ]; then echo "[Status: OK] diagram lint clean"; else echo "[Status: Critical] diagram lint found errors (see above)"; exit 1; fi
 
-.PHONY: diagram-interactive page-check toolkit-sync toolkit-check
+.PHONY: diagram-interactive page-check toolkit-import toolkit-check
 ## Build a clickable diagram for an HTML page: make diagram-interactive SPEC=x.json OUT=x.html [FRAGMENT=1]; rules in docs/diagram-interactive.md
 diagram-interactive:
 	@test -n "$(SPEC)" -a -n "$(OUT)" || (echo "usage: make diagram-interactive SPEC=x.json OUT=x.html [FRAGMENT=1]" && exit 2)
@@ -111,7 +116,7 @@ page-check:
 	@node scripts/diagram/interactive/check-page.mjs $(PAGE) $(if $(LANGS),--langs=$(LANGS),) $(if $(SHOTS),--shots=$(SHOTS),)
 
 ## Copy shared skill files from the latest ../agent-toolkit (edit them there, never here)
-toolkit-sync:
+toolkit-import:
 	@$(PYTHON) $(SCRIPTS_DIR)/sync_toolkit.py
 
 toolkit-check:

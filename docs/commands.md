@@ -13,7 +13,7 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make test-browser [SUITES=...]` — real-browser Playwright regressions (`web/tests/browser/*.spec.ts`) on an isolated dev server; not part of `make test`; run it before and after any 3D movement/camera change
 - `make kb-check` / `make kb-index` / `make kb-eval` / `make kb-graph` — knowledge-note contract, compact catalog, retrieval checks, and disposable Mermaid view
 - `make skills-cheatsheet` — regenerate `docs/skills-cheatsheet.md` from `config/skills-cheatsheet.yaml`; `make test` fails when it is stale or misses a skill
-- `make toolkit-sync` / `make toolkit-check` — copy shared skill files from the latest `../agent-toolkit`, or only compare them; `make test` fails when they differ
+- `make toolkit-import` / `make toolkit-check` — copy shared skill files from the latest `../agent-toolkit`, or only compare them; `make test` fails when they differ
 - `make page-check PAGE=x.html [LANGS=zh,en] [SHOTS=dir]` — text overflow and overlap check at 1360/760/390 px for any HTML page
 - `make kb-notes Q="question"` — search the private personal notes in `data/notes/` (notes with frontmatter only, `archive/` excluded); without `Q` it prints their catalog
 - `make kb-notes-eval` — run the private golden queries in `data/notes/_queries.yaml` against `data/notes/`; a no-op when the private repo is absent
@@ -39,6 +39,7 @@ Owner of the command reference. `make help` lists every target, including knowle
 - `make git-hours REPOS="../social-lab ../social-lab/data"` — add a check to those repos' `pre-commit` and `pre-push` that stops commits and pushes during working hours (private `data/config/git_hours.yaml`); commit dates are never altered
 - `make day-off [DATE=YYYY-MM-DD]` — record leave or a public holiday (default today) so commits and pushes pass; only when the owner says so
 - `make projects [STATUS=active] [KIND=own]` — validate `config/projects.yaml` (enums, paths, `.gitmodules` sync) and list each registered project's branch / worktree / last commit; read-only
+- `make toolkit-sync [CHECK=1]` — copy reusable files to `../agent-toolkit`, commit and push only those files (never during working hours; `publish` in the config), and list changes that need porting by hand; what is published is in `config/toolkit_sync.yaml`, and a Claude Code Stop hook runs the same sync. After porting: `.venv/bin/python3 scripts/toolkit_sync.py --ack <path>`, and the next sync publishes it
 - `make flows` — regenerate `web/public/flows.json` for the `/flows` dashboard (Makefile targets + script read/write edges + submodule touchpoints); `make doctor` warns if this drifts out of sync
 - `make workflows` — list every workflow in `config/workflows.toml` (trigger, owning skill, make targets / hook scripts / launchd job) and report drift against `.agents/skills/`, `.claude/skills/` links, the Makefile, `.claude/settings.json` hooks and installed `com.personal-os.*` launchd jobs; filter with `AREA=` / `TRIGGER=`. Add a workflow there whenever you add a skill, hook or scheduled job
 - `make office` / `make office-check` — launch the loopback-only attention radar / check local Codex + Claude Code observation; limits live under `office` in private thresholds

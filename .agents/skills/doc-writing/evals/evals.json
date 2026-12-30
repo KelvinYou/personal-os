@@ -1,0 +1,35 @@
+{
+  "skill_name": "doc-writing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write up our cache incident as a technical note for the team. My notes are in notes.md.",
+      "expected_output": "A note whose first lines give the finding and what it means for the team, followed by scope and evidence, with topic headings and no slogans.",
+      "expectations": [
+        "The conclusion and its practical consequence appear directly under the title.",
+        "Headings name topics; there is no story headline or closing slogan.",
+        "Nobody is credited with a discovery or review that the notes do not confirm."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "This explainer page reads like a blog. Fix it, and remember that for next time.",
+      "expected_output": "The page is rewritten as notes, and the existing row C14 in the correction log gets a new date instead of a duplicate row.",
+      "expectations": [
+        "Claim lines, intro paragraphs and closing slogans are removed from the page.",
+        "Row C14 gains today's date and no duplicate row is added.",
+        "The log entry contains no names, product names, private paths or quotes."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Draw how our web tests and phone tests run before a release and explain it on one page.",
+      "expected_output": "The agent checks whether the two test runs depend on each other and draws independent runs as parallel tracks.",
+      "expectations": [
+        "No arrow joins two steps unless the second waits for the first.",
+        "Target, current progress and next step are stated separately.",
+        "The rendered page is opened and inspected before handover."
+      ]
+    }
+  ]
+}
