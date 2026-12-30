@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-26T12:53:07.011309+00:00",
-  "input_hash": "1eb731aef65fc1ca472ded53a47cbef2e562075fe07e1e71c421e1d4f7b7ae99",
+  "generated_at": "2026-12-30T11:02:49.607171+00:00",
+  "input_hash": "9825f9c496f9b5478ec0b783c2088bb02f7f40ed560f3feb888b8de26268438e",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -250,6 +250,32 @@
       "rank": 0
     },
     {
+      "id": "workflow:toolkit-sync-stop",
+      "label": "toolkit-sync-stop",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Copy reusable files to agent-toolkit, ask for ports the copy cannot do, then commit and push them · trigger: hook · event: Stop",
+        "trigger": "hook",
+        "area": "dev",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:toolkit-sync",
+      "label": "toolkit-sync",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Sync or check the public agent-toolkit plugin by hand · trigger: manual",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": null
+      },
+      "rank": 0
+    },
+    {
       "id": "workflow:office-signal",
       "label": "office-signal",
       "kind": "workflow",
@@ -363,6 +389,19 @@
         "trigger": "manual",
         "area": "dev",
         "skill": "design-doc"
+      },
+      "rank": 0
+    },
+    {
+      "id": "workflow:doc-writing",
+      "label": "doc-writing",
+      "kind": "workflow",
+      "group": null,
+      "meta": {
+        "summary": "Write or fix a document using the rules from past corrections · trigger: manual · skill: doc-writing",
+        "trigger": "manual",
+        "area": "dev",
+        "skill": "doc-writing"
       },
       "rank": 0
     },
@@ -484,6 +523,14 @@
       "meta": {},
       "group": "projects",
       "rank": 0
+    },
+    {
+      "id": "make:toolkit-sync",
+      "label": "toolkit-sync",
+      "kind": "make-target",
+      "meta": {},
+      "group": "docs-check",
+      "rank": 1
     },
     {
       "id": "make:test",
@@ -1830,6 +1877,14 @@
       "rank": 0
     },
     {
+      "id": "script:lib/toolkit_publish.py",
+      "label": "lib/toolkit_publish.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 0
+    },
+    {
       "id": "script:lib/transcript.py",
       "label": "lib/transcript.py",
       "kind": "script",
@@ -2198,6 +2253,14 @@
       "rank": 1
     },
     {
+      "id": "script:toolkit_sync.py",
+      "label": "toolkit_sync.py",
+      "kind": "script",
+      "group": "docs-check",
+      "meta": {},
+      "rank": 2
+    },
+    {
       "id": "script:travel_build.py",
       "label": "travel_build.py",
       "kind": "script",
@@ -2416,15 +2479,6 @@
       "rank": 0
     },
     {
-      "id": "submodule:.claude",
-      "label": ".claude",
-      "kind": "submodule",
-      "meta": {
-        "summary": "(not checked out)"
-      },
-      "rank": 0
-    },
-    {
       "id": "submodule:ai-stock-analysis",
       "label": "ai-stock-analysis",
       "kind": "submodule",
@@ -2640,6 +2694,16 @@
       "kind": "invokes"
     },
     {
+      "from": "workflow:toolkit-sync-stop",
+      "to": "script:toolkit_sync.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "workflow:toolkit-sync",
+      "to": "make:toolkit-sync",
+      "kind": "invokes"
+    },
+    {
       "from": "workflow:office-signal",
       "to": "script:office_signal.py",
       "kind": "invokes"
@@ -2792,6 +2856,11 @@
     {
       "from": "make:projects",
       "to": "script:projects.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:toolkit-sync",
+      "to": "script:toolkit_sync.py",
       "kind": "invokes"
     },
     {
@@ -3742,6 +3811,21 @@
     {
       "from": "script:test_fast.py",
       "to": "path:/tests/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:toolkit_sync.py",
+      "to": "path:/config/",
+      "kind": "reads"
+    },
+    {
+      "from": "script:toolkit_sync.py",
+      "to": "path:/config/",
+      "kind": "writes"
+    },
+    {
+      "from": "script:toolkit_sync.py",
+      "to": "path:/.agents/skills/",
       "kind": "reads"
     },
     {

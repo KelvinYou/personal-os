@@ -42,6 +42,12 @@
             "command": "\"$CLAUDE_PROJECT_DIR/.venv/bin/python3\" \"$CLAUDE_PROJECT_DIR/scripts/verify_hook.py\"",
             "timeout": 600,
             "statusMessage": "Verifying code changed this session..."
+          },
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.venv/bin/python3\" \"$CLAUDE_PROJECT_DIR/scripts/toolkit_sync.py\" --hook",
+            "timeout": 120,
+            "statusMessage": "Syncing reusable files to agent-toolkit..."
           }
         ]
       }

@@ -1,0 +1,80 @@
+# What this repo publishes to the public agent-toolkit plugin (scripts/toolkit_sync.py).
+# State (last synced / last reviewed hashes) is in config/toolkit_sync.lock.json; never edit it by hand.
+toolkit: ../agent-toolkit
+
+# After a sync, commit and push the synced or --ack'ed files (owner decision 2026-12-30).
+# Held back during the working hours in private data/config/git_hours.yaml. Remove to stop publishing.
+publish:
+  branch: main
+  author_email: ykekelvin0220@gmail.com
+
+# Copied automatically by the Stop hook and `make toolkit-sync`, after `replace`.
+copy:
+  - from: scripts/diagram
+    to: skills/diagram-flow/scripts/diagram-kit
+    include: [tokens.json, kit.js, grid.mjs, lanes.mjs, template.html, "components/*.spec.json", "examples/*.spec.json"]
+    exclude: [examples/dtcpay-wallet-delivery.spec.json]  # toolkit ships service-delivery.spec.json instead
+  - from: .agents/skills/doc-writing
+    to: skills/doc-writing
+    include: ["**/*"]
+  - from: .agents/skills/design-doc
+    to: skills/design-doc
+    include: ["**/*"]
+
+# Applied in order to every copied file.
+replace:
+  - ["ai-stock-analysis · Kelvin You", "multi-agent analysis · diagram kit"]
+  - ["· Kelvin You", "· diagram kit"]
+  - ["Nov 6 export run", "Latest export run"]
+  - ["32 cases: 23 Pass, 8 Blocked, 1 Failed.", "20 cases: 14 Pass, 5 Blocked, 1 Failed."]
+  - ["A fee-dialog smoke check passed", "A dialog smoke check passed"]
+  - ["32 registered cases", "20 registered cases"]
+
+# A copied file that still matches one of these (case-insensitive regex) is not written.
+private_terms:
+  - dtcpay
+  - kelvin(?!you/agent-toolkit)  # the public repo address is fine
+  - personal-os
+  - ai-stock
+  - social-lab
+  - interview
+  - data/career
+  - /Users/
+  - '[\w.+-]+@[\w-]+\.(com|my|sg)'
+
+# The toolkit has its own generalised version of these. A change is reported; an agent
+# ports the reusable part by hand, then runs `toolkit_sync.py --ack <path>`.
+review:
+  scripts/diagram/render.mjs: skills/diagram-flow/scripts/diagram-kit/render.mjs
+  scripts/diagram/bake-svg.mjs: skills/diagram-flow/scripts/diagram-kit/bake-svg.mjs
+  scripts/diagram/extract-svg.py: skills/diagram-flow/scripts/diagram-kit/extract-svg.py
+  docs/diagram-visual-guide.md: skills/diagram-flow/references/diagram-visual-guide.md
+  docs/diagram-components.md: skills/diagram-flow/references/diagram-components.md
+  .agents/skills/diagram-flow: skills/diagram-flow
+  .agents/skills/git-commit: skills/git-commit
+  .agents/skills/contract-guardian: skills/contract-guardian
+  .agents/skills/repo-orchestrator: skills/repo-orchestrator
+  scripts/session_eval.py: skills/session-eval/scripts/session_eval.py
+  scripts/kb_index.py: skills/kb-search/scripts/kb_index.py
+  scripts/kb_check.py: skills/kb-search/scripts/kb_check.py
+  scripts/kb_eval.py: skills/kb-search/scripts/kb_eval.py
+  scripts/deck_lint.py: skills/deck-lint/scripts/deck_lint.py
+  scripts/lib/deck.py: skills/deck-lint/scripts/deck_lint.py
+  scripts/deck_hook.py: hooks/deck_hook.py
+  scripts/verify_hook.py: hooks/verify_hook.py
+
+# Skills that stay here. A skill that is not listed here, above, or as third-party in
+# skills-lock.json is reported, so every new skill gets a publish-or-keep decision.
+private_skills:
+  - astryx-project
+  - coach-planner
+  - daily-report
+  - decision-log
+  - learning-agent
+  - profile-optimizer
+  - quant-backtest-review
+  - travel-plan
+  - verify-web
+  - wealth-manager
+  - weekly-review
+  - world-builder

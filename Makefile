@@ -62,6 +62,11 @@ day-off:
 projects:
 	@$(PYTHON) $(SCRIPTS_DIR)/projects.py $(if $(STATUS),--status $(STATUS)) $(if $(KIND),--kind $(KIND))
 
+.PHONY: toolkit-sync
+## Copy reusable files (diagram style, doc-writing, design-doc) to ../agent-toolkit, commit and push them, and list what needs porting by hand; CHECK=1 writes nothing (config/toolkit_sync.yaml)
+toolkit-sync:
+	@$(PYTHON) $(SCRIPTS_DIR)/toolkit_sync.py $(if $(CHECK),--check,)
+
 ## 跑 Python 测试 + mermaid 渲染检查 + web typecheck
 test:
 	@$(PYTHON) -m unittest discover -s tests -t . -v
