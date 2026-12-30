@@ -45,3 +45,21 @@
   checked: 2026-12-26
   recheck: 2027-06-01
   notes: Not gazetted at the end of 2026-11.
+- id: eis_job_search_allowance
+  title: EIS job search allowance, share of assumed monthly wage by month paid
+  unit: percent
+  from: 2018-01-01
+  value: {1: 80, 2: 50, 3: 40, 4: 40, 5: 30, 6: 30}
+  confidence: official
+  source: https://lindungkerjaya.perkeso.gov.my/ and Act 800 Third Schedule
+  checked: 2026-12-30
+  notes: Assumed wage is taken from the last six months of contributions. Claim within 60 days of job loss. Resignation does not count except listed cases.
+- id: eis_contribution_conditions_first_claim
+  title: EIS first claim, months paid by contributions made in the 24 months before job loss
+  unit: months of allowance, by minimum contributions
+  from: 2018-01-01
+  value: {12: 3, 16: 4, 20: 5, 24: 6}
+  confidence: official
+  source: Act 800 Fourth Schedule, PERKESO text as at 2022-09-01
+  checked: 2026-12-30
+  notes: Later amendments were not compared line by line.
