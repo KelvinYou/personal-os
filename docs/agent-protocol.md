@@ -75,6 +75,10 @@ records above: the party being corrected can't be the one deciding its own instr
   entry to `reports/corrections/archive.md` with the outcome and the file it landed in.
   Exception: when you directly ask for the file change in the same message (e.g. "delete the
   playbook"), I make it at once and the entry records it as already applied.
+- A correction about a document or explainer page also gets a general, public-safe row in
+  [the doc-writing log](../.agents/skills/doc-writing/references/corrections.md) in the same turn
+  (owner request 2026-12-30). Give its queue entry `**Class:** doc-writing`; `make test` fails when the
+  log has no row with that date.
 - Low volume is fine — this isn't meant to fire every session. If it's firing constantly, that's
   itself a signal the underlying instructions are wrong often enough to need a bigger rewrite, not
   a queue of patches.

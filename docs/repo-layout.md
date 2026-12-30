@@ -65,6 +65,7 @@ Owner of the full directory map. `AGENTS.md` routes here; `make doctor` and the 
 /docs/diagram-visual-guide.md — diagram and live-diagram rules, spec reference and workflow; style values live in scripts/diagram/tokens.json
 /scripts/deck_lint.py     — PPTX visual-acceptance lint (`make deck-lint`): cover artwork, dominant element, geometry-derived layout rhythm; rules in scripts/lib/deck.py; scripts/deck_hook.py gates delivery as a Claude Code Stop hook
 /scripts/verify_hook.py   — Claude Code Stop hook: runs Python and/or web checks for code changed this session and blocks newly added skip/only/xfail test markers (docs/dev-sop.md § Agent session discipline)
+/.agents/skills/doc-writing/ — document-writing rules; references/corrections.md is the public-safe log of the owner's document corrections
 /scripts/personal_os_mcp.py — read-only MCP server (stdio): daily logs, alerts, weekly base score, thresholds, decisions, reports, profile; query logic in scripts/lib/pos_mcp.py, fixtures in tests/fixtures/pos_mcp/
 /scripts/sculta_build.py — headless Sculta runner + glTF validation (`make sculta-build`); scene build scripts live in scripts/sculta/ (`.sculta`), outputs in ignored output/sculta/; `scripts/scene_assets.py import-built` ships an approved GLB into web/public/office-materials/ with its build script as provenance
 /.mcp.json                — project MCP registration for the Personal-OS server

@@ -241,6 +241,13 @@ trigger = "manual"
 skill = "design-doc"
 
 [[workflow]]
+id = "doc-writing"
+title = "Write or fix a document using the rules from past corrections"
+area = "dev"
+trigger = "manual"
+skill = "doc-writing"
+
+[[workflow]]
 id = "diagrams"
 title = "Mermaid diagram correctness and portability"
 area = "dev"
