@@ -1,0 +1,1360 @@
+# datasets/nutrition/products/chocolate.yaml
+# Branded pack labels. Read review_status before quoting a number; see ../README.md.
+
+- id: belgian_the_belgian_dark_72_100g
+  brand: Belgian (The Belgian)
+  name: Dark 72% 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 531
+  protein_g: 9.6
+  fat_g: 38.1
+  sat_fat_g: 22.8
+  sugar_g: 24.4
+  ingredients:
+  - 'Kakaómassza, cukor, alkalizált, zsírszegény kakaópor, emulgeálószer: lecitin.'
+  review_status: unreviewed
+  market: MY
+  source: https://www.edessegek.hu/belgian-etcsokolade-72-100g-1122
+  last_verified: '2026-12-31'
+  notes: 'label market: HU; source type: retailer text (Hungarian)'
+
+- id: belgian_the_belgian_dark_85_100g
+  brand: Belgian (The Belgian)
+  name: Dark 85% 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 588
+  protein_g: 9.7
+  fat_g: 49.9
+  sat_fat_g: 31.2
+  sugar_g: 11.2
+  ingredients:
+  - 'Kakaómassza, Cukor, Emulgeálószer: lecitin, Kakaóvaj'
+  review_status: unreviewed
+  market: MY
+  source: https://www.sixi.hu/belgian-dark-85-100g-etcsokolade-bptl1006-61983
+  last_verified: '2026-12-31'
+  notes: 'label market: HU; source type: retailer text (Hungarian)'
+
+- id: belgian_the_belgian_dark_orange_100g
+  brand: Belgian (The Belgian)
+  name: Dark Orange 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 509
+  protein_g: 4.9
+  fat_g: 28.8
+  sat_fat_g: 17.2
+  sugar_g: 50.3
+  ingredients:
+  - 'Cukor, Kakaómassza, Kandírozott narancs darabkák 10% (narancshéj, cukor, glükóz-fruktóz szirup, savanyúságot
+    szabályozó anyag: E330), Kakaóvaj, Vízmentes TEJzsír, Aromák, Emulgeálószer: lecitin'
+  review_status: unreviewed
+  market: MY
+  source: https://www.kamraellato.hu/Belgian-Dark-Orange-narancsos-etcsokolade---100g
+  last_verified: '2026-12-31'
+  notes: 'label market: HU; source type: retailer text (Hungarian)'
+
+- id: belgian_the_belgian_dark_with_himalayan_salt_100g
+  brand: Belgian (The Belgian)
+  name: Dark with Himalayan Salt 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 519
+  protein_g: 5.1
+  fat_g: 32.3
+  sat_fat_g: 20.3
+  sugar_g: 45.4
+  ingredients:
+  - 'cocoa mass, sugar, cocoa butter, butter oil (milk), Himalayan salt 1%, emulsifier: soya lecithin;
+    flavour.'
+  review_status: unreviewed
+  market: MY
+  source: https://www.fairprice.com.sg/product/the-belgian-dark-chocolate-bar-himalayan-salt-100g-13094199
+  last_verified: '2026-12-31'
+  notes: 'label market: SG/AU/NZ/MY shared label (names FNA Marketing, Malaysia); source type: back-label
+    photo'
+
+- id: belgian_the_belgian_no_sugar_added_dark_100g
+  brand: Belgian (The Belgian)
+  name: No Sugar Added Dark 100g
+  category: chocolate_dark
+  basis: 100g
+  sat_fat_g: 21.6
+  sugar_g: 0.1
+  ingredients:
+  - 'cocoa mass, sweetner: maltitol (43%), cocoa butter, emulsifier: soya lecithin; natural flavour: vanilla.'
+  review_status: unreviewed
+  market: MY
+  source: retailer text
+  last_verified: '2026-12-31'
+  notes: 'label market: MY; source type: retailer text; protein, fat and kcal on the page are estimates,
+    not recorded here'
+
+- id: benns_99_9_dark_chocolate_32g
+  brand: Benns
+  name: 99.9% Dark Chocolate 32g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 580
+  protein_g: 16.1
+  fat_g: 43.2
+  sugar_g: 0.5
+  ingredients:
+  - Cocoa Mass 44%, Cacao Butter, Cocoa Powder, Lo Han Kuo Extract
+  review_status: unreviewed
+  market: MY
+  source: Zhang Village store nutrition table for Benns 99.9% Vegan Dark Chocolate, screenshot from owner
+    2026-12-31
+  last_verified: '2026-12-31'
+  notes: 'label market: MY; source type: retailer text'
+
+- id: cadbury_old_gold_old_jamaica_rum_n_raisin
+  brand: Cadbury
+  name: Old Gold Old Jamaica Rum 'n' Raisin
+  category: chocolate_dark
+  basis: 100g
+  kcal: 495
+  protein_g: 6.0
+  fat_g: 25.0
+  sat_fat_g: 15.7
+  sugar_g: 56.3
+  ingredients:
+  - Sugar, Cocoa Mass, Almonds, Raisins, Cocoa Butter, Milk Solids, Rum, Emulsifiers (Soy Lecithin, 476),
+    Flavours, Vegetable Oil.
+  review_status: unreviewed
+  market: MY
+  source: https://cadbury.com.au/products/cadburyoldgolddarkchocolateoldjamaicarumnraisin180g
+  last_verified: '2026-12-31'
+  notes: 'label market: AU; source type: brand text'
+
+- id: cadbury_old_gold_dark_chocolate_roast_almond
+  brand: Cadbury
+  name: Old Gold Dark Chocolate Roast Almond
+  category: chocolate_dark
+  basis: 100g
+  kcal: 495
+  protein_g: 9.0
+  fat_g: 34.5
+  sat_fat_g: 16.2
+  sugar_g: 43.0
+  ingredients:
+  - Sugar, Cocoa Mass, Almonds, Cocoa Butter, Milk Solids, Emulsifiers (Soy Lecithin, 476), Flavour.
+  review_status: unreviewed
+  market: MY
+  source: https://cadbury.com.au/products/cadburyoldgolddarkchocolateroastalmondblock180g
+  last_verified: '2026-12-31'
+  notes: 'label market: AU; source type: brand text'
+
+- id: cadbury_old_gold_original_dark_chocolate
+  brand: Cadbury
+  name: Old Gold Original Dark Chocolate
+  category: chocolate_dark
+  basis: 100g
+  kcal: 528
+  protein_g: 6.1
+  fat_g: 30.0
+  sat_fat_g: 17.7
+  sugar_g: 51.7
+  ingredients:
+  - Sugar, Cocoa Mass, Cocoa Butter, Milk Solids, Emulsifiers (Soy Lecithin, 476), Flavour.
+  review_status: unreviewed
+  market: MY
+  source: https://cadbury.com.au/products/cadburyoldgoldoriginaldarkchocolateblock180g
+  last_verified: '2026-12-31'
+  notes: 'label market: AU; source type: brand text'
+
+- id: cadbury_old_gold_dark_70_cocoa
+  brand: Cadbury
+  name: Old Gold Dark 70% Cocoa
+  category: chocolate_dark
+  basis: 100g
+  kcal: 554
+  protein_g: 9.7
+  fat_g: 39.3
+  sat_fat_g: 24.6
+  sugar_g: 28.9
+  ingredients:
+  - Cocoa Mass, Sugar, Cocoa Powder, Cocoa Butter, Butter, Flavour, Milk Solids.
+  review_status: unreviewed
+  market: MY
+  source: https://cadbury.com.au/products/cadburyoldgolddarkchocolate70percentcocoablock180g
+  last_verified: '2026-12-31'
+  notes: 'label market: AU; source type: brand text'
+
+- id: diablo_dark_chocolate_with_orange_75g
+  brand: Diablo
+  name: Dark Chocolate with Orange 75g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 453
+  protein_g: 6
+  fat_g: 32
+  sat_fat_g: 19.0
+  sugar_g: 2.0
+  ingredients:
+  - Sweetener (maltitol), cocoa mass, cocoa butter, lyophilized orange (3%), inulin, fat-reduced cocoa
+    powder, emulsifier (lecithins), natural orange flavour, natural vanilla flavour.
+  review_status: unreviewed
+  market: MY
+  source: https://www.fatsecret.co.uk/calories-nutrition/diablo/dark-chocolate-with-orange/100g
+  last_verified: '2026-12-31'
+  notes: 'label market: UK; source type: brand text'
+
+- id: diablo_80_dark_with_stevia_75g
+  brand: Diablo
+  name: 80% Dark with Stevia 75g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 514
+  protein_g: 10
+  fat_g: 43
+  sat_fat_g: 27.0
+  sugar_g: 1.1
+  ingredients:
+  - Cocoa paste, sweeteners (maltitol and steviol glycosides (0,02%)), fat-reduced cocoa powder, cocoa
+    butter, emulsifier (soya lecithin) and flavouring.
+  review_status: unreviewed
+  market: MY
+  source: https://sweetswithout.co.uk/products/diablo-dark-chocolate-80-with-stevia-nas
+  last_verified: '2026-12-31'
+  notes: 'label market: UK/EU multilingual label render on brand site; source type: back-label photo'
+
+- id: ghirardelli_bittersweet_60_cacao_baking_bar
+  brand: Ghirardelli
+  name: Bittersweet 60% Cacao Baking Bar
+  category: chocolate_dark
+  basis: 100g
+  kcal: 500
+  protein_g: 7.1
+  fat_g: 35.7
+  sat_fat_g: 25.0
+  sugar_g: 35.7
+  ingredients:
+  - Unsweetened chocolate, cane sugar, cocoa butter, milk fat, soy lecithin, vanilla extract.
+  review_status: unreviewed
+  market: MY
+  source: https://www.kroger.com/p/ghirardelli-bittersweet-baking-bar/0074759960112
+  last_verified: '2026-12-31'
+  notes: 'label market: US; source type: ingredient graphic in listing gallery; nutrition from search
+    summary'
+
+- id: ghirardelli_intense_dark_86_cacao
+  brand: Ghirardelli
+  name: Intense Dark 86% Cacao
+  category: chocolate_dark
+  basis: 100g
+  kcal: 559
+  protein_g: 8.8
+  fat_g: 55.9
+  sat_fat_g: 32.4
+  sugar_g: 11.8
+  ingredients:
+  - Unsweetened Chocolate, Cocoa Butter, Cane Sugar, Milk Fat, Natural Flavor, Vanilla Extract, Soy Lecithin.
+  review_status: unreviewed
+  market: MY
+  source: https://www.heb.com/product-detail/ghirardelli-intense-dark-86-cacao-dark-chocolate-bar/1149696
+  last_verified: '2026-12-31'
+  notes: 'label market: US; source type: pack label graphic in listing gallery'
+
+- id: godiva_signature_dark_sea_salt_90g
+  brand: Godiva
+  name: Signature Dark Sea Salt 90g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 538
+  protein_g: 7.2
+  fat_g: 33
+  sat_fat_g: 21.0
+  sugar_g: 51.0
+  ingredients:
+  - cocoa mass, sugar, cocoa butter, butter oil, sea salt (0.67%), emulsifier (soy lecithin), salt.
+  review_status: unreviewed
+  market: MY
+  source: https://www.fairprice.com.sg/product/godiva-signature-dark-chocolate-seasalt-bar-90-g-90145669
+  last_verified: '2026-12-31'
+  notes: 'label market: EU/UK label, made in Turkey (FairPrice SG listing photo); source type: back-label
+    photo'
+
+- id: godiva_signature_72_cacao_dark_90g
+  brand: Godiva
+  name: Signature 72% Cacao Dark 90g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 585
+  protein_g: 11
+  fat_g: 44
+  sat_fat_g: 28.0
+  sugar_g: 28.0
+  ingredients:
+  - Cocoa mass, Sugar, Cocoa butter, fat reduced Cocoa powdaer, emulsifier(soy lecithin), salt, butter
+    oil(milk).
+  review_status: unreviewed
+  market: MY
+  source: https://godiva.eu/products/0150103
+  last_verified: '2026-12-31'
+  notes: 'label market: EU/UK brand page; source type: brand text'
+
+- id: godiva_signature_blood_orange_dark_90g
+  brand: Godiva
+  name: Signature Blood Orange Dark 90g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 536
+  protein_g: 7
+  fat_g: 30
+  sat_fat_g: 19.0
+  sugar_g: 53.0
+  ingredients:
+  - Cocoa mass, Sugar, blood orange granule(6%), Cocoa butter, butter oil, emulsifier (soy lecithin),
+    natural orange flavor, salt.
+  review_status: unreviewed
+  market: MY
+  source: https://godivachocolates.co.uk/products/0150105
+  last_verified: '2026-12-31'
+  notes: 'label market: UK; source type: brand text'
+
+- id: godiva_signature_roasted_almond_dark_90g
+  brand: Godiva
+  name: Signature Roasted Almond Dark 90g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 569
+  protein_g: 11
+  fat_g: 42
+  sat_fat_g: 24.0
+  sugar_g: 31.0
+  ingredients:
+  - cocoa mass, sugar, roasted almonds (12%), cocoa butter, cocoa powder, emulsifier (soy lecithin), salt,
+    butter oil
+  review_status: unreviewed
+  market: MY
+  source: https://godiva.eu/products/0150108
+  last_verified: '2026-12-31'
+  notes: 'label market: EU brand page; source type: brand text'
+
+- id: kitkat_dark_borneo_52_4_finger
+  brand: KitKat
+  name: Dark Borneo 52% 4 Finger
+  category: chocolate_dark
+  basis: 100g
+  kcal: 532
+  protein_g: 7.1
+  fat_g: 31.0
+  sugar_g: 39.0
+  ingredients:
+  - Coklat Gelap (69%) [Jisim Koko (36%), Gula, Mentega Koko, Lemak Susu (2%) (Susu Lembu), Pengemulsi
+    (Lesitin Soya, Poligliserol Polirisinoleat), Perisa Asli], Wafer (31%) [Tepung Gandum, Gula Aising
+    Dan Gula, Minyak Dan Lemak Sayuran (Stearin Isirung Kelapa Sawit, Kelapa Sawit, 'Shea', 'Illepe'),
+    Serbuk Koko, Pepejal Susu (Susu Lembu), Penstabil (Natrium Bikarbonat, Kalsium Karbonat), Mentega
+    Koko, Jisim Koko, Serbuk Sirap Glukosa, Pengemulsi (Lesitin Soya, Poligliserol Polirisinoleat), Perisa
+    Asli].
+  review_status: unreviewed
+  market: MY
+  source: https://www.fairprice.com.sg/product/k-4f-dark-52-c-brn35-13251240
+  last_verified: '2026-12-31'
+  notes: 'label market: MY/BN/SG/VN multi-market pack (MY ingredient panel); source type: back-label photo'
+
+- id: kitkat_2f_dark_multipack
+  brand: KitKat
+  name: 2F Dark multipack
+  category: chocolate_dark
+  basis: 100g
+  kcal: 500
+  fat_g: 25.8
+  sat_fat_g: 14.2
+  sugar_g: 44.8
+  ingredients:
+  - sugar, cocoa mass, WHEAT flour (contains calcium, iron, thiamin and niacin), vegetable fats (palm,
+    palm kernel, shea, sal), cocoa butter, butterfat (MILK), emulsifier (lecithins), whole MILK powder,
+    whey powder product (MILK), yeast, raising agent (sodium bicarbonate), skimmed MILK powder, glucose
+    syrup, whey powder (MILK), natural flavourings.
+  review_status: unreviewed
+  market: MY
+  source: https://groceries.morrisons.com/products/kit-kat-2-finger-dark-chocolate-biscuit-bar-multipack-9-pack-378583011
+  last_verified: '2026-12-31'
+  notes: 'label market: UK/IE; source type: back-label photo'
+
+- id: kitkat_duos_dark_chocolate_mint_king_size
+  brand: KitKat
+  name: Duos Dark Chocolate Mint King Size
+  category: chocolate_dark
+  basis: 100g
+  kcal: 500
+  sat_fat_g: 16.5
+  sugar_g: 47.1
+  ingredients:
+  - 'SUGAR, VEGETABLE OIL (PALM OIL, SHEA OIL, SUNFLOWER OIL, PALM KERNEL OIL, &/OR SAFFLOWER OIL), CHOCOLATE,
+    WHEAT FLOUR, SKIM MILK, CORN SYRUP SOLIDS, LACTOSE (MILK), COCOA BUTTER, CONTAINS 2% OR LESS OF: COCOA
+    PROCESSED WITH ALKALI, MILK FAT, LECITHIN (SOY), PGPR, OIL OF PEPPERMINT, ARTIFICIAL COLOR (YELLOW
+    5 LAKE, BLUE 1 LAKE), SALT, YEAST, NATURAL & ARTIFICIAL FLAVOR, BAKING SODA.'
+  review_status: unreviewed
+  market: MY
+  source: back-label photo + listing text
+  last_verified: '2026-12-31'
+  notes: 'label market: US; source type: back-label photo + listing text'
+
+- id: kitkat_mini_adult_sweetness_dark_japan
+  brand: KitKat
+  name: Mini Adult Sweetness Dark (Japan)
+  category: chocolate_dark
+  basis: 100g
+  sat_fat_g: 21.2
+  sugar_g: 33.6
+  ingredients:
+  - 砂糖（外国製造、国内製造）、植物油脂、ビスケット（小麦粉、砂糖、ショートニング、ココアパウダー、食塩）、カカオマス、小麦粉、全粉乳、乳糖、ココアバター、ココアパウダー、イースト／乳化剤（大豆由来）、膨脹剤、香料、重曹、イーストフード
+  review_status: unreviewed
+  market: MY
+  source: back-label photo
+  last_verified: '2026-12-31'
+  notes: 'label market: JP; source type: back-label photo'
+
+- id: le_bourne_bean_to_bar_dark_60_30g
+  brand: Le Bourne
+  name: Bean-To-Bar Dark 60% 30g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 497
+  protein_g: 6.1
+  fat_g: 22.4
+  sat_fat_g: 14.5
+  sugar_g: 43.1
+  ingredients:
+  - Single Origin Cocoa Nibs, Sugar
+  review_status: unreviewed
+  market: MY
+  source: https://www.lebourneonline.com/showproducts/productid/5228683/
+  last_verified: '2026-12-31'
+  notes: 'label market: MY; source type: brand text'
+
+- id: le_bourne_bean_to_bar_dark_70_30g
+  brand: Le Bourne
+  name: Bean-To-Bar Dark 70% 30g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 504
+  protein_g: 7.3
+  fat_g: 24.9
+  sat_fat_g: 16.1
+  sugar_g: 33.1
+  ingredients:
+  - Single Origin Cocoa Nibs, Sugar
+  review_status: unreviewed
+  market: MY
+  source: https://www.lebourneonline.com/showproducts/productid/5228505/
+  last_verified: '2026-12-31'
+  notes: 'label market: MY; source type: brand text'
+
+- id: le_bourne_bean_to_bar_dark_80_30g
+  brand: Le Bourne
+  name: Bean-To-Bar Dark 80% 30g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 516
+  protein_g: 8.5
+  fat_g: 27.4
+  sat_fat_g: 17.8
+  sugar_g: 24.4
+  ingredients:
+  - Single Origin Cocoa Nibs, Sugar
+  review_status: unreviewed
+  market: MY
+  source: https://www.lebourneonline.com/showproducts/productid/5228499/
+  last_verified: '2026-12-31'
+  notes: 'label market: MY; source type: brand text'
+
+- id: le_bourne_bean_to_bar_dark_90_30g
+  brand: Le Bourne
+  name: Bean-To-Bar Dark 90% 30g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 525
+  protein_g: 9.8
+  fat_g: 29.8
+  sat_fat_g: 19.4
+  sugar_g: 15.1
+  ingredients:
+  - Single Origin Cocoa Nibs, Sugar
+  review_status: unreviewed
+  market: MY
+  source: https://www.lebourneonline.com/showproducts/productid/5228893/
+  last_verified: '2026-12-31'
+  notes: 'label market: MY; source type: brand text'
+
+- id: lindt_les_grandes_dark_34_hazelnuts_150g
+  brand: Lindt
+  name: Les Grandes Dark 34% Hazelnuts 150g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 587
+  protein_g: 8
+  fat_g: 42
+  sat_fat_g: 14.0
+  sugar_g: 38.0
+  ingredients:
+  - Sugar, HAZELNUTS (34%), Cocoa Mass, Cocoa Butter, Anhydrous MILK Fat, Emulsifier (SOYA Lecithin),
+    Flavourings
+  review_status: unreviewed
+  market: MY
+  source: https://zoom.ocado.com/lindt-les-grandes-hazelnuts-dark-chocolate-bar-150g-39751011
+  last_verified: '2026-12-31'
+  notes: 'label market: UK; source type: retailer text'
+
+- id: lindt_excellence_a_touch_of_sea_salt_100g
+  brand: Lindt
+  name: Excellence A Touch of Sea Salt 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 529
+  protein_g: 6.2
+  fat_g: 32
+  sat_fat_g: 20.0
+  sugar_g: 48.0
+  ingredients:
+  - sugar, cocoa mass, cocoa butter, anhydrous milk fat, emulsifier (soya lecithin), fleur de sel (sea
+    salt) 0.3%, artificial flavouring (vanillin).
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13040277_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: lindt_excellence_mint_intense_100g
+  brand: Lindt
+  name: Excellence Mint Intense 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 529
+  protein_g: 5
+  fat_g: 32
+  sat_fat_g: 19.0
+  sugar_g: 49.0
+  ingredients:
+  - Sugar, Cocoa Mass, Cocoa Butter, Anhydrous MILK Fat, Emulsifier (SOYA Lecithin), Natural Flavour (Peppermint
+    Oil), Flavouring (Vanilla)
+  review_status: unreviewed
+  market: MY
+  source: https://groceries.morrisons.com/products/lindt-excellence-dark-mint-chocolate-bar-100g/100154576
+  last_verified: '2026-12-31'
+  notes: 'label market: UK (made in France); source type: retailer text'
+
+- id: lindt_extra_creamy_dark_80g
+  brand: Lindt
+  name: Extra Creamy Dark 80g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 535
+  protein_g: 6
+  fat_g: 33
+  sat_fat_g: 19.0
+  sugar_g: 47.0
+  ingredients:
+  - sugar, cocoa mass, cocoa butter, anhydrous milk fat, emulsifier (soya lecithin).
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13276506_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack) (label also carries
+    FNA Marketing Malaysia importer line); source type: back-label photo'
+
+- id: lindt_excellence_intense_orange_100g
+  brand: Lindt
+  name: Excellence Intense Orange 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 526
+  protein_g: 6.7
+  fat_g: 32
+  sat_fat_g: 18.0
+  sugar_g: 42.0
+  ingredients:
+  - Sugar, cocoa mass, orange preparation 7% (orange 34%, sugar, apple, pineapple fibres, acidity regulator
+    (citric acid), gelling agent (sodium alginate), stabiliser (calcium phosphate), flavouring), almonds
+    (7%), cocoa butter, anhydrous milk fat, emulsifier (soya lecithin), flavourings.
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/11030184_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: lindt_excellence_dark_70_cocoa_100g
+  brand: Lindt
+  name: Excellence Dark 70% Cocoa 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 566
+  protein_g: 9.5
+  fat_g: 41
+  sat_fat_g: 24.0
+  sugar_g: 29.0
+  ingredients:
+  - cocoa mass, sugar, cocoa butter, vanilla.
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13026073_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: lindt_excellence_mild_dark_70_100g
+  brand: Lindt
+  name: Excellence Mild Dark 70% 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 610
+  protein_g: 6.9
+  fat_g: 48
+  sat_fat_g: 29.0
+  sugar_g: 29.0
+  ingredients:
+  - cocoa mass, sugar, cocoa butter, emulsifier (soya lecithin), vanilla.
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13101061_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: lindt_excellence_dark_78_cocoa_100g
+  brand: Lindt
+  name: Excellence Dark 78% Cocoa 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 576
+  protein_g: 10
+  fat_g: 46
+  sat_fat_g: 29.0
+  sugar_g: 17.0
+  ingredients:
+  - cocoa mass, cocoa butter, sugar, fat reduced cocoa powder, anhydrous milk fat.
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13130904_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: lindt_excellence_dark_85_cocoa_100g
+  brand: Lindt
+  name: Excellence Dark 85% Cocoa 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 584
+  protein_g: 12.5
+  fat_g: 46
+  sat_fat_g: 28.0
+  sugar_g: 11.0
+  ingredients:
+  - cocoa mass, fat reduced cocoa, cocoa butter, unrefined cane sugar, vanilla beans.
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13026077_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: lindt_excellence_mild_dark_85_100g
+  brand: Lindt
+  name: Excellence Mild Dark 85% 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 603
+  protein_g: 8.9
+  fat_g: 55
+  sat_fat_g: 33.0
+  sugar_g: 14.0
+  ingredients:
+  - Kakaomasse, Kakaobutter, fettarmes Kakaopulver, Rohrohrzucker.
+  review_status: unreviewed
+  market: MY
+  source: https://world.openfoodfacts.org/product/3046920029681
+  last_verified: '2026-12-31'
+  notes: 'label market: DE; source type: retailer text'
+
+- id: lindt_excellence_90_cocoa_supreme_dark_100g
+  brand: Lindt
+  name: Excellence 90% Cocoa Supreme Dark 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 592
+  protein_g: 10
+  fat_g: 55
+  sat_fat_g: 30.0
+  sugar_g: 7.0
+  ingredients:
+  - cocoa mass, cocoa butter, low fat cocoa powder, sugar, vanilla.
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13040276_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: lindt_excellence_dark_99_cocoa_50g
+  brand: Lindt
+  name: Excellence Dark 99% Cocoa 50g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 590
+  protein_g: 15
+  fat_g: 51
+  sat_fat_g: 31.0
+  sugar_g: 1.0
+  ingredients:
+  - cocoa mass, fat-reduced cocoa, cocoa butter, demerara sugar.
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13168793_BXL1.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: lindt_les_grandes_dark_almond_sea_salt_150g
+  brand: Lindt
+  name: Les Grandes Dark Almond Sea Salt 150g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 559
+  protein_g: 9.7
+  fat_g: 37
+  sat_fat_g: 14.0
+  sugar_g: 38.0
+  ingredients:
+  - Sugar, 23 % Salted almonds (Almonds, Sugar, Salt), Cocoa paste, 11 % Almonds, Cocoa butter, Pure Butter
+    Fat, soy lecithin, Sea salt (Fleur de Sel), Aroma
+  review_status: unreviewed
+  market: MY
+  source: https://www.piccantino.com/lindt/les-grandes-bar-almonds-fleur-de-sel
+  last_verified: '2026-12-31'
+  notes: 'label market: Austria/EU (translated by retailer); source type: retailer text'
+
+- id: lindt_swiss_classic_dark_with_roasted_hazelnuts_100g
+  brand: Lindt
+  name: Swiss Classic Dark with Roasted Hazelnuts 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 575
+  protein_g: 7.5
+  fat_g: 42.5
+  sat_fat_g: 20.0
+  sugar_g: 35.0
+  ingredients:
+  - Sugar, Cocoa Mass, Hazelnuts, Cocoa Butter, Milk Ingredients, Soy Lecithin, Artificial Flavour.
+  review_status: unreviewed
+  market: MY
+  source: https://voila.ca/products/lindt-swiss-classic-chocolate-bar-dark-hazelnut-100-g/953807EA
+  last_verified: '2026-12-31'
+  notes: 'label market: CA; source type: retailer text'
+
+- id: lindt_swiss_classic_swiss_dark_chocolate_100g
+  brand: Lindt
+  name: Swiss Classic Swiss Dark Chocolate 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 526
+  protein_g: 5.3
+  fat_g: 31.6
+  sat_fat_g: 18.4
+  sugar_g: 50.0
+  ingredients:
+  - Sugar, Cocoa mass, Cocoa butter, Soy lecithin, Vanilla.
+  review_status: unreviewed
+  market: MY
+  source: https://voila.ca/products/lindt-swiss-classic-dark-chocolate-bar-gold-surfin-300-g/16289EA
+  last_verified: '2026-12-31'
+  notes: 'label market: CA (300 g Surfin); source type: retailer text'
+
+- id: meiji_black_chocolate_bar
+  brand: Meiji
+  name: Black Chocolate bar
+  category: chocolate_dark
+  basis: 100g
+  kcal: 576
+  protein_g: 6.6
+  fat_g: 39.4
+  ingredients:
+  - Sugar, Cocoa mass, Vegetable oils (Palm, Shea, Illipe, Sal, Sunflower), Whole milk powder, Emulsifier
+    (INS 322(i)), Cocoa butter, Flavouring.
+  review_status: unreviewed
+  market: MY
+  source: https://www.meiji.co.jp/products/chocolate/04500.html
+  last_verified: '2026-12-31'
+  notes: 'label market: JP; 45.6 is 糖質 (carbs minus fibre), an upper limit for sugar; source type: back-label
+    photo; meiji.co.jp/products/chocolate/04500.html; sugar at most 45.6 g (Japanese 糖質, carbs minus fibre)'
+
+- id: milka_dark_90g
+  brand: Milka
+  name: Dark 90g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 557
+  protein_g: 7.6
+  fat_g: 36
+  sat_fat_g: 22.0
+  sugar_g: 44.0
+  ingredients:
+  - Zucker, Kakaomasse, Kakaobutter, MAGERMILCHPULVER, BUTTERREINFETT, Süssmolkenpulver (aus MILCH), Emulgator
+    (SOJALECITHINE), HASELNUSSMASSE, Aroma.
+  review_status: unreviewed
+  market: MY
+  source: https://www.aldi-sued.de/produkt/milka-tafelschokolade-90-g-zartbitter-000000000155723025
+  last_verified: '2026-12-31'
+  notes: 'label market: DE; source type: retailer text'
+
+- id: ovomaltine_crunchy_noir_dark_100g
+  brand: Ovomaltine
+  name: Crunchy Noir Dark 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 521
+  protein_g: 6.8
+  fat_g: 30
+  sat_fat_g: 17.8
+  sugar_g: 42.6
+  ingredients:
+  - Kakaomasse, Zucker, malzhaltiges Getränkepulver Ovomaltine 25% (Gerstenmalzextrakt 13%, kondensierte
+    Magermilch, kondensiertes Milchserum, fettarmes Kakaopulver, Zucker, Fruktose, Mineralstoffe (Magnesiumcarbonat,
+    Dicalciumphosphat), Rapsöl, Vitamine (E, C, Thiamin, Riboflavin, Niacin, B6, Folsäure, B12, Biotin,
+    Pantothensäure), Speisesalz, Aroma (Vanillin)), Kakaobutter, Vollmilchpulver, Butterreinfett, Emulgator
+    (Sojalecithin).
+  review_status: unreviewed
+  market: MY
+  source: https://shop.wander.ch/de/product/550-ovomaltine-schokolade-noir
+  last_verified: '2026-12-31'
+  notes: 'label market: CH; source type: brand text'
+
+- id: ritter_sport_dark_almond_and_orange_100g
+  brand: Ritter Sport
+  name: Dark Almond and Orange 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 512
+  protein_g: 6.9
+  fat_g: 33
+  sat_fat_g: 18.0
+  sugar_g: 45.0
+  ingredients:
+  - 'Ingredients: sugar, cocoa mass, ALMONDS (chopped), cocoa butter, butterfat (from MILK), orange peel
+    (2 %), glucose fructose syrup, emulsifier: lecithins (SOYA); concentrated lemon juice, orange oil,
+    dextrose.'
+  review_status: unreviewed
+  market: MY
+  source: https://world.openfoodfacts.org/product/4000417212009
+  last_verified: '2026-12-31'
+  notes: 'label market: brand international data (ritter-sport.com EU_Ingredients collection, A-212);
+    source type: brand text'
+
+- id: ritter_sport_dark_chocolate_50_100g
+  brand: Ritter Sport
+  name: Dark Chocolate 50% 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 534
+  protein_g: 6
+  fat_g: 33
+  sat_fat_g: 19.0
+  sugar_g: 48.0
+  ingredients:
+  - 'Ingredients: sugar, cocoa mass, cocoa butter, emulsifier: lecithins (SOYA).'
+  review_status: unreviewed
+  market: MY
+  source: https://knuspr.de/81119-ritter-sport-halbbitter
+  last_verified: '2026-12-31'
+  notes: 'label market: brand international data (ritter-sport.com EU_Ingredients collection, A-20); source
+    type: brand text'
+
+- id: ritter_sport_dark_whole_almonds_100g
+  brand: Ritter Sport
+  name: Dark Whole Almonds 100g
+  category: chocolate_dark
+  basis: 100g
+  sat_fat_g: 15.0
+  sugar_g: 37.0
+  ingredients:
+  - 'ingredients: sugar, cocoa mass, ALMONDS, cocoa butter, butterfat (from MILK), emulsifier: lecithins
+    (SOYA).'
+  review_status: unreviewed
+  market: MY
+  source: brand text
+  last_verified: '2026-12-31'
+  notes: 'label market: brand international data (ritter-sport.com EU_Ingredients collection, A-708);
+    source type: brand text'
+
+- id: ritter_sport_dark_whole_hazelnuts_100g
+  brand: Ritter Sport
+  name: Dark Whole Hazelnuts 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 574
+  protein_g: 8.2
+  fat_g: 40
+  sat_fat_g: 15.9
+  sugar_g: 36.5
+  ingredients:
+  - sugar, cocoa mass, hazelnuts, cocoa butter, butterfat (from milk), emulsifier (soya lecithins).
+  review_status: unreviewed
+  market: MY
+  source: https://www.fairprice.com.sg/product/ritter-sport-dark-whole-hazelnuts-100g-13056909
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack) (label also carries
+    FNA Marketing Malaysia importer line); source type: back-label photo'
+
+- id: ritter_sport_marzipan_100g
+  brand: Ritter Sport
+  name: Marzipan 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 496
+  protein_g: 7
+  fat_g: 27
+  sat_fat_g: 11.0
+  sugar_g: 51.0
+  ingredients:
+  - 'Ingredients: sugar, cocoa mass, ALMONDS (ground) (16 %), cocoa butter, invert sugar syrup, emulsifier:
+    lecithins (SOYA); humectant: invertase.'
+  review_status: unreviewed
+  market: MY
+  source: https://world.openfoodfacts.org/product/4000417602510
+  last_verified: '2026-12-31'
+  notes: 'label market: brand international data (ritter-sport.com EU_Ingredients collection, A-25); source
+    type: brand text'
+
+- id: ritter_sport_cocoa_selection_61_fine_from_nicaragua_100g
+  brand: Ritter Sport
+  name: Cocoa Selection 61% Fine from Nicaragua 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 600
+  protein_g: 5.0
+  fat_g: 45
+  sat_fat_g: 28.0
+  sugar_g: 37.0
+  ingredients:
+  - Cocoa mass, sugar, cocoa butter
+  review_status: unreviewed
+  market: MY
+  source: https://world.openfoodfacts.org/product/4000417932006
+  last_verified: '2026-12-31'
+  notes: 'label market: DE import; source type: retailer text'
+
+- id: ritter_sport_fine_extra_dark_70_100g
+  brand: Ritter Sport
+  name: Fine Extra Dark 70% 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 610
+  protein_g: 7.8
+  fat_g: 49
+  sat_fat_g: 31.0
+  sugar_g: 25.0
+  ingredients:
+  - cocoa mass, sugar, cocoa butter, anhydrous butter
+  review_status: unreviewed
+  market: MY
+  source: https://www.fitatu.com/catalog/en/70-fine-extra-dark-chocolate--102709581
+  last_verified: '2026-12-31'
+  notes: 'label market: IT; source type: listing nutrition + ingredients'
+
+- id: ritter_sport_cocoa_selection_74_intense_from_peru_100g
+  brand: Ritter Sport
+  name: Cocoa Selection 74% Intense from Peru 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 627
+  protein_g: 7.0
+  fat_g: 50
+  sat_fat_g: 32.0
+  sugar_g: 24.0
+  ingredients:
+  - cocoa mass, sugar, cocoa butter.
+  review_status: unreviewed
+  market: MY
+  source: https://www.wikifit.de/kalorientabelle/suesswaren/ritter-sport-kakao-klasse-74-die-kraeftige-aus-peru-229848-mat
+  last_verified: '2026-12-31'
+  notes: 'label market: DE; source type: listing nutrition + ingredients'
+
+- id: ritter_sport_cocoa_selection_81_extra_intense_from_ghana_100g
+  brand: Ritter Sport
+  name: Cocoa Selection 81% Extra Intense from Ghana 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 609
+  protein_g: 9.4
+  fat_g: 52
+  sat_fat_g: 33.0
+  sugar_g: 16.0
+  ingredients:
+  - Kakaomasse, Zucker, Kakaobutter.
+  review_status: unreviewed
+  market: MY
+  source: https://www.kelemidis.de/de/shop/katalog/ritter-sport-kakao-81-die-starke-100g_7510241/
+  last_verified: '2026-12-31'
+  notes: 'label market: DE; source type: retailer text'
+
+- id: royce_bar_chocolate_almond_bitter
+  brand: Royce'
+  name: Bar Chocolate Almond Bitter
+  category: chocolate_dark
+  basis: 100g
+  kcal: 602
+  protein_g: 9.6
+  fat_g: 44.7
+  sugar_g: 30.8
+  ingredients:
+  - Cocoa mass (44.1%), Sugar, Almond (22.9%), Cocoa butter (7.3%), Emulsifier (Soy lecithin), Flavouring.
+  review_status: unreviewed
+  market: MY
+  source: https://royce.com.my/products/bar-chocolate-almond-bitter
+  last_verified: '2026-12-31'
+  notes: 'label market: MY brand site; source type: brand text'
+
+- id: royce_bar_chocolate_black
+  brand: Royce'
+  name: Bar Chocolate Black
+  category: chocolate_dark
+  basis: 100g
+  kcal: 607
+  protein_g: 6.0
+  fat_g: 43.3
+  sugar_g: 37.8
+  ingredients:
+  - Cocoa mass (44.2%), Sugar, Cocoa butter (18.8%), Emulsifier (Soy lecithin), Flavouring.
+  review_status: unreviewed
+  market: MY
+  source: https://royce.com.my/products/bar-chocolate-black
+  last_verified: '2026-12-31'
+  notes: 'label market: MY brand site; source type: brand text'
+
+- id: toblerone_swiss_dark_chocolate_with_honey_and_almond_nougat_100g
+  brand: Toblerone
+  name: Swiss Dark Chocolate with Honey and Almond Nougat 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 505
+  protein_g: 5.6
+  fat_g: 31.0
+  sat_fat_g: 18.0
+  sugar_g: 46.8
+  ingredients:
+  - Cocoa Mass, Sugar, Milk Fat, Honey (3.0%), Almonds (1.6%), Cocoa Butter, Emulsifier (Soya Lecithin),
+    Egg White.
+  review_status: unreviewed
+  market: MY
+  source: https://www.fairprice.com.sg/product/toblerone-swiss-chocolate-bar-dark-chocolate-100g-174417
+  last_verified: '2026-12-31'
+  notes: 'label market: SG label (FairPrice pack photo; not verified to be the MY pack); source type:
+    back-label photo'
+
+- id: tonys_chocolonely_dark_almond_sea_salt_51_180g
+  brand: Tony's Chocolonely
+  name: Dark Almond Sea Salt 51% 180g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 539
+  protein_g: 7.44
+  fat_g: 35
+  sat_fat_g: 18.0
+  sugar_g: 42.0
+  ingredients:
+  - Cocoa mass, Sugar, 10% Almonds, Cocoa butter, 0.50%, Sea salt, Emulsifer (Soya lecithin).
+  review_status: unreviewed
+  market: MY
+  source: https://abelandcole.co.uk/dark-chocolate-almond-sea-salt-tonys-chocolonely
+  last_verified: '2026-12-31'
+  notes: 'label market: UK; source type: retailer text'
+
+- id: tonys_chocolonely_extra_dark_70_180g
+  brand: Tony's Chocolonely
+  name: Extra Dark 70% 180g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 564
+  protein_g: 7.8
+  fat_g: 43
+  sat_fat_g: 26.0
+  sugar_g: 27.0
+  ingredients:
+  - cocoa mass, sugar, cocoa butter, fat reduced cocoa powder, emulsifier (lecithins (soya)).
+  review_status: unreviewed
+  market: MY
+  source: https://world.openfoodfacts.org/product/8717677334117
+  last_verified: '2026-12-31'
+  notes: 'label market: UK/EU; source type: brand text'
+
+- id: van_houten_vegan_almond_berries
+  brand: Van Houten
+  name: Vegan Almond & Berries
+  category: chocolate_dark
+  basis: 100g
+  kcal: 570
+  protein_g: 8.6
+  fat_g: 37.0
+  sat_fat_g: 20.0
+  sugar_g: 40.0
+  ingredients:
+  - 'Dark chocolate (79.6%) [cocoa solids (54%) (cocoa mass, cocoa butter, cocoa powder), sugar, emulsifiers
+    (322: soy lecithin, 476: polyglycerol polyricinoleate), natural flavour], almonds (13%), cranberries
+    (5%), goji berries (2%), Himalayan salt (0.4%).'
+  review_status: unreviewed
+  market: MY
+  source: https://vegandistrict.my/products/van-houten-vegan-almond-berries-45g
+  last_verified: '2026-12-31'
+  notes: 'label market: MY retailer; source type: retailer text'
+
+- id: van_houten_vegan_coconut_almonds
+  brand: Van Houten
+  name: Vegan Coconut & Almonds
+  category: chocolate_dark
+  basis: 100g
+  kcal: 585
+  protein_g: 7.8
+  fat_g: 38.7
+  sat_fat_g: 25.0
+  sugar_g: 45.0
+  ingredients:
+  - 'Dark chocolate (80%) [cocoa solids (54%) (cocoa mass, cocoa butter, cocoa powder), sugar, emulsifiers
+    (322: soy lecithin, 476: polyglycerol polyricinoleate), natural flavour], coconut (12%), almonds (8%),
+    Himalayan salt (0.05%).'
+  review_status: unreviewed
+  market: MY
+  source: https://vegandistrict.my/products/van-houten-vegan-coconut-almonds-45g
+  last_verified: '2026-12-31'
+  notes: 'label market: MY retailer; source type: retailer text'
+
+- id: van_houten_vegan_salted_caramel
+  brand: Van Houten
+  name: Vegan Salted Caramel
+  category: chocolate_dark
+  basis: 100g
+  kcal: 565
+  protein_g: 8.1
+  fat_g: 35.6
+  sat_fat_g: 17.5
+  sugar_g: 40.0
+  ingredients:
+  - 'Dark chocolate (79.5%) [cocoa solids (54%) (cocoa mass, cocoa butter, cocoa powder), sugar, emulsifiers
+    (322: soy lecithin, 476: polyglycerol polyricinoleate), natural flavour], almonds (10%), caramel (10%),
+    Himalayan salt (0.5%).'
+  review_status: unreviewed
+  market: MY
+  source: https://vegandistrict.my/products/van-houten-vegan-salted-caramel-45g
+  last_verified: '2026-12-31'
+  notes: 'label market: MY retailer; source type: retailer text'
+
+- id: whittakers_50_dark_chocolate
+  brand: Whittaker's
+  name: 50% Dark Chocolate
+  category: chocolate_dark
+  basis: 100g
+  kcal: 546
+  protein_g: 5.7
+  fat_g: 30.9
+  sat_fat_g: 19.6
+  sugar_g: 52.1
+  ingredients:
+  - DARK CHOCOLATE [COCOA SOLIDS+ 50%* (COCOA MASS+ & COCOA BUTTER+), SUGAR, EMULSIFIER (SOY LECITHIN),
+    VANILLA FLAVOUR].*MINIMUM PERCENTAGE. +RAINFOREST ALLIANCE CERTIFIED.
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_MY/products/50-dark-chocolate
+  last_verified: '2026-12-31'
+  notes: 'label market: brand en_MY page (NZ product); source type: brand text'
+
+- id: whittakers_almond_cranberry_minislab
+  brand: Whittaker's
+  name: Almond & Cranberry Minislab
+  category: chocolate_dark
+  basis: 100g
+  kcal: 485
+  protein_g: 5.8
+  fat_g: 28.3
+  sat_fat_g: 15.9
+  sugar_g: 51.1
+  ingredients:
+  - 'DARK CHOCOLATE [COCOA SOLIDS 50%* (COCOA MASS &PURE COCOA BUTTER), SUGAR, EMULSIFIER (SOY LECITHIN),
+    VANILLA FLAVOUR]; CRANBERRY PIECES 14% [CRANBERRIES 51%, SUGAR, SUNFLOWER OIL]; ROASTED ALMONDS 6%.
+    *MINIMUM PERCENTAGE. MAY BE PRESENT: MILK, PEANUTS, OTHER TREE NUTS, GLUTEN.'
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_MY/products/almond-and-cranberry
+  last_verified: '2026-12-31'
+  notes: 'label market: brand en_MY page (NZ product); source type: brand text'
+
+- id: whittakers_dark_peppermint_minislab
+  brand: Whittaker's
+  name: Dark Peppermint Minislab
+  category: chocolate_dark
+  basis: 100g
+  kcal: 545
+  protein_g: 5.7
+  fat_g: 30.9
+  sat_fat_g: 19.6
+  sugar_g: 52.1
+  ingredients:
+  - 'DARK CHOCOLATE [COCOA SOLIDS 50%* (COCOA MASS & PURE COCOA BUTTER), SUGAR, EMULSIFIER (SOY LECITHIN),
+    PEPPERMINT OIL, VANILLA FLAVOUR]. *MINIMUM PERCENTAGE. MAY BE PRESENT: MILK, PEANUTS, TREE NUTS,  GLUTEN.'
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_MY/products/dark-peppermint
+  last_verified: '2026-12-31'
+  notes: 'label market: brand en_MY page (NZ product); source type: brand text'
+
+- id: whittakers_new_zealand_plum_almond
+  brand: Whittaker's
+  name: New Zealand Plum & Almond
+  category: chocolate_dark
+  basis: 100g
+  kcal: 545
+  protein_g: 6.4
+  fat_g: 31.6
+  sat_fat_g: 18.5
+  sugar_g: 49.6
+  ingredients:
+  - DARK CHOCOLATE [COCOA SOLIDS 50%* (COCOA MASS+ & COCOA BUTTER+), SUGAR, EMULSIFIER (SOY LECITHIN),
+    PLUM FLAVOUR, VANILLA FLAVOUR]; ROASTED ALMONDS 5%; FREEZE DRIED PLUM PIECES 1.5%. *MINIMUM PERCENTAGE.
+    +RAINFOREST ALLIANCE CERTIFIED.
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_MY/products/hawkes-bay-plum-and-almond
+  last_verified: '2026-12-31'
+  notes: 'label market: brand en_MY page (NZ product); source type: brand text'
+
+- id: whittakers_wellington_roasted_coffee_supreme
+  brand: Whittaker's
+  name: Wellington Roasted Coffee Supreme
+  category: chocolate_dark
+  basis: 100g
+  kcal: 528
+  protein_g: 6.8
+  fat_g: 31.3
+  sat_fat_g: 19.7
+  sugar_g: 45.8
+  ingredients:
+  - DARK CHOCOLATE [COCOA SOLIDS 50%* (COCOA MASS+ & COCOA BUTTER+), SUGAR, EMULSIFIER (SOY LECITHIN),
+    VANILLA FLAVOUR], SUPREME COFFEE 8%, COCOA BUTTER+. *MINIMUM PERCENTAGE. +RAINFOREST ALLIANCE CERTIFIED.
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_MY/products/wellington-roasted-supreme-coffee
+  last_verified: '2026-12-31'
+  notes: 'label market: brand en_MY page (NZ product); source type: brand text'
+
+- id: whittakers_dark_almond_62
+  brand: Whittaker's
+  name: Dark Almond 62%
+  category: chocolate_dark
+  basis: 100g
+  kcal: 550
+  protein_g: 11.4
+  fat_g: 35.3
+  sat_fat_g: 14.6
+  sugar_g: 32.4
+  ingredients:
+  - 'DARK CHOCOLATE [COCOA SOLIDS 62%*(COCOA MASS & PURE COCOA BUTTER), SUGAR, EMULSIFIER (SOY LECITHIN),
+    VANILLA FLAVOUR]; ROASTED ALMONDS 25% *MINIMUM PERCENTAGE. MAY BE PRESENT: MILK, PEANUTS, OTHER TREE
+    NUTS, GLUTEN.'
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_MY/products/dark-almond
+  last_verified: '2026-12-31'
+  notes: 'label market: brand en_MY page (NZ product); source type: brand text'
+
+- id: whittakers_fijian_ginger_kerikeri_mandarin
+  brand: Whittaker's
+  name: Fijian Ginger & Kerikeri Mandarin
+  category: chocolate_dark
+  basis: 100g
+  kcal: 509
+  protein_g: 7.6
+  fat_g: 25.8
+  sat_fat_g: 16.4
+  sugar_g: 45.6
+  ingredients:
+  - DARK CHOCOLATE [COCOA SOLIDS+ 62%* (COCOA MASS+ & COCOA BUTTER+), SUGAR, EMULSIFIER (SOY LECITHIN),
+    NATURAL FLAVOUR, VANILLA FLAVOUR]; GINGER PIECES 10% [GINGER (56%), SUGAR, ACIDITY REGULATORS (CITRIC
+    ACID, SODIUM BICARBONATE)]; FREEZE DRIED MANDARIN POWDER. *MINIMUM PERCENTAGE. +RAINFOREST ALLIANCE
+    CERTIFIED.
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_MY/products/fijian-ginger-and-kerikeri-mandarin
+  last_verified: '2026-12-31'
+  notes: 'label market: brand en_MY page (NZ product); source type: brand text'
+
+- id: whittakers_72_dark_ghana
+  brand: Whittaker's
+  name: 72% Dark Ghana
+  category: chocolate_dark
+  basis: 100g
+  kcal: 554
+  protein_g: 11.4
+  fat_g: 34.0
+  sat_fat_g: 24.1
+  sugar_g: 27.0
+  ingredients:
+  - DARK CHOCOLATE [COCOA MASS+*, SUGAR, EMULSIFIER (SOY LECITHIN), VANILLA FLAVOUR]. *72% COCOA SOLIDS
+    MINIMUM. +RAINFOREST ALLIANCE CERTIFIED
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_NZ/products/72-dark-ghana
+  last_verified: '2026-12-31'
+  notes: 'label market: NZ brand page en_NZ; en_MY page prints 33.3 which cannot fit 72% cocoa; source
+    type: brand text; en_MY page prints sugar 33.3 g, which cannot fit 72% cocoa; en_NZ page 27.0 g used'
+
+- id: whittakers_ghana_peppermint_72
+  brand: Whittaker's
+  name: Ghana Peppermint 72%
+  category: chocolate_dark
+  basis: 100g
+  kcal: 492
+  protein_g: 8.1
+  fat_g: 24.7
+  sat_fat_g: 15.3
+  sugar_g: 46.7
+  ingredients:
+  - Dark chocolate [cocoa mass; sugar; emulsifier (E322 soy lecithin); and artificial flavour]. Peppermint
+    fondant 27% [sugar; water; glucose; peppermint oil].
+  review_status: unreviewed
+  market: MY
+  source: https://www.whittakers.co.nz/en_MY/products/ghana-peppermint
+  last_verified: '2026-12-31'
+  notes: 'label market: CA list / NZ-MY nutrition; source type: retailer text; nutrition from brand page'
+
+- id: loacker_patisserie_dark_hazelnut_100g
+  brand: Loacker
+  name: Patisserie Dark Hazelnut 100g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 544
+  protein_g: 8
+  fat_g: 35
+  sugar_g: 30.0
+  ingredients:
+  - sugar, cocoa mass, coconut oil, glucose syrup, hazelnuts 9%, wheat flour, fat-reduced cocoa, dark
+    chocolate (cocoa mass, sugar) 8% in the cream filling, cocoa butter
+  review_status: unreviewed
+  market: MY
+  source: https://www.loacker.com/int/en/products/exquisite-patisserie/patisserie-dark-hazelnut
+  last_verified: '2026-12-31'
+  notes: 'label market: US/international; source type: brand text'
+
+- id: kitkat_dark_block_wafer_170g
+  brand: KitKat
+  name: Dark Block (wafer) 170g
+  category: chocolate_dark
+  basis: 100g
+  kcal: 524
+  protein_g: 5.2
+  fat_g: 28.4
+  sat_fat_g: 16.1
+  sugar_g: 46.5
+  ingredients:
+  - Sugar, Cocoa mass, Wheat flour, Cocoa butter, Vegetable fat [Emulsifier (Soy lecithin)], Choc paste
+    (Milk, Wheat, Soy), Milk solids, Emulsifiers (Soy lecithin, 476), Cocoa, Salt, Flavour, Raising Agent
+    (Sodium bicarbonate), Yeast, Processing aid (Wheat).
+  review_status: unreviewed
+  market: MY
+  source: https://media.nedigital.sg/fairprice/fpol/media/images/product/XL/13182518_BXL1_20230926.jpg
+  last_verified: '2026-12-31'
+  notes: 'label market: AU pack sold in SG; source type: back-label photo'
