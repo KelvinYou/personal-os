@@ -823,3 +823,29 @@ Owner: "no spending diamonds, but can accept friend requests". The post-battle �
 **Enforcement level:** docs. Whether a post is about the owner is a judgment call; memory `linkedin-hot-topic-analysis` holds it meanwhile.
 
 **Status:** pending
+
+- 2026-12-31 (social-lab GR 黑巧): owner: 「这个很不专业，没有按之前踩过的坑来做最优版本」. A draft was shown without the fixed house pages (Tier List, number_table) and without prereview. Logged as social-lab P203.
+
+## 2026-12-31 — Social performance needs time-series diagrams
+
+**What I did:** added a single-window account comparison and left most performance data in tables.
+
+**Your correction:** 「我比较需要各种diagram来表达，比较容易看，比如day by day month by month之类的」
+
+**Target:** `web/README.md` interface design. Proposed wording: when the owner reviews trends, show the relevant charts first and offer day and month views where the source data supports them.
+
+**Enforcement level:** docs. The chart choice and useful time scales depend on the question and the available data.
+
+**Status:** pending
+
+## 2026-12-31 — Keep resolved script issues out of the game pitfall log
+
+**What I did:** added TFT pitfall entries for the tablet layout and augment selection after implementing both fixes in the script.
+
+**Your correction:** 「pitfall文件里面，如果已经用script解决了就不用记录了」
+
+**Target:** `../game-script-lab/AGENTS.md`. Proposed wording: record unresolved pitfalls in the game's `PITFALLS.md`. When the script already handles the issue, keep regression coverage with the fix and omit a pitfall entry.
+
+**Enforcement level:** repo guidance. Whether the script fully resolves an issue depends on the observed behavior and regression coverage.
+
+**Status:** pending
