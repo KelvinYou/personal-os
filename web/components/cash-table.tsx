@@ -4,18 +4,19 @@ import { Pencil, Trash2, Save, X, Plus, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Select } from "@/components/shared/select";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
-import { TextInput } from "@astryxdesign/core/TextInput";
-import { NumberInput } from "@astryxdesign/core/NumberInput";
-import { DateInput, type DateInputProps } from "@astryxdesign/core/DateInput";
-import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
-import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
+import { ToggleButton } from "@/components/ui/action";
+import { TextInput } from "@/components/ui/fields";
+import { NumberInput } from "@/components/ui/fields";
+import { DateInput, type DateInputProps } from "@/components/ui/fields";
+import { CheckboxInput } from "@/components/ui/fields";
+import { Collapsible } from "@/components/ui/disclosure";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@/components/ui/table";
 import type { Account, Report } from "@/lib/report";
 import { StatusBadge } from "@/components/status-badge";
 import { accountLabel, myr, pct } from "@/lib/utils";
 import { useFieldSave } from "@/lib/use-field-save";
 import { Money, Private, usePrivacy } from "@/components/shared/privacy";
+import { HoldingBar } from "@/components/finance/holding-bars";
 
 interface Draft {
   balance: string;
@@ -61,7 +62,7 @@ const BLANK_NEW_DRAFT: NewDraft = {
 type IsoDate = NonNullable<DateInputProps["value"]>;
 const LIQUIDITY = [{ value: "instant", label: "Instant" }, { value: "t+1", label: "T+1" }, { value: "locked", label: "Locked" }];
 
-/** Drafts stay strings (the API diff and payload are string-based); the Astryx fields read and write through these. */
+/** Drafts stay strings (the API diff and payload are string-based); the form fields read and write through these. */
 function DraftNumber({ label, value, onChange, placeholder, align = "right" }: { label: string; value: string; onChange: (text: string) => void; placeholder?: string; align?: "left" | "right" }) {
   return <NumberInput label={label} isLabelHidden hasClear size="sm" placeholder={placeholder} step={0.01} value={value === "" ? null : Number(value)} onChange={n => onChange(n == null ? "" : String(n))} controlClassName={align === "right" ? "text-right" : undefined} />;
 }
@@ -79,6 +80,7 @@ export function CashTable({ report }: { report: Report }) {
   const { hidden } = usePrivacy();
   const { cash, caps, thresholds } = report;
   const capByKey = new Map(caps.map((c) => [c.key, c]));
+  const highestRate = Math.max(0, ...cash.accounts.map(account => account.rate));
 
   const [editingKey, setEditingKey] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -191,8 +193,7 @@ export function CashTable({ report }: { report: Report }) {
 
   return (
     <div className="space-y-3">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs text-muted-foreground">{cash.accounts.length} accounts · read-only until you choose Edit</p>
+    <div className="flex justify-end">
       <ToggleButton size="sm" isPressed={editMode} onPressedChange={toggleEditMode}
         icon={editMode ? <Check size={14} aria-hidden="true" /> : <Pencil size={14} aria-hidden="true" />}
         label={editMode ? "Done editing" : "Edit accounts"} />
@@ -267,6 +268,7 @@ export function CashTable({ report }: { report: Report }) {
                       <StatusBadge severity="Warning">Unverified</StatusBadge>
                     )}
                   </span>
+                  {!editMode && highestRate > 0 && <HoldingBar fraction={Math.max(0, a.rate) / highestRate} />}
                 </TableCell>
                 <TableCell className="text-xs text-muted-foreground">
                   {a.type} · {a.liquidity}
@@ -356,9 +358,7 @@ export function CashTable({ report }: { report: Report }) {
       )}
 
       <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
-        Balances update when you save.
         Deposit-limit warning threshold: {(thresholds.cap_utilization_warn * 100).toFixed(0)}%.
-        Changes are saved locally.
       </p>
     </div>
   );

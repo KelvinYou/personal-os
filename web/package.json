@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
+    "build:dashboard": "bash scripts/build-dashboard.sh",
     "start": "next start --hostname 127.0.0.1",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
@@ -12,11 +13,8 @@
     "test:tear": "tear test tests/tear --runs 200"
   },
   "dependencies": {
-    "@astryxdesign/core": "0.7.17",
-    "@astryxdesign/theme-neutral": "0.7.17",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
-    "@stylexjs/stylex": "0.19.2",
     "clsx": "^2.1.1",
     "lucide-react": "1.52.0",
     "next": "^15.1.4",

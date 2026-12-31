@@ -14,7 +14,7 @@
 
 ## How to get to it (user POV)
 
-Top nav **Home** → `/home-design`; `Open viewer` → `/home-design/viewer` (full page, no nav).
+Sidebar **Spaces → Home design** → `/home-design`; `Open viewer` → `/home-design/viewer` (full page, no nav).
 The model is the owner's `web/components/home-design/apartment.html` (gitignored, local only).
 
 ## Driving it with drive.mjs
@@ -39,5 +39,4 @@ Proof: `before.png` shows the dollhouse model with room labels, not a "Loading y
 - Door/seat movement, collision and camera behaviour are proven by
   `make test-browser SUITES=home-interactions`, which `docs/design/3d-scene-standard.md` §5 requires
   before and after any 3D change. This journey only proves the scene loads.
-- Native `<select>` controls in the viewer come from `apartment.html`, which is on the
-  design-rules baseline (a known gap, not a new regression).
+- The viewer uses native controls and reads the dashboard palette for its surrounding UI.

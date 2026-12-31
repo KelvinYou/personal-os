@@ -1,6 +1,6 @@
-import { Badge } from "@astryxdesign/core/Badge";
-import { Card } from "@astryxdesign/core/Card";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { Badge } from "@/components/ui/surface";
+import { Card } from "@/components/ui/surface";
+import { Collapsible } from "@/components/ui/disclosure";
 import { CreditCard, House, Car, CircleHelp } from "lucide-react";
 import type { Report } from "@/lib/report";
 import { Money } from "@/components/shared/privacy";
@@ -12,17 +12,17 @@ export function LiabilitiesPanel({ report: r }: { report: Report }) {
     <div className="grid gap-4 md:grid-cols-2">
       {r.liabilities.accounts.map(debt => {
         const Icon = debtIcons[debt.type as keyof typeof debtIcons] ?? CircleHelp;
+        const label = labels[debt.type] ?? debt.type;
+        const account = debt.key.replaceAll("_", " ");
         return (
         <Card key={debt.key} role="article" padding={5} className="debt-card">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 font-medium"><Icon size={17} aria-hidden="true" className="text-muted-foreground" />{labels[debt.type] ?? debt.type}</h3>
+            <h3 className="flex items-center gap-2 font-medium"><Icon size={17} aria-hidden="true" className="text-muted-foreground" />{label}</h3>
             <Badge variant={debt.outstanding_myr === null || debt.stale ? "warning" : "neutral"}
               label={debt.outstanding_myr === null ? "Principal missing" : debt.stale ? "Balance stale" : "Recorded balance"} />
           </div>
-          {debt.outstanding_myr === null
-            ? <p className="mt-5 text-sm text-muted-foreground">Outstanding principal not recorded</p>
-            : <p className="num mt-5 text-2xl font-semibold tracking-tight"><Money value={debt.outstanding_myr} /></p>}
-          <p className="mt-2 break-words text-xs text-muted-foreground">{debt.key.replaceAll("_", " ")}</p>
+          {account.toLowerCase() !== label.toLowerCase() && <p className="mt-2 break-words text-xs text-muted-foreground">{account}</p>}
+          {debt.outstanding_myr !== null && <p className="num mt-5 text-2xl font-semibold tracking-tight"><Money value={debt.outstanding_myr} /></p>}
           <dl className="mt-5 space-y-3 text-sm">
             <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Monthly payment</dt><dd className="num">{debt.monthly_myr === null ? "Not recorded" : <Money value={debt.monthly_myr} />}</dd></div>
             {debt.monthly_full_myr !== null && <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Full installment</dt><dd className="num"><Money value={debt.monthly_full_myr} /></dd></div>}

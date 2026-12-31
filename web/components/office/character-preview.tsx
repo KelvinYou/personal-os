@@ -1,12 +1,13 @@
 "use client";
 
+import { DashboardHeader, DashboardPage } from "@/components/shared/dashboard-page";
 import { ButtonLink } from "@/components/ui/button";
 import { useMemo, useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { Canvas, useThree } from "@react-three/fiber";
 import { ContactShadows, OrbitControls } from "@react-three/drei";
 import { type OrbitControls as OrbitControlsImpl } from "three-stdlib";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/choice";
 import { Select } from "@/components/shared/select";
 import { characterWardrobe } from "@/lib/office-character";
 import type { OfficeSkill } from "@/lib/office-room";
@@ -26,8 +27,9 @@ export default function CharacterPreview({ roster }: { roster: OfficeSkill[] }) 
   const [selected, setSelected] = useState(() => typeof window !== 'undefined' && window.innerWidth < 760 ? 'coach-planner' : 'all'), [pose, setPose] = useState<'standing' | 'seated'>('standing'), [angle, setAngle] = useState<'front' | 'side' | 'back'>('front');
   const yaw = angles[angle];
   const figures = useMemo(() => selected === 'all' ? samples.filter(item => item.host || roster.some(skill=>skill.id===item.id)) : [{ id: selected, label: roster.find(skill=>skill.id===selected)?.name ?? 'Host', host: selected === 'kelvin.ai' }], [selected, roster]);
-  return <main className="office-character-page" id="main-content">
-    <header className="office-character-heading"><div><p className="office-eyebrow">MINI OFFICE / THE CAST</p><h1>Small team. Big character.</h1><p>Original Kenney Mini characters, with bold silhouettes, cheerful faces and simple colours.</p></div><ButtonLink href="/office" variant="outline">Back to office ↗</ButtonLink></header>
+  return <DashboardPage className="space-y-6">
+    <DashboardHeader title="Office characters" description="Compare Kenney Mini roles, poses and angles."
+      actions={<ButtonLink href="/office">Back to office</ButtonLink>} />
     <section className="office-character-controls" aria-label="Character preview controls">
       <div><Select label="Character" value={selected} onValueChange={setSelected} options={[{ value:'all', label:'Compare role styles' },...roster.map(skill=>({value:skill.id,label:skill.name})),{value:'kelvin.ai',label:'kelvin.ai · Host'}]} /></div>
       <SegmentedControl label="Preview pose" value={pose} onChange={value=>setPose(value as 'standing' | 'seated')}><SegmentedControlItem value="standing" label="Standing" /><SegmentedControlItem value="seated" label="Seated" /></SegmentedControl>
@@ -45,5 +47,5 @@ export default function CharacterPreview({ roster }: { roster: OfficeSkill[] }) 
     </section>
     <section className="office-character-captions" aria-label="Wardrobe styles">{figures.map(item=><div key={item.id}><h2>{item.label}</h2><p>{characterWardrobe(item.host?'kelvin.ai':`skill:${item.id}`,item.host?undefined:item.id,!!item.host).label}</p></div>)}</section>
     <p className="office-character-note">Appearance preview only. Drag to orbit and scroll to zoom. Clothing does not indicate live work or activity.</p>
-  </main>;
+  </DashboardPage>;
 }

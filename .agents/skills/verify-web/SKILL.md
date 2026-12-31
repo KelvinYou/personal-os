@@ -47,7 +47,7 @@ cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
 
 Options: `--route` (path + query), `--heading` (exact h1 accessible name), `--wait-for <css>`
 (repeatable; required for WebGL pages; `'iframe >> <css>'` waits inside a same-origin iframe),
-`--click "<button or link name>"` (repeatable, exact accessible name), `--expect-text "<text>"`
+`--click "<button, link, radio or disclosure name>"` (repeatable, exact accessible name), `--expect-text "<text>"`
 (repeatable), `--width 320|390` (mobile), `--full` (full-page `after.png`), `--dark`, `--label`.
 Every drive fails on a page error or on page-level horizontal scroll.
 Uses system Chrome via `@playwright/test` from `web/` (`CHROME_PATH` overrides). Selectors are

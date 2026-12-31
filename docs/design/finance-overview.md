@@ -14,7 +14,7 @@ The owner's acceptance brief is to implement the researched finance dashboard: a
 | Activity JSON | Python ActivityReport serialization schema | Generated TypeScript and runtime loader | Separate schema v1; existing wealth and history output unchanged |
 
 ## 4. Design
-Page order: gross assets and monthly change → freshness / coverage → allocation → trend and monthly change → accounts, investments, liabilities, maturities and journal. Reuse SectionCard, Stat, Money/Private, Button, Select and the existing line chart. The donut has fixed category colours plus a readable amount/percentage list; more than five nonzero categories retain a bar presentation.
+The balance panel groups the current gross balance, after-debt balance and yield with asset history. History switches between a time-scaled trend, monthly change bars and monthly records with one shared date-range selector. The trend shows the current month's change and reveals individual snapshot values on inspection. The adjacent allocation panel shows ranked categories or priced stocks and ETFs, with share bars alongside their amounts. Alerts, holdings and the journal follow. Yield and P&L bars sit with their corresponding figures in the holdings tables.
 
 A journal entry has a stable id, recorded date, optional actual date, kind, positive original-currency amount, account, description, and optional counter-account or security/quantity/fees. Unknown dates and fees remain null. Transfers require two distinct accounts; purchases and sales require a security and quantity. A repeated id with identical facts is a no-op; a conflicting id is rejected. Appends are locked and flushed. Malformed records fail visibly instead of disappearing.
 

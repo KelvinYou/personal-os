@@ -2,13 +2,13 @@
 
 import { useEffect, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
-import { TextInput } from "@astryxdesign/core/TextInput";
-import { NumberInput } from "@astryxdesign/core/NumberInput";
-import { TextArea } from "@astryxdesign/core/TextArea";
-import { DateInput, type DateInputProps } from "@astryxdesign/core/DateInput";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
-import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
+import { ToggleButton } from "@/components/ui/action";
+import { TextInput } from "@/components/ui/fields";
+import { NumberInput } from "@/components/ui/fields";
+import { TextArea } from "@/components/ui/fields";
+import { DateInput, type DateInputProps } from "@/components/ui/fields";
+import { Collapsible } from "@/components/ui/disclosure";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@/components/ui/table";
 import { Select } from "@/components/shared/select";
 import { DataState } from "@/components/shared/data-state";
 import { Money, Private, usePrivacy } from "@/components/shared/privacy";

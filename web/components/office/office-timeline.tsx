@@ -6,8 +6,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { History, Pause, Play, Radio } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Slider } from "@astryxdesign/core/Slider";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Slider } from "@/components/ui/fields";
+import { ToggleButton } from "@/components/ui/action";
 import type { OfficeSession } from "@/lib/office-contract";
 import { characterProfile } from "@/lib/office-character";
 import { zoneLabels, zoneOrder, type RadarWorker } from "@/lib/office-radar";

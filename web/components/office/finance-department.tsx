@@ -4,8 +4,8 @@
 // UI beside the 3D floor; values come from the Python wealth report and stay masked.
 import Link from "next/link";
 import { ArrowUpRight, Landmark } from "lucide-react";
-import { Button } from "@astryxdesign/core/Button";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Button } from "@/components/ui/action";
+import { ToggleButton } from "@/components/ui/action";
 import { FinanceWorkbench } from "@/components/finance/finance-workbench";
 import { ResearchBoard } from "@/components/finance/research-board";
 import { DataState } from "@/components/shared/data-state";

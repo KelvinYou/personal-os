@@ -1,8 +1,9 @@
+import { DashboardHeader, DashboardPage } from "@/components/shared/dashboard-page";
 import { FlaskConical, ArrowRight, FileSearch } from "lucide-react";
-import { Badge } from "@astryxdesign/core/Badge";
-import { Button } from "@astryxdesign/core/Button";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
-import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from "@astryxdesign/core/Table";
+import { Badge } from "@/components/ui/surface";
+import { Button } from "@/components/ui/action";
+import { Collapsible } from "@/components/ui/disclosure";
+import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from "@/components/ui/table";
 import { SectionCard } from "@/components/shared/section-card";
 import { Stat } from "@/components/shared/stat";
 import { DataState } from "@/components/shared/data-state";
@@ -22,25 +23,18 @@ export default async function Page() {
   let report;
   try { report = await loadSkillRegressions(); }
   catch (error) {
-    return <main id="main-content" className="container max-w-5xl space-y-6 py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">Skill regressions</h1>
+    return <DashboardPage className="max-w-5xl space-y-6">
+      <DashboardHeader title="Skill regressions" />
       <DataState headingLevel={2} state="error" title="Skill evidence unavailable" description="The regression report could not be loaded. Try loading it again; if the problem continues, inspect the local diagnostic below." action={<Button href="/skill-regressions" label="Try again" variant="secondary">Try again</Button>} />
       <Collapsible className="rounded-xl border bg-card p-5" defaultIsOpen={false} trigger="Local diagnostic">
         <p className="mt-4 text-sm leading-6">Run <code>python3 scripts/skill_regressions.py --json</code> from the repository root to diagnose the error.</p>
         <pre className="mt-4 whitespace-pre-wrap break-words text-xs">{String(error)}</pre>
       </Collapsible>
-    </main>;
+    </DashboardPage>;
   }
   return (
-    <main id="main-content" className="container max-w-6xl space-y-10 px-6 py-10 md:py-14">
-      <header>
-        <p className="eyebrow">Observe · Review · Improve</p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight md:text-3xl">Skill regressions</h1>
-        <p className="mt-3 max-w-3xl text-sm leading-6 text-muted-foreground">
-          See which stages need attention, then inspect each run&apos;s output and evidence.
-          These synthetic cases test specific corrections; they do not rank overall skill quality.
-        </p>
-      </header>
+    <DashboardPage className="max-w-6xl space-y-8">
+      <DashboardHeader title="Skill regressions" description="Compare skill runs and inspect acceptance checks and evidence." />
       <section aria-label="Review coverage" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <Stat label="Passed runs" value={String(report.summary.passed)} hint={`${report.summary.conclusive} conclusive reviews`} />
         <Stat label="Failed runs" value={String(report.summary.failed)} accent={report.summary.failed ? "down" : undefined} />
@@ -98,6 +92,6 @@ export default async function Page() {
         </Collapsible>)}</div>
       </SectionCard>
       <footer className="text-xs leading-5 text-muted-foreground">Corpus {report.corpus_version} · Python owns review semantics and aggregation. Refresh to load new results.</footer>
-    </main>
+    </DashboardPage>
   );
 }

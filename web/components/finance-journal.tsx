@@ -1,5 +1,5 @@
-import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@/components/ui/table";
+import { Collapsible } from "@/components/ui/disclosure";
 import type { Transaction } from "@/lib/activity";
 import { Private } from "@/components/shared/privacy";
 import { DataState } from "@/components/shared/data-state";

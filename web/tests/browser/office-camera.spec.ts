@@ -43,11 +43,11 @@ test("camera: perspective overview, eased travel, FOV and F interaction", async 
   expect(early.equals(overview)).toBe(false);
 
   const fov = page.getByRole("slider", { name: "Field of view" });
-  // Astryx Slider: the thumb is role="slider" with aria-value*, driven by keyboard.
-  await expect(fov).toHaveAttribute("aria-valuenow", "60");
+  // A native range input retains keyboard adjustments.
+  await expect(fov).toHaveValue("60");
   await fov.focus();
   for (let i = 0; i < 18; i++) await page.keyboard.press("ArrowRight");
-  await expect(fov).toHaveAttribute("aria-valuenow", "78");
+  await expect(fov).toHaveValue("78");
   await page.waitForTimeout(200); // let the new FOV render a frame
   const wide = await shot(page, testInfo, "03-wide-fov");
   expect(wide.equals(settled), "FOV changes the picture").toBe(false);

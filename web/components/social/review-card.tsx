@@ -2,15 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Card } from "@astryxdesign/core/Card";
-import { Lightbox } from "@astryxdesign/core/Lightbox";
-import { TextArea } from "@astryxdesign/core/TextArea";
+import { Card } from "@/components/ui/surface";
+import { Lightbox } from "@/components/ui/lightbox";
+import { TextArea } from "@/components/ui/fields";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/shared/select";
 import { KIND_LABEL, REVIEW_ERROR, mediaUrl, type SocialPost } from "@/lib/social-lab";
 
 /** One post waiting for the owner: look at every page, then pass it or send it back with a reason. */
-export function ReviewCard({ post, kinds }: { post: SocialPost; kinds: string[] }) {
+export function ReviewCard({ post, kinds, accountName }: { post: SocialPost; kinds: string[]; accountName?: string }) {
   const router = useRouter();
   const [page, setPage] = useState<number | null>(null);
   const [rejecting, setRejecting] = useState(false);
@@ -36,7 +36,7 @@ export function ReviewCard({ post, kinds }: { post: SocialPost; kinds: string[] 
     <Card role="article" aria-label={post.title} padding={4} className="min-w-0 space-y-4">
       <div>
         <h3 className="font-semibold leading-snug">{post.title}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{post.date}{post.status && ` · ${post.status}`}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{accountName && `${accountName} · `}{post.date}{post.status && ` · ${post.status}`}</p>
         {post.last_review?.verdict === "rejected" && <p className="mt-2 text-sm">上次退回（{KIND_LABEL[post.last_review.kind] ?? post.last_review.kind}）：{post.last_review.said}</p>}
       </div>
       <div className="flex gap-2 overflow-x-auto pb-2" role="group" aria-label="全部页面">

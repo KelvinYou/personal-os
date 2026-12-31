@@ -4,15 +4,16 @@ import { Pencil, Trash2, Save, X, Plus, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Select } from "@/components/shared/select";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
-import { TextInput } from "@astryxdesign/core/TextInput";
-import { NumberInput } from "@astryxdesign/core/NumberInput";
-import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
+import { ToggleButton } from "@/components/ui/action";
+import { TextInput } from "@/components/ui/fields";
+import { NumberInput } from "@/components/ui/fields";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@/components/ui/table";
 import type { Position, Report } from "@/lib/report";
 import { StatusBadge } from "@/components/status-badge";
 import { myr, signedPct } from "@/lib/utils";
 import { useFieldSave } from "@/lib/use-field-save";
 import { Money, Private, usePrivacy } from "@/components/shared/privacy";
+import { HoldingBar } from "@/components/finance/holding-bars";
 
 const SOURCE_LABEL: Record<string, string> = {
   pipeline: "pipeline",
@@ -45,7 +46,7 @@ const BLANK_NEW_DRAFT: NewDraft = {
   avg_cost: "",
 };
 
-/** Drafts stay strings (the API diff and payload are string-based); the Astryx field reads and writes through this. */
+/** Drafts stay strings (the API diff and payload are string-based); the number field reads and writes through this. */
 function DraftNumber({ label, value, onChange, placeholder, step }: { label: string; value: string; onChange: (text: string) => void; placeholder?: string; step?: number }) {
   return <NumberInput label={label} isLabelHidden hasClear size="sm" width="6rem" placeholder={placeholder} step={step} value={value === "" ? null : Number(value)} onChange={n => onChange(n == null ? "" : String(n))} controlClassName="text-right" />;
 }
@@ -53,6 +54,7 @@ function DraftNumber({ label, value, onChange, placeholder, step }: { label: str
 export function PositionsTable({ report }: { report: Report }) {
   const { hidden } = usePrivacy();
   const { stocks, thresholds, fx } = report;
+  const maxPnl = Math.max(0, ...stocks.positions.map(position => Math.abs(position.pnl_pct ?? 0)));
   const staleBySymbol = new Map(
     stocks.stale_prices.map((s) => [s.symbol, s.age_days]),
   );
@@ -179,8 +181,7 @@ export function PositionsTable({ report }: { report: Report }) {
 
   return (
     <div className="space-y-3">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <p className="text-xs text-muted-foreground">{stocks.positions.length} holdings · read-only until you choose Edit</p>
+    <div className="flex justify-end">
       <ToggleButton size="sm" isPressed={editMode} onPressedChange={toggleEditMode}
         icon={editMode ? <Check size={14} aria-hidden="true" /> : <Pencil size={14} aria-hidden="true" />}
         label={editMode ? "Done editing" : "Edit holdings"} />
@@ -244,13 +245,14 @@ export function PositionsTable({ report }: { report: Report }) {
                   {p.pnl_pct === null || p.pnl_myr === null ? (
                     <span className="text-muted-foreground">—</span>
                   ) : (
-                    <span className={p.pnl_pct >= 0 ? "text-ok" : "text-critical"}>
+                    <div className={p.pnl_pct >= 0 ? "text-ok" : "text-critical"}>
                       {p.pnl_myr >= 0 ? "+" : "−"}
                       <Money value={Math.abs(p.pnl_myr)} />
                       <span className="ml-1 text-[11px]">
                         ({signedPct(p.pnl_pct)})
                       </span>
-                    </span>
+                      {!editMode && maxPnl > 0 && <HoldingBar fraction={p.pnl_pct / maxPnl} diverging />}
+                    </div>
                   )}
                 </TableCell>
                 <TableCell>

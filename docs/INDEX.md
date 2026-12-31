@@ -11,7 +11,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 - Architecture and invariants: [`../ARCHITECTURE.md`](../ARCHITECTURE.md)
 - Settled decisions: [`DECISIONS.md`](DECISIONS.md)
 - Unfinished work: [`ROADMAP.md`](ROADMAP.md) and [`plans/`](plans/)
-- Interface design: [Astryx](https://github.com/meta/astryx) components and tokens; setup notes in [`../web/README.md`](../web/README.md#interface-design)
+- Interface design: Shared dashboard CSS and native controls. Setup notes in [`../web/README.md`](../web/README.md#interface-design)
 - Travel source/build contract: [`design/travel-md-html-build.md`](design/travel-md-html-build.md); content remains in private `data/travel/`
 - Skill regression evidence: [`../reports/skill-regressions/README.md`](../reports/skill-regressions/README.md); synthetic cases, independent reviews and the local `/skill-regressions` view
 - Knowledge base: [note contract, index, retrieval eval and graph](design/knowledge-base.md) behind `make kb-check` / `kb-index` / `kb-eval` / `kb-graph`; notes live in `knowledge/`
@@ -50,7 +50,7 @@ This directory is the durable, agent-readable knowledge layer of Personal-OS. It
 | Authored artifact design and delivery | [`artifact-design-guide.md`](artifact-design-guide.md); private appearance in `data/reference/artifact-style.md` | Duplicate palette/style rules in medium adapters |
 | Presentation format | [`presentation-guide.md`](presentation-guide.md) | Social account identity or portrait carousel constraints |
 | Post format and identity | `~/Documents/dev/social-lab`: `docs/social-post-visual-guide.md`, private `data/posts/brand.md` and `README.md` (moved 2026-12-18) | Account identity in general-purpose artifact defaults |
-| Shared interface design | [Astryx](https://github.com/meta/astryx) (upstream); wiring in [`../web/README.md`](../web/README.md#interface-design) | Local token files, custom primitives or design lint rules |
+| Shared interface design | [Dashboard theme and controls](../web/README.md#interface-design) | Page-specific copies of shared controls |
 | 3D scene conventions and palettes | [`design/3d-scene-standard.md`](design/3d-scene-standard.md) | Per-design-doc lighting, colour or unit rules |
 | Agent collaboration conventions | [`agent-protocol.md`](agent-protocol.md); always-on subset in `AGENTS.md` | A second copy of a rule in `AGENTS.md` or a skill |
 | Release, tag and deploy rules across repositories | [`release-standard.md`](release-standard.md) | Per-repo copies of the shared rules; repo docs keep only their mechanics |

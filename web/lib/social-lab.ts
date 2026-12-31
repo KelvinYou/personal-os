@@ -41,5 +41,32 @@ export function followerChange(account: SocialAccount): { count: number; delta: 
   return last ? { count: last.count, delta: before ? last.count - before.count : null, since: before?.date ?? null } : null;
 }
 
+/** Keep the latest end date and pick the earliest baseline shared by the most accounts. */
+export function followerComparison(accounts: SocialAccount[]) {
+  const end = accounts.flatMap(account => account.followers.slice(-1).map(row => row.date)).sort().at(-1);
+  if (!end) return null;
+
+  const histories = accounts.map(account => new Map(account.followers.map(({ date, count }) => [date, count])));
+  const coverage = new Map<string, number>();
+  for (const history of histories) {
+    if (!history.has(end)) continue;
+    for (const date of history.keys()) {
+      if (date < end) coverage.set(date, (coverage.get(date) ?? 0) + 1);
+    }
+  }
+  const baseline = [...coverage].sort(([dateA, countA], [dateB, countB]) => countB - countA || dateA.localeCompare(dateB))[0]?.[0];
+  if (!baseline) return null;
+
+  return {
+    baseline,
+    end,
+    changes: histories.map(history => {
+      const first = history.get(baseline);
+      const last = history.get(end);
+      return first === undefined || last === undefined ? null : last - first;
+    }),
+  };
+}
+
 export const mediaUrl = (file: string, version = "", width?: number) =>
   `/api/social/media?${new URLSearchParams({ file, ...(version && { v: version }), ...(width && { w: String(width) }) })}`;

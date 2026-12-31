@@ -9,7 +9,7 @@ This is the one standard for real-time 3D in Personal-OS. The office and the hom
 | Scene conventions, navigation feel, acceptance | This document |
 | Generating an asset (image-to-3D, providers, retopology, PBR checks) | [AI assisted 3D asset workflow](../knowledge/ai-3d-asset-workflow.md) |
 | Authoring a scene in Sculta and delivering it to the web | [Reference-driven Sculta workflow](sculta-scene-workflow.md) |
-| 2D interface around the canvas | [Astryx](https://github.com/meta/astryx) components and tokens ([wiring](../../web/README.md#interface-design)) |
+| 2D interface around the canvas | [Dashboard theme and controls](../../web/README.md#interface-design) |
 | Office layout, seats, walls, walkable ground | `web/lib/office-layout.ts` |
 | Character identity and wardrobe | `web/lib/office-character.ts` |
 

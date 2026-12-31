@@ -1,0 +1,184 @@
+.panel {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner);
+  padding: .875rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-block: .625rem .25rem;
+  font-size: .8125rem;
+}
+
+.legend dt, .legend dd {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+
+.legend dt > span {
+  width: .625rem;
+  height: .625rem;
+  border-radius: var(--radius-full);
+}
+
+.legend dd {
+  padding-inline-start: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.legend strong {
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 559px) {
+  .followerPlot svg path,
+  .followerPlot svg circle {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.25px;
+  }
+
+  .followerPlot svg circle {
+    r: 6;
+  }
+}
+
+.postCharts, .netCharts {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 880px) {
+  .postCharts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .netCharts {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+}
+
+.barChart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .5rem;
+  margin-block-start: .75rem;
+  --plot-height: 7.5rem;
+}
+
+.barChart[data-net="true"] {
+  --plot-height: 4.5rem;
+}
+
+.barAxis {
+  display: grid;
+  height: var(--plot-height);
+  text-align: end;
+  font-size: .6875rem;
+  color: var(--color-text-secondary);
+}
+
+.barTick {
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.barPlot {
+  position: relative;
+  display: flex;
+  height: var(--plot-height);
+  gap: clamp(.0625rem, .55vw, .375rem);
+  border-block: 1px solid var(--color-border);
+  --bar-color: var(--color-icon-blue);
+}
+
+.barPlot[data-tone="teal"] {
+  --bar-color: var(--color-icon-teal);
+}
+
+.barColumn {
+  position: relative;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.barColumn[data-active="true"], .barColumn:hover {
+  background: var(--color-accent-muted);
+}
+
+.zeroLine {
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  translate: 0 -50%;
+  background: var(--color-border);
+}
+
+.bar {
+  position: absolute;
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  width: 85%;
+  max-width: 2.5rem;
+  min-height: 1px;
+  border-radius: .125rem;
+  background: var(--bar-color);
+}
+
+.bar[data-value="negative"] {
+  background: var(--color-icon-red);
+}
+
+.bar[data-value="zero"] {
+  width: .25rem;
+  min-height: .25rem;
+  translate: -50% -50%;
+  border-radius: var(--radius-full);
+}
+
+.monthMetrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-block-start: .75rem;
+  padding-block-end: .75rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.monthMetrics dt {
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+}
+
+.monthMetrics dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .125rem .375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.monthMetrics strong {
+  font-size: 1.5rem;
+}
+
+.monthMetrics small {
+  color: var(--color-text-secondary);
+}
+
+.monthAccount {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .125rem .5rem;
+  align-items: baseline;
+  padding-block: .5rem;
+}
+
+.monthDates {
+  grid-column: 1 / -1;
+}

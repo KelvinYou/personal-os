@@ -1,0 +1,149 @@
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-block-end: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.muted, .axis, .metricFoot, .reading time, .activityList span {
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+}
+
+.toolbar time, .axis, .reading time {
+  font-variant-numeric: tabular-nums;
+}
+
+.groups, .group, .detailGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.inspection {
+  margin-bottom: .875rem;
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+}
+
+.group + .group {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+.group h3, .detailGrid h3 {
+  font-size: .9375rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.trends {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: .75rem;
+}
+
+.trend {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-element);
+}
+
+.metric h4 {
+  font-size: .8125rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.reading, .axis, .metricFoot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: .5rem;
+}
+
+.reading {
+  margin: .125rem 0 .5rem;
+  font-size: 1.625rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.reading small {
+  margin-inline-start: .2em;
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+  font-weight: var(--font-weight-medium);
+}
+
+.axis, .metricFoot {
+  font-size: .75rem;
+}
+
+.metricFoot {
+  margin-top: auto;
+  padding-top: .75rem;
+}
+
+.empty {
+  padding: .75rem;
+  border-radius: var(--radius-inner);
+  background: var(--color-background-muted);
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+}
+
+.detailGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+}
+
+.detailGrid h3 {
+  margin-bottom: .5rem;
+}
+
+.stageBar {
+  display: flex;
+  height: .75rem;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+}
+
+.stageBar span {
+  flex-basis: 0;
+}
+
+.stageLegend {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  row-gap: .5rem;
+  margin-top: .75rem;
+  font-size: .8125rem;
+}
+
+.stageLegend dt {
+  color: var(--color-text-secondary);
+}
+
+.stageLegend dt span {
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  border-radius: var(--radius-full);
+  margin-inline-end: .35rem;
+}
+
+.activityList {
+  display: grid;
+  gap: .5rem;
+  font-size: .875rem;
+}
+
+.activityList span {
+  display: block;
+}

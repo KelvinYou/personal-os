@@ -1,9 +1,9 @@
 "use client";
 
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Button as AstryxButton } from "@astryxdesign/core/Button";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Button as SceneButton } from "@/components/ui/action";
+import { Collapsible } from "@/components/ui/disclosure";
+import { ToggleButton } from "@/components/ui/action";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, FileText, Inbox, RefreshCw } from "lucide-react";
 import { DataState } from "@/components/shared/data-state";
@@ -100,7 +100,7 @@ export function OfficeWorkbench({ execution, connected, onPrepare }: { execution
       <p className="office-result-note">A finished run is evidence for review. Your acceptance is recorded separately.</p>
       <pre className="office-result-text">{selected.result || "No final coordinator result was recorded."}</pre>
       {!!selected.agents.filter(agent => agent.parent_id).length && <Collapsible trigger="Team evidence">{selected.agents.filter(agent => agent.parent_id).map(agent => <div key={agent.id}><strong>{agent.assignment} · {agent.status}</strong><pre className="office-result-text">{agent.result ?? "No result recorded."}</pre></div>)}</Collapsible>}
-      <div className="office-artifacts"><h4>Files changed during this run</h4><p>Previews show current workspace contents. Saved result text above is retained across restarts.</p>{selected.artifacts.length ? selected.artifacts.map((file, index) => <AstryxButton className="office-artifact-link" key={file} variant="ghost" label={file} icon={<FileText size={15} />} onClick={() => void openArtifact(selected, index)} />) : <p>No file-change references were recorded. Shell-created files are not inferred.</p>}</div>
+      <div className="office-artifacts"><h4>Files changed during this run</h4><p>Previews show current workspace contents. Saved result text above is retained across restarts.</p>{selected.artifacts.length ? selected.artifacts.map((file, index) => <SceneButton className="office-artifact-link" key={file} variant="ghost" label={file} icon={<FileText size={15} />} onClick={() => void openArtifact(selected, index)} />) : <p>No file-change references were recorded. Shell-created files are not inferred.</p>}</div>
       {previewLoading && <p role="status">Opening file…</p>}{preview && <div className="office-artifact-preview"><strong>{preview.key}</strong>{preview.error ? <p role="alert">{preview.text}</p> : <pre className="office-result-text">{preview.text}</pre>}</div>}
       {actionError && <p role="alert">{actionError}</p>}
       <div className="office-result-actions"><Button variant="default" disabled={pending || !!historyError || !canAcceptRun(selected) || selected.review === "accepted"} onClick={() => void review(selected, "accepted")}><Check size={15} />{selected.review === "accepted" ? "Accepted" : "Accept result"}</Button><Button variant="outline" size="sm" disabled={pending || !!historyError || !terminalRun(selected) || selected.review === "rework"} onClick={() => void review(selected, "rework")}>Request changes</Button><Button variant="outline" size="sm" disabled={!!active} onClick={() => { onPrepare(selected); focusComposer(); }}>Prepare follow-up</Button></div>

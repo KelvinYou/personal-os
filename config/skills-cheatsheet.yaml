@@ -58,8 +58,6 @@ groups:
         see: [docs/dev-sop.md]
       - skill: doc-writing
         when: 写 / 改技术文档、说明页、README；文档难懂、像 blog；记录文档类 correction
-      - skill: astryx-project
-        when: 改 web/ 的任何页面或 UI 组件
       - skill: frontend-design
         when: 新 UI 的视觉方向、字体、不要模板感
       - skill: verify-web

@@ -46,14 +46,12 @@ test("courtyard: canonical skill employees, stable filtered seat, selection, dem
 
   await viewportShot(page, testInfo, "00-before-filter.png");
   const before = await anchor();
-  await page.getByRole("combobox", { name: "Show workers", exact: true }).click();
-  await page.getByRole("option", { name: "Standby", exact: true }).click();
+  await page.getByRole("combobox", { name: "Show workers", exact: true }).selectOption({ label: "Standby" });
   await page.waitForTimeout(300); // let the filtered layout settle before measuring the anchor
   await viewportShot(page, testInfo, "00-after-filter.png");
   const after = await anchor();
   expect(Math.hypot(before[0] - after[0], before[1] - after[1]), "filtering keeps the employee in the same physical seat").toBeLessThan(1);
-  await page.getByRole("combobox", { name: "Show workers", exact: true }).click();
-  await page.getByRole("option", { name: "All states", exact: true }).click();
+  await page.getByRole("combobox", { name: "Show workers", exact: true }).selectOption({ label: "All states" });
 
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });

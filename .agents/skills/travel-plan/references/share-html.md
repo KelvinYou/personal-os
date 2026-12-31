@@ -22,7 +22,7 @@ booking confirmation to fill a visual component.
 
 ## Shared design guidance and travel composition
 
-The palette comes from the [Astryx](https://github.com/meta/astryx) neutral theme (generated into `share.css` by
+The palette comes from the dashboard theme in `web/app/theme.css` (generated into `share.css` by
 `scripts/sync_tokens.py`). This reference owns the travel application, content
 semantics and offline HTML build.
 

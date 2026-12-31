@@ -8,8 +8,7 @@ async function open(page: Page) {
   await page.getByRole("button", { name: "Show amounts", exact: true }).click();
 }
 async function choose(page: Page, label: string, option: string) {
-  await page.getByRole("combobox", { name: label, exact: true }).click();
-  await page.getByRole("option", { name: option, exact: true }).click();
+  await page.getByRole("combobox", { name: label, exact: true }).selectOption({ label: option });
 }
 test("funding evidence saves independently, survives reload, and stale revisions retain the draft", async ({ page }, info) => {
   const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));

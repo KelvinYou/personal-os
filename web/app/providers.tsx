@@ -1,15 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { Theme } from "@astryxdesign/core/theme";
-import { LinkProvider } from "@astryxdesign/core/Link";
-import { neutralTheme } from "@astryxdesign/theme-neutral/built";
 
 type Mode = "light" | "dark";
 const ModeContext = createContext<{ mode: Mode; toggle: () => void }>({ mode: "light", toggle: () => {} });
 
-/** Light/dark preference shared by the nav toggle; Astryx owns every colour. */
+/** Light/dark preference shared by the nav toggle. The root document supplies the palette. */
 export function useColorMode() {
   return useContext(ModeContext);
 }
@@ -22,17 +18,12 @@ export function Providers({ children }: { children: ReactNode }) {
   const toggle = useCallback(() => {
     setMode(current => {
       const next: Mode = current === "dark" ? "light" : "dark";
-      // `.dark` keeps Tailwind `dark:` variants in step with the Astryx scheme.
+      // `.dark` keeps Tailwind `dark:` variants in step with the theme.
       document.documentElement.classList.toggle("dark", next === "dark");
+      document.documentElement.dataset.theme = next;
       try { localStorage.setItem("os-theme", next); } catch {}
       return next;
     });
   }, []);
-  return (
-    <ModeContext.Provider value={{ mode, toggle }}>
-      <Theme theme={neutralTheme} mode={mode}>
-        <LinkProvider component={Link}>{children}</LinkProvider>
-      </Theme>
-    </ModeContext.Provider>
-  );
+  return <ModeContext.Provider value={{ mode, toggle }}>{children}</ModeContext.Provider>;
 }

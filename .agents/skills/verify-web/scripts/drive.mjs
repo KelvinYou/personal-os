@@ -62,7 +62,11 @@ try {
   }
   await page.screenshot({ path: path.join(out, "before.png"), fullPage: false, caret: "initial" });
   for (const name of clicks) {
-    await page.getByRole("button", { name, exact: true }).or(page.getByRole("link", { name, exact: true })).first().click({ timeout: 30_000 });
+    const control = page.getByRole("button", { name, exact: true })
+      .or(page.getByRole("link", { name, exact: true }))
+      .or(page.getByRole("radio", { name, exact: true }))
+      .or(page.locator("summary:visible").and(page.getByText(name, { exact: true })));
+    await control.first().click({ timeout: 30_000 });
     step(`click "${name}"`, "clicked");
   }
   for (const t of texts) {

@@ -10,12 +10,11 @@ import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { ArrowUpRight, Box, FlaskConical, Focus, Info, Landmark, Maximize2, Minimize2, Minus, MousePointer2, PanelRightClose, PanelRightOpen, Plus, Radio, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Button as AstryxButton } from "@astryxdesign/core/Button";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
-import { IconButton } from "@astryxdesign/core/IconButton";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Button as SceneButton } from "@/components/ui/action";
+import { Collapsible } from "@/components/ui/disclosure";
+import { IconButton } from "@/components/ui/action";
+import { ToggleButton } from "@/components/ui/action";
 import { DataState } from "@/components/shared/data-state";
-import { PortalRootContext } from "@/components/shared/select";
 import type { OfficeState, OfficeSubagent, OfficeUsage } from "@/lib/office-contract";
 import { attentionQueue, projectRadar, toolLabels, waitedFor, zoneLabels, type RadarWorker } from "@/lib/office-radar";
 import type { OfficeSkill } from "@/lib/office-room";
@@ -225,7 +224,6 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
     <h1 className="sr-only">{lab ? "Who needs you right now?" : "Finance"}</h1>
     {(rosterError || error) && <p className="office-source-notice world-page-notice" role="alert"><Info size={17} />{rosterError ?? error}</p>}
     <div ref={worldRef} className={`office-world world-fullscreen ${screen.immersive ? "" : "world-page"} ${screen.screen === "expanded" ? "world-expanded" : ""}`} data-world-screen={screen.screen}>
-    <PortalRootContext.Provider value={screen.immersive ? worldRef.current : null}>
     <div className="office-workspace radar-workspace">
       <section className="office-room-panel" aria-label="Town">
         <div className="office-room-toolbar"><div className="office-room-name"><span className="office-room-dot" /><strong>{replayAt ? "Replay" : "Now"}</strong><span>{replayAt ? new Date(replayAt).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) : mode === "demo" ? "Sample day" : "Live town"}</span></div>
@@ -238,8 +236,8 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
             <OfficeMusic />
             {replayAt && <Button size="sm" onClick={() => setReplayAt(null)}><Radio size={14} />Back to live</Button>}
             <ToggleButton size="sm" label={panelOpen ? "Hide panel" : "Show panel"} isPressed={panelOpen} aria-controls="office-world-panel" onPressedChange={setPanelOpen} icon={panelOpen ? <PanelRightClose size={14} aria-hidden="true" /> : <PanelRightOpen size={14} aria-hidden="true" />} />
-            {screen.immersive ? <AstryxButton size="sm" variant="primary" label="Exit fullscreen" icon={<Minimize2 size={14} aria-hidden="true" />} onClick={screen.exit} />
-              : <AstryxButton size="sm" variant="secondary" label="Fullscreen" icon={<Maximize2 size={14} aria-hidden="true" />} isDisabled={screen.screen === "pending"} onClick={() => void screen.enter()} />}
+            {screen.immersive ? <SceneButton size="sm" variant="primary" label="Exit fullscreen" icon={<Minimize2 size={14} aria-hidden="true" />} onClick={screen.exit} />
+              : <SceneButton size="sm" variant="secondary" label="Fullscreen" icon={<Maximize2 size={14} aria-hidden="true" />} isDisabled={screen.screen === "pending"} onClick={() => void screen.enter()} />}
           </div></div>
         {screen.note && <p className="world-fullscreen-note" role="status">{screen.note}{screen.screen === "expanded" ? " Press Escape or Exit fullscreen to leave." : ""}</p>}
         <div className="office-viewport">
@@ -256,10 +254,9 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
         <div ref={panelSlot} className="world-panel-slot" />
       </aside>
     </div>
-    </PortalRootContext.Provider>
     </div>
 
-    {extras && createPortal(<PortalRootContext.Provider value={screen.immersive ? worldRef.current : null}>
+    {extras && createPortal(<>
       {financeDepartment && <FinanceDetail station={station} demo={mode === "demo"} notice={notice} finance={finance} onProposals={research.update} />}
 
       {lab && snapshot && <OfficeTimeline sessions={sessions} workers={liveWorkers} observedAt={snapshot.observed_at} replayAt={replayAt} onReplay={setReplayAt} selectedId={selectedId} onSelect={select} />}
@@ -271,7 +268,7 @@ export function OfficeWorkspace({ roster, rosterError, finance = null, financeNo
         <div className="office-task-composer-slot"><DirectTask prepared={prepared} roster={roster} skillId={assignedSkill} onSkill={setAssignedSkill} onSnapshot={setExecution} onConnection={setExecutionConnected} onAgent={select} canFocus={!!execution?.thread_id && workers.some(worker => worker.session_id === execution.thread_id)} onFocus={() => { if (execution?.thread_id) select(execution.thread_id); }} /></div>
         </div>
       </Collapsible>}
-    </PortalRootContext.Provider>, extras)}
+    </>, extras)}
 
     <span className="office-announcement" role="status" aria-live="polite">{error ? "Observation unavailable." : loading ? "Reading sessions." : `${counts.needs_you} need you, ${counts.review} ready for review, ${counts.working} working.${townWaits.length ? ` Elsewhere: ${townWaits.map(wait => wait.label).join(", ")}.` : ""}`}</span>
   </main></PrivacyProvider>;
@@ -283,19 +280,19 @@ function AttentionQueue({ queue, now, onSelect, replay, elsewhere, onWait }: { q
   const others = replay ? [] : elsewhere;
   return <div className="radar-queue">
     <div className="office-detail-top"><span>{replay ? "QUEUE AT THIS MOMENT" : "LOOK AT NEXT"}</span><span className="office-demo-pill">{queue.length} IN QUEUE</span></div>
-    {queue.length ? <ol>{queue.map(worker => <li key={worker.session_id}><AstryxButton variant="secondary" className={`radar-queue-row office-rich-button attention-${worker.attention}`} label={`${workerName(worker)}: ${worker.activity_label}, ${worker.attention === "needs_you" ? "waiting" : "ready"} ${waitedFor(worker.attention_since, now)}`} onClick={() => onSelect(worker.session_id)}><span className="office-row-body">
+    {queue.length ? <ol>{queue.map(worker => <li key={worker.session_id}><SceneButton variant="secondary" className={`radar-queue-row office-rich-button attention-${worker.attention}`} label={`${workerName(worker)}: ${worker.activity_label}, ${worker.attention === "needs_you" ? "waiting" : "ready"} ${waitedFor(worker.attention_since, now)}`} onClick={() => onSelect(worker.session_id)}><span className="office-row-body">
       <i aria-hidden="true" />
       <span><strong>{workerName(worker)}</strong><small>{worker.activity_label}</small>{worker.badge && <em className="radar-badge">{worker.badge}</em>}</span>
       <span className="radar-queue-time"><b>{waitedFor(worker.attention_since, now)}</b><small>{worker.attention === "needs_you" ? "waiting" : "ready"}</small></span>
-    </span></AstryxButton></li>)}</ol> : others.length ? <p className="radar-queue-note">No agent session is waiting on you.</p> : <div className="radar-queue-empty"><MousePointer2 size={26} /><h2>Nothing waiting on you</h2><p>When an agent asks a question, ends a turn, or sits on a tool call, it appears here, oldest first.</p></div>}
+    </span></SceneButton></li>)}</ol> : others.length ? <p className="radar-queue-note">No agent session is waiting on you.</p> : <div className="radar-queue-empty"><MousePointer2 size={26} /><h2>Nothing waiting on you</h2><p>When an agent asks a question, ends a turn, or sits on a tool call, it appears here, oldest first.</p></div>}
     {/* Agent sessions block a running turn, so they stay first; department waits follow. */}
     {!!others.length && <section className="radar-elsewhere" aria-label="Waiting in other departments">
       <h2>ELSEWHERE IN TOWN</h2>
-      <ul>{others.map(wait => <li key={`${wait.department}-${wait.station}`}><AstryxButton variant="secondary" className="radar-queue-row office-rich-button attention-review" label={`${waitPlace[wait.department]}: ${wait.label}`} onClick={() => onWait(wait)}><span className="office-row-body">
+      <ul>{others.map(wait => <li key={`${wait.department}-${wait.station}`}><SceneButton variant="secondary" className="radar-queue-row office-rich-button attention-review" label={`${waitPlace[wait.department]}: ${wait.label}`} onClick={() => onWait(wait)}><span className="office-row-body">
         <i aria-hidden="true" />
         <span><strong>{waitPlace[wait.department]}</strong><small>{wait.label}</small></span>
         <span className="radar-queue-time"><b>{wait.count}</b><small>open</small></span>
-      </span></AstryxButton></li>)}</ul>
+      </span></SceneButton></li>)}</ul>
     </section>}
   </div>;
 }
@@ -316,7 +313,7 @@ function SubagentTree({ items, inRoom, onOpen }: { items: OfficeSubagent[]; inRo
         <span className="office-subagent-usage">{child.usage ? <b>{compact.format(child.usage.output)} out</b> : <b>—</b>}<small>{child.cost_usd !== null ? usd(child.cost_usd) : child.usage ? "not priced" : ""}</small></span>
       </span>;
       return <li key={child.session_id}>{inRoom(child.session_id)
-        ? <AstryxButton variant="secondary" className="radar-queue-row office-rich-button" label={`Open ${child.agent_type ?? "subagent"}`} onClick={() => onOpen(child.session_id)}>{body}</AstryxButton>
+        ? <SceneButton variant="secondary" className="radar-queue-row office-rich-button" label={`Open ${child.agent_type ?? "subagent"}`} onClick={() => onOpen(child.session_id)}>{body}</SceneButton>
         : <div className="office-subagent-row">{body}</div>}</li>;
     })}</ol>
   </section>;

@@ -5,9 +5,9 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { Quaternion, Vector3, type Group, type PerspectiveCamera as Camera } from "three";
 import { advancePlayer, boomClearance, createPlayer, officeParams, thirdPersonPosition, walkWorld, type OfficeView, type PlayerPose, type WalkWorld } from "@/lib/office-navigation";
 import { clamp, joystick, STANDARD, stepBoom } from "@/lib/scene-standard.mjs";
-import { Button } from "@astryxdesign/core/Button";
-import { Slider } from "@astryxdesign/core/Slider";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Button } from "@/components/ui/action";
+import { Slider } from "@/components/ui/fields";
+import { ToggleButton } from "@/components/ui/action";
 
 const movement = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight"]);
 const overviewKeys = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ShiftLeft", "ShiftRight"]);
@@ -188,7 +188,7 @@ export function InteractWatch({ controls, ids, onSelect, targets = [] }: { contr
 export function PlayerHud({ controls, interactionHint = "select a nearby colleague", resetLabel = "Back to aisle", run = true }: { controls: OfficePlayerControls; interactionHint?: string; resetLabel?: string; run?: boolean }) {
   const active = controls.view !== "overview";
   function touch(code: string, label: string, content: string) {
-    // Held movement key: Astryx Button spreads pointer/key handlers, so pointer capture still works.
+    // Held movement key: The button forwards pointer/key handlers, so pointer capture still works.
     return <Button label={label} variant="secondary" onPointerDown={event => { event.preventDefault(); controls.keys.current.add(code); if (event.currentTarget.hasPointerCapture(event.pointerId) === false) { try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Synthetic or cancelled touch. */ } } }} onPointerUp={() => controls.keys.current.delete(code)} onPointerCancel={() => controls.keys.current.delete(code)} onLostPointerCapture={() => controls.keys.current.delete(code)} onKeyDown={event => { if (event.code === "Space" || event.code === "Enter") { event.preventDefault(); controls.keys.current.add(code); } }} onKeyUp={() => controls.keys.current.delete(code)} onBlur={() => controls.keys.current.delete(code)}>{content}</Button>;
   }
   const [knob, setKnob] = useState({ x: 0, y: 0 });

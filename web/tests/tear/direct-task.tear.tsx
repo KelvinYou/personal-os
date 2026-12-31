@@ -123,8 +123,7 @@ export default test({
             version: m ? Number(m[1]) : null,
             status: document.querySelector(".office-direct-status")?.textContent ?? "",
             draft: document.querySelector<HTMLTextAreaElement>("#office-task-prompt")?.value ?? "",
-            // Astryx marks a disabled field aria-disabled + readOnly, not the native attribute.
-            draftEnabled: !!document.querySelector("#office-task-prompt:not([aria-disabled=true]):not([readonly])"),
+            draftEnabled: !!document.querySelector("#office-task-prompt:not(:disabled):not([readonly])"),
             sendEnabled: !!send && !send.disabled && send.getAttribute("aria-disabled") !== "true",
             stopEnabled: !!stop && !stop.disabled && stop.getAttribute("aria-disabled") !== "true",
             retryVisible: retry,

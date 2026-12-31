@@ -209,7 +209,7 @@ export function FlowMapView({
       <Legend />
       {map.areas.map(({ area, pipelines, skillOnly }) => (
         <section key={area} className="fm-area">
-          <div className="fm-scroll">
+          <div className="fm-scroll" role="region" aria-label={`${area} 工作流图`} tabIndex={0}>
             <AreaPanel area={area} rows={pipelines} focusId={focusId} onFocus={onFocus && ((id) => onFocus(id, area))} />
           </div>
           {afterArea?.(area)}

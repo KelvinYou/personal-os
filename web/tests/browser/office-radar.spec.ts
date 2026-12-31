@@ -42,12 +42,10 @@ test("radar: zones, queue, selection, replay and reflow on the demo day", async 
 
   // Replay: move to the morning; fewer people, replay banner, back to live restores.
   const scrub = page.getByRole("slider", { name: "Replay time" });
-  const min = Number(await scrub.getAttribute("aria-valuemin")), max = Number(await scrub.getAttribute("aria-valuemax"));
-  // Astryx Slider thumb: End = live edge, PageDown = 10 one-minute steps. Lands 595 minutes before now.
+  const min = Number(await scrub.getAttribute("min")), max = Number(await scrub.getAttribute("max"));
   await scrub.focus();
-  await page.keyboard.press("End");
-  for (let i = 0; i < 59; i++) await page.keyboard.press("PageDown");
-  for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Home");
+  await page.keyboard.press("ArrowRight");
   expect(min).toBeLessThan(max);
   await expect(page.getByRole("heading", { name: /^Replaying \d\d:\d\d$/ })).toBeVisible();
   await expect(page.locator(".radar-canvas-shell[data-replay]")).toBeVisible();

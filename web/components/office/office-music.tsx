@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Music2, Pause, Play } from "lucide-react";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
-import { Slider } from "@astryxdesign/core/Slider";
+import { ToggleButton } from "@/components/ui/action";
+import { Slider } from "@/components/ui/fields";
 
 const VOLUME_KEY = "office-music-volume";
 

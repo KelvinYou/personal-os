@@ -23,11 +23,8 @@ test("characters: cast preview, angles, poses, responsive and keyboard", async (
   await stageShot(page, testInfo, "01-lineup.png");
 
   const choice = page.getByRole("combobox", { name: "Character", exact: true });
-  const select = async (name: string) => {
-    await choice.click();
-    await page.getByRole("option", { name, exact: true }).click();
-  };
-  // Pose and angle are Astryx SegmentedControls: each option is a radio.
+  const select = (name: string) => choice.selectOption({ label: name });
+  // The segment controls retain their native radio semantics.
   const btn = (name: string) => page.getByRole("radio", { name, exact: true });
 
   await select("Coach Planner");
@@ -55,11 +52,10 @@ test("characters: cast preview, angles, poses, responsive and keyboard", async (
   }
 
   await choice.focus();
-  await page.keyboard.press("Enter");
-  await page.getByRole("listbox").waitFor();
-  await page.keyboard.press("Escape");
-  await page.getByRole("listbox").waitFor({ state: "hidden" });
   await expect(choice).toBeFocused();
+  await btn("Standing").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(btn("Seated")).toBeChecked();
 
   expect(runtime).toEqual([]);
   expect(errors).toEqual([]);

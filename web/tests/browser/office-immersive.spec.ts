@@ -15,7 +15,8 @@ const open = async (page: Page) => {
 test("immersive: native fullscreen fills the screen and keeps camera, selection and panel content mounted", async ({ page }, info) => {
   const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
   await open(page);
-  // Select a person and focus them: the camera is now user-positioned.
+  // Open the initially closed panel, then position the camera on a person.
+  await page.getByRole("button", { name: "Show panel", exact: true }).click();
   await page.locator(".radar-queue-row").first().click();
   await expect(page.getByLabel("Session details")).toBeVisible();
   await page.getByRole("button", { name: "Focus selected person", exact: true }).click();
@@ -63,8 +64,8 @@ test("immersive: native fullscreen fills the screen and keeps camera, selection 
   await page.getByRole("button", { name: "Exit fullscreen", exact: true }).click();
   await expect(world(page)).toHaveAttribute("data-world-screen", "windowed");
   expect(await page.evaluate(() => document.fullscreenElement)).toBeNull();
-  // Back on the page: Finance detail is below the town again and the page scrolls normally.
-  await expect(page.locator(".world-page-slot #finance-workstation")).toBeVisible();
+  // The open workstation keeps its selection when returning to the windowed town.
+  await expect(panel(page).locator("#finance-workstation")).toContainText("Finance notices");
   expect(errors).toEqual([]);
 });
 

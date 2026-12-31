@@ -10,7 +10,7 @@
 
 ## How to get to it (user POV)
 
-Top nav **Skill evals** → `/skill-regressions`. Data from
+Sidebar **Diagnostics → Skill evals** → `/skill-regressions`. Data from
 `python3 scripts/skill_regressions.py --json` (synthetic, independently reviewed cases).
 
 ## Driving it with drive.mjs

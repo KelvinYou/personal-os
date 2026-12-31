@@ -1,13 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/choice";
+import { DashboardHeader, DashboardPage } from "@/components/shared/dashboard-page";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { BotAlert } from "@/components/board/bot-alert";
+import { Select } from "@/components/shared/select";
 import { Button } from "@/components/ui/button";
 import { useOffice } from "@/components/office/use-office";
 import { DEMO_NOW, demoSnapshot } from "@/components/office/demo-state";
-import { boardProgress, boardRepos, boardSpend, boardTitles, buildBoard, durationLabel, filterRepo, flowKinds, flowLabels, planProgress, repoOf, sessionFlow, type RepoCount, buildTimeline, costLabel, groupDone, cardSpend, modelLabel, sessionSpend, spanLabel, tokenLabel, type BoardCard, type FlowKind, type Spend, type Timeline } from "@/lib/agent-board";
-import { sessionTitle, type OfficePlan } from "@/lib/office-contract";
+import {
+  boardRepos, boardSpend, boardTitles, buildBoard, buildTimeline, cardSpend, costLabel, durationLabel,
+  filterRepo, flowKinds, flowLabels, modelLabel, planProgress, repoOf, sessionFlow, sessionSpend, tokenLabel,
+  type BoardCard, type Spend, type Timeline,
+} from "@/lib/agent-board";
+import { sessionTitle, type OfficePlan, type OfficeRequestCost } from "@/lib/office-contract";
 import type { ExecutionSnapshot } from "@/lib/office-execution-contract";
 import { parseJudgements, type JudgementSnapshot, type SessionJudgement } from "@/lib/office-judge";
 import { projectRadar, toolLabels, waitedFor, zoneLabels, type RadarWorker } from "@/lib/office-radar";
@@ -70,44 +78,43 @@ const DEMO_JUDGEMENTS: JudgementSnapshot = { enabled: true, pending: 0, sessions
 
 const spendLabel = (spend: Spend) => spend.total > 0 || spend.complete ? `${costLabel(spend.total)}${spend.complete ? "" : "+"}` : null;
 
-function Meta({ item }: { item: BoardCard }) {
-  const { worker } = item;
-  const spend = spendLabel(cardSpend(item));
-  const { showRepo } = useContext(NamesContext);
-  const parts = [showRepo ? repoOf(worker) : null, runtimeLabel[worker.runtime], modelLabel(worker.model)].filter(Boolean) as string[];
-  return (
-    <ul className="board-meta" aria-label="Session summary">
-      {spend && worker.usage && <li className="board-cost num">{spend}</li>}
-      {parts.map(part => <li key={part}>{part}</li>)}
-    </ul>
-  );
-}
-
 function Delegates({ item }: { item: BoardCard }) {
   const finished = item.worker.subagents.filter(sub => !item.children.some(child => child.session_id === sub.session_id));
-  const runs = item.runs.reduce((sum, run) => sum + sessionSpend(run).total, 0);
+  const runs = item.runs.map(sessionSpend);
+  const runCost = runs.reduce((sum, run) => sum + run.total, 0);
+  const runLabels = [
+    item.runs.some(run => run.attention === "working") ? "Running" : null,
+    runCost > 0 ? `${costLabel(runCost)}${runs.every(run => run.complete) ? "" : "+"}` : null,
+  ].filter(Boolean);
   if (!item.children.length && !finished.length && !item.runs.length) return null;
   return (
-    <ul className="board-delegates" aria-label="Subagents">
-      {item.children.map(child => (
-        <li key={child.session_id}>
-          <span>{sessionTitle(child)}</span>
-          <span className="board-delegate-state">{child.attention === "working" && child.tool ? toolLabels[child.tool] : zoneLabels[child.attention]}{child.detail ? ` · ${child.detail}` : ""}</span>
-        </li>
-      ))}
-      {finished.map(sub => (
-        <li key={sub.session_id} data-finished>
-          <span>{sub.agent_type ?? "Subagent"}</span>
-          <span className="board-delegate-state">Finished</span>
-        </li>
-      ))}
-      {item.runs.length > 0 && (
-        <li data-finished>
-          <span>{item.runs.length === 1 ? "1 Codex run" : `${item.runs.length} Codex runs`}</span>
-          <span className="board-delegate-state num">{item.runs.some(run => run.attention === "working") ? "Running" : costLabel(runs) ?? "Finished"}</span>
-        </li>
-      )}
-    </ul>
+    <section aria-label="Delegated work">
+      <h4>Delegated work</h4>
+      <ul className="board-delegates">
+        {item.children.map(child => {
+          const status = child.attention === "working" && child.tool ? toolLabels[child.tool] : zoneLabels[child.attention];
+          const meta = [status, modelLabel(child.model), costLabel(child.cost_usd), child.detail].filter(Boolean);
+          return (
+            <li key={child.session_id}>
+              <span>{sessionTitle(child)}</span>
+              <span className="board-delegate-state">{meta.join(" · ")}</span>
+            </li>
+          );
+        })}
+        {finished.map(sub => (
+          <li key={sub.session_id} data-finished>
+            <span>{sub.agent_type ?? "Subagent"}</span>
+            <span className="board-delegate-state">{[modelLabel(sub.model), costLabel(sub.cost_usd) ?? (sub.usage ? "Unpriced" : null)].filter(Boolean).join(" · ") || "Finished"}</span>
+          </li>
+        ))}
+        {item.runs.length > 0 && (
+          <li data-finished>
+            <span>{item.runs.length === 1 ? "1 Codex run" : `${item.runs.length} Codex runs`}</span>
+            <span className="board-delegate-state num">{runLabels.join(" · ") || "Finished"}</span>
+          </li>
+        )}
+      </ul>
+    </section>
   );
 }
 
@@ -120,10 +127,10 @@ const band = (value: number) => value >= 8 ? "high" : value >= 5 ? "mid" : "low"
 function Verdict({ judgement }: { judgement: SessionJudgement }) {
   return (
     <section className="board-verdict" data-band={band(judgement.value)} aria-label="AI review">
-      <p className="board-verdict-score"><strong className="num">{judgement.value}</strong><span>/10 value</span></p>
       <div className="board-verdict-body">
+        <h4>AI review</h4>
         <p>{judgement.value_reason}</p>
-        {judgement.outcome && <p className="board-verdict-outcome">Result: {judgement.outcome}</p>}
+        {judgement.outcome && <p className="board-verdict-outcome">{judgement.outcome}</p>}
         {judgement.savings.length > 0 && (
           <>
             <h4>Could have been cheaper or faster</h4>
@@ -136,43 +143,22 @@ function Verdict({ judgement }: { judgement: SessionJudgement }) {
   );
 }
 
-function ScoreChip({ id }: { id: string }) {
+function ValueScore({ id }: { id: string }) {
   const { judgements } = useContext(NamesContext);
   if (!judgements?.enabled) return null;
   const judgement = judgements.sessions[id];
-  if (!judgement) return <span className="board-score" data-band="none" title="Not scored yet" aria-label="Not scored yet">–</span>;
-  return <span className="board-score num" data-band={band(judgement.value)} title={judgement.value_reason} aria-label={`Value ${judgement.value} of 10`}>{judgement.value}</span>;
+  if (!judgement) return null;
+  return <span className="board-score num" data-band={band(judgement.value)}>{judgement.value}/10 value</span>;
 }
 
 const statusMark = { done: "✓", doing: "▸", pending: "○", dropped: "–" } as const;
 const statusWords = { done: "done", doing: "in progress", pending: "to do", dropped: "dropped" } as const;
 
-/** Compact progress: one tick per step, the count, and the step in hand. */
-function PlanBar({ plan }: { plan: OfficePlan | null | undefined }) {
-  const progress = planProgress(plan);
-  if (!plan || !progress) return null;
-  const counted = plan.steps.filter(step => step.status !== "dropped");
-  return (
-    <div className="board-plan" data-finished={progress.finished}>
-      <p className="board-plan-head">
-        <span className="board-plan-count num">{progress.finished ? `All ${progress.total} steps done` : `Step ${progress.index} of ${progress.total}`}</span>
-        <span className="board-plan-pct num">{progress.percent}%</span>
-      </p>
-      <ol className="board-plan-ticks" aria-label={`Plan: ${progress.done} of ${progress.total} steps done`}>
-        {counted.map((step, i) => <li key={i} data-status={step.status} title={`${step.text} (${statusWords[step.status]})`} />)}
-      </ol>
-      {progress.current && <p className="board-plan-now"><span>Now</span> {progress.current.text}</p>}
-      {progress.next && <p className="board-plan-next"><span>Next</span> {progress.next.text}</p>}
-    </div>
-  );
-}
-
 /** The whole plan as a checklist, in the agent's order. */
 function PlanList({ plan }: { plan: OfficePlan }) {
-  const progress = planProgress(plan)!;
   return (
     <section className="board-plan-list" aria-label="Plan">
-      <h4>{plan.title ? <>Plan · {plan.title}</> : "Plan"} <span className="num">{progress.done}/{progress.total}{progress.dropped ? `, ${progress.dropped} dropped` : ""}</span></h4>
+      <h4>{plan.title || "Plan"}</h4>
       {plan.note && <p className="board-plan-note">{plan.note}</p>}
       <ol>{plan.steps.map((step, i) => (
         <li key={i} data-status={step.status}><span className="board-plan-mark" aria-hidden="true">{statusMark[step.status]}</span><span>{step.text}</span><span className="sr-only"> ({statusWords[step.status]})</span></li>
@@ -181,293 +167,310 @@ function PlanList({ plan }: { plan: OfficePlan }) {
   );
 }
 
-/** Where the session's time went: a strip across its whole life, coloured by kind of work. */
-function FlowStrip({ worker, now, legend = false }: { worker: RadarWorker; now: number; legend?: boolean }) {
+function ActivityTotals({ worker, now }: { worker: RadarWorker; now: number }) {
   const flow = sessionFlow(worker, now);
   if (!flow) return null;
-  const summary = flow.totals.slice(0, 4).map(total => `${flowLabels[total.kind]} ${durationLabel(total.ms)}`).join(", ");
   return (
-    <div className="board-flow">
-      <div className="board-flow-strip" role="img" aria-label={`Time spent: ${summary}`}>
-        {flow.pieces.map((piece, i) => <span key={i} data-flow={piece.kind} title={flowLabels[piece.kind]} style={{ left: `${piece.from * 100}%`, width: `${(piece.to - piece.from) * 100}%` }} />)}
-      </div>
-      {!legend && <p className="board-flow-top" aria-hidden="true">{flow.totals.slice(0, 3).map(total => <span key={total.kind} data-flow={total.kind}>{flowLabels[total.kind]} <span className="num">{durationLabel(total.ms)}</span></span>)}</p>}
-      {legend && <ul className="board-flow-totals" aria-label="Time by activity">{flow.totals.map(total => (
-        <li key={total.kind} data-flow={total.kind}>{flowLabels[total.kind]} <span className="num">{durationLabel(total.ms)}</span> <span className="num board-flow-share">{Math.round((total.ms / flow.span) * 100)}%</span></li>
-      ))}</ul>}
-    </div>
+    <ul className="board-legend board-activity-totals" aria-label="Time by activity">
+      {flow.totals.map(total => (
+        <li key={total.kind} data-flow={total.kind}>{flowLabels[total.kind]} <strong className="num">{durationLabel(total.ms)}</strong></li>
+      ))}
+    </ul>
   );
 }
 
-/** The current action: activity label plus what it is aimed at. */
-function NowLine({ worker, waited }: { worker: RadarWorker; waited?: string | null }) {
+type RequestStep = OfficeRequestCost & { source?: string };
+
+function requestSteps(item: BoardCard) {
+  const own: RequestStep[] = item.worker.request_costs?.steps ?? [];
+  const delegated = [...item.children, ...item.runs].flatMap(worker =>
+    (worker.request_costs?.steps ?? []).map(step => ({ ...step, source: sessionTitle(worker) })));
+  return [...own, ...delegated].sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+}
+
+const recordedCost = (steps: RequestStep[]) => steps.reduce((total, step) => total + (step.cost_usd ?? 0), 0);
+const requestMoney = (value: number) => `$${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 6 })}`;
+const requestKind = (step: RequestStep) => step.kind === "request" ? "Model request" : "Usage update";
+const requestTime = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" });
+
+function RequestLedger({ steps, older }: { steps: RequestStep[]; older: boolean }) {
   return (
-    <p className="board-activity">{worker.activity_label}{waited && <span className="board-since"> for {waited}</span>}
-      {worker.detail && <span className="board-detail" title={worker.detail}>{worker.detail}</span>}</p>
+    <section className="board-request-ledger" aria-label="Cost by step">
+      <h3>Cost by step</h3>
+      {steps.length ? <>
+        <p>{older ? "Older records were omitted. " : ""}Model usage estimates in USD. A usage update can cover multiple requests.</p>
+        <ol>
+          {steps.map((step, index) => (
+            <li key={`${step.at}-${index}`}>
+              <time className="num" dateTime={step.at}>{requestTime.format(Date.parse(step.at))}</time>
+              <span>{index + 1}. {requestKind(step)} <small>{[modelLabel(step.model), step.source].filter(Boolean).join(" · ")}</small></span>
+              <strong className="num">{step.cost_usd === null ? "Unpriced" : requestMoney(step.cost_usd)}</strong>
+            </li>
+          ))}
+        </ol>
+      </> : <p>No step-level usage was recorded for this session.</p>}
+    </section>
   );
 }
 
-function Details({ item }: { item: BoardCard }) {
+function RequestBar({ steps, max }: { steps: RequestStep[]; max: number }) {
+  const priced = steps.flatMap((step, index) => step.cost_usd === null ? [] : [{ ...step, cost_usd: step.cost_usd, index }]);
+  if (!priced.length) return <span className="board-cost-unavailable">{steps.length ? "Unpriced" : "No step costs"}</span>;
+  const total = recordedCost(priced);
+  if (total === 0) return <span className="board-cost-unavailable">Recorded $0.00</span>;
+  return (
+    <span className="board-request-bar" title={`Recorded cost ${requestMoney(total)}`}>
+      {max > 0 && priced.map(step => (
+        <span key={step.index} className="board-request-segment" style={{ flexBasis: `${(step.cost_usd / max) * 100}%` }}
+          title={`${step.index + 1}. ${requestKind(step)} · ${requestTime.format(Date.parse(step.at))} · ${requestMoney(step.cost_usd)}`}>
+          <span>{requestMoney(step.cost_usd)}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Details({ item, onSelect, id, range, costs }: {
+  item: BoardCard; onSelect: (id: string) => void; id: string; range: string | null; costs?: RequestStep[];
+}) {
   const { worker } = item;
   const names = useContext(NamesContext);
   const caller = worker.launched_by ? names.byId.get(worker.launched_by) : undefined;
   const spend = cardSpend(item);
-  const judgement = useContext(NamesContext).judgements?.sessions[worker.session_id];
+  const judgement = names.judgements?.sessions[worker.session_id];
   const events = worker.events.filter(event => event.kind !== "tool_done").slice(-12).reverse();
   const now = useContext(NowContext);
   const usage = worker.usage;
-  const duration = spanLabel(worker.started_at, worker.last_event_at);
+  if (costs) {
+    const older = [worker, ...item.children, ...item.runs].some(source => source.request_costs?.older);
+    return <div id={id} className="board-details"><RequestLedger steps={costs} older={older} /></div>;
+  }
+  const current = [worker.attention === "needs_you" ? worker.activity_label : null,
+    worker.detail && !events.some(event => event.detail === worker.detail) ? worker.detail : null].filter(Boolean);
   return (
-    <div className="board-details">
-      {judgement && <Verdict judgement={judgement} />}
-      {worker.plan && worker.plan.steps.length > 0 && <PlanList plan={worker.plan} />}
-      <FlowStrip worker={worker} now={now} legend />
-      <dl className="board-facts">
-        <div><dt>Estimated cost</dt><dd className="num">{usage ? `${costLabel(spend.total) ?? "Unpriced"}${spend.complete ? "" : " (some models unpriced)"}` : "No token data"}</dd></div>
-        {spend.subagents > 0 && <div><dt>Of which subagents</dt><dd className="num">{costLabel(spend.subagents)}</dd></div>}
-        {item.runs.length > 0 && <div><dt>Of which Codex runs</dt><dd className="num">{costLabel(spend.runs)} in {item.runs.length} run{item.runs.length === 1 ? "" : "s"}</dd></div>}
-        {usage && <div><dt>Tokens</dt><dd className="num">{tokenLabel(usage.input)} in, {tokenLabel(usage.output)} out</dd></div>}
-        {usage && <div><dt>Cache</dt><dd className="num">{tokenLabel(usage.cache_read)} read, {tokenLabel(usage.cache_write)} written</dd></div>}
-        <div><dt>Model</dt><dd>{modelLabel(worker.model) ?? "Unknown"} on {runtimeLabel[worker.runtime]}</dd></div>
-        {worker.started_at && <div><dt>Started</dt><dd className="num">{time(worker.started_at)}{duration ? `, active ${duration}` : ""}</dd></div>}
-        {worker.badge && <div><dt>Skill</dt><dd>{worker.badge}</dd></div>}
-        {caller && <div><dt>Started by</dt><dd><button type="button" className="board-link" onClick={() => focusSession(caller.session_id)}>{names.title(caller)}</button></dd></div>}
-      </dl>
-      {worker.subagents.length > 0 && (
-        <table className="board-subtable">
-          <caption>Subagents</caption>
-          <thead><tr><th scope="col">Type</th><th scope="col">Model</th><th scope="col">Cost</th></tr></thead>
-          <tbody>{worker.subagents.map(sub => (
-            <tr key={sub.session_id}><td>{sub.agent_type ?? "Subagent"}</td><td>{modelLabel(sub.model) ?? "Unknown"}</td><td className="num">{costLabel(sub.cost_usd) ?? (sub.usage ? "Unpriced" : "None")}</td></tr>
-          ))}</tbody>
-        </table>
-      )}
-      {events.length > 0 && (
-        <ol className="board-steps" aria-label="Recent steps">{events.map(event => (
-          <li key={event.id} data-kind={event.kind}><time className="num" dateTime={event.at}>{time(event.at)}</time> <span>{event.label}</span>{event.detail && <span className="board-step-detail" title={event.detail}>{event.detail}</span>}</li>
-        ))}</ol>
-      )}
+    <div id={id} className="board-details">
+      <div className="board-detail-column">
+        {judgement && <Verdict judgement={judgement} />}
+        {worker.plan && worker.plan.steps.length > 0 && <PlanList plan={worker.plan} />}
+        {current.length > 0 && <p className="board-current-detail">{current.join(" · ")}</p>}
+        <ActivityTotals worker={worker} now={now} />
+        <dl className="board-facts">
+          {range && <div><dt>Timeline range</dt><dd className="num">{range}</dd></div>}
+          <div><dt>Estimated cost</dt><dd className="num">{usage ? `${costLabel(spend.total) ?? "Unpriced"}${spend.complete ? "" : " (some models unpriced)"}` : "No token data"}</dd></div>
+          {spend.subagents > 0 && <div><dt>Of which subagents</dt><dd className="num">{costLabel(spend.subagents)}</dd></div>}
+          {usage && <div><dt>Tokens</dt><dd className="num">{tokenLabel(usage.input)} in, {tokenLabel(usage.output)} out</dd></div>}
+          {usage && <div><dt>Cache</dt><dd className="num">{tokenLabel(usage.cache_read)} read, {tokenLabel(usage.cache_write)} written</dd></div>}
+          <div><dt>Model</dt><dd>{modelLabel(worker.model) ?? "Unknown"} on {runtimeLabel[worker.runtime]}</dd></div>
+          {worker.badge && <div><dt>Skill</dt><dd>{worker.badge}</dd></div>}
+          {caller && <div><dt>Started by</dt><dd><button type="button" className="board-link" onClick={() => onSelect(caller.session_id)}>{names.title(caller)}</button></dd></div>}
+        </dl>
+      </div>
+      <div className="board-detail-column">
+        <Delegates item={item} />
+        {events.length > 0 && (
+          <section aria-label="Recent steps">
+            <h4>Recent steps</h4>
+            <ol className="board-steps">{events.map(event => (
+              <li key={event.id} data-kind={event.kind}><time className="num" dateTime={event.at}>{time(event.at)}</time> <span>{event.label}</span>{event.detail && <span className="board-step-detail">{event.detail}</span>}</li>
+            ))}</ol>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
 
-function Disclosure({ item }: { item: BoardCard }) {
-  return (
-    <details className="board-trail">
-      <summary>Details</summary>
-      <Details item={item} />
-    </details>
-  );
+type SessionStatus = "waiting" | "working" | "finished";
+type SessionFilter = "all" | SessionStatus;
+
+function sessionStatus(item: BoardCard): SessionStatus {
+  const { attention } = item.worker;
+  return attention === "needs_you" ? "waiting" : attention === "working" ? "working" : "finished";
 }
 
-const domId = (id: string) => `session-${id.replace(/[^A-Za-z0-9_-]/g, "_")}`;
-const hourLabel = (t: number) => new Date(t).toLocaleTimeString([], { hour: "numeric" });
+const domId = (id: string) => `board-session-${encodeURIComponent(id)}`;
+const kindWords = { working: "Working", waiting: "Waiting on you", idle: "Idle" } as const;
+const timelineTime = new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 
-/** Scroll to a session's card or row and open its details (and the group it sits in). */
-function focusSession(id: string) {
-  const target = document.getElementById(domId(id));
-  if (!target) return;
-  // Open the group it sits in (if any), then its own details.
-  for (let group = target.parentElement?.closest("details"); group; group = group.parentElement?.closest("details")) group.open = true;
-  const own = target.querySelector<HTMLDetailsElement>(":scope > details, details.board-trail");
-  if (own) own.open = true;
-  target.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  target.classList.remove("board-flash"); void target.offsetWidth; target.classList.add("board-flash");
-  (target.querySelector<HTMLElement>("summary, h3") ?? target).focus?.({ preventScroll: true });
-}
+function DayTimeline({ timeline, items, filter, onFilter, spend }: {
+  timeline: Timeline;
+  items: BoardCard[];
+  filter: SessionFilter;
+  onFilter: (next: SessionFilter) => void;
+  spend: Spend;
+}) {
+  const [colorBy, setColorBy] = useState("state");
+  useEffect(() => {
+    const view = new URL(window.location.href).searchParams.get("view");
+    if (view === "cost" || view === "activity") setColorBy(view);
+  }, []);
+  const chooseView = (next: string) => {
+    setColorBy(next);
+    const url = new URL(window.location.href);
+    if (next === "state") url.searchParams.delete("view");
+    else url.searchParams.set("view", next);
+    window.history.replaceState(null, "", url);
+  };
+  const costMode = colorBy === "cost";
+  const [expanded, setExpanded] = useState<string | null>(null);
+  const focusRequest = useRef<string | null>(null);
+  const names = useContext(NamesContext);
+  const now = useContext(NowContext);
+  const span = timeline.end - timeline.start;
+  const position = (t: number) => (t - timeline.start) / span;
+  const clock = (fraction: number) => timelineTime.format(timeline.start + fraction * span);
+  const marks = [timeline.start, ...timeline.ticks.filter(t => position(t) > 0.07 && position(now) - position(t) > 0.14)];
+  const nowMark = `${position(now) * 100}%`;
+  const bars = useMemo(() => new Map(timeline.bars.map(bar => [bar.id, bar])), [timeline]);
+  const visible = filter === "all" ? items : items.filter(item => sessionStatus(item) === filter);
+  const costs = useMemo(() => new Map(items.map(item => [item.worker.session_id, requestSteps(item)])), [items]);
+  const maxCost = Math.max(0, ...Array.from(costs.values(), recordedCost));
+  const used = new Set(visible.flatMap(({ worker }) => bars.get(worker.session_id)?.flow.map(piece => piece.kind) ?? []));
 
-const kindWords = { working: "working", waiting: "waiting on you", idle: "idle" } as const;
+  useEffect(() => {
+    if (focusRequest.current !== expanded || !expanded || filter !== "all") return;
+    focusRequest.current = null;
+    document.getElementById(domId(expanded))?.focus();
+  }, [expanded, filter]);
 
-function DayTimeline({ timeline, now }: { timeline: Timeline; now: number }) {
-  const left = (t: number) => `${((t - timeline.start) / (timeline.end - timeline.start)) * 100}%`;
-  const at = (fraction: number) => timeline.start + fraction * (timeline.end - timeline.start);
-  const [colorBy, setColorBy] = useState<"state" | "activity">("state");
-  const used = useMemo(() => new Set(timeline.bars.flatMap(bar => bar.flow.map(piece => piece.kind))), [timeline]);
+  const selectCaller = (id: string) => {
+    if (id === expanded && filter === "all") {
+      document.getElementById(domId(id))?.focus();
+      return;
+    }
+    focusRequest.current = id;
+    onFilter("all");
+    setExpanded(id);
+  };
+
   return (
     <section className="board-day" aria-labelledby="board-day-title">
-      <div className="board-day-head">
-        <h2 id="board-day-title">Today, hour by hour</h2>
-        <div className="board-day-tools">
-          <div className="board-toggle" role="group" aria-label="Colour bars by">
-            <button type="button" aria-pressed={colorBy === "state"} onClick={() => setColorBy("state")}>State</button>
-            <button type="button" aria-pressed={colorBy === "activity"} onClick={() => setColorBy("activity")}>Activity</button>
-          </div>
-          {colorBy === "state" ? (
-            <ul className="board-legend" aria-label="Bar colours">
-              {(["working", "waiting", "idle"] as const).map(kind => <li key={kind} data-kind={kind}>{kindWords[kind]}</li>)}
-            </ul>
-          ) : (
-            <ul className="board-legend" aria-label="Bar colours">
-              {flowKinds.filter(kind => used.has(kind)).map((kind: FlowKind) => <li key={kind} data-flow={kind}>{flowLabels[kind]}</li>)}
-            </ul>
-          )}
+      <header className="board-day-head">
+        <div>
+          <h2 id="board-day-title">Today</h2>
+          {spend.total > 0 && <p className="board-spend">Est. list price <strong className="num">{spendLabel(spend)}</strong></p>}
         </div>
-      </div>
-      <div className="board-day-chart" style={{ ["--lanes" as string]: timeline.lanes }}>
-        {timeline.ticks.filter(t => (now - t) / (timeline.end - timeline.start) > 0.07).map((t, i) => <span key={t} className="board-tick" data-odd={i % 2 === 1} style={{ left: left(t) }}><span>{hourLabel(t)}</span></span>)}
-        <span className="board-now" style={{ left: left(now) }}><span>Now</span></span>
-        <ol className="board-bars">
-          {timeline.bars.map(bar => (
-            <li key={bar.id} style={{ ["--lane" as string]: bar.lane, left: `${bar.from * 100}%`, width: `max(var(--bar-min), ${(bar.to - bar.from) * 100}%)` }}>
-              <button type="button" className="board-bar" data-live={bar.live} onClick={() => focusSession(bar.id)}
-                aria-label={`${bar.title}: ${bar.pieces.map(piece => kindWords[piece.kind]).filter((word, i, all) => all.indexOf(word) === i).join(", then ")}. Show details`}>
-                {colorBy === "state"
-                  ? bar.pieces.map((piece, i) => <span key={i} data-kind={piece.kind} style={{ left: `${((piece.from - bar.from) / Math.max(bar.to - bar.from, 1e-9)) * 100}%`, width: `${((piece.to - piece.from) / Math.max(bar.to - bar.from, 1e-9)) * 100}%` }} />)
-                  : bar.flow.map((piece, i) => <span key={i} data-flow={piece.kind} style={{ left: `${((piece.from - bar.from) / Math.max(bar.to - bar.from, 1e-9)) * 100}%`, width: `${((piece.to - piece.from) / Math.max(bar.to - bar.from, 1e-9)) * 100}%` }} />)}
-                {bar.to - bar.from >= 0.09 && <em className="board-bar-label" aria-hidden="true">{bar.title}</em>}
-              </button>
-              <span className="board-bar-tip" data-side={bar.from > 0.5 ? "end" : "start"} aria-hidden="true">
-                <span className="board-bar-tip-title">{bar.title}</span>
-                <span className="num board-bar-tip-when">{time(new Date(at(bar.from)).toISOString())}–{bar.live ? "now" : time(new Date(at(bar.to)).toISOString())} · {durationLabel(at(bar.to) - at(bar.from))}</span>
+        <div className="board-day-controls">
+          {costMode ? <p className="board-cost-guide">Each segment is a usage record. Open the row for every amount.</p>
+            : <ul className="board-legend" aria-label="Timeline colours">
+            {colorBy === "state"
+              ? (["working", "waiting", "idle"] as const).map(kind => <li key={kind} data-kind={kind}>{kindWords[kind]}</li>)
+              : flowKinds.filter(kind => used.has(kind)).map(kind => <li key={kind} data-flow={kind}>{flowLabels[kind]}</li>)}
+          </ul>}
+          <SegmentedControl label="Timeline view" size="sm" value={colorBy} onChange={chooseView}>
+            <SegmentedControlItem value="state" label="State" />
+            <SegmentedControlItem value="activity" label="Activity" />
+            <SegmentedControlItem value="cost" label="Cost" />
+          </SegmentedControl>
+        </div>
+      </header>
+      <div className="board-day-chart" data-cost={costMode}>
+        <div className="board-ruler board-chart-grid" aria-hidden="true">
+          <span>Session</span>
+          <div className="board-plot">
+            {costMode ? <div className="board-cost-scale"><span>$0</span><span>Recorded cost (USD)</span><span>{maxCost > 0 ? requestMoney(maxCost) : ""}</span></div> : <>
+            {marks.map((t, i) => (
+              <span key={t} className="board-tick" data-first={i === 0} data-odd={i % 2 === 1}
+                data-mobile-crowded={i > 0 && (position(t) < 0.16 || position(now) - position(t) < 0.2)}
+                style={{ left: `${position(t) * 100}%` }}>
+                {(i > 0 || position(now) >= 0.25) && clock(position(t))}
               </span>
-            </li>
-          ))}
+            ))}
+            <span className="board-now-label" data-align={position(now) < 0.5 ? "start" : "end"} style={{ left: nowMark }}>Now</span>
+            </>}
+          </div>
+        </div>
+        {visible.length === 0 && <p className="board-filter-empty" role="status">No sessions in this view.</p>}
+        <ol className="board-bars">
+          {visible.map(item => {
+            const { worker } = item;
+            const id = worker.session_id;
+            const name = names.title(worker);
+            const bar = bars.get(id);
+            const steps = costs.get(id) ?? [];
+            const status = sessionStatus(item);
+            const state = status === "finished" ? "idle" : status;
+            const wait = status === "waiting" ? waitedFor(worker.attention_since ?? worker.last_event_at, now) : null;
+            const range = bar ? `${clock(bar.from)} – ${bar.live ? "now" : clock(bar.to)}` : null;
+            const pieces = (colorBy === "state" ? bar?.pieces : bar?.flow) ?? [];
+            const barSpan = bar ? Math.max(bar.to - bar.from, Number.EPSILON) : 0;
+            const progress = planProgress(worker.plan);
+            const issue = status === "working" && worker.last_tool_outcome === "error";
+            const activity = status === "working" ? (issue ? "Last tool call failed" : worker.activity_label) : null;
+            const open = expanded === id;
+            const trigger = domId(id);
+            const details = `${trigger}-details`;
+            return (
+              <li key={id} data-status={status} data-expanded={open}>
+                <button type="button" id={trigger} className="board-chart-row board-chart-grid"
+                  aria-expanded={open} aria-controls={open ? details : undefined}
+                  onClick={() => setExpanded(open ? null : id)}>
+                  <span className="board-chart-session">
+                    <span className="board-chart-name" data-kind={state}>{name}</span>
+                    {status === "finished" && <span className="sr-only">Finished</span>}
+                    <span className="board-row-meta">
+                      {status === "waiting" && <strong className="board-wait-label">{wait ? `${wait} waiting` : "Waiting on you"}</strong>}
+                      {activity && <span data-tool-error={issue}>{activity}</span>}
+                      {status === "finished" && <ValueScore id={id} />}
+                      {costMode && steps.some(step => step.cost_usd !== null)
+                        ? <span className="board-row-progress num">{requestMoney(recordedCost(steps))} recorded{steps.some(step => step.cost_usd === null) ? " +" : ""}</span>
+                        : progress && <span className="board-row-progress num">{progress.done}/{progress.total} steps</span>}
+                      {names.showRepo && <span className="board-row-repo">{repoOf(worker)}</span>}
+                    </span>
+                    {!bar && <span className="sr-only">Time unavailable</span>}
+                  </span>
+                  <span className="board-plot" aria-hidden="true">
+                    {costMode ? <RequestBar steps={steps} max={maxCost} /> : <>
+                    {marks.map(t => <span key={t} className="board-gridline" style={{ left: `${position(t) * 100}%` }} />)}
+                    <span className="board-gridline board-now-line" style={{ left: nowMark }} />
+                    {bar && <span className="board-bar" data-kind={state} style={{
+                      width: `max(var(--bar-min), ${(bar.to - bar.from) * 100}%)`,
+                      left: `min(${bar.from * 100}%, 100% - var(--bar-min))`,
+                    }}>
+                      {pieces.map((piece, i) => <span key={i} data-kind={colorBy === "state" ? piece.kind : undefined}
+                        data-flow={colorBy === "activity" ? piece.kind : undefined}
+                        style={{ left: `${((piece.from - bar.from) / barSpan) * 100}%`, width: `${((piece.to - piece.from) / barSpan) * 100}%` }} />)}
+                    </span>}
+                    </>}
+                  </span>
+                  <ChevronDown className="board-row-chevron" size={16} aria-hidden="true" />
+                </button>
+                {open && <Details id={details} item={item} onSelect={selectCaller} range={range} costs={costMode ? steps : undefined} />}
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>
   );
 }
 
-function NeedsCard({ item, now }: { item: BoardCard; now: number }) {
-  const { worker } = item;
-  const name = useContext(NamesContext).title(worker);
-  const waited = waitedFor(worker.attention_since ?? worker.last_event_at, now);
+function StatusFilters({ needs, working, done, filter, onChange }: {
+  needs: number; working: number; done: number; filter: SessionFilter; onChange: (next: SessionFilter) => void;
+}) {
+  const metrics = [
+    { id: "all", label: "All", value: null },
+    { id: "waiting", label: "Needs you", value: needs },
+    { id: "working", label: "Working", value: working },
+    { id: "finished", label: "Finished", value: done },
+  ] as const;
   return (
-    <li id={domId(worker.session_id)} className="board-needs-card">
-      <p className="board-wait"><span className="num">{waited}</span> waiting</p>
-      <h3 tabIndex={-1}>{name}</h3>
-      <NowLine worker={worker} />
-      <PlanBar plan={worker.plan} />
-      <FlowStrip worker={worker} now={now} />
-      <div className="board-foot"><Meta item={item} /><Disclosure item={item} /></div>
-    </li>
-  );
-}
-
-function WorkingCard({ item, now }: { item: BoardCard; now: number }) {
-  const { worker } = item;
-  const name = useContext(NamesContext).title(worker);
-  const badge = worker.badge && worker.badge !== name ? worker.badge : null;
-  const waited = waitedFor(worker.attention_since ?? worker.last_event_at, now);
-  return (
-    <li id={domId(worker.session_id)}>
-      <article className="board-card" aria-label={`${name}, working`}>
-        <div className="board-card-head">
-          <h3 tabIndex={-1}>{name}</h3>
-          {badge && <span className="board-skill">{badge}</span>}
-        </div>
-        <NowLine worker={worker} waited={waited} />
-        {worker.last_tool_outcome === "error" && <p className="board-tool-error">Last tool call failed</p>}
-        <PlanBar plan={worker.plan} />
-        <FlowStrip worker={worker} now={now} />
-        <Delegates item={item} />
-        <div className="board-foot"><Meta item={item} /><Disclosure item={item} /></div>
-      </article>
-    </li>
-  );
-}
-
-function PlanChip({ plan }: { plan: OfficePlan | null | undefined }) {
-  const progress = planProgress(plan);
-  if (!progress) return null;
-  return <span className="board-plan-chip num" data-finished={progress.finished} title={`Plan: ${progress.done} of ${progress.total} steps done`}>{progress.done}/{progress.total} steps</span>;
-}
-
-function SpendBar({ value, max }: { value: number; max: number }) {
-  const share = max > 0 ? (value / max) * 100 : 0;
-  return <span className="board-spend-bar" aria-hidden="true" title={`${Math.round(share)}% of today's most expensive session`}><span style={{ width: `${max > 0 ? Math.max(2, share) : 0}%` }} /></span>;
-}
-
-const NEW_HINT = "Finished recently; still inside the review window";
-
-function DoneRow({ item, max }: { item: BoardCard; max: number }) {
-  const { worker } = item;
-  const { title, showRepo } = useContext(NamesContext);
-  const name = title(worker);
-  const spend = cardSpend(item);
-  return (
-    <li id={domId(worker.session_id)} className="board-done-item" data-fresh={item.fresh}>
-      <details>
-        <summary className="board-done-row">
-          <ScoreChip id={worker.session_id} />
-          <span className="board-done-main">
-            <span className="board-done-name" title={name}>{name}</span>
-            {showRepo && <span className="board-repo-tag">{repoOf(worker)}</span>}
-            <SpendBar value={spend.total} max={max} />
-          </span>
-          <span className="board-done-side">
-            {item.fresh && <span className="board-new" title={NEW_HINT}>New</span>}
-            <PlanChip plan={worker.plan} />
-            {worker.usage && <span className="num board-done-cost">{spendLabel(spend)}</span>}
-            {worker.last_event_at && <time className="num" dateTime={worker.last_event_at}>{time(worker.last_event_at)}</time>}
-          </span>
-        </summary>
-        <Details item={item} />
-      </details>
-    </li>
-  );
-}
-
-function DoneGroup({ title, items, max }: { title: string; items: BoardCard[]; max: number }) {
-  const total = items.reduce((sum, item) => sum + cardSpend(item).total, 0);
-  const latest = items[0].worker.last_event_at;
-  return (
-    <li className="board-done-item board-done-group">
-      <details>
-        <summary className="board-done-row">
-          <span className="board-score" data-band="group" aria-hidden="true" />
-          <span className="board-done-main">
-            <span className="board-done-name"><span className="board-group-count num">{items.length}×</span> {title}</span>
-            <SpendBar value={total} max={max} />
-          </span>
-          <span className="board-done-side">
-            {items.some(item => item.fresh) && <span className="board-new" title={NEW_HINT}>New</span>}
-            <span className="num board-done-cost">{costLabel(total)}</span>
-            {latest && <time className="num" dateTime={latest}>{time(latest)}</time>}
-          </span>
-        </summary>
-        <ol className="board-done board-group-list">{items.map(item => <DoneRow key={item.worker.session_id} item={item} max={max} />)}</ol>
-      </details>
-    </li>
-  );
-}
-
-/** Repo filter: chips with today's card count; the choice lives in `?repo=` so a reload keeps it. */
-function RepoFilter({ repos, total, value, onChange }: { repos: RepoCount[]; total: number; value: string | null; onChange: (repo: string | null) => void }) {
-  const chip = (repo: string | null, label: string, count: number) => (
-    <li key={repo ?? "*all"}><button type="button" className="board-repo-chip" aria-pressed={value === repo} onClick={() => onChange(repo)}>
-      {label} <span className="num">{count}</span></button></li>
-  );
-  return (
-    <nav className="board-repos" aria-label="Filter by repo">
-      <ul>{chip(null, "All repos", total)}{repos.map(r => chip(r.repo, r.repo, r.count))}</ul>
-    </nav>
-  );
-}
-
-function Summary({ needs, working, done, spend, progress }: { needs: number; working: number; done: number; spend: Spend; progress: { done: number; total: number; agents: number } }) {
-  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-  return (
-    <div className="board-summary" role="status">
-      <p className="board-headline" data-alert={needs > 0}>
-        {needs ? `${plural(needs, "agent needs", "agents need")} you.` : "Nothing needs you."}
-      </p>
-      <p className="board-subline">
-        {working ? plural(working, "agent working", "agents working") : "No agent working"}, {plural(done, "session", "sessions")} finished today
-        {spend.total > 0 && <>, about <strong className="num">{costLabel(spend.total)}{spend.complete ? "" : "+"}</strong> at list price</>}.
-      </p>
-      {progress.total > 0 && (
-        <div className="board-overall" aria-label={`Live plans: ${progress.done} of ${progress.total} steps done`}>
-          <p>Live plans: <strong className="num">{progress.done} of {progress.total}</strong> steps done across {plural(progress.agents, "agent", "agents")}</p>
-          <span className="board-overall-bar" aria-hidden="true"><span style={{ width: `${Math.round((progress.done / progress.total) * 100)}%` }} /></span>
-        </div>
-      )}
-    </div>
+    <ul className="board-metrics" aria-label="Filter by session status">
+      {metrics.map(({ id, label, value }) => (
+        <li key={id} data-kind={id === "finished" ? "idle" : id}>
+          <button type="button" className="board-metric" aria-pressed={id === filter} onClick={() => onChange(id)}>
+            {label}
+            {value !== null && <strong className="board-metric-value num">{value}</strong>}
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export function AgentBoard({ roster, rosterError }: { roster: OfficeSkill[]; rosterError?: string }) {
   const [mode, setMode] = useState<"live" | "demo" | null>(null);
+  const [filter, setFilter] = useState<SessionFilter>("all");
   const [clock, setClock] = useState(() => Date.now());
   useEffect(() => {
     setMode(new URL(window.location.href).searchParams.get("mode") === "demo" ? "demo" : "live");
@@ -502,14 +505,19 @@ export function AgentBoard({ roster, rosterError }: { roster: OfficeSkill[]; ros
   const board = useMemo(() => buildBoard(filterRepo(allBoard, activeRepo), midnight), [allBoard, activeRepo, midnight]);
 
   const working = useMemo(() => board.working.flatMap(lane => lane.cards), [board]);
+  const items = useMemo(() => {
+    const waiting = [...board.needs_you].sort((a, b) => {
+      const since = (worker: RadarWorker) => Date.parse(worker.attention_since ?? worker.last_event_at ?? "") || Number.MAX_VALUE;
+      return since(a.worker) - since(b.worker);
+    });
+    return [...waiting, ...working, ...board.done];
+  }, [board, working]);
   const names = useMemo<Names>(() => {
-    const all = [...board.needs_you, ...working, ...board.done].flatMap(item => [item.worker, ...item.children]);
-    return { title: boardTitles(all), byId: new Map(all.map(worker => [worker.session_id, worker])), judgements: mode === "demo" ? DEMO_JUDGEMENTS : liveJudgements,
+    const all = items.flatMap(item => [item.worker, ...item.children]);
+    return { title: boardTitles(all), byId: new Map(items.map(({ worker }) => [worker.session_id, worker])), judgements: mode === "demo" ? DEMO_JUDGEMENTS : liveJudgements,
       showRepo: !activeRepo && repos.length > 1 };
-  }, [board, working, mode, liveJudgements, activeRepo, repos]);
-  const timeline = useMemo(() => buildTimeline([...board.needs_you, ...working, ...board.done], midnight, now, names.title), [board, working, midnight, now, names]);
-  const entries = useMemo(() => groupDone(board.done, names.title), [board, names]);
-  const maxSpend = useMemo(() => Math.max(0, ...entries.map(entry => entry.kind === "one" ? cardSpend(entry.item).total : entry.items.reduce((sum, item) => sum + cardSpend(item).total, 0))), [entries]);
+  }, [items, mode, liveJudgements, activeRepo, repos]);
+  const timeline = useMemo(() => buildTimeline(items, midnight, now, names.title), [items, midnight, now, names.title]);
   const spend = boardSpend(board);
   const loading = mode === null || (mode === "live" && !snapshot && !error);
   const showLive = useCallback(() => setMode("live"), []);
@@ -517,19 +525,20 @@ export function AgentBoard({ roster, rosterError }: { roster: OfficeSkill[]; ros
   return (
     <NamesContext.Provider value={names}>
     <NowContext.Provider value={now}>
-    <main id="main-content" className="board" aria-busy={loading}>
-      <header className="board-head">
-        <h1>Agent board</h1>
+    <DashboardPage className="board" busy={loading}>
+      <DashboardHeader title="Agent board" actions={
         <div className="board-source">
-          {mode === "demo" ? <p>Demo data, not your sessions. <Link href="/board" onClick={showLive}>Show my sessions</Link></p>
+          {mode === "demo" ? <p>Demo sessions. <Link href="/board" onClick={showLive}>Show my sessions</Link></p>
             : snapshot ? <p>Live, updated <time className="num" dateTime={snapshot.observed_at}>{time(snapshot.observed_at)}</time>{snapshot.source_status === "partial" ? ". Some history is partial." : ""}</p>
             : null}
-          <Link className="board-office-link" href="/office">Open the 3D office</Link>
+          {repos.length > 1 && !loading && <Select className="board-repo-filter" aria-label="Repository"
+            value={activeRepo ?? ""} onValueChange={value => chooseRepo(value || null)}
+            options={[{ value: "", label: "All repositories" }, ...repos.map(({ repo }) => ({ value: repo, label: repo }))]} />}
         </div>
-      </header>
+      } />
 
       {rosterError && <p className="board-notice" role="status">{rosterError}</p>}
-      <BotAlert />
+      {mode === "live" && <BotAlert />}
       {error && (
         <div className="board-notice" role="alert">
           <p>{error}</p>
@@ -538,7 +547,7 @@ export function AgentBoard({ roster, rosterError }: { roster: OfficeSkill[]; ros
       )}
 
       {loading ? <p className="board-empty">Reading local sessions…</p>
-        : board.total === 0 && !error ? (
+        : board.total === 0 ? error ? null : (
           <div className="board-blank">
             <h2>No agent sessions today</h2>
             <p>Start a task in Claude Code or Codex and it shows up here within a few seconds.</p>
@@ -546,40 +555,11 @@ export function AgentBoard({ roster, rosterError }: { roster: OfficeSkill[]; ros
           </div>
         ) : (
           <>
-            {repos.length > 1 && <RepoFilter repos={repos} total={repos.reduce((sum, r) => sum + r.count, 0)} value={activeRepo} onChange={chooseRepo} />}
-            <Summary needs={board.needs_you.length} working={working.length} done={board.done.length} spend={spend} progress={boardProgress([...board.needs_you, ...working])} />
-            {timeline.bars.length > 0 && <DayTimeline timeline={timeline} now={now} />}
-
-            {board.needs_you.length > 0 && (
-              <section className="board-needs" aria-labelledby="board-needs-title">
-                <h2 id="board-needs-title" className="board-section-title">Needs you <span className="board-count num">{board.needs_you.length}</span></h2>
-                <ol className="board-needs-list">{board.needs_you.map(item => <NeedsCard key={item.worker.session_id} item={item} now={now} />)}</ol>
-              </section>
-            )}
-
-            <div className="board-columns">
-              <section className="board-col" data-zone="working" aria-labelledby="board-working-title">
-                <h2 id="board-working-title" className="board-section-title">Working now <span className="board-count num">{working.length}</span></h2>
-                {working.length ? board.working.map(lane => (
-                  <div key={lane.tool} className="board-lane">
-                    <h3 className="board-lane-title">{lane.label}</h3>
-                    <ol className="board-list">{lane.cards.map(item => <WorkingCard key={item.worker.session_id} item={item} now={now} />)}</ol>
-                  </div>
-                )) : <p className="board-empty">No agent is working right now. Finished work is on the right.</p>}
-              </section>
-              <section className="board-col" data-zone="done" aria-labelledby="board-done-title">
-                <h2 id="board-done-title" className="board-section-title">Finished today <span className="board-count num">{board.done.length}</span></h2>
-                {board.done.length ? <>
-                  <p className="board-col-note">Newest first. The square is an AI value score out of 10. The bar under each title is its cost against today&rsquo;s most expensive session (<span className="num">{costLabel(maxSpend) ?? "$0"}</span> = full width). Click a row for the review and savings tips.</p>
-                  <ol className="board-done">{entries.map(entry => entry.kind === "one"
-                    ? <DoneRow key={entry.item.worker.session_id} item={entry.item} max={maxSpend} />
-                    : <DoneGroup key={`group-${entry.title}`} title={entry.title} items={entry.items} max={maxSpend} />)}</ol>
-                </> : <p className="board-empty">Nothing finished yet today.</p>}
-              </section>
-            </div>
+            <StatusFilters needs={board.needs_you.length} working={working.length} done={board.done.length} filter={filter} onChange={setFilter} />
+            <DayTimeline key={activeRepo ?? ""} timeline={timeline} items={items} filter={filter} onFilter={setFilter} spend={spend} />
           </>
         )}
-    </main>
+    </DashboardPage>
     </NowContext.Provider>
     </NamesContext.Provider>
   );

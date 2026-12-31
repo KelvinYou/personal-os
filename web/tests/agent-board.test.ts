@@ -202,11 +202,11 @@ test("the contract accepts plans and details and rejects a malformed plan", () =
   assert.throws(() => parseOfficeSnapshot(bad), /office_schema_mismatch/);
 });
 
-test("expanded board cards are contained: flex/grid children that can hold long text may shrink", async () => {
+test("expanded session rows allow text and grid children to shrink", async () => {
   const { readFileSync } = await import("node:fs");
   const css = readFileSync(new URL("../app/board/board.css", import.meta.url), "utf8");
-  // A nowrap command or CJK run inside an open <details> must not widen the card into the next column.
-  for (const selector of [".board-trail", ".board-details", ".board-verdict-body", ".board-card"]) {
+  // A long command or CJK run in the row details must stay within the timeline.
+  for (const selector of [".board-chart-session", ".board-details", ".board-detail-column", ".board-verdict-body"]) {
     const rules = css.split("}").filter(rule => new RegExp(`(^|[\\s,])${selector.replace(".", "\\.")}\\s*(,|\\{)`).test(rule));
     assert.ok(rules.some(rule => /min-width:\s*0/.test(rule)), `${selector} needs min-width: 0`);
   }

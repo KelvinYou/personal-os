@@ -1,0 +1,174 @@
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.75rem;
+}
+
+.directory {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-container);
+  background: var(--color-background-card);
+}
+
+.directoryHeader {
+  display: grid;
+  gap: .25rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.directoryHeader h2 {
+  font-size: .9375rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.directoryHeader p {
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+}
+
+.gameList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .25rem;
+  padding: .375rem;
+}
+
+.gameLink {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 3.75rem;
+  height: 100%;
+  gap: .55rem;
+  padding: .5rem .625rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-element);
+  text-decoration: none;
+  color: var(--color-text-primary);
+}
+
+.gameLink:hover {
+  background: var(--color-background-muted);
+}
+
+.gameLink[aria-current="page"] {
+  border-color: var(--color-accent-muted);
+  background: var(--color-accent-muted);
+  color: var(--color-text-accent);
+}
+
+.gameLink:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.gameText {
+  display: grid;
+  align-content: center;
+  gap: .17rem;
+  font-size: .875rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.gameText :is(time, span:not(:first-child)) {
+  font-size: .75rem;
+}
+
+.gameText time {
+  color: var(--color-text-secondary);
+}
+
+.gameIcon, .chevron {
+  display: none;
+}
+
+.detail {
+  display: grid;
+  min-width: 0;
+  gap: 1.5rem;
+}
+
+.detailHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem;
+}
+
+.detailHeader h2 {
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -.025em;
+}
+
+.stop {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .75rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-inline-start: 3px solid var(--color-text-warning);
+  border-radius: var(--radius-container);
+  background: var(--color-background-card);
+  font-size: .875rem;
+}
+
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .45rem;
+  white-space: nowrap;
+}
+
+.score span {
+  min-width: 3ch;
+  text-align: right;
+}
+
+.score meter {
+  width: clamp(1.15rem, 4vw, 4rem);
+  height: .45rem;
+  appearance: none;
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-muted);
+}
+
+.score meter::-webkit-meter-bar {
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-muted);
+}
+
+.score meter::-webkit-meter-optimum-value {
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+.score meter::-moz-meter-bar {
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+
+@media (min-width: 960px) {
+  .workspace {
+    grid-template-columns: minmax(13rem, 15.5rem) minmax(0, 1fr);
+  }
+
+  .gameList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .gameLink {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .gameIcon, .chevron {
+    display: block;
+  }
+}

@@ -5,10 +5,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BookOpenCheck, Grid3x3, LineChart as LineIcon, ListChecks, Send, Table2, Wallet } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { NumberInput } from "@astryxdesign/core/NumberInput";
-import { TextArea } from "@astryxdesign/core/TextArea";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
-import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@astryxdesign/core/Table";
+import { NumberInput } from "@/components/ui/fields";
+import { TextArea } from "@/components/ui/fields";
+import { ToggleButton } from "@/components/ui/action";
+import { Table, TableHeader, TableHeaderCell, TableBody, TableRow, TableCell } from "@/components/ui/table";
 import { DataState } from "@/components/shared/data-state";
 import { LineChart } from "@/components/shared/line-chart";
 import { Private, usePrivacy } from "@/components/shared/privacy";
@@ -181,7 +181,7 @@ function Proposal({ view, demo, post, onReviewed }: { view: ProposalView; demo: 
         {editableInputs.map(field => {
           const saved = proposal.inputs[field.key];
           const shown = field.unit === "%" ? +(((edits[field.key] ?? saved) * 100).toFixed(3)) : edits[field.key] ?? saved;
-          return <NumberInput key={field.key} label={`${field.label} · ${field.unit}`} step={field.step} min={0} value={shown} onChange={n => { if (Number.isFinite(n)) edit(field.key, field.unit === "%" ? n / 100 : n); }} />;
+          return <NumberInput key={field.key} label={`${field.label} · ${field.unit}`} step={field.step} min={0} value={shown} onChange={n => { if (n !== null && Number.isFinite(n)) edit(field.key, field.unit === "%" ? n / 100 : n); }} />;
         })}
       </div>}
       {whatifError && <p className="mt-3 text-sm text-critical" role="alert">{whatifError}</p>}

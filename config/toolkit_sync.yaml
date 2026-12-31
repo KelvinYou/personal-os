@@ -66,7 +66,6 @@ review:
 # Skills that stay here. A skill that is not listed here, above, or as third-party in
 # skills-lock.json is reported, so every new skill gets a publish-or-keep decision.
 private_skills:
-  - astryx-project
   - coach-planner
   - daily-report
   - decision-log

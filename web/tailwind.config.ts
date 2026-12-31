@@ -1,12 +1,12 @@
 import type { Config } from "tailwindcss";
 
-/** Tailwind is layout glue only; every colour and radius resolves to an Astryx token. */
+/** Tailwind is layout glue only; every colour and radius resolves to the dashboard theme. */
 const token = (name: string) => `color-mix(in srgb, var(${name}) calc(<alpha-value> * 100%), transparent)`;
 
 const config: Config = {
   darkMode: "class",
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./lib/**/*.{ts,tsx}"],
-  // Astryx ships its own reset (@astryxdesign/core/reset.css); Tailwind's would override it unlayered.
+  // The app defines its reset alongside its theme.
   corePlugins: { preflight: false },
   theme: {
     container: { center: true, padding: "1.5rem", screens: { "2xl": "1400px" } },

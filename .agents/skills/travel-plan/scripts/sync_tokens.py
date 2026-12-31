@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate the travel share palette from the Astryx neutral theme.
+"""Generate the travel share palette from the dashboard theme.
 
 share.css is inlined verbatim into each trip page (offline on a phone abroad), so it cannot link
-the Astryx stylesheet. Instead the three palette blocks (light, dark, no-JS dark) are generated
-here with resolved values from web/node_modules/@astryxdesign/theme-neutral/dist/theme.css; the
+the dashboard stylesheet. Instead the three palette blocks (light, dark, no-JS dark) are generated
+here with resolved values from web/app/theme.css; the
 rest of share.css only reads the travel aliases (--ink, --blue, ...). The glass values are kept
 from the current share.css block. The print palette stays hand-written: it targets paper.
 
@@ -18,9 +18,9 @@ from pathlib import Path
 
 SKILL = Path(__file__).resolve().parents[1]
 SHARE = SKILL / "assets" / "share.css"
-THEME = SKILL.parents[2] / "web" / "node_modules" / "@astryxdesign" / "theme-neutral" / "dist" / "theme.css"
+THEME = SKILL.parents[2] / "web" / "app" / "theme.css"
 
-# travel alias -> (Astryx token, alpha in light, alpha in dark); alpha None means opaque.
+# travel alias -> (theme token, alpha in light, alpha in dark); alpha None means opaque.
 ALIASES = [
     ("bg", "color-background-body", None, None),
     ("card", "color-background-card", None, None),
@@ -71,7 +71,7 @@ def declarations(values: dict[str, tuple[str, str]], glass: dict[str, str], them
     out = [f"color-scheme:{theme}"]
     for alias, token, a_light, a_dark in ALIASES:
         if token not in values:
-            raise ValueError(f"Astryx theme has no literal --{token}")
+            raise ValueError(f"Dashboard theme has no literal --{token}")
         colour = values[token][0 if theme == "light" else 1]
         alpha = a_light if theme == "light" else a_dark
         out.append(f"--{alias}:{f'color-mix(in srgb,{colour} {alpha},transparent)' if alpha else colour}")
@@ -97,18 +97,18 @@ def render(share_css: str, theme_css: str) -> str:
 
 def main(argv: list[str]) -> int:
     if not THEME.exists():
-        print("[Status: Critical] Astryx theme not installed; run `cd web && npm install`")
+        print("[Status: Critical] Dashboard theme missing at web/app/theme.css")
         return 1
     current = SHARE.read_text(encoding="utf-8")
     expected = render(current, THEME.read_text(encoding="utf-8"))
     if "--check" in argv:
         if current != expected:
-            print("[Status: Warning] share.css palette differs from the Astryx neutral theme; run sync_tokens.py")
+            print("[Status: Warning] share.css palette differs from the dashboard theme; run sync_tokens.py")
             return 1
-        print("[Status: OK] share.css palette matches the Astryx neutral theme")
+        print("[Status: OK] share.css palette matches the dashboard theme")
         return 0
     SHARE.write_text(expected, encoding="utf-8")
-    print("share.css palette regenerated from the Astryx neutral theme")
+    print("share.css palette regenerated from the dashboard theme")
     return 0
 
 

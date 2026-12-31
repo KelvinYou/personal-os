@@ -42,6 +42,7 @@ function session(index: number, person: DemoPerson, coverage: "observed" | "part
   const id = `demo-session-${String(index + 1).padStart(2, "0")}`;
   const segments: OfficeSegment[] = person.steps.map(([ago, state, attention, tool]) => ({ at: minutes(ago), state, attention, tool }));
   const meta = demoStates[person.state];
+  const cost = person.parent !== undefined ? demoCost(demoUsage(index)) / 40 : demoCost(demoUsage(index));
   return {
     session_id: person.parent !== undefined ? `demo-session-${String(person.parent + 1).padStart(2, "0")}:sub` : id,
     parent_session_id: person.parent !== undefined ? `demo-session-${String(person.parent + 1).padStart(2, "0")}` : null, title: person.title,
@@ -53,7 +54,11 @@ function session(index: number, person: DemoPerson, coverage: "observed" | "part
       : meta.events.map((label, n) => ({ id: `demo-${index}-${n}`, at: minutes(person.since + 2 - n), kind: person.state, label })), artifact_refs: [],
     attention: person.attention, attention_since: minutes(person.since), tool: person.tool, segments,
     model: person.parent !== undefined ? "claude-haiku-5-5" : "claude-opus-5-5", agent_type: person.parent !== undefined ? "web-fetch" : null,
-    usage: demoUsage(index), cost_usd: person.parent !== undefined ? demoCost(demoUsage(index)) / 40 : demoCost(demoUsage(index)), subagents: [],
+    usage: demoUsage(index), cost_usd: cost, subagents: [],
+    request_costs: { older: false, steps: [0.14, 0.31, 0.12, 0.43].map((share, step) => ({
+      at: minutes(person.since + 8 - step * 2), model: "claude-opus-5-5", kind: "request",
+      cost_usd: Number((cost * share).toFixed(6)),
+    })) },
     detail: person.detail ?? null,
     plan: person.plan ? { title: null, note: null, steps: person.plan.map(([text, status]) => ({ text, status })), updated_at: minutes(person.since), closed: false } : null,
   };

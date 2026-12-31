@@ -1,0 +1,263 @@
+.readout {
+  display: grid;
+  gap: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(0, .8fr);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner);
+  background: var(--color-background-card);
+}
+
+.metrics > div {
+  display: grid;
+  align-content: start;
+  padding: .55rem .5rem;
+}
+
+.metrics > div + div {
+  border-inline-start: 1px solid var(--color-border);
+}
+
+.metrics dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: .25rem;
+  color: var(--color-text-secondary);
+  font-size: .6875rem;
+}
+
+.metrics svg, .unitDetails svg {
+  width: .8rem;
+  height: .8rem;
+  flex: none;
+}
+
+.metrics dd {
+  font-size: 1.65rem;
+  line-height: 1.25;
+  font-weight: var(--font-weight-semibold);
+}
+
+.health svg { color: light-dark(#a13757, #ff98ad); }
+.gold svg { color: light-dark(#805613, #ffd584); }
+
+.beforeGold { color: var(--color-text-secondary); font-size: .6875rem; }
+
+.health meter {
+  width: 100%;
+  height: .35rem;
+  margin-block-start: .25rem;
+  appearance: none;
+}
+
+.health meter::-webkit-meter-bar {
+  border: 0;
+  background: light-dark(#f2dbe1, #533241);
+}
+
+.health meter::-webkit-meter-optimum-value {
+  background: light-dark(#ac3d5e, #ff98ad);
+}
+
+.health meter::-moz-meter-bar {
+  background: light-dark(#ac3d5e, #ff98ad);
+}
+
+.zone h5 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem;
+  margin-block-end: .35rem;
+  font-size: .8125rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.zone h5 span, .muted, .timeline header span, .timeline time {
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+  font-weight: normal;
+}
+
+.units {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.25rem), 1fr));
+  gap: .35rem;
+}
+
+.units > li {
+  display: grid;
+  align-content: start;
+  gap: .2rem;
+  padding: .4rem .5rem;
+  border-inline-start: 2px solid var(--color-accent);
+  border-radius: var(--radius-inner);
+  background: var(--color-background-card);
+  font-size: .78rem;
+  overflow-wrap: anywhere;
+}
+
+.unitDetails, .unitDetails > span, .bench, .moves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+  color: var(--color-text-secondary);
+  font-size: .75rem;
+}
+
+.unitDetails > span { gap: .12rem; }
+.stars svg { fill: currentColor; color: light-dark(#805613, #ffd584); }
+
+.bench li, .moves > div {
+  padding: .2rem .45rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner);
+  overflow-wrap: anywhere;
+}
+
+.moves > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .45rem;
+  background: var(--color-background-card);
+}
+
+.moves dd { color: var(--color-text-primary); }
+
+.timeline {
+  min-width: 0;
+  margin-block-start: .85rem;
+}
+
+.timeline header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem;
+}
+
+.timeline h4 {
+  font-size: .875rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.timeline ol {
+  display: flex;
+  gap: .5rem;
+  overflow-x: auto;
+  padding: .5rem .125rem;
+}
+
+.timeline li { flex: 0 0 7rem; }
+
+.timeline button {
+  display: grid;
+  gap: .15rem;
+  width: 100%;
+  height: 100%;
+  padding: .3rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner);
+  background: var(--color-background-card);
+  text-align: start;
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+.timeline button:hover, .timeline button[aria-pressed="true"] {
+  background: var(--color-accent-muted);
+  border-color: var(--color-accent);
+  color: var(--color-text-accent);
+}
+
+.timeline button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+.thumbnail {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2.15;
+  overflow: hidden;
+  border-radius: var(--radius-inner);
+  background: #101620;
+  color: #d0d9e8;
+}
+
+.thumbnail img { width: 100%; height: 100%; object-fit: contain; }
+.timeline time { font-variant-numeric: tabular-nums; }
+
+.formation {
+  position: relative;
+  aspect-ratio: 1.75;
+  padding: .35rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 24%, var(--color-border) 24% 25%),
+    repeating-linear-gradient(90deg, transparent 0 13.6%, var(--color-border) 13.6% 14.3%),
+    var(--color-background-card);
+}
+
+.front, .back {
+  position: absolute;
+  inset-inline-start: .25rem;
+  padding-inline: .2rem;
+  background: var(--color-background-card);
+  color: var(--color-text-secondary);
+  font-size: .65rem;
+}
+
+.front { inset-block-start: .25rem; }
+.back { inset-block-end: .25rem; }
+
+.formation button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-background-card);
+  color: var(--color-text-accent);
+  cursor: pointer;
+  font-size: .75rem;
+  font-weight: var(--font-weight-semibold);
+}
+
+.positionNames { display: flex; flex-wrap: wrap; gap: .25rem; margin-block-start: .35rem; }
+.positionNames button {
+  padding: .16rem .35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-inner);
+  cursor: pointer;
+  font-size: .75rem;
+}
+.formation button[aria-pressed="true"], .positionNames button[aria-pressed="true"] {
+  background: var(--color-accent-muted);
+  border-color: var(--color-accent);
+}
+.formation button:focus-visible, .positionNames button:focus-visible { outline: 2px solid var(--color-accent); }
+.formation + .muted { margin-block-start: .3rem; }
+
+.roundMeta, .roundMeta > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .2rem;
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.roundMeta svg { width: .65rem; height: .65rem; color: light-dark(#a13757, #ff98ad); }

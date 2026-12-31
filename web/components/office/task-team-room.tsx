@@ -1,9 +1,10 @@
 "use client";
 
+import { DashboardHeader, DashboardPage } from "@/components/shared/dashboard-page";
 import { ButtonLink } from "@/components/ui/button";
-import { Button } from "@astryxdesign/core/Button";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
+import { Button } from "@/components/ui/action";
+import { ToggleButton } from "@/components/ui/action";
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/choice";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -39,8 +40,9 @@ export function TaskTeamRoom() {
   }, []);
   const workers = useMemo(() => projectRoom([], snapshot, !error, "task"), [snapshot, error]);
   const worker = workers.find(w => w.session_id === selected) ?? workers[0];
-  return <main id="main-content" className="office-page office-task-room-page">
-    <header className="office-heading"><div><p className="office-eyebrow">CURRENT TASK · RUNTIME TEAM</p><h1>The team behind this task.</h1><p className="office-subtitle">Temporary task participants. Your permanent skill employees stay in the main office.</p></div><ButtonLink href="/office" variant="outline" size="sm">Back to office</ButtonLink></header>
+  return <DashboardPage className="office-task-room-page space-y-6">
+    <DashboardHeader title="Task team" description="See the current task’s coordinator, subagents and their results."
+      actions={<ButtonLink href="/office">Back to office</ButtonLink>} />
     {error && <DataState state="error" title="Task connection unavailable" description="Reconnecting automatically. Active participants are marked unknown; last-known results remain available." />}
     {!snapshot && !error && <DataState state="loading" title="Reading the current task" description="This view does not start or replay work." />}
     {snapshot && !snapshot.task && <DataState state="empty" title="No current task" description="Send a task from the main office. Its actual coordinator and subagents will appear here." />}
@@ -53,5 +55,5 @@ export function TaskTeamRoom() {
       </section>
       {worker?.agent && <section className="office-direct office-agent-task" aria-label="Selected participant"><h2>{worker.agent.role === "coordinator" ? "Coordinator" : worker.agent.assignment}</h2><h3>Assignment</h3><p>{worker.agent.assignment}</p><h3>Thread</h3><p>{worker.agent.thread_id}</p>{worker.agent.parent_id && <><h3>Reports to</h3><p>{worker.agent.parent_id}</p></>}<h3>Result</h3><p>{worker.agent.result ?? "No result reported yet."}</p></section>}
     </>}
-  </main>;
+  </DashboardPage>;
 }

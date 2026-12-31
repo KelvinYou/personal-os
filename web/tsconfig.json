@@ -44,6 +44,7 @@
     ".next-browser-3075/types/**/*.ts",
     ".next-browser-tests/types/**/*.ts",
     ".next-collaboration-review/types/**/*.ts",
+    ".next-dashboard/types/**/*.ts",
     ".next-diag/types/**/*.ts",
     ".next-home-design/types/**/*.ts",
     ".next-home-edit/types/**/*.ts",
@@ -67,15 +68,17 @@
     ".next-posts/types/**/*.ts",
     ".next-skill-employees/types/**/*.ts",
     ".next-verify-3041/types/**/*.ts",
+    ".next-verify-3042/types/**/*.ts",
     ".next-verify-3043/types/**/*.ts",
     ".next-verify-3045/types/**/*.ts",
     ".next-verify-3047/types/**/*.ts",
     ".next-verify-3051/types/**/*.ts",
     ".next-verify-3053/types/**/*.ts",
     ".next-verify-3061/types/**/*.ts",
+    ".next-verify-3064/types/**/*.ts",
     ".next/types/**/*.ts",
     "next-env.d.ts",
-    ".next-verify-3064/types/**/*.ts"
+    ".next-verify-3046/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

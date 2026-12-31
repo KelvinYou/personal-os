@@ -1,4 +1,4 @@
-"""The travel share palette is generated from the Astryx neutral theme and must not drift."""
+"""The travel share palette is generated from the dashboard theme and must not drift."""
 import sys
 import unittest
 from pathlib import Path
@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / ".agents" / "skills" / "travel-plan" / "scripts"))
 
 import sync_tokens  # noqa: E402
 
-THEME = """@scope ([data-astryx-theme="neutral"]) { :scope {
+THEME = """@layer theme { :root {
   --color-background-body: light-dark(#f1f1f1, #1b1b1b); --color-background-card: light-dark(#ffffff, #1b1b1b);
   --color-text-primary: var(--color-on-dark); --color-text-primary: light-dark(#000000, #ffffff);
   --color-text-secondary: light-dark(#474747, #9e9e9e); --color-border: #00000014;
@@ -21,7 +21,7 @@ SHARE = (":root{color-scheme:light;--bg:#fff;--glass:rgba(255,255,255,.72)}\n"
 
 class TravelTokenTests(unittest.TestCase):
     def test_share_css_matches_theme(self):
-        self.assertTrue(sync_tokens.THEME.exists(), "Astryx theme missing; run `cd web && npm install`")
+        self.assertTrue(sync_tokens.THEME.exists(), "Dashboard theme missing at web/app/theme.css")
         current = sync_tokens.SHARE.read_text(encoding="utf-8")
         expected = sync_tokens.render(current, sync_tokens.THEME.read_text(encoding="utf-8"))
         self.assertEqual(current, expected, "run .agents/skills/travel-plan/scripts/sync_tokens.py")

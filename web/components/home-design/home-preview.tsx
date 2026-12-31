@@ -1,11 +1,10 @@
 "use client";
 
-import { Button } from "@astryxdesign/core/Button";
-import { Heading } from "@astryxdesign/core/Heading";
-import { HStack } from "@astryxdesign/core/HStack";
-import { Spinner } from "@astryxdesign/core/Spinner";
-import { Text } from "@astryxdesign/core/Text";
-import { VStack } from "@astryxdesign/core/VStack";
+import { Button } from "@/components/ui/action";
+import { DashboardHeader } from "@/components/shared/dashboard-page";
+import { HStack } from "@/components/ui/surface";
+import { Spinner } from "@/components/ui/surface";
+import { Text } from "@/components/ui/surface";
 import { useEffect, useRef, useState } from "react";
 import { Expand, ExternalLink } from "lucide-react";
 import { DataState } from "@/components/shared/data-state";
@@ -42,17 +41,12 @@ export function HomePreview() {
   }
 
   return <>
-    <header className="home-design-bar">
-      <VStack gap={0.5}>
-        <Heading level={1}>Home design</Heading>
-        <Text type="supporting" color="secondary">Mid-century minimal apartment. Dimensions are approximate, so measure on site before buying furniture.</Text>
-      </VStack>
-      <HStack gap={2} wrap="wrap">
-        <Button label="Full screen" variant="ghost" icon={<Expand size={16} aria-hidden="true" />} onClick={() => void fullscreen()} isDisabled={state !== "ready"} />
+    <DashboardHeader className="home-design-bar" title="Home design"
+      description={fullscreenError ? <span role="status">Full screen is unavailable here. Use Open viewer.</span> : "Apartment model. Verify dimensions on site before buying furniture."}
+      actions={<HStack gap={2} wrap="wrap">
+        <Button label="Full screen" variant="secondary" icon={<Expand size={16} aria-hidden="true" />} onClick={() => void fullscreen()} isDisabled={state !== "ready"} />
         <Button href="/home-design/viewer" target="_blank" rel="noopener noreferrer" label="Open viewer" variant="ghost" icon={<ExternalLink size={16} aria-hidden="true" />} />
-      </HStack>
-      {fullscreenError && <Text type="supporting" color="secondary" role="status">Full screen is unavailable in this browser. Use Open viewer for a larger view.</Text>}
-    </header>
+      </HStack>} />
     <section aria-label="Interactive apartment preview" className="home-design-stage">
       {state === "error"
         ? <DataState state="error" title="Preview unavailable" className="home-design-error" description="The apartment model could not load, or this browser could not start WebGL. Try again, or open the viewer directly." action={<Button label="Try again" variant="primary" onClick={() => { setState("loading"); setAttempt(value => value + 1); }} />} />

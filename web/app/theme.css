@@ -1,0 +1,45 @@
+/* Palette and typography adapted from the owner's career visual pages. */
+:root {
+  color-scheme: light;
+  --color-background-body: light-dark(#edf1f8, #151d2d);
+  --color-background-card: light-dark(#ffffff, #1d293d);
+  --color-background-muted: light-dark(#f1f4fa, #25344c);
+  --color-border: light-dark(#d5ddeb, #364862);
+  --color-field: light-dark(#a9b6cc, #62738f);
+  --color-text-primary: light-dark(#14213d, #eef2ff);
+  --color-text-secondary: light-dark(#56637f, #b2c0d7);
+  --color-text-accent: light-dark(#2448d8, #a6bbff);
+  --color-accent: var(--color-text-accent);
+  --color-on-accent: light-dark(#ffffff, #14213d);
+  --color-accent-muted: light-dark(#dfe6ff, #2b406e);
+  --color-text-info: var(--color-text-accent);
+  --color-text-success: light-dark(#0f7453, #91dfc3);
+  --color-text-warning: light-dark(#805500, #f5cd81);
+  --color-text-error: light-dark(#b92d21, #ffa9a0);
+  --color-icon-blue: var(--color-text-accent);
+  --color-icon-orange: light-dark(#a55320, #ffb98d);
+  --color-icon-teal: var(--color-text-success);
+  --color-icon-yellow: var(--color-text-warning);
+  --color-icon-purple: light-dark(#664697, #c4a8ed);
+  --color-icon-red: var(--color-text-error);
+  --color-data-categorical-blue: var(--color-icon-blue);
+  --color-data-categorical-teal: var(--color-icon-teal);
+  --color-data-categorical-purple: var(--color-icon-purple);
+  --color-data-categorical-pink: light-dark(#a74366, #f09dbb);
+  --color-data-gray-2: var(--color-field);
+  --font-family-body: "Avenir Next", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-family-heading: var(--font-family-body);
+  --font-family-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-family-code: var(--font-family-mono);
+  --font-weight-regular: 400;
+  --font-weight-medium: 550;
+  --font-weight-semibold: 650;
+  --radius-inner: .375rem;
+  --radius-element: .625rem;
+  --radius-container: .75rem;
+  --radius-page: .75rem;
+  --radius-full: 999px;
+  --radius-md: var(--radius-element);
+  --radius-sm: var(--radius-inner);
+}
+:root.dark { color-scheme: dark; }

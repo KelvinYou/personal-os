@@ -5,7 +5,8 @@
 // under its area. Nodes no workflow reaches get their own group, and the full
 // graph is behind a toggle for debugging. All views read the same flows.json.
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@astryxdesign/core/Button";
+import { Button } from "@/components/ui/action";
+import { Collapsible } from "@/components/ui/disclosure";
 import { FlowGraphView } from "@/components/flow-graph";
 import { FlowMapView } from "@/components/flow-map";
 import type { FlowMap } from "@/lib/flow-map";
@@ -54,14 +55,9 @@ export function FlowExplorer({ graph, map }: { graph: FlowGraph; map: FlowMap })
         afterArea={(area) => trace(area)}
         footer={
           map.unreached.length > 0 && (
-            <section className="fm-loose" aria-labelledby="fm-loose-t">
-              <div id="fm-loose-t" className="fm-loose-title">
-                没有 workflow 触发（{unreachedCount}）
-              </div>
-              <p className="fm-loose-hint">
-                从任何 workflow 顺着边都走不到。被 import 的 lib 也在这里（graph 只看 Makefile 调用）；
-                剩下的可能是没登记的 workflow，或已经不用的脚本。点一个看它连着什么。
-              </p>
+            <Collapsible className="rounded-lg border px-4 py-3" defaultIsOpen={false}
+              trigger={`没有 workflow 触发（${unreachedCount}）`}>
+              <p className="mt-3 text-sm text-muted-foreground">选择一个节点查看依赖。表中也包含通过 import 使用的模块。</p>
               {map.unreached.map((g) => (
                 <div key={g.name} className="fm-loose-group">
                   <span className="fm-loose-name">
@@ -82,7 +78,7 @@ export function FlowExplorer({ graph, map }: { graph: FlowGraph; map: FlowMap })
                 </div>
               ))}
               {trace(UNREACHED)}
-            </section>
+            </Collapsible>
           )
         }
       />

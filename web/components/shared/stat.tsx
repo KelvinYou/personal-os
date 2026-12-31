@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Card } from "@astryxdesign/core/Card";
+import { Card } from "@/components/ui/surface";
 import { cn } from "@/lib/utils";
 
 export function Stat({

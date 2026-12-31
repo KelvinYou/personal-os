@@ -46,7 +46,6 @@
 |---|---|---|
 | 需求或想法 → 实施计划 / 技术设计 / ADR | `/design-doc` | [`dev-sop.md`](dev-sop.md) |
 | 写 / 改技术文档、说明页、README；文档难懂、像 blog；记录文档类 correction | `/doc-writing` |  |
-| 改 web/ 的任何页面或 UI 组件 | `/astryx-project` |  |
 | 新 UI 的视觉方向、字体、不要模板感 | `/frontend-design` |  |
 | 说 web/ 改好之前先跑一遍并留证据；页面坏了 / 卡住 | `/verify-web` |  |
 | 给 3D office / 世界加房间、家具、角色 | `/world-builder` | [`3d-scene-standard.md`](design/3d-scene-standard.md)<br>[`3d-world-workflow.md`](design/3d-world-workflow.md) |

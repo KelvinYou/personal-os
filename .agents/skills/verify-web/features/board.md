@@ -2,67 +2,53 @@
 
 ## Sub-features
 
-- Top line answers "does anything need me?": a large headline (`Nothing needs you.` or
-  `N agents need you.` in amber) and a subline with working count, sessions finished today and
-  today's list-price spend.
-- `Today, hour by hour`: one bar per session from local midnight to now, coloured by state
-  (green working, amber waiting on you, muted idle). Same-title runs share one lane. Wide bars carry
-  their title; hover/focus shows a tooltip. Clicking a bar scrolls to that session and opens its details.
-- `Needs you` band appears only when something waits; each card shows the wait as a large number.
-- `Working now` groups cards into lanes by office station; empty lanes are hidden.
-- `Finished today`: review + done since local midnight, newest first. The office's "Ready for review"
-  zone is only a timer, so it is folded in and marked `New`. A bar under each row scales to the
-  largest cost. Two or more rows with the same title collapse into `N× title` with a total.
-- Cards and rows are named by session title (Claude ai-title/custom-title, Codex thread name).
-  `codex exec` runs ride inside the card of the session that started them (`N Codex runs` + cost,
-  added to its total); a run whose caller is off the board keeps its own row ("Scripted Codex run",
-  or `Codex run for "<caller>"` with a `Started by` link). The 3D office keeps its character names.
-- AI value score (`office.judge` on): a coloured 1–10 chip leads each finished row ("–" while unscored);
-  the row's details open with the reason, the result and up to three savings tips. Data:
-  `/api/office/judgements`, which also starts a background `scripts/session_judge.py` run. Demo mode
-  uses fixed scores for the three finished demo sessions.
-- Cost includes subagents; a trailing `+` means some tokens used a model without a price in
-  `office.prices` (private thresholds).
-- `Details` (cards) or clicking a row opens the plan checklist, a flow strip with time per activity,
-  cost, tokens, cache, model, start time and active span, a per-subagent cost table and the last 12
-  steps, each with its detail (file, command, query or message line).
-- Visualisation (2026-12-15, radar §3.5): cards show the current step's detail under the activity
-  line, a plan bar (`Step N of M`, percent, one tick per step, `Now` / `Next`) when the agent keeps a
-  plan, and a flow strip coloured by activity. The headline adds `Live plans: X of Y steps done`.
-  Finished rows carry an `X/Y` plan chip. The timeline has a `State | Activity` toggle; Activity
-  colours each bar by tool kind. No plan → no percentage.
-- `?mode=demo` renders the synthetic team scenario; it never reads sessions.
-- Repo scope (2026-12-15): the board reads every repo under home (`/api/office/state?scope=all`); the 3D
-  office stays on personal-os. Chips under the header (`All repos N`, then one per repo, busiest first)
-  filter all sections; the choice is kept in `?repo=`. A repo nested in another reads `outer/inner`
-  (`personal-os/data`). With more than one repo and `All` selected, cards and rows show a repo tag.
-  The judge scores sessions from every repo. Cap: `office.board_max_sessions` (thresholds).
+- The count row filters the timeline by `All`, `Needs you`, `Working`, or `Finished`.
+  Waiting sessions appear first, longest wait first. Finished covers review and done since local
+  midnight, newest first.
+- Each session has one row with its waiting time or current activity and plan progress when
+  available. All bars use the same time scale across status filters. `State | Activity` changes
+  the colours, with the legend next to the control. Long desktop timelines scroll with the ruler
+  pinned. On mobile the bars span the row beneath the session label.
+- `Cost` (also `/board?view=cost`) makes the horizontal scale USD. Each segment represents a priced model request or a
+  cumulative usage update. A row opens the itemized list with timestamps, model names and costs,
+  including any records marked `Unpriced`. The estimates use the configured list prices. Cost
+  records describe model usage, so they do not map one-to-one to tools or plan steps.
+- Click a row or press Enter to open the details under it. Opening another row closes the previous
+  one. Details include the timeline range, plan checklist, time by activity, estimated cost,
+  tokens, cache, model, delegated work and the last 12 steps.
+- The total for the selected repo scope appears in the timeline header. Estimates include subagents
+  and scripted Codex runs. A trailing `+` means some token usage is unpriced in `office.prices`.
+- When `office.judge` is on, scored finished sessions show their value out of 10. The details contain
+  the review, outcome and savings tips. `/api/office/judgements` also starts the background judge.
+- Scripted Codex runs attach to their caller's row. An orphan run gets its own row and can link to
+  its caller via `Started by` if that caller is on the board.
+- The `Repository` dropdown updates the board scope and stores the selection in `?repo=`.
+  `All repositories` shows the repo on each row. The board reads every repository under home up
+  to `office.board_max_sessions`. The 3D office stays on personal-os.
+- `?mode=demo` renders eight synthetic sessions with fixed scores for three finished sessions.
 
 ## How to get to it (user POV)
 
-Sidebar **Spaces → Agent board** → `/board`. Data: `/api/office/state?scope=all` (Codex + Claude Code
+Sidebar **Workspace → Agent board** → `/board`. Data: `/api/office/state?scope=all` (Codex + Claude Code
 transcripts via `scripts/office_monitor.py --scope all`) plus `/api/office/execution` for office-owned runs.
-Columns, timeline and grouping come from `lib/agent-board.ts`.
+Session accounting and timeline data come from `lib/agent-board.ts`.
 
 ## Driving it with drive.mjs
 
 ```bash
 cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
-  --route "/board?mode=demo" --heading "Agent board" --expect-text "AI value score" --full --label board-demo
+  --route "/board?mode=demo" --heading "Agent board" --click "Needs you 2" --click Cost --expect-text "Recorded cost (USD)" --full --read-only --label board-demo
 cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
-  --route /board --heading "Agent board" --expect-text "Today, hour by hour" --full --label board-live
+  --route /board --heading "Agent board" --wait-for '.board-chart-row' --read-only --label board-live
 ```
 
-Add `--width 320` and `--dark` for layout changes. Check `document.documentElement.scrollWidth`
-equals the viewport width at 320px (bar tooltips and the needs grid have overflowed before).
+Add `--width 320` and `--dark` to check narrow dark mode. For keyboard disclosure, focus the
+row button whose accessible name begins with `Rebalance the ETF watchlist`, press Enter, and check
+that its `aria-expanded` becomes true and the AI review is visible.
 
 ## Gotchas
 
-- `Details` and Finished rows are `<summary>` elements, not buttons: `--click` cannot find them.
-  Assert their text with `--expect-text`, or click with Playwright MCP.
-- Timeline bars are buttons with `aria-label` starting with the title; click one with Playwright
-  (`button[aria-label^="Rebalance the ETF watchlist"]` in demo) to test scroll-and-open.
-- Live data changes between drives; compare `after.png`, not exact counts.
-- An empty board is a valid state (`No agent sessions today`), not a failure.
-- Cost is a list-price estimate, not a bill: subscription plans are not charged per token.
-- Execution API returning 503 (not configured) is expected; the board then shows observed sessions only.
+- Live data changes between drives. Use exact counts only in demo.
+- `No agent sessions today` is a valid live empty state.
+- Cost is a list-price estimate. Subscription plans are billed separately.
+- Execution API returning 503 (not configured) is expected.

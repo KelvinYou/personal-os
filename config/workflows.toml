@@ -220,10 +220,10 @@ make = ["scene-assets", "scene-plan", "scene-preview", "scene-check", "scene-sto
 
 [[workflow]]
 id = "web-ui"
-title = "Build or change web/ UI with Astryx components"
+title = "Build or change the dashboard with its shared theme and controls"
 area = "dev"
 trigger = "manual"
-skill = "astryx-project"
+skill = "frontend-design"
 
 [[workflow]]
 id = "repo-integration"

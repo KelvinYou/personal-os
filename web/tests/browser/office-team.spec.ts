@@ -65,8 +65,7 @@ test("team task: dispatch once, reload, results, keyboard, reflow", async ({ pag
   await test.step("dispatch a team task", async () => {
     await expect(page.getByRole("radio", { name: "Solo", exact: true })).toBeChecked();
     await page.getByRole("radio", { name: "Team · two subagents" }).check();
-    await page.getByRole("combobox", { name: "Assigned employee", exact: true }).click();
-    await page.getByRole("option", { name: "Contract Guardian", exact: true }).click();
+    await page.getByRole("combobox", { name: "Assigned employee", exact: true }).selectOption({ label: "Contract Guardian" });
     await page.getByLabel("Task instruction").fill("For this synthetic acceptance smoke, skip the assigned skill workflow. Ask one subagent to return ALPHA and the other BETA. Do not use shell, file, network or connector tools. Wait for both and return ALPHA + BETA.");
     await page.getByRole("button", { name: "Send task", exact: true }).click();
     await expect(page.locator(".office-team-members button")).toHaveCount(3);
@@ -88,9 +87,10 @@ test("team task: dispatch once, reload, results, keyboard, reflow", async ({ pag
 
   await test.step("fullscreen, select box, 3D team view", async () => {
     await page.getByRole("button", { name: "Fullscreen", exact: true }).click();
-    await page.getByRole("combobox", { name: "Assigned employee", exact: true }).click();
-    await expect(page.getByRole("listbox")).toBeVisible();
-    await page.keyboard.press("Escape");
+    const employee = page.getByRole("combobox", { name: "Assigned employee", exact: true });
+    await expect(employee).toBeVisible();
+    await employee.focus();
+    await expect(employee).toBeFocused();
     await page.getByRole("button", { name: "Exit fullscreen", exact: true }).click();
     await page.getByRole("link", { name: "View task team in 3D", exact: true }).click();
     await expect(page.locator(".office-team-worker")).toHaveCount(3);
@@ -111,7 +111,7 @@ test("team task: dispatch once, reload, results, keyboard, reflow", async ({ pag
 
   await test.step("keyboard activation and dark theme", async () => {
     await page.setViewportSize({ width: 1440, height: 1000 });
-    // The room/list switch is an Astryx SegmentedControl: each option is a radio.
+    // Each room/list option is a native radio.
     const workerList = page.getByRole("radio", { name: "Worker list", exact: true });
     await workerList.focus();
     await page.keyboard.press("Enter");

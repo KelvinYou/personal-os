@@ -1,39 +1,25 @@
-'use client';
+"use client";
 
-import { createContext } from 'react';
-import { Selector } from '@astryxdesign/core/Selector';
+import { useId } from "react";
 
 export interface SelectOption { value: string; label: string; description?: string; disabled?: boolean }
-/**
- * Pass `label` for a visible Astryx field label, or `aria-label` when the surrounding UI already
- * names the control. Do not pair this with an external `<label htmlFor>`: the Astryx trigger owns
- * its label association.
- */
-type SelectProps = { name?: string; value: string; onValueChange: (value: string) => void; options: SelectOption[]; placeholder?: string; disabled?: boolean; className?: string; 'data-testid'?: string }
-  & ({ label: string; 'aria-label'?: never } | { label?: never; 'aria-label': string });
+type SelectProps = { name?: string; value: string; onValueChange: (value: string) => void; options: SelectOption[];
+  placeholder?: string; disabled?: boolean; className?: string; "data-testid"?: string }
+  & ({ label: string; "aria-label"?: never } | { label?: never; "aria-label": string });
 
-/**
- * Kept for call-site compatibility: fullscreen roots still provide themselves.
- * Astryx layers its own popover, so the value is not read here.
- */
-export const PortalRootContext = createContext<HTMLElement | null>(null);
-
-/** Adapter over the Astryx Selector. Business values are passed through without numeric coercion. */
-export function Select({ name, value, onValueChange, options, placeholder = 'Choose an option', disabled, className, label, 'aria-label': ariaLabel, 'data-testid': testId }: SelectProps) {
-  return (
-    <div className={className}>
-      <Selector
-        label={label ?? ariaLabel ?? placeholder}
-        isLabelHidden={!label}
-        htmlName={name}
-        value={value === '' ? undefined : value}
-        onChange={onValueChange}
-        options={options}
-        placeholder={placeholder}
-        isDisabled={disabled}
-        width="100%"
-        data-testid={testId}
-      />
+export function Select({ name, value, onValueChange, options, placeholder = "Choose an option", disabled,
+  className, label, "aria-label": ariaLabel, "data-testid": testId }: SelectProps) {
+  const id = useId();
+  return <div className={className}>
+    <div className="ui-field">
+      <label htmlFor={id} className={ariaLabel ? "sr-only" : undefined}>{label ?? ariaLabel}</label>
+      <select id={id} name={name} value={value} disabled={disabled} className="ui-input ui-select" data-testid={testId}
+        onChange={event => onValueChange(event.currentTarget.value)}>
+        {!options.some(option => option.value === "") && <option value="" disabled>{placeholder}</option>}
+        {options.map(option => <option key={option.value} value={option.value} disabled={option.disabled}>
+          {option.description ? `${option.label} · ${option.description}` : option.label}
+        </option>)}
+      </select>
     </div>
-  );
+  </div>;
 }

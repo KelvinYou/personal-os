@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@astryxdesign/core/Badge";
+import { Badge } from "@/components/ui/surface";
 
 export interface FinanceTab { id: string; label: string; icon?: ReactNode; badge?: string; content: ReactNode }
 

@@ -1,10 +1,10 @@
 "use client";
 
 import { ButtonLink } from "@/components/ui/button";
-import { Button } from "@astryxdesign/core/Button";
-import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
-import { TextArea } from "@astryxdesign/core/TextArea";
-import { TextInput } from "@astryxdesign/core/TextInput";
+import { Button } from "@/components/ui/action";
+import { RadioList, RadioListItem } from "@/components/ui/choice";
+import { TextArea } from "@/components/ui/fields";
+import { TextInput } from "@/components/ui/fields";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Send, Square, RotateCcw, MessageSquare, Crosshair } from "lucide-react";
 import { Select } from "@/components/shared/select";

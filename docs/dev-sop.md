@@ -141,15 +141,9 @@ report; each rule names its evidence level there.
 
 ## UI reuse and acceptance
 
-For UI work, compose from [Astryx](https://github.com/meta/astryx) components (`@astryxdesign/core/<Name>`) and its
-theme tokens (`var(--color-*)`, `var(--radius-*)`); the docs live at https://astryx.atmeta.com
-and `npx @astryxdesign/cli docs <component>`. An explicit brief and the host product's
-language still take precedence.
-
-Standalone HTML (a page outside the Next app) links the pinned Astryx stylesheets from
-jsDelivr (`@astryxdesign/core@<ver>/dist/astryx.css` and
-`@astryxdesign/theme-neutral@<ver>/dist/theme.css`) and sets
-`<html data-astryx-theme="neutral">`; pages that must work offline inline those files.
+For dashboard UI, reuse the shared CSS theme, native controls and page frame in
+[`web/`](../web/README.md#interface-design). Standalone HTML uses the host product’s
+palette and inlines its CSS when it needs to work offline.
 
 Record three short lines in the task or PR: **page pattern**, **reused components/assets**,
 and **new design decisions**. Reuse the existing implementation when it meets the

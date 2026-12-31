@@ -1,17 +1,15 @@
-import { CreditCard, CalendarDays, Landmark, Wallet, LockKeyhole, TrendingUp, ChartPie, ChartNoAxesCombined, Percent, BellRing, ReceiptText } from "lucide-react";
+import { DashboardHeader, DashboardPage } from "@/components/shared/dashboard-page";
+import { CreditCard, CalendarDays, Landmark, Wallet, TrendingUp, BellRing, ReceiptText } from "lucide-react";
 import { AllocationPanel } from "@/components/allocation-panel";
 import { CashTable } from "@/components/cash-table";
 import { LiabilitiesPanel } from "@/components/liabilities-panel";
 import { MaturityPanel } from "@/components/maturity-panel";
 import { PositionsTable } from "@/components/positions-table";
 import { SectionCard } from "@/components/shared/section-card";
-import { Stat } from "@/components/shared/stat";
-import { Banner } from "@astryxdesign/core/Banner";
-import { Card } from "@astryxdesign/core/Card";
+import { Banner, Card } from "@/components/ui/surface";
 import { TrackedAssetsChart } from "@/components/tracked-assets-chart";
 import { FinanceAttention } from "@/components/finance/finance-attention";
 import { FinanceTabs } from "@/components/finance/finance-tabs";
-import { PnlBars, RateBars } from "@/components/finance/holding-bars";
 import { loadActivity } from "@/lib/activity";
 import { FinanceJournal } from "@/components/finance-journal";
 import { DataState } from "@/components/shared/data-state";
@@ -21,34 +19,30 @@ import { Money, Private, PrivacyProvider, PrivacyToggle } from "@/components/sha
 
 export const dynamic = "force-dynamic";
 
-const signed = (v: number) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}%`;
-
-/** Summary → needs attention → trend and mix → holdings detail in tabs
+/** Balance and history → allocation → needs attention → holding details.
  * Every figure comes from
  * scripts/wealth_check.py or lib/activity; this page only arranges them. */
 export default async function Page() {
   const [result, activity] = await Promise.all([loadReport(), loadActivity()]);
   if (!result.ok) return (
-    <main id="main-content" className="container max-w-2xl py-16">
+    <DashboardPage className="space-y-8">
+      <DashboardHeader title="Financial overview" />
       <Banner status="error" title={result.message} description={<>Finance data could not be loaded. Run <code>make wealth</code> in the repository to inspect the error.</>}>
         {result.detail && <pre className="mt-4 overflow-x-auto rounded-lg bg-muted p-3 text-xs">{result.detail}</pre>}
       </Banner>
-    </main>
+    </DashboardPage>
   );
   const r = result.report;
   const current = activity.ok ? activity.report.current_month : null;
   const adjusted = r.balance_sheet.after_known_debt_myr;
   const partial = !r.liabilities.balances_complete || r.allocation.incomplete || r.excluded_cash.length > 0;
   const attention = r.attention.length;
-  const missingDebt = r.liabilities.accounts.filter(d => d.outstanding_myr === null).length;
 
   const cashTab = <div className="space-y-8">
-    <div className="grid gap-3 sm:grid-cols-3">
-      <Stat className="finance-mini-stat" icon={Landmark} label="Cash & savings" value={<Money value={r.cash.total_cash} />} hint={`${r.cash.accounts.length} accounts`} />
-      <Stat className="finance-mini-stat" icon={Wallet} label="Available / unlocked" value={<Money value={r.cash.liquid_now} />} hint="Includes T+1 funds" />
-      <Stat className="finance-mini-stat" icon={LockKeyhole} label="Fixed deposits" value={<Money value={r.cash.locked} />} hint="Locked until maturity" />
-    </div>
-    <RateBars report={r} />
+    <dl className="finance-balance-metrics">
+      <div><dt>Total cash &amp; savings</dt><dd className="num"><Money value={r.cash.total_cash} /></dd></div>
+      <div><dt>Available cash, including T+1</dt><dd className="num"><Money value={r.cash.liquid_now} /></dd></div>
+    </dl>
     <CashTable report={r} />
     <div>
       <h3 className="flex items-center gap-2 text-sm font-semibold"><CalendarDays size={16} aria-hidden="true" className="text-muted-foreground" />Maturities within {r.thresholds.maturity_alert_days} days</h3>
@@ -60,58 +54,51 @@ export default async function Page() {
     </div>}
   </div>;
 
-  const stocksTab = <div className="space-y-8">
-    <div className="grid gap-3 sm:grid-cols-3">
-      <Stat className="finance-mini-stat" icon={TrendingUp} label="Stock market value" value={<Money value={r.stocks.total_myr} />} hint={`${r.stocks.priced_count} of ${r.stocks.total_count} holdings priced`} />
-    </div>
-    {r.allocation.incomplete && <p className="text-sm text-warning">Incomplete: unpriced positions ({r.allocation.unpriced_symbols.join(", ")}) are excluded.</p>}
-    <PnlBars report={r} />
-    <PositionsTable report={r} />
-  </div>;
-
   return (
-    <PrivacyProvider><main id="main-content" className="finance-page container max-w-6xl space-y-10 py-10 md:py-14">
-      <header className="finance-header">
-        <p className="eyebrow">Your money, in perspective</p>
-        <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-          <div><h1 className="text-4xl font-semibold tracking-tight md:text-5xl">Financial overview</h1><p className="mt-3 text-sm text-muted-foreground">Assets, recorded debt and monthly commitments.</p></div>
-          <div className="flex flex-col items-start gap-3 sm:items-end"><PrivacyToggle /><p className="as-of">As of <time>{r.as_of}</time><span>MYR · Private local view</span></p></div>
-        </div>
-      </header>
-
-      <section aria-label="Balance overview" className="space-y-3">
-        <div className="kpi-strip">
-          <Stat className="kpi-primary" icon={Landmark} label="Gross tracked assets" value={<Money value={r.tracked_total_myr} />} hint="Before debt · cash, savings and priced investments" />
-          <Stat icon={CreditCard} label="After known debt" value={adjusted === null ? "Unknown" : <Money value={adjusted} />} hint={partial ? `Partial · ${missingDebt ? `${missingDebt} debts lack principal` : "excluded assets"}` : "Recorded assets less observed debt"} />
-          <Stat icon={ChartNoAxesCombined} label="This month" value={current?.changePct == null ? "Unavailable" : signed(current.changePct)}
-            hint={current?.change == null ? "Needs snapshots this month and last" : <>{current.change >= 0 ? "+" : "−"}<Money value={Math.abs(current.change)} /> · {current.previous?.date} → {current.snapshot.date} · includes cash flows, not return</>} />
-          <Stat icon={Percent} label="Cash yield" value={pct(r.cash.weighted_avg_rate, 2)} hint="Recorded weighted average on cash & savings" />
-        </div>
-        <p className="text-xs leading-relaxed text-muted-foreground">Tracked view, not a complete net-worth statement: unconverted wallets, property, unpriced products and unrecorded debt are outside the MYR total.</p>
-      </section>
-
-      <SectionCard id="attention" icon={BellRing} title={attention ? `Needs attention · ${attention}` : "Needs attention"} description="Ranked by severity. Each item links to where it is resolved.">
-        <FinanceAttention report={r} />
-      </SectionCard>
+    <PrivacyProvider><DashboardPage className="finance-page space-y-7">
+      <DashboardHeader title="Financial overview"
+        actions={<div className="flex flex-wrap items-center gap-3"><PrivacyToggle /><p className="as-of">As of <time dateTime={r.as_of}>{r.as_of}</time> · MYR</p></div>} />
 
       <div className="finance-analysis">
-        <SectionCard id="history" icon={ChartNoAxesCombined} title="Gross asset history" description="Observed totals before debt. Missing dates are not backfilled.">
-          {activity.ok ? <TrackedAssetsChart points={activity.report.points} months={activity.report.months} asOf={activity.report.as_of} collapseBreakdown /> : <DataState state="error" title="History unavailable" description={activity.message} />}
-        </SectionCard>
-        <SectionCard id="allocation" icon={ChartPie} title="Asset allocation" description="Share of gross tracked assets, before debt.">
-          <AllocationPanel slices={r.allocation.slices} total={r.tracked_total_myr} investments={activity.ok ? activity.report.investments : null} stacked />
+        <section id="history" aria-labelledby="asset-balance-heading" className="finance-chart-card finance-balance">
+          <header className="finance-balance-header">
+            <div>
+              <h2 id="asset-balance-heading">Gross tracked assets</h2>
+              <p className="finance-balance-total num"><Money value={r.tracked_total_myr} /></p>
+            </div>
+            <dl className="finance-balance-metrics">
+              <div>
+                <dt>{partial ? <a href={attention ? "#attention" : "#liabilities"}>After known debt (partial)</a> : "After known debt"}</dt>
+                <dd className="num">{adjusted === null ? "Unknown" : <Money value={adjusted} />}</dd>
+              </div>
+              <div>
+                <dt>Annual cash yield</dt>
+                <dd className="num">{pct(r.cash.weighted_avg_rate, 2)}</dd>
+              </div>
+            </dl>
+          </header>
+          <div className="finance-chart-body">
+            {activity.ok ? <TrackedAssetsChart points={activity.report.points} months={activity.report.months} asOf={activity.report.as_of} current={current} /> : <DataState state="error" title="History unavailable" description={activity.message} />}
+          </div>
+        </section>
+        <SectionCard id="allocation" className="finance-chart-card" title="Asset allocation">
+          <AllocationPanel slices={r.allocation.slices} investments={activity.ok ? activity.report.investments : null} />
         </SectionCard>
       </div>
+      <p className="finance-scope text-xs text-muted-foreground">Totals exclude property, unpriced assets, unconverted wallets and unrecorded debt.</p>
 
-      <section aria-labelledby="holdings-heading" className="space-y-4">
-        <h2 id="holdings-heading" className="text-base font-semibold tracking-tight md:text-lg">Holdings and records</h2>
-        <FinanceTabs label="Holdings and records" tabs={[
+      <SectionCard id="attention" icon={BellRing} title={attention ? `Needs attention · ${attention}` : "Needs attention"}>
+        <FinanceAttention report={r} linkTitles />
+      </SectionCard>
+
+      <section aria-label="Accounts and activity">
+        <FinanceTabs label="Accounts and activity" tabs={[
           { id: "cash", label: "Cash & savings", icon: <Landmark size={16} aria-hidden="true" />, badge: String(r.cash.accounts.length), content: cashTab },
-          { id: "stocks", label: "Investments", icon: <TrendingUp size={16} aria-hidden="true" />, badge: String(r.stocks.total_count), content: stocksTab },
-          { id: "liabilities", label: "Liabilities", icon: <CreditCard size={16} aria-hidden="true" />, badge: missingDebt ? `${missingDebt} missing` : undefined, content: <div className="space-y-4"><p className="text-sm text-muted-foreground">Outstanding balances reduce assets. Monthly installments describe cash flow and are not deducted again.</p><LiabilitiesPanel report={r} /></div> },
+          { id: "stocks", label: "Investments", icon: <TrendingUp size={16} aria-hidden="true" />, badge: String(r.stocks.total_count), content: <PositionsTable report={r} /> },
+          { id: "liabilities", label: "Liabilities", icon: <CreditCard size={16} aria-hidden="true" />, content: <LiabilitiesPanel report={r} /> },
           { id: "activity", label: "Journal", icon: <ReceiptText size={16} aria-hidden="true" />, content: activity.ok ? <FinanceJournal entries={activity.report.transactions} state={activity.report.journal_state} /> : <DataState state="error" title="Journal unavailable" description={activity.message} /> },
         ]} />
       </section>
-    </main></PrivacyProvider>
+    </DashboardPage></PrivacyProvider>
   );
 }

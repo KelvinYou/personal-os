@@ -1,4 +1,4 @@
-# Tracked Assets — 本地理财仪表盘
+# Personal OS Dashboard
 
 **Local only. 不部署。** 本应用读取用户独立的 private `data/` 仓库里的 Tracked Assets 数据（不是完整净资产）；
 `repos/ai-stock-analysis` 是 public repo，两者的隔离是有意为之
@@ -11,7 +11,7 @@ private 数据的托管边界。
 make web          # 仓库根目录，等价于 cd web && npm run dev
 ```
 
-首次需要 `cd web && npm install`。
+首次需要 `cd web && npm install`。首页链接到 Agent board、财务、社媒和 3D 空间。
 
 `npm run dev` and `npm start` bind to `127.0.0.1` only, including when invoked
 through `make web` or `make office`. Open `http://127.0.0.1:3000` on this computer;
@@ -47,23 +47,26 @@ Optional private `data/finance/travel-cash.yaml` wallets are shown in CNY withou
 numbers come from its `scripts/accounts_report.py`; this app does not recompute them. Pass / send back writes one row to
 social-lab's review record, only for the exact pages on screen. The page never publishes, replies or likes.
 
+## Build and check every dashboard page
+
+Run `npm run build:dashboard` from `web/`. The script compiles all Next.js routes into
+`.next-dashboard`, starts a separate browser-check instance, and checks the overview,
+navigation, workspace pages, diagnostics and 3D routes. It needs Chrome and the local
+data and model described in the feature map. The read-only checks save screenshots and
+step outcomes under `.verify-web/dashboard-*/`. Set `VERIFY_PORT` to use a different
+verification port.
+
 ## Interface design
 
-The UI uses [Astryx](https://github.com/meta/astryx) (Meta's open-source design system,
-MIT, beta). There is no local design system: no token file, no design lint, no
-component gallery.
+The dashboard uses a local CSS theme derived from the owner's career visual pages.
+The light palette pairs a blue-grey canvas with navy text and a single blue action
+colour. Dark mode uses the same roles. Data and warning colours have semantic names.
 
-- Packages: `@astryxdesign/core` and `@astryxdesign/theme-neutral`, pinned exactly in
-  `package.json`; peer `@stylexjs/stylex`.
-- `app/globals.css` imports the Astryx fonts, reset, component CSS and theme after the
-  `@layer reset, astryx-base, astryx-theme;` line, which must stay first. Tailwind 3 stays
-  for layout utilities with preflight off; its colour names map to Astryx tokens in
-  `tailwind.config.ts`.
-- `app/providers.tsx` wraps the app in `<Theme theme={neutralTheme} mode>` and
-  `<LinkProvider component={Link}>`; `useColorMode()` drives the nav light/dark toggle.
-- `components/ui/button.tsx` (`Button`, `ButtonLink`), `components/shared/select.tsx`,
-  `section-card.tsx` and `stat.tsx` are thin adapters over Astryx `Button`, `Selector`
-  and `Card`, kept so existing call sites did not change. New UI imports Astryx
-  components directly (`@astryxdesign/core/<Name>`).
-- Page CSS reads Astryx variables (`var(--color-text-secondary)`, `var(--radius-element)`, …).
-- Component docs: https://astryx.atmeta.com or `npx @astryxdesign/cli docs <name>`.
+- `app/theme.css` owns colour, typography and radii. Tailwind utilities use the same
+  values through `tailwind.config.ts`.
+- `app/controls.css` styles native controls. `components/ui/` supplies shared React
+  components for actions, forms, disclosure, tables and media dialogs.
+- `components/shared/dashboard-page.tsx` sets the page rhythm. Use it for standard
+  pages. Office and Home have full-height viewports in the same app shell.
+- `app/providers.tsx` stores the appearance choice. The standalone Home viewer
+  reads the same palette. The build script checks routes and read-only interactions.

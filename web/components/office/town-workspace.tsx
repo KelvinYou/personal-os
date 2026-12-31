@@ -4,11 +4,11 @@
 // Reached via /office?scene=town. Bug fixes only; new features go to the radar.
 
 import { Button, ButtonLink } from "@/components/ui/button";
-import { Button as AstryxButton } from "@astryxdesign/core/Button";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
-import { IconButton } from "@astryxdesign/core/IconButton";
-import { SegmentedControl, SegmentedControlItem } from "@astryxdesign/core/SegmentedControl";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Button as SceneButton } from "@/components/ui/action";
+import { Collapsible } from "@/components/ui/disclosure";
+import { IconButton } from "@/components/ui/action";
+import { SegmentedControl, SegmentedControlItem } from "@/components/ui/choice";
+import { ToggleButton } from "@/components/ui/action";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
@@ -214,6 +214,6 @@ function SessionDetails({ session, showEvents, onToggle }: { session: OfficeSess
     <section className="office-current"><p className="office-section-label">LAST OBSERVED ACTIVITY</p><div className="office-current-title"><span><Icon size={17} /></span><h3>{session.activity_label}</h3></div><p>{session.standby ? "No task is linked to this skill. Standby describes its assignment, not a running process." : session.state === "unknown" ? "There is no fresh evidence for the current activity. Last-known events remain below." : session.state === "idle" ? "A recorded turn ended. This does not prove the task or session is complete." : session.runtime === "demo" ? demoStates[session.state].description : session.agent ? "Owned runtime evidence. A completed turn does not certify that all acceptance criteria passed." : "Observed in the local activity record. No command arguments or private content are displayed."}</p></section>
     {session.last_tool_outcome === "error" && <div className="office-tool-notice">The last observed tool reported an error. The session itself is not necessarily failed.</div>}
     <section className="office-events"><div className="office-section-heading"><h3>Recent activity</h3><span>{session.runtime === "demo" ? "Sample timeline" : "Recorded events"}</span></div><ol>{[...session.events].reverse().map(event => <li key={event.id}><span><FileText size={12} /></span><div>{event.label}<small>{time(event.at)}</small></div></li>)}</ol>{!session.events.length && <p className="office-worker-bio">{session.agent ? "Runtime status and results are shown above." : "No supported activity events observed."}</p>}</section>
-    <AstryxButton variant="secondary" className="office-event-toggle" label={showEvents ? "Hide evidence details" : "Inspect evidence"} aria-expanded={showEvents} onClick={onToggle} icon={<FileText size={15} />} endContent={<ArrowUpRight size={15} />} />{showEvents && <pre className="office-event-json">{JSON.stringify({ source: session.standby ? "skill_roster" : session.evidence, state: session.state, coverage: session.coverage, last_event_at: session.last_event_at, role_association: session.role_ids.length ? "explicit" : "not_observed" }, null, 2)}</pre>}
+    <SceneButton variant="secondary" className="office-event-toggle" label={showEvents ? "Hide evidence details" : "Inspect evidence"} aria-expanded={showEvents} onClick={onToggle} icon={<FileText size={15} />} endContent={<ArrowUpRight size={15} />} />{showEvents && <pre className="office-event-json">{JSON.stringify({ source: session.standby ? "skill_roster" : session.evidence, state: session.state, coverage: session.coverage, last_event_at: session.last_event_at, role_association: session.role_ids.length ? "explicit" : "not_observed" }, null, 2)}</pre>}
   </>;
 }

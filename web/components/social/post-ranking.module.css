@@ -1,0 +1,177 @@
+.comparison {
+  container-type: inline-size;
+}
+
+.guide {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .375rem .75rem;
+  padding: .875rem 1rem;
+  color: var(--color-text-secondary);
+  font-size: .8125rem;
+}
+
+.guide .expandButton {
+  color: var(--color-text-accent);
+}
+
+.expandButton[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.table {
+  table-layout: fixed;
+}
+
+.table .columnHeadings {
+  background: var(--color-background-muted);
+}
+
+.table .columnHeadings th {
+  padding: 0;
+  font-size: .75rem;
+}
+
+.columnHeadings .sortButton {
+  width: 100%;
+  min-height: 2.75rem;
+  justify-content: flex-start;
+  gap: .25rem;
+  padding-inline: .5rem;
+  font-size: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.columnHeadings th[aria-sort] .sortButton,
+.columnHeadings .sortButton:hover {
+  color: var(--color-text-accent);
+  background: var(--color-accent-muted);
+}
+
+.table .columnHeadings th:first-child {
+  width: 28%;
+  padding-inline: 1rem;
+}
+
+.table .identity {
+  padding: .75rem 1rem;
+}
+
+.postLink {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.postLink:hover .postTitle,
+.postLink:focus-visible .postTitle {
+  text-decoration: underline;
+}
+
+.cover {
+  flex: none;
+  width: 3rem;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-inner);
+  background: var(--color-background-muted);
+}
+
+.mobileLabel {
+  display: none;
+}
+
+.table .metric {
+  padding-inline: .5rem;
+  white-space: nowrap;
+}
+
+.track {
+  display: block;
+  height: .25rem;
+  margin-top: .375rem;
+  border-radius: var(--radius-full);
+  background: var(--color-background-muted);
+}
+
+.track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-icon-blue);
+}
+
+.metric[data-group="engagement"] .track > span {
+  background: var(--color-icon-teal);
+}
+
+.metric[data-group="rate"] .track > span {
+  background: var(--color-icon-purple);
+}
+
+@container (width < 50rem) {
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table .columnHeadings {
+    display: block;
+    padding: .25rem .75rem;
+  }
+
+  .columnHeadings tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .table .columnHeadings th {
+    min-width: 0;
+    border: 0;
+  }
+
+  .table .columnHeadings th:first-child {
+    position: absolute;
+    padding: 0;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .625rem .75rem;
+    padding: .875rem 1rem 1rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .table .identity,
+  .table .metric {
+    padding: 0;
+    border: 0;
+  }
+
+  .table .identity {
+    grid-column: 1 / -1;
+  }
+
+  .mobileLabel {
+    display: block;
+    font-size: .6875rem;
+    color: var(--color-text-secondary);
+  }
+}
+
+@container (width < 18rem) {
+  .columnHeadings tr,
+  .table tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

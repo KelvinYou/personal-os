@@ -1,9 +1,10 @@
+import { DashboardHeader, DashboardPage } from "@/components/shared/dashboard-page";
 import { EvalSignalChart } from "@/components/eval-signal-chart";
 import { DataState } from "@/components/shared/data-state";
 import { SectionCard } from "@/components/shared/section-card";
 import { Stat } from "@/components/shared/stat";
 import { StatusBadge } from "@/components/status-badge";
-import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from "@astryxdesign/core/Table";
+import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } from "@/components/ui/table";
 import { loadCorrectionRecurrence, loadEvalRollupHistory } from "@/lib/eval-rollup";
 import { pct } from "@/lib/utils";
 
@@ -19,18 +20,8 @@ export default async function Page() {
     : undefined;
 
   return (
-    <main id="main-content" className="container max-w-5xl space-y-10 py-10 md:py-14">
-      <header>
-        <h1 className="text-xl font-semibold tracking-tight md:text-2xl">
-          Agent Signals
-        </h1>
-        <p className="mt-2 text-xs text-muted-foreground">
-          本地视图，不部署 · 数字全部来自{" "}
-          <code>scripts/session_eval.py --rollup-history</code>，此页不重算 ·
-          一次 eval 说明不了问题，同一个 signal 在一个月里过半 session 出现才算
-          AGENTS.md 的 bug
-        </p>
-      </header>
+    <DashboardPage className="max-w-5xl space-y-8">
+      <DashboardHeader title="Agent Signals" description="按月查看 session signals 和纠错复发情况。" />
 
       {latest && (
         <section>
@@ -176,6 +167,6 @@ export default async function Page() {
         字段永远不在这份汇总里——它们是人工填的评审字段，本页只读
         signals 计数，不代替评审。
       </footer>
-    </main>
+    </DashboardPage>
   );
 }

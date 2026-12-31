@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
-import { Badge } from "@astryxdesign/core/Badge";
-import { Banner } from "@astryxdesign/core/Banner";
-import { Spinner } from "@astryxdesign/core/Spinner";
+import { Badge } from "@/components/ui/surface";
+import { Banner } from "@/components/ui/surface";
+import { Spinner } from "@/components/ui/surface";
 import { cn } from "@/lib/utils";
 
 export type DataStateKind = "complete" | "loading" | "empty" | "error" | "partial";
@@ -11,7 +11,7 @@ const labels = { complete: "Complete", error: "Unavailable", partial: "Partial c
 
 /**
  * Presentation only: callers own the trigger, amounts, scope and recovery action.
- * Outcome states (complete / partial / error) render as an Astryx Banner whose icon and word
+ * Outcome states (complete / partial / error) render as a status banner whose icon and word
  * carry the status; loading and empty stay a neutral block. The heading stays a real h2/h3.
  */
 export function DataState({ state, title, description, statusLabel, action, className, headingLevel = 3 }: {

@@ -10,7 +10,7 @@ import ReactFlow, {
 } from "reactflow";
 import "reactflow/dist/style.css";
 import { X } from "lucide-react";
-import { IconButton } from "@astryxdesign/core/IconButton";
+import { IconButton } from "@/components/ui/action";
 import type { FlowEdge, FlowGraph, FlowNode } from "@/lib/flows";
 import { impactRole, traceImpact, type Impact, type ImpactRole } from "@/lib/flow-impact";
 

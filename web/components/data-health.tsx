@@ -1,5 +1,5 @@
-import { Banner } from "@astryxdesign/core/Banner";
-import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { Banner } from "@/components/ui/surface";
+import { Collapsible } from "@/components/ui/disclosure";
 import type { Report } from "@/lib/report";
 
 /** Valuation caveats as sentences; worded once in scripts/lib/wealth/attention.py. */

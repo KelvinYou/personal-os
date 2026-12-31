@@ -11,7 +11,7 @@
 
 ## How to get to it (user POV)
 
-Top nav **Agent signals** → `/eval-rollup`. Numbers come from
+Sidebar **Diagnostics → Agent signals** → `/eval-rollup`. Numbers come from
 `scripts/session_eval.py --rollup-history`; the page does not recompute them.
 
 ## Driving it with drive.mjs

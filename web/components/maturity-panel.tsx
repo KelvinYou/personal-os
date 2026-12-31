@@ -1,4 +1,4 @@
-import { Collapsible } from "@astryxdesign/core/Collapsible";
+import { Collapsible } from "@/components/ui/disclosure";
 import type { MaturityEvent } from "@/lib/report";
 import { StatusBadge } from "@/components/status-badge";
 import { pct } from "@/lib/utils";

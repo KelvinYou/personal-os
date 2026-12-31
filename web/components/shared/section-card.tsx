@@ -1,8 +1,8 @@
 import type { LucideIcon } from "lucide-react";
-import { Card } from "@astryxdesign/core/Card";
+import { Card } from "@/components/ui/surface";
 import { cn } from "@/lib/utils";
 
-/** Section heading + Astryx Card body. */
+/** Section heading and its content surface. */
 export function SectionCard({
   id,
   title,
@@ -12,6 +12,7 @@ export function SectionCard({
   icon: Icon,
   className,
   flush,
+  headingLevel = 2,
 }: {
   id?: string;
   title: string;
@@ -21,15 +22,17 @@ export function SectionCard({
   icon?: LucideIcon;
   className?: string;
   flush?: boolean;
+  headingLevel?: 2 | 3;
 }) {
+  const Title = headingLevel === 3 ? "h3" : "h2";
   return (
     <section id={id} className={cn("scroll-mt-24", className)}>
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground md:text-lg">
+          <Title className="flex items-center gap-2 text-base font-semibold tracking-tight text-foreground md:text-lg">
             {Icon && <Icon size={19} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-muted-foreground" />}
             {title}
-          </h2>
+          </Title>
           {description && (
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{description}</p>
           )}

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T11:02:49.607171+00:00",
-  "input_hash": "9825f9c496f9b5478ec0b783c2088bb02f7f40ed560f3feb888b8de26268438e",
+  "generated_at": "2026-12-31T06:54:41.512194+00:00",
+  "input_hash": "56252138ae68d5bbbe1b525852be72d5f3cc8df361dbcf1a61126c9ce660a1dc",
   "nodes": [
     {
       "id": "workflow:daily-log",
@@ -333,10 +333,10 @@
       "kind": "workflow",
       "group": null,
       "meta": {
-        "summary": "Build or change web/ UI with Astryx components · trigger: manual · skill: astryx-project",
+        "summary": "Build or change the dashboard with its shared theme and controls · trigger: manual · skill: frontend-design",
         "trigger": "manual",
         "area": "dev",
-        "skill": "astryx-project"
+        "skill": "frontend-design"
       },
       "rank": 0
     },
@@ -571,6 +571,38 @@
       "meta": {},
       "group": null,
       "rank": 1
+    },
+    {
+      "id": "make:diagram-interactive",
+      "label": "diagram-interactive",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
+    },
+    {
+      "id": "make:page-check",
+      "label": "page-check",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
+    },
+    {
+      "id": "make:toolkit-import",
+      "label": "toolkit-import",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
+    },
+    {
+      "id": "make:toolkit-check",
+      "label": "toolkit-check",
+      "kind": "make-target",
+      "meta": {},
+      "group": null,
+      "rank": 0
     },
     {
       "id": "make:test-browser",
@@ -2245,6 +2277,14 @@
       "rank": 1
     },
     {
+      "id": "script:sync_toolkit.py",
+      "label": "sync_toolkit.py",
+      "kind": "script",
+      "group": null,
+      "meta": {},
+      "rank": 1
+    },
+    {
       "id": "script:test_fast.py",
       "label": "test_fast.py",
       "kind": "script",
@@ -2476,6 +2516,15 @@
       "label": "/web/",
       "kind": "data-path",
       "meta": {},
+      "rank": 0
+    },
+    {
+      "id": "submodule:.claude",
+      "label": ".claude",
+      "kind": "submodule",
+      "meta": {
+        "summary": "(not checked out)"
+      },
       "rank": 0
     },
     {
@@ -2881,6 +2930,16 @@
     {
       "from": "make:test-fast",
       "to": "script:test_fast.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:toolkit-import",
+      "to": "script:sync_toolkit.py",
+      "kind": "invokes"
+    },
+    {
+      "from": "make:toolkit-check",
+      "to": "script:sync_toolkit.py",
       "kind": "invokes"
     },
     {

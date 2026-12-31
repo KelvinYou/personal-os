@@ -63,7 +63,7 @@ department, button or panel; nothing to drive here.
 
 ## How to get to it (user POV)
 
-Sidebar **Office** (Spaces), or open `/`. Demo without private config: `/office?mode=demo&scenario=team`
+Sidebar **Spaces → 3D Office**, or use **3D Office** on the Overview. Demo without private config: `/office?mode=demo&scenario=team`
 (busy day across all zones). Classic town: `/office?scene=town`.
 
 ## Driving it with drive.mjs
@@ -98,7 +98,7 @@ The labels describe the role family, not bespoke garments. The official asset ke
 
 ```bash
 cd web && node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
-  --route /office/characters --wait-for canvas --expect-text "Small team. Big character." --label mini-cast
+  --route /office/characters --wait-for canvas --expect-text "Office characters" --label mini-cast
 node ../.agents/skills/verify-web/scripts/drive.mjs --port 3041 \
   --route /office/characters --wait-for canvas --click Seated --click Side --width 390 --label mini-seated
 ```

@@ -5,7 +5,7 @@ Owner of the detailed collaboration conventions for all harnesses (Claude Code /
 ## Repository Conventions
 - All thresholds are read from the owner's `data/config/thresholds.yaml` — no hardcoded magic numbers in scripts
 - Scripts use Python 3, dependencies in `requirements.txt` (`make setup` installs into `.venv/`)
-- `web/` UI uses [Astryx](https://github.com/meta/astryx) (`@astryxdesign/core/<Name>` components, `var(--color-*)` tokens); there is no local design system — don't add token files, custom primitives or design lint ([wiring](../web/README.md#interface-design))
+- `web/` uses the shared dashboard CSS theme and native controls in `web/components/ui/`. Reuse the shared page layout and controls ([wiring](../web/README.md#interface-design)).
 - Before saying a `web/` change works, drive it with `.agents/skills/verify-web/` (isolated launch → doctor → journey → evidence → cleanup) and cite the evidence folder; when a route, control or entry point changes, update its `features/` file in the same change
 - Before creating or changing any 3D scene, asset, camera or movement control (`/office`, `/home-design`, or new), read [`design/3d-scene-standard.md`](design/3d-scene-standard.md); office and home follow the same standard, and only §4 per-scene parameters may differ
 - Before extending a custom external-service integration, check whether an official connector or MCP meets the required capabilities. Verify coverage and affected consumers before retiring the existing integration.

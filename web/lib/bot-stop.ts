@@ -9,14 +9,15 @@ const bots = [
   { name: "XHS 发帖", file: "social-lab/data/xhs-last-stop.txt" },
 ];
 
+export async function readBotStop(name: string, file: string): Promise<BotStop | null> {
+  try {
+    const [text, info] = await Promise.all([readFile(file, "utf8"), stat(file)]);
+    return { name, reason: text.trim().replace(/^STOPPED:\s*/, "").slice(0, 200), at: info.mtime.toISOString() };
+  } catch { return null; }
+}
+
 /** Stopped bots in the repos beside Personal-OS; a missing file means nothing to report. */
 export async function loadBotStops(devRoot = path.resolve(process.cwd(), "../..")): Promise<BotStop[]> {
-  const found = await Promise.all(bots.map(async ({ name, file }) => {
-    try {
-      const full = path.join(devRoot, file);
-      const [text, info] = await Promise.all([readFile(full, "utf8"), stat(full)]);
-      return { name, reason: text.trim().replace(/^STOPPED:\s*/, "").slice(0, 200), at: info.mtime.toISOString() };
-    } catch { return null; }
-  }));
+  const found = await Promise.all(bots.map(({ name, file }) => readBotStop(name, path.join(devRoot, file))));
   return found.filter(stop => stop !== null);
 }

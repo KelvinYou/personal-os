@@ -110,6 +110,13 @@ Exploratory backtests do not clear the evidence bar; see
 **Uninstall**: `launchctl bootout gui/$(id -u)/com.personal-os.momentum-shadow`, then remove
 `~/Library/LaunchAgents/com.personal-os.momentum-shadow.plist`.
 
+### Dashboard interface: local CSS and native controls (2026-12-31)
+
+The dashboard uses the palette and typography of the owner's career visual pages.
+`web/app/theme.css` supplies the shared theme, and its React controls wrap native
+elements for the app's existing workflows. The Home viewer and generated travel
+pages read the same palette. This supersedes the November dashboard decision below.
+
 ### Interface design: adopt Astryx, drop the local design system (2026-11-25)
 
 `web/` uses Meta's open-source [Astryx](https://github.com/meta/astryx) (`@astryxdesign/core`

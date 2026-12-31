@@ -15,8 +15,8 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 import { MathUtils, PCFShadowMap, Vector3, type Group, type Mesh, type MeshBasicMaterial, type PerspectiveCamera } from "three";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { Button } from "@/components/ui/button";
-import { Button as AstryxButton } from "@astryxdesign/core/Button";
-import { ToggleButton } from "@astryxdesign/core/ToggleButton";
+import { Button as SceneButton } from "@/components/ui/action";
+import { ToggleButton } from "@/components/ui/action";
 import { buildCharacter, walkPose } from "@/lib/character-builder.mjs";
 import { characterProfile, characterWardrobe } from "@/lib/office-character";
 import { pads, radarSlots, ROOM, STATION_Z, stations, toolLabels, waitedFor, zoneLabels, type RadarWorker, type Slot } from "@/lib/office-radar";
@@ -470,9 +470,9 @@ export default function RadarScene(props: SceneProps) {
       if (!worker) return null;
       const since = waitedFor(worker.attention_since, props.now);
       const detail = labelDetail(worker, props.now);
-      return <AstryxButton key={label.id} variant="ghost" className={`office-floating-label radar-label attention-${worker.attention} ${worker.parent_session_id ? "radar-label-sub" : ""} ${worker.session_id === props.selectedId ? "office-label-selected" : ""}`} style={{ left: label.x, top: label.y }} label={`${personName(worker)}: ${zoneLabels[worker.attention]}${since ? ` for ${since}` : ""}${worker.badge ? `, skill ${worker.badge}` : ""}`} onClick={() => props.onSelect(worker.session_id)}>
+      return <SceneButton key={label.id} variant="ghost" className={`office-floating-label radar-label attention-${worker.attention} ${worker.parent_session_id ? "radar-label-sub" : ""} ${worker.session_id === props.selectedId ? "office-label-selected" : ""}`} style={{ left: label.x, top: label.y }} label={`${personName(worker)}: ${zoneLabels[worker.attention]}${since ? ` for ${since}` : ""}${worker.badge ? `, skill ${worker.badge}` : ""}`} onClick={() => props.onSelect(worker.session_id)}>
         <span className="office-row-body"><span /><strong>{personName(worker)}</strong><i /><span className="office-label-state">{detail}</span>{worker.badge && !worker.parent_session_id && <em className="radar-badge">{worker.badge}</em>}</span>
-      </AstryxButton>;
+      </SceneButton>;
     })}
   </div>;
 }
