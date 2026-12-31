@@ -131,7 +131,7 @@ class ClaudeObservationTests(ClaudeFixture):
 
     def test_usage_counts_each_message_once_and_prices_by_model(self):
         priced = OfficeCfg.model_validate({**CFG.model_dump(), "prices": {"claude-opus-5-5": {"input": 4, "output": 20, "cache_read": 0.2, "cache_write_5m": 5, "cache_write_1h": 8}}})
-        self.monitor = Monitor(self.codex, self.workspace, self.cache, priced, self.projects)
+        self.monitor = Monitor(self.codex, self.workspace, self.cache, priced, self.projects, include_request_costs=True)
         p = self.transcript()
         # Claude Code repeats a message's usage on every content-block record.
         same = dict(input_tokens=10, output_tokens=100, cache_read_input_tokens=1000, cache_creation_input_tokens=300, cache_creation={"ephemeral_1h_input_tokens": 200})
@@ -146,6 +146,9 @@ class ClaudeObservationTests(ClaudeFixture):
         session = self.session(6)
         self.assertEqual(session["usage"]["output"], 151)
         self.assertIsNone(session["cost_usd"])
+        steps = session["request_costs"]["steps"]
+        self.assertEqual([s["cost_usd"] for s in steps], [0.00434, 0.00102, None])
+        self.assertNotIn("msg-1", json.dumps(steps))
 
     def test_long_prompt_requests_are_billed_at_the_higher_tier(self):
         priced = OfficeCfg.model_validate({**CFG.model_dump(), "prices": {"claude-haiku-5-5": {"input": 1, "output": 2, "cache_read": 1, "cache_write_5m": 1, "cache_write_1h": 1, "long_over": 100, "long_multiplier": 5}}})

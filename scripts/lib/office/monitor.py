@@ -216,17 +216,27 @@ def codex_usage(record: dict) -> tuple[str | None, dict[str, int] | None]:
     info = payload.get("info")
     total = info.get("total_token_usage") if isinstance(info, dict) else None
     if not isinstance(total, dict): return None, None
-    count = lambda key: total.get(key) if isinstance(total.get(key), int) and total.get(key) >= 0 else 0
+    return None, codex_counters(total)
+
+
+def codex_counters(raw: dict) -> dict[str, int]:
+    count = lambda key: raw.get(key) if isinstance(raw.get(key), int) and raw.get(key) >= 0 else 0
     cached = min(count("cached_input_tokens"), count("input_tokens"))
-    return None, {"input": count("input_tokens") - cached, "output": count("output_tokens"), "cache_read": cached,
-                  "cache_write_5m": count("cache_write_input_tokens"), "cache_write_1h": 0}
+    return {"input": count("input_tokens") - cached, "output": count("output_tokens"), "cache_read": cached,
+            "cache_write_5m": count("cache_write_input_tokens"), "cache_write_1h": 0}
+
+
+def usage_bucket(model, counters, price):
+    if price and price.long_over and sum(counters[key] for key in COUNTERS if key != "output") > price.long_over:
+        return model + LONG
+    return model
 
 
 def add_usage(result: dict, ident: str, model: str, counters: dict[str, int], price=None) -> None:
     """Claude: count each message id once; a repeated id replaces its earlier counters."""
     by_model: dict = result["usage"]
     name = model
-    if price and price.long_over and sum(counters[key] for key in COUNTERS if key != "output") > price.long_over: model += LONG
+    model = usage_bucket(model, counters, price)
     previous = result.get("usage_msg")
     if previous and previous[0] == ident and previous[1] in by_model:
         for key in COUNTERS: by_model[previous[1]][key] -= previous[2][key]
@@ -245,7 +255,7 @@ def usage_totals(by_model: dict) -> dict | None:
     return {"input": total["input"], "output": total["output"], "cache_read": total["cache_read"], "cache_write": total["cache_write_5m"] + total["cache_write_1h"]}
 
 
-def usage_cost(by_model: dict, prices: dict) -> float | None:
+def usage_cost(by_model: dict, prices: dict, digits: int = 4) -> float | None:
     """Estimated list-price USD; None when any model with tokens has no configured price."""
     if not by_model: return None
     cost = 0.0
@@ -255,7 +265,7 @@ def usage_cost(by_model: dict, prices: dict) -> float | None:
         if price is None: return None
         factor = price.long_multiplier if model.endswith(LONG) else 1
         cost += factor * sum(counters[key] * getattr(price, key) for key in COUNTERS) / 1_000_000
-    return round(cost, 4)
+    return round(cost, digits)
 
 
 def phase_of(state: str, pending: list) -> str:
@@ -267,11 +277,12 @@ def phase_of(state: str, pending: list) -> str:
 
 
 class Monitor:
-    def __init__(self, source: Path, workspace: Path, cache_dir: Path, cfg: OfficeCfg, claude_source: Path | None = None, signals_dir: Path | None = None):
+    def __init__(self, source: Path, workspace: Path, cache_dir: Path, cfg: OfficeCfg, claude_source: Path | None = None, signals_dir: Path | None = None, *, include_request_costs: bool = False):
         self.source = source.resolve()
         self.workspace = workspace.resolve()
         self.cache_dir = cache_dir
         self.cfg = cfg
+        self.include_request_costs = include_request_costs
         self.claude_source = claude_source.resolve() if claude_source and cfg.claude_enabled else None
         # Hook signals live beside the live cache unless a scan names them explicitly.
         self.signals_dir = signals_dir if signals_dir is not None else cache_dir
@@ -361,14 +372,46 @@ class Monitor:
         result["events"] = (result["events"] + [{"id": event_id, "at": iso(date), "kind": event.label, "label": SAFE_ACTIVITIES[event.label], "detail": event.detail}])[-self.cfg.recent_events:]
         if event.detail and event.label not in {"tool_done", "tool_error"}: result["detail"] = event.detail
 
+    def _remember_request(self, result: dict, record: dict, key: str, model: str, counters: dict, kind: str) -> None:
+        at = timestamp(record.get("timestamp"))
+        if not at or not any(counters.values()): return
+        requests = result["requests"]
+        at = requests.get(key, {}).get("at") or iso(at)
+        bucket = usage_bucket(model, counters, self.cfg.prices.get(model)) if kind == "request" else model
+        requests[key] = {"at": at, "bucket": bucket, "tokens": counters, "kind": kind}
+        if len(requests) > self.cfg.max_segments:
+            del requests[next(iter(requests))]
+            result["older_requests"] = True
+
     def _usage(self, runtime: str, result: dict, record: dict) -> None:
         if runtime == "claude":
             found = claude.usage(record)
-            if found: add_usage(result, *found, self.cfg.prices.get(found[1]))
+            if found:
+                ident, model, counters = found
+                add_usage(result, *found, self.cfg.prices.get(model))
+                if self.include_request_costs:
+                    self._remember_request(result, record, ident, model, counters, "request")
             return
         model, total = codex_usage(record)
         if model: result["model"] = model
-        if total: result["usage"] = {result["model"] or "unknown": total}
+        if not total: return
+        if self.include_request_costs:
+            previous = next(iter(result["usage"].values()), None)
+            delta = {key: total[key] - previous[key] for key in COUNTERS} if previous else total
+            if any(delta.values()) and all(value >= 0 for value in delta.values()):
+                last = record["payload"]["info"].get("last_token_usage")
+                request = codex_counters(last) if isinstance(last, dict) else None
+                if not (request and any(request.values()) and all(request[key] <= delta[key] for key in COUNTERS)):
+                    request = None
+                if request:
+                    delta = {key: delta[key] - request[key] for key in COUNTERS}
+                # The first cumulative sample can include inherited history; only its explicit
+                # last request is attributable. Deltas after that can include several requests.
+                for kind, counters in [("update", delta if previous else None), ("request", request)]:
+                    if counters and any(counters.values()):
+                        self._remember_request(result, record, str(result["request_sequence"]), result["model"] or "unknown", counters, kind)
+                        result["request_sequence"] += 1
+        result["usage"] = {result["model"] or "unknown": total}
 
     def _scan_skipped(self, runtime: str, result: dict, stream, start: int, end: int) -> None:
         """Usage and title from [start, end) without touching lifecycle state. Oversized records are passed over."""
@@ -400,6 +443,7 @@ class Monitor:
         with path.open("rb") as stream:
             prefix = hashlib.sha256(stream.read(prefix_bytes)).hexdigest()
         valid = prior and prior.get("identity") == identity and prior.get("prefix") == prefix and prior.get("offset", 0) <= stat.st_size
+        if valid and self.include_request_costs and "requests" not in prior: valid = False
         if valid and prior.get("anchor"):
             with path.open("rb") as stream:
                 stream.seek(max(0, prior["offset"] - 128))
@@ -414,6 +458,8 @@ class Monitor:
                       "last_tool_outcome": None, "waiting_call": None, "pending_calls": [], "tool": None, "skill": None, "segments": [], "phase_since": None,
                       "agent_type": meta["agent_type"], "model": None, "usage": {}, "usage_msg": None, "title": None, "title_custom": False, "scripted": meta.get("scripted", False),
                       "cwd_key": meta.get("cwd_key"), "launches": [], "repo": meta.get("repo"), "plan": None, "detail": None}
+        if self.include_request_costs and "requests" not in result:
+            result.update(requests={}, request_sequence=0, older_requests=False)
         parse = codex_events if runtime == "codex" else claude.events
         offset = result["offset"]
         if stat.st_size == offset: return result
@@ -532,13 +578,22 @@ class Monitor:
         elif state == "unknown": label = "No recent observation"
         else: label = SAFE_ACTIVITIES[entry["activity"]]
         title = entry.get("title") or (titles or {}).get(entry["id"]) or (SCRIPTED_TITLE if entry.get("scripted") else None)
-        return {"session_id": entry["id"], "parent_session_id": entry["parent"], "title": title, "repo": entry.get("repo"), "launched_by": (callers or {}).get(entry["id"]), "runtime": entry["runtime"], "role_ids": [entry["skill"]] if entry["skill"] else [],
+        session = {"session_id": entry["id"], "parent_session_id": entry["parent"], "title": title, "repo": entry.get("repo"), "launched_by": (callers or {}).get(entry["id"]), "runtime": entry["runtime"], "role_ids": [entry["skill"]] if entry["skill"] else [],
                 "state": state, "evidence": "local_transcript", "started_at": entry["started_at"], "last_event_at": entry["last_event_at"], "activity_label": label,
                 "last_tool_outcome": entry["last_tool_outcome"], "coverage": "partial" if entry["coverage_gap"] else "observed", "events": entry["events"], "artifact_refs": [],
                 "attention": attention, "attention_since": iso(since) if since else None, "tool": entry["tool"] if attention == "working" else None,
                 "segments": expand_segments(segments, now, self.cfg, exact), "model": entry["model"], "agent_type": entry["agent_type"],
                 "usage": usage_totals(entry["usage"]), "cost_usd": usage_cost(entry["usage"], self.cfg.prices), "subagents": [],
                 "detail": entry.get("detail") if attention in {"working", "needs_you"} else None, "plan": plan.public(entry.get("plan"))}
+        if self.include_request_costs:
+            requests = sorted(entry["requests"].values(), key=lambda item: item["at"])
+            session["request_costs"] = {
+                "older": entry["older_requests"],
+                "steps": [{"at": item["at"], "model": item["bucket"].removesuffix(LONG), "kind": item["kind"],
+                           "cost_usd": usage_cost({item["bucket"]: item["tokens"]}, self.cfg.prices, digits=6)}
+                          for item in requests],
+            }
+        return session
 
     def _snapshot_locked(self, now: datetime) -> dict:
         target = self.cache_dir / "projection.json"
@@ -612,4 +667,4 @@ def board_monitor(source: Path, cache_dir: Path, cfg: OfficeCfg, claude_source: 
     """The /board view: every repo under home with its own projection and session cap; hook signals stay shared."""
     from lib.office.sources import all_repos
     wide = cfg.model_copy(update={"max_sessions": cfg.board_max_sessions})
-    return Monitor(source, all_repos(), cache_dir / "all", wide, claude_source, signals_dir=cache_dir)
+    return Monitor(source, all_repos(), cache_dir / "all", wide, claude_source, signals_dir=cache_dir, include_request_costs=True)

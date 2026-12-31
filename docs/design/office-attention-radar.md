@@ -198,6 +198,18 @@ optional fields, so older snapshots still parse.
   summarised on its parent; only fresh ones (inside the review window) stand in the room.
 - Model ids and agent types pass fixed patterns; the meta file's free-text description is never read out.
 
+### Per-request costs on Agent board
+
+Board scope adds the optional `request_costs` field with timestamp, model, record kind and
+estimated USD for each observed usage record. Claude Code records are keyed by assistant
+message to collapse repeated content blocks. Codex exposes the explicit last request when
+present and any remaining positive change in cumulative counters as a usage update. The
+first cumulative sample may include inherited usage, so only its explicit last request is
+attributable. Price calculation reads `office.prices`; unpriced records carry `null`.
+`office.max_segments` caps the retained usage records per session. When older records are
+dropped the board labels the breakdown as truncated. The session total and breakdown
+cover different scopes when usage records are missing or delegated sessions are unavailable.
+
 ## 4. Attention rules (single owner: `lib/office/attention.py`)
 
 | Evidence | State | Attention |

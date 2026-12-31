@@ -31,6 +31,12 @@ export interface OfficeSubagent {
   usage: OfficeUsage | null;
   cost_usd: number | null;
 }
+export interface OfficeRequestCost {
+  at: string;
+  model: string;
+  kind: "request" | "update";
+  cost_usd: number | null;
+}
 export interface OfficeSession {
   session_id: string;
   parent_session_id: string | null;
@@ -61,6 +67,7 @@ export interface OfficeSession {
   /** Estimated list-price USD; null when a model has no configured price. */
   cost_usd: number | null;
   subagents: OfficeSubagent[];
+  request_costs?: { older: boolean; steps: OfficeRequestCost[] };
   /** What the current step is aimed at; only while working or waiting (§3.5, optional). */
   detail?: string | null;
   plan?: OfficePlan | null;
@@ -87,7 +94,7 @@ const SNAPSHOT_KEYS = ["schema_version", "source_status", "source", "source_cove
 export const TITLE_MAX_CHARS = 120;
 const REPO_MAX_CHARS = 200;
 const SESSION_KEYS = ["session_id", "parent_session_id", "title", "launched_by", "runtime", "role_ids", "state", "evidence", "started_at", "last_event_at", "activity_label", "last_tool_outcome", "coverage", "events", "artifact_refs", "attention", "attention_since", "tool", "segments", "model", "agent_type", "usage", "cost_usd", "subagents"];
-const OPTIONAL_SESSION_KEYS = ["repo", "detail", "plan"];
+const OPTIONAL_SESSION_KEYS = ["repo", "detail", "plan", "request_costs"];
 const SUBAGENT_KEYS = ["session_id", "agent_type", "model", "state", "attention", "started_at", "last_event_at", "usage", "cost_usd"];
 const USAGE_KEYS = ["input", "output", "cache_read", "cache_write"];
 const COVERAGE = ["connected", "unavailable", "disabled"];
@@ -116,6 +123,13 @@ export function parseOfficeSnapshot(raw: unknown): OfficeSnapshot {
     ids.add(s.session_id as string);
     for (const event of s.events as unknown[]) if (!object(event) || !(keys(event, ["id", "at", "kind", "label"]) || keys(event, ["id", "at", "kind", "label", "detail"])) || typeof event.id !== "string" || !date(event.at) || typeof event.kind !== "string" || typeof event.label !== "string" || !detailText(event.detail)) fail();
     if (!detailText(s.detail) || !plan(s.plan)) fail();
+    if (s.request_costs !== undefined) {
+      const requests = s.request_costs;
+      if (!object(requests) || !keys(requests, ["older", "steps"]) || typeof requests.older !== "boolean" || !Array.isArray(requests.steps)
+        || requests.steps.some(step => !object(step) || !keys(step, ["at", "model", "kind", "cost_usd"])
+          || !date(step.at) || typeof step.model !== "string" || !nullableText(step.model)
+          || !member(step.kind, ["request", "update"]) || !cost(step.cost_usd))) fail();
+    }
     if (!(s.title === null || (typeof s.title === "string" && s.title.length > 0 && [...s.title].length <= TITLE_MAX_CHARS && !/[\n\r]/.test(s.title)))) fail();
     if (!(s.repo === undefined || s.repo === null || (typeof s.repo === "string" && s.repo.length > 0 && s.repo.length <= REPO_MAX_CHARS && !/[\n\r]/.test(s.repo)))) fail();
     if (!(s.launched_by === null || (typeof s.launched_by === "string" && s.launched_by.length > 0 && s.launched_by !== s.session_id))) fail();

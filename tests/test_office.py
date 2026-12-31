@@ -211,6 +211,23 @@ class OfficeTests(unittest.TestCase):
         session = Monitor(self.source, self.workspace, self.root / "other-cache", priced).snapshot(NOW)["sessions"][0]
         self.assertAlmostEqual(session["cost_usd"], round((120 * 1 + 21 * 10 + 180 * 0.1) / 1e6, 4))
 
+    def test_board_request_costs_skip_inherited_totals_and_duplicate_updates(self):
+        p = self.file()
+        prices = {"gpt-6.2-sol": {"input": 1, "output": 10, "cache_read": 0.1, "cache_write_5m": 0, "cache_write_1h": 0}}
+        cfg = OfficeCfg.model_validate({**CFG.model_dump(), "prices": prices})
+        context = {"timestamp": NOW.isoformat(), "type": "turn_context", "payload": {"model": "gpt-6.2-sol"}}
+        counters = lambda n: {"input_tokens": 100 * n, "cached_input_tokens": 60 * n, "output_tokens": 7 * n}
+        first = event("token_count", info={"total_token_usage": counters(100), "last_token_usage": counters(1)})
+        self.append(p, context, event("task_started"), first, first)
+        self.assertNotIn("request_costs", self.snap()["sessions"][0])
+        self.monitor = Monitor(self.source, self.workspace, self.cache, cfg, include_request_costs=True)
+        steps = self.snap()["sessions"][0]["request_costs"]["steps"]
+        self.assertEqual([(s["kind"], s["cost_usd"]) for s in steps], [("request", 0.000116)])
+        update = event("token_count", at=NOW + timedelta(seconds=1), info={"total_token_usage": counters(103)})
+        self.append(p, update, update)
+        steps = self.snap(NOW + timedelta(seconds=2))["sessions"][0]["request_costs"]["steps"]
+        self.assertEqual([(s["kind"], s["cost_usd"]) for s in steps], [("request", 0.000116), ("update", 0.000348)])
+
     def test_snapshot_field_parity_with_the_web_boundary_fixture(self):
         p = self.file(); self.append(p, event("task_started"))
         actual = self.snap()
